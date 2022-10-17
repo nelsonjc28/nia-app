@@ -1,0 +1,180 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Img;
+use App\Models\Image;
+
+class StudentController extends Controller
+{
+    protected const STUDENT = 3;
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+
+    public function data($query = null)
+    {
+        $students = User::where('role_id', self::STUDENT);
+        if ($query) {
+            $students = $students->where('name', 'LIKE', '%' . $query . '%')
+                ->where('last_name', 'LIKE', '%' . $query . '%');
+        }
+
+        $students = $students->groupBy('id')->paginate(12);
+        return response()->json([
+            view('admin.student.section.tcontent', compact('students'))->render(),
+            view('admin.student.section.pagination', compact('students'))->render(),
+        ]);
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    
+    public function index()
+    {
+        return response()->view('admin.student.index');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+
+        $request->validate([
+            'name' => 'required|string:250',
+            'last_name' => 'required|string|max:250',
+            'state_id' => 'required|integer',
+            'gender_id' => 'required|integer',
+            'email' => 'required|string|unique:users',
+            'password' => 'required|string|unique:users',
+        ]);
+
+        $student = User::create([
+            'name' => $request->name,
+            'last_name' => $request->last_name,
+            'role_id' => self::STUDENT,
+            'state_id' => $request->state_id,
+            'gender_id' => $request->gender_id,
+            'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
+            'email' => $request->email,
+            'password' => bcrypt($request->password),
+        ]);
+
+        $imgstudent = $this->saveImg($request, $student);
+
+        return response()->json([
+            $student,
+            $student->state,
+            $student->gender,
+            $student->image,
+            
+        ]);
+    }
+
+    public function saveImg(Request $request, User $user)
+    {
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $fileName = time() . '.' . $image->getClientOriginalExtension();
+            $destinationPath = public_path('profile/');
+            $thumbnailImage = Img::make($image);
+            $thumbnailImage->save($destinationPath . $fileName);
+            $thumbnailImage->resize(400, 400);
+            $thumbnailImage->save();
+            $className = get_class($user);
+            $haveImg = Image::where('imageable_id', $user->id)->where('imageable_type', $className)->count();
+
+            if ($haveImg != 0) {
+                $img = Image::where('imageable_id', $user->id)->where('imageable_type', $className)->first();
+
+                unlink(public_path('profile/' . $img->image));
+                $img->delete();
+            }
+
+            $imgUser = Image::create([
+                'image' => $fileName,
+                'imageable_id' => $user->id,
+                'imageable_type' => User::class,
+            ]);
+
+            return $imgUser;
+        }
+    }
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show(User $user)
+    {
+        return response()->json([
+            $user,
+            $user->state,
+            $user->gender,
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, User $user)
+    {
+
+        $request->validate([
+            'name' => 'required|string:250',
+            'last_name' => 'required|string|max:250',
+            'state_id' => 'required|integer',
+            'gender_id' => 'required|integer',
+            'email' => 'required|string',
+        ]);
+
+        $user->update([
+            'name' => $request->name,
+            'last_name' => $request->last_name,
+            'state_id' => $request->state_id,
+            'gender_id' => $request->gender_id,
+            'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
+            'email' => $request->email,
+            'password' => $request->password ? bcrypt($request->password) : $user->password,
+        ]);
+
+        $imgstudent = $this->saveImg($request, $user);
+
+        return response()->json([
+            $user,
+            $user->state,
+            $user->gender,
+            $user->image,
+        ]);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function delete(User $user)
+    {
+        $user->delete();
+
+        return response()->json($user);
+    }
+}

@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InstructorController;
+use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\GenderController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
@@ -17,7 +19,6 @@ use App\Http\Controllers\StateController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
 Route::get('/', [HomeController::class, 'index']);
 
 Auth::routes();
@@ -41,3 +42,19 @@ Route::post('/instructor/store', [InstructorController::class, 'store'])->name('
 Route::get('/instructor/show/{user}', [InstructorController::class, 'show'])->name('instructor.show');
 Route::post('/instructor/update/{user}', [InstructorController::class, 'update'])->name('instructor.update');
 Route::DELETE('/instructor/destroy/{user}', [InstructorController::class, 'delete'])->name('instructor.delete');
+
+//student
+Route::get('/student', [StudentController::class, 'index'])->name('student');
+Route::get('/student/data/{query?}', [StudentController::class, 'data'])->name('student.data');
+Route::post('/student/store', [StudentController::class, 'store'])->name('student.store');
+Route::get('/student/show/{user}', [StudentController::class, 'show'])->name('student.show');
+Route::post('/student/update/{user}', [StudentController::class, 'update'])->name('student.update');
+Route::DELETE('/student/destroy/{user}', [StudentController::class, 'delete'])->name('student.delete');
+
+//tag
+Route::get('/category', [CategoryController::class, 'index'])->name('category');
+Route::get('/category/data/{query?}', [CategoryController::class, 'data'])->name('category.data');
+Route::post('/category/store', [CategoryController::class, 'store'])->name('category.store');
+Route::get('/category/show/{category}', [CategoryController::class, 'show'])->name('category.show');
+Route::post('/category/update/{category}', [CategoryController::class, 'update'])->name('category.update');
+Route::DELETE('/category/destroy/{category}', [CategoryController::class, 'delete'])->name('category.delete');

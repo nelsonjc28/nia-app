@@ -19,7 +19,7 @@
                             <!-- Info -->
                             <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
                                 <h5 class="mb-0"><a href="#"
-                                        class="nameIntructor">{{ $instructor->full_name }}</a></h5>
+                                        class="nameInstructor">{{ $instructor->full_name }}</a></h5>
                                 <p class="mb-0 small">Web Designer</p>
                             </div>
                         </div>
@@ -35,8 +35,8 @@
                                 aria-labelledby="dropdownShare1">
                                 <li><button class="dropdown-item" onclick="editInstructor({{ $instructor->id }})"><i
                                             class="bi bi-pencil-square fa-fw me-2"></i>Editar</button></li>
-                                <li><a class="dropdown-item" onclick="deleteIntructor({{ $instructor->id }})"><i
-                                            class="bi bi-trash fa-fw me-2"></i>Remove</a>
+                                <li><button class="dropdown-item" onclick="deleteIntructor({{ $instructor->id }})"><i
+                                            class="bi bi-trash fa-fw me-2"></i>Remove</button>
                                 </li>
                             </ul>
                         </div>
@@ -49,7 +49,7 @@
                                 <div class="icon-md bg-orange bg-opacity-10 text-orange rounded-circle flex-shrink-0">
                                     <i class="fas fa-user-graduate fa-fw"></i>
                                 </div>
-                                <h6 class="mb-0 ms-2 fw-light">Total Students</h6>
+                                <h6 class="mb-0 ms-2 fw-light">Total estudiantes</h6>
                             </div>
                             <span class="mb-0 fw-bold">5,354</span>
                         </div>
@@ -60,7 +60,7 @@
                                 <div class="icon-md bg-purple bg-opacity-10 text-purple rounded-circle flex-shrink-0">
                                     <i class="fas fa-book fa-fw"></i>
                                 </div>
-                                <h6 class="mb-0 ms-2 fw-light">Total Courses</h6>
+                                <h6 class="mb-0 ms-2 fw-light">Cursos Total</h6>
                             </div>
                             <span class="mb-0 fw-bold">15</span>
                         </div>
@@ -110,7 +110,7 @@
                 <tr>
                     <th scope="col" class="border-0 rounded-start">Nombre</th>
                     <th scope="col" class="border-0">Cursos</th>
-                    <th scope="col" class="border-0">Total stuantes</th>
+                    <th scope="col" class="border-0">Total studiantes</th>
                     <th scope="col" class="border-0 rounded-end">Acciones</th>
                 </tr>
             </thead>
@@ -143,15 +143,15 @@
 
                         <!-- Table data -->
                         <td>
-                            <a href="#" class="btn btn-info-soft btn-round me-1 mb-1 mb-md-0"
+                            {{-- <a href="#" class="btn btn-info-soft btn-round me-1 mb-1 mb-md-0"
                                 data-bs-toggle="tooltip" data-bs-placement="top" title="Message">
                                 <i class="bi bi-envelope"></i>
-                            </a>
-                            <a href="#" class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                            </a> --}}
+                            <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
                                 data-bs-toggle="tooltip" data-bs-placement="top" title="Editar"
                                 onclick="editInstructor({{ $instructor->id }})">
                                 <i class="bi bi-pencil-square"></i>
-                            </a>
+                            </button>
                             <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
                                 data-bs-placement="top" title="Delete"
                                 onclick="deleteIntructor({{ $instructor->id }})">

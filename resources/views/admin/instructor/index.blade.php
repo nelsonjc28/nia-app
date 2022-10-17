@@ -7,7 +7,7 @@
     <div class="row">
         <div class="col-12 row">
             <div class="col-md-10">
-                <h1 class="h3 mb-2 mb-sm-0">Instructors</h1>
+                <h1 class="h3 mb-2 mb-sm-0">Instructores</h1>
             </div>
             <div class="col-md-2 d-flex justify-content-end">
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal"
@@ -208,6 +208,7 @@
             </form>
         </div>
     </div>
+
     <!-- Card END -->
 @endsection
 
@@ -569,21 +570,29 @@
                     success: function(data) {
                         let row = $('#content #instructorTable > tbody').find('#instructor_' +
                             data[0].id);
+                        let rowCard = $('#content').find('#cardInstructor_' +
+                            data[0].id);
 
                         /* .attr('src', srcVideo) */
                         let img = row.find('.imgInstructor');
                         let name = row.find('.nameInstructor');
 
-                        if (data[3] == null) {
-                            img.attr('src', window.location.origin + "/images/user.jpg")
+                        let imgCard = rowCard.find('.imgInstructor');
+                        let nameCard = rowCard.find('.nameInstructor');
 
+                        if (data[3] == null) {
+                            img.attr('src', window.location.origin + "/images/user.jpg");
+                            imgCard.attr('src', window.location.origin + "/images/user.jpg");
                         } else {
                             img.attr('src', window.location.origin + "/profile/" + data[3]
-                                .image)
+                                .image);
+                            imgCard.attr('src', window.location.origin + "/profile/" + data[3]
+                                .image);
                         }
 
 
                         name.text(data[0].name + ' ' + data[0].last_name)
+                        nameCard.text(data[0].name + ' ' + data[0].last_name)
 
                         toastr.success(
                             'El registro se a completado exitosamente.',
@@ -627,7 +636,7 @@
                                 'id': id
                             },
                             success: function(data) {
-                                
+
                                 $('#content #instructorTable tbody #instructor_' + data.id)
                                     .remove();
                                 $('#content #nav-preview-tab-1 #cardInstructor_' + data.id)

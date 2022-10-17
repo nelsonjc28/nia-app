@@ -26,11 +26,11 @@
                 <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#collapsepage" role="button"
                         aria-expanded="false" aria-controls="collapsepage">
-                        <i class="bi bi-basket fa-fw me-2"></i>Courses
+                        <i class="bi bi-basket fa-fw me-2"></i>Cursos
                     </a>
                     <!-- Submenu -->
                     <ul class="nav collapse flex-column" id="collapsepage" data-bs-parent="#navbar-sidebar">
-                        <li class="nav-item"> <a class="nav-link" href="admin-course-list.html">All Courses</a>
+                        <li class="nav-item"> <a class="nav-link" href="{{route('category')}}">Categorias</a>
                         </li>
                         <li class="nav-item"> <a class="nav-link" href="admin-course-category.html">Course
                                 Category</a></li>
@@ -40,8 +40,8 @@
                 </li>
 
                 <!-- Menu item 3 -->
-                <li class="nav-item"> <a class="nav-link" href="admin-student-list.html"><i
-                            class="fas fa-user-graduate fa-fw me-2"></i>Students</a></li>
+                <li class="nav-item"> <a class="nav-link {{ url()->current() == route('student') ? 'active' : '' }}" href="{{ route('student') }}"><i
+                            class="fas fa-user-graduate fa-fw me-2"></i>Estudiantes</a></li>
 
                 <!-- Menu item 4 -->
                 <li class="nav-item"> <a class="nav-link {{ url()->current() == route('instructor') ? 'active' : '' }}"

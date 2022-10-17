@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Yajra\DataTables\Facades\DataTables;
 use Img;
 use App\Models\Image;
 
@@ -26,34 +25,22 @@ class InstructorController extends Controller
                 ->where('last_name', 'LIKE', '%' . $query . '%');
         }
 
-        $instructors = $instructors->groupBy('id')->paginate(2);
+        $instructors = $instructors->groupBy('id')->paginate(12);
         return response()->json([
             view('admin.instructor.section.tcontent', compact('instructors'))->render(),
             view('admin.instructor.section.pagination', compact('instructors'))->render(),
         ]);
     }
 
-
-
-
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
+
     public function index()
     {
         return response()->view('admin.instructor.index');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -138,17 +125,6 @@ class InstructorController extends Controller
             $user->state,
             $user->gender,
         ]);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
     }
 
     /**
