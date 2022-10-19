@@ -8,6 +8,8 @@ use App\Http\Controllers\GenderController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StateController;
+use App\Http\Controllers\Admin\SubcategoryController;
+use App\Http\Controllers\Admin\LanguageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,10 +53,28 @@ Route::get('/student/show/{user}', [StudentController::class, 'show'])->name('st
 Route::post('/student/update/{user}', [StudentController::class, 'update'])->name('student.update');
 Route::DELETE('/student/destroy/{user}', [StudentController::class, 'delete'])->name('student.delete');
 
-//tag
+//category
 Route::get('/category', [CategoryController::class, 'index'])->name('category');
 Route::get('/category/data/{query?}', [CategoryController::class, 'data'])->name('category.data');
+Route::get('/category/get/categories', [CategoryController::class, 'getCategories'])->name('category.getCategories');
 Route::post('/category/store', [CategoryController::class, 'store'])->name('category.store');
 Route::get('/category/show/{category}', [CategoryController::class, 'show'])->name('category.show');
 Route::post('/category/update/{category}', [CategoryController::class, 'update'])->name('category.update');
 Route::DELETE('/category/destroy/{category}', [CategoryController::class, 'delete'])->name('category.delete');
+
+
+//subcategory
+Route::get('/subcategory', [SubcategoryController::class, 'index'])->name('subcategory');
+Route::get('/subcategory/data/{query?}', [SubcategoryController::class, 'data'])->name('subcategory.data');
+Route::post('/subcategory/store', [SubcategoryController::class, 'store'])->name('subcategory.store');
+Route::get('/subcategory/show/{subcategory}', [SubcategoryController::class, 'show'])->name('subcategory.show');
+Route::post('/subcategory/update/{subcategory}', [SubcategoryController::class, 'update'])->name('subcategory.update');
+Route::DELETE('/subcategory/destroy/{subcategory}', [SubcategoryController::class, 'delete'])->name('subcategory.delete');
+
+//language
+Route::get('/language', [LanguageController::class, 'index'])->name('language');
+Route::get('/language/data/{query?}', [LanguageController::class, 'data'])->name('language.data');
+Route::post('/language/store', [LanguageController::class, 'store'])->name('language.store');
+Route::get('/language/show/{language}', [LanguageController::class, 'show'])->name('language.show');
+Route::post('/language/update/{language}', [LanguageController::class, 'update'])->name('language.update');
+Route::DELETE('/language/destroy/{language}', [LanguageController::class, 'delete'])->name('language.delete');

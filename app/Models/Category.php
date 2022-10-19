@@ -14,4 +14,9 @@ class Category extends Model
         'icon',
         'state_id',
     ];
+
+    public function state()
+    {
+        return $this->BelongsTo(State::class);
+    }
 }

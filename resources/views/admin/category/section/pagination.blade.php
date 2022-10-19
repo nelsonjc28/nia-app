@@ -7,7 +7,7 @@
 {{-- @php
 dd($instructors->render())    
 @endphp --}}
-    {!! $instructors->links('pagination::bootstrap-4') !!}
+    {!! $categories->links('pagination::bootstrap-4') !!}
     
 </div>
 <!-- Pagination END -->

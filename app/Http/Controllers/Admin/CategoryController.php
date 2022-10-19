@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use PhpParser\Node\Expr\Cast;
 
 class CategoryController extends Controller
 {
@@ -18,14 +19,27 @@ class CategoryController extends Controller
     {
         $categories = Category::query()/* where('role_id', self::INSTRUCTOR) */;
         if ($query) {
-            $instructors = $categories->where('name', 'LIKE', '%' . $query . '%');
+            $categories = $categories->where('name', 'LIKE', '%' . $query . '%');
         }
 
         $categories = $categories->groupBy('id')->paginate(12);
         return response()->json([
-            view('admin.category.section.tcontent', compact('instructors'))->render(),
-            view('admin.category.section.pagination', compact('instructors'))->render(),
+            view('admin.category.section.tcontent', compact('categories'))->render(),
+            view('admin.category.section.pagination', compact('categories'))->render(),
         ]);
+    }
+
+    public function getCategories(Request $request)
+    {
+        $categoriesQuery = Category::query();
+        if ($request->term) {
+            $categoriesQuery->where('name', 'LIKE', '%' . $request->term . '%');
+        }
+        $categories = $categoriesQuery->get()->map(function ($category) {
+            return ['id' => $category->id, 'text' => $category->name];
+        });
+
+        return response()->json($categories);
     }
 
     /**
@@ -50,76 +64,33 @@ class CategoryController extends Controller
 
         $request->validate([
             'name' => 'required|string:250',
-            'last_name' => 'required|string|max:250',
+            'icon' => 'required|string|max:250',
             'state_id' => 'required|integer',
-            'gender_id' => 'required|integer',
-            'email' => 'required|string|unique:users',
-            'password' => 'required|string|unique:users',
         ]);
 
-        $instructor = User::create([
+        $category = Category::create([
             'name' => $request->name,
-            'last_name' => $request->last_name,
-            'role_id' => self::INSTRUCTOR,
+            'icon' => $request->icon,
             'state_id' => $request->state_id,
-            'gender_id' => $request->gender_id,
-            'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
-            'email' => $request->email,
-            'password' => bcrypt($request->password),
         ]);
-
-        $imgInstructor = $this->saveImg($request, $instructor);
 
         return response()->json([
-            $instructor,
-            $instructor->state,
-            $instructor->gender,
-            $instructor->image,
-
+            $category,
+            $category->state,
         ]);
     }
 
-    public function saveImg(Request $request, User $user)
-    {
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            $fileName = time() . '.' . $image->getClientOriginalExtension();
-            $destinationPath = public_path('profile/');
-            $thumbnailImage = Img::make($image);
-            $thumbnailImage->save($destinationPath . $fileName);
-            $thumbnailImage->resize(400, 400);
-            $thumbnailImage->save();
-            $className = get_class($user);
-            $haveImg = Image::where('imageable_id', $user->id)->where('imageable_type', $className)->count();
-
-            if ($haveImg != 0) {
-                $img = Image::where('imageable_id', $user->id)->where('imageable_type', $className)->first();
-
-                unlink(public_path('profile/' . $img->image));
-                $img->delete();
-            }
-
-            $imgUser = Image::create([
-                'image' => $fileName,
-                'imageable_id' => $user->id,
-                'imageable_type' => User::class,
-            ]);
-
-            return $imgUser;
-        }
-    }
     /**
      * Display the specified resource.
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(User $user)
+    public function show(Category $category)
     {
         return response()->json([
-            $user,
-            $user->state,
-            $user->gender,
+            $category,
+            $category->state,
         ]);
     }
 
@@ -130,35 +101,27 @@ class CategoryController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, User $user)
+    public function update(Request $request, Category $category)
     {
 
         $request->validate([
             'name' => 'required|string:250',
-            'last_name' => 'required|string|max:250',
+            'icon' => 'required|string|max:250',
             'state_id' => 'required|integer',
-            'gender_id' => 'required|integer',
-            'email' => 'required|string',
         ]);
+        //se extrae el anterior icono para enviarlo al front y eliminar la clase
+        $oldIcon = $category->icon; 
 
-        $user->update([
+        $category->update([
             'name' => $request->name,
-            'last_name' => $request->last_name,
-            'role_id' => self::INSTRUCTOR,
+            'icon' => $request->icon,
             'state_id' => $request->state_id,
-            'gender_id' => $request->gender_id,
-            'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
-            'email' => $request->email,
-            'password' => $request->password ? bcrypt($request->password) : $user->password,
         ]);
-
-        $imgInstructor = $this->saveImg($request, $user);
 
         return response()->json([
-            $user,
-            $user->state,
-            $user->gender,
-            $user->image,
+            $category,
+            $category->state,
+            $oldIcon,
         ]);
     }
 
@@ -168,10 +131,10 @@ class CategoryController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function delete(User $user)
+    public function delete(Category $category)
     {
-        $user->delete();
+        $category->delete();
 
-        return response()->json($user);
+        return response()->json($category);
     }
 }
