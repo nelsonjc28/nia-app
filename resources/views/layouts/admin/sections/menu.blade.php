@@ -2,7 +2,7 @@
 
     <!-- Navbar brand for xl START -->
     <div class="d-flex align-items-center">
-        <a class="navbar-brand" href="index.html">
+        <a class="navbar-brand" href="{{ route('home') }}">
             <img class="navbar-brand-item" src="{{ asset('images/logo-light.svg') }}" alt="">
         </a>
     </div>
@@ -16,11 +16,8 @@
             <ul class="navbar-nav flex-column" id="navbar-sidebar">
 
                 <!-- Menu item 1 -->
-                <li class="nav-item"><a href="admin-dashboard.html" class="nav-link active"><i
+                <li class="nav-item"><a href="{{ route('dashboard') }}" class="nav-link{{ url()->current() == route('dashboard') ? 'active' : '' }}"><i
                             class="bi bi-house fa-fw me-2"></i>Dashboard</a></li>
-
-                <!-- Title -->
-                <li class="nav-item ms-2 my-2">Pages</li>
 
                 <!-- menu item 2 -->
                 <li class="nav-item">
@@ -36,10 +33,10 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('subcategory') }}">Subcategorias</a>
                         </li>
-                        <li class="nav-item"> <a class="nav-link" href="admin-course-category.html">Course
+                       {{--  <li class="nav-item"> <a class="nav-link" href="admin-course-category.html">Course
                                 Category</a></li>
                         <li class="nav-item"> <a class="nav-link" href="admin-course-detail.html">Course
-                                Detail</a></li>
+                                Detail</a></li> --}}
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('language') }}">Lenguajes de cursos</a>
                         </li>
@@ -76,7 +73,7 @@
                 </li> --}}
 
                 <!-- Menu item 5 -->
-                <li class="nav-item"> <a class="nav-link" href="admin-review.html"><i
+                {{-- <li class="nav-item"> <a class="nav-link" href="admin-review.html"><i
                             class="far fa-comment-dots fa-fw me-2"></i>Reviews</a></li>
 
                 <!-- Menu item 6 -->
@@ -114,6 +111,7 @@
                 <!-- Menu item 10 -->
                 <li class="nav-item"> <a class="nav-link" href="docs/changelog.html"><i
                             class="fas fa-sitemap fa-fw me-2"></i>Changelog</a></li>
+                            --}}
             </ul>
             <!-- Sidebar menu end -->
 
@@ -133,7 +131,7 @@
                         <i class="bi bi-power"></i>
                     </a>
                 </div>
-            </div>
+            </div> 
             <!-- Sidebar footer END -->
 
         </div>

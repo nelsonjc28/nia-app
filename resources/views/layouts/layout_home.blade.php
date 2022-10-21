@@ -62,7 +62,7 @@
                     <!-- Nav category menu START -->
                     <ul class="navbar-nav navbar-nav-scroll me-auto">
                         <!-- Nav item 1 Demos -->
-                        <li class="nav-item dropdown dropdown-menu-shadow-stacked">
+                        {{-- <li class="nav-item dropdown dropdown-menu-shadow-stacked">
                             <a class="nav-link bg-primary bg-opacity-10 rounded-3 text-primary px-3 py-3 py-xl-0"
                                 href="#" id="categoryMenu" data-bs-toggle="dropdown" aria-haspopup="true"
                                 aria-expanded="false"><i class="bi bi-ui-radios-grid me-2"></i><span>Category</span></a>
@@ -289,14 +289,14 @@
                                 <li> <a class="dropdown-item bg-primary text-primary bg-opacity-10 rounded-2 mb-0"
                                         href="#">View all categories</a></li>
                             </ul>
-                        </li>
+                        </li> --}}
                     </ul>
                     <!-- Nav category menu END -->
 
                     <!-- Nav Main menu START -->
                     <ul class="navbar-nav navbar-nav-scroll me-auto">
                         <!-- Nav item 1 Demos -->
-                        <li class="nav-item dropdown">
+                        {{-- <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle active" href="#" id="demoMenu"
                                 data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Demos</a>
                             <ul class="dropdown-menu" aria-labelledby="demoMenu">
@@ -314,10 +314,10 @@
                                 <li> <a class="dropdown-item" href="index-11.html">Home Workshop<span
                                             class="badge bg-success ms-2 smaller">New</span></a></li>
                             </ul>
-                        </li>
+                        </li> --}}
 
                         <!-- Nav item 2 Pages -->
-                        <li class="nav-item dropdown">
+                        {{-- <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="pagesMenu"
                                 data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Pages</a>
                             <ul class="dropdown-menu" aria-labelledby="pagesMenu">
@@ -541,7 +541,7 @@
                                 </li>
                                 <li> <a class="dropdown-item" href="#">Dropdown item</a> </li>
                             </ul>
-                        </li>
+                        </li> 
                     </ul>
                     </li>
 
@@ -683,7 +683,7 @@
                                 </div>
                             </div>
                         </div>
-                    </li>
+                    </li>--}}
 
                     <!-- Nav item 5 link-->
                     {{-- <li class="nav-item dropdown">
@@ -773,7 +773,7 @@
                         <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
                             data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
                             aria-expanded="false">
-                            <img class="avatar-img rounded-circle" src="{{ asset('images/avatar/01.jpg') }}"
+                            <img class="avatar-img rounded-circle" src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
                                 alt="avatar">
                         </a>
 
