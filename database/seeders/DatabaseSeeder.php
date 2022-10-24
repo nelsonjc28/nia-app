@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             GenderSeeder::class,
             RoleSeeder::class,
             StateSeeder::class,
+            UsersTableSeeder::class,
         ]);
     }
 }

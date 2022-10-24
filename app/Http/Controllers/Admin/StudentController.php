@@ -22,7 +22,7 @@ class StudentController extends Controller
         $students = User::where('role_id', self::STUDENT);
         if ($query) {
             $students = $students->where('name', 'LIKE', '%' . $query . '%')
-                ->where('last_name', 'LIKE', '%' . $query . '%');
+                ->orWhere('last_name', 'LIKE', '%' . $query . '%');
         }
 
         $students = $students->groupBy('id')->paginate(12);

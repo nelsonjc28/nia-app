@@ -263,7 +263,7 @@
                                                 <!-- Avatar -->
                                                 <div class="avatar me-3">
                                                     <img class="avatar-img rounded-circle shadow"
-                                                        src="{{ asset('images/avatar/01.jpg') }}" alt="avatar">
+                                                        src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}" alt="avatar">
                                                 </div>
                                                 <div>
                                                     <a class="h6"

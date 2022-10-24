@@ -19,10 +19,11 @@ class InstructorController extends Controller
 
     public function data($query = null)
     {
+
         $instructors = User::where('role_id', self::INSTRUCTOR);
         if ($query) {
             $instructors = $instructors->where('name', 'LIKE', '%' . $query . '%')
-                ->where('last_name', 'LIKE', '%' . $query . '%');
+                ->orWhere('last_name', 'LIKE', '%' . $query . '%');
         }
 
         $instructors = $instructors->groupBy('id')->paginate(12);
@@ -79,7 +80,7 @@ class InstructorController extends Controller
             $instructor->state,
             $instructor->gender,
             $instructor->image,
-            
+
         ]);
     }
 
