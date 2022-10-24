@@ -248,7 +248,7 @@
                                         role="button" data-bs-auto-close="outside" data-bs-display="static"
                                         data-bs-toggle="dropdown" aria-expanded="false">
                                         <img class="avatar-img rounded-circle"
-                                            src="{{ asset('images/avatar/01.jpg') }}" alt="avatar">
+                                            src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}" alt="avatar">
                                     </a>
 
                                     <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
