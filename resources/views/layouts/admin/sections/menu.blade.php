@@ -127,7 +127,8 @@
                         <i class="bi bi-globe"></i>
                     </a>
                     <a class="h5 mb-0 text-body" href="sign-in.html" data-bs-toggle="tooltip"
-                        data-bs-placement="top" title="Sign out">
+                        data-bs-placement="top" title="Cerra sesion" onclick="event.preventDefault();
+                        document.getElementById('logout-form').submit();">
                         <i class="bi bi-power"></i>
                     </a>
                 </div>
