@@ -24,7 +24,7 @@ class CreateSubcategoriesTable extends Migration
                 ->onUpdate('cascade')
                 ->onDelete('cascade');
 
-                $table->foreign('category_id')->references('id')->on('states')
+                $table->foreign('category_id')->references('id')->on('categories')
                 ->onUpdate('cascade')
                 ->onDelete('cascade');
             $table->timestamps();

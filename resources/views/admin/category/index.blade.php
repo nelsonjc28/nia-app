@@ -87,6 +87,11 @@
                                 </div>
                             </div>
                             <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Clave </label>
+                                <input type="text" name="password" class="form-control" placeholder="*********"
+                                    id="password">
+                            </div>
+                            <div class="col-md-6 mb-3">
                                 <label for="state_id" class="form-label">Estatus *</label>
                                 <select name="state_id" class="form-control" id="state_id" required>
                                 </select>
@@ -129,6 +134,11 @@
                                     <input name="icon" id="edit_icon" type="text" class="form-control"
                                         required>
                                 </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="edit_password" class="form-label">Clave </label>
+                                <input type="text" name="password" class="form-control" placeholder="*********"
+                                    id="edit_password">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="edit_state_id" class="form-label">Estatus *</label>
@@ -2993,7 +3003,7 @@
                 hideOnSelect: true,
                 fade: true,
                 defaultValue: 'bi-alarm',
-                valueFormat: val => `bi ${val}`
+                valueFormat: val => `${val}`
             });
 
 
@@ -3001,6 +3011,7 @@
             $('#createCategory').on('shown.bs.modal', function() {
                 $('#createCategory #name').val('');
                 $('#createCategory #icon').val('');
+                $('#createCategory #password').val('');
                 $('#createCategory #state_id').val('').trigger("change");
             });
 
@@ -3019,11 +3030,11 @@
                     data: data,
                     success: function(data) {
 
-                        $('#content #instructorTable').append(`<tr id="category_${ data[0].id }">
+                        $('#content #categoryTable').append(`<tr id="category_${ data[0].id }">
                         <!-- Table data -->
                         <td>
                             <h6 class="mb-0"><a href="#"
-                                    class="stretched-link nameCategory">${ data[0].name }</a></h6>
+                                    class="nameCategory">${ data[0].name }</a></h6>
                         </td>
 
                         <!-- Table data -->
@@ -3101,6 +3112,7 @@
                         modal.find('#category_id').val(data[0].id);
                         modal.find('#edit_name').val(data[0].name);
                         modal.find('#edit_icon').val(data[0].icon);
+                        modal.find('#edit_password').val(data[0].password);
                         edit_iconpicker.set('')
                         edit_iconpicker.set(data[0].icon) // Reset with a value
                          modal.find('#edit_state_id').append('<option value="' + data[1].id + '">' +

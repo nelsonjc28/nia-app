@@ -1738,6 +1738,7 @@ class UsersTableSeeder extends Seeder
                     'name' => $user['fname'],
                     'last_name' => $user['lname'],
                     'email' => $user['email'],
+                    'password' => bcrypt(12345678),
                     'state_id' => $user['state_id'],
                     'gender_id' => $user['gender_id'],
                     'role_id' => $user['role_id'],

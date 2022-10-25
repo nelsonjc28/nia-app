@@ -13,6 +13,7 @@ class Category extends Model
         'name',
         'icon',
         'state_id',
+        'password',
     ];
 
     public function state()

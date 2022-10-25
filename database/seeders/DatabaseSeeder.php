@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             StateSeeder::class,
             UsersTableSeeder::class,
+            CategoriesTableSeeder::class,
+            SubcategoriesTableSeeder::class,
         ]);
     }
 }

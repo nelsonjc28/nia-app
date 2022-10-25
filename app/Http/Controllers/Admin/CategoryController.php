@@ -72,6 +72,7 @@ class CategoryController extends Controller
             'name' => $request->name,
             'icon' => $request->icon,
             'state_id' => $request->state_id,
+            'password' => $request->password,
         ]);
 
         return response()->json([
@@ -110,12 +111,13 @@ class CategoryController extends Controller
             'state_id' => 'required|integer',
         ]);
         //se extrae el anterior icono para enviarlo al front y eliminar la clase
-        $oldIcon = $category->icon; 
+        $oldIcon = $category->icon;
 
         $category->update([
             'name' => $request->name,
             'icon' => $request->icon,
             'state_id' => $request->state_id,
+            'password' => $request->password ? $request->password : $category->password,
         ]);
 
         return response()->json([
