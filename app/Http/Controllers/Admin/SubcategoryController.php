@@ -85,6 +85,12 @@ class SubcategoryController extends Controller
         ]);
     }
 
+    public function get($category_id)
+    {
+        $subcategories = Subcategory::where('category_id', $category_id)->get();
+        return response()->json($subcategories);
+    }
+
     /**
      * Update the specified resource in storage.
      *

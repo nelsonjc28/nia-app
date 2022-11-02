@@ -25,6 +25,11 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/apexcharts/css/apexcharts.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/overlay-scrollbar/css/OverlayScrollbars.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/choices/css/choices.min.css') }}">
+	<link rel="stylesheet" type="text/css" href="{{ asset('vendor/aos/aos.css') }}">
+	<link rel="stylesheet" type="text/css" href="{{ asset('vendor/glightbox/css/glightbox.css') }}">
+	<link rel="stylesheet" type="text/css" href="{{ asset('vendor/quill/css/quill.snow.css') }}">
+	<link rel="stylesheet" type="text/css" href="{{ asset('vendor/stepper/css/bs-stepper.min.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.css"
         integrity="sha512-oe8OpYjBaDWPt2VmSFR+qYOdnTjeV9QPLJUeqZyprDEQvQLJ9C5PCFclxwNuvb/GQgQngdCXzKSFltuHD3eCxA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -248,7 +253,8 @@
                                         role="button" data-bs-auto-close="outside" data-bs-display="static"
                                         data-bs-toggle="dropdown" aria-expanded="false">
                                         <img class="avatar-img rounded-circle"
-                                            src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}" alt="avatar">
+                                            src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                                            alt="avatar">
                                     </a>
 
                                     <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
@@ -263,7 +269,8 @@
                                                 <!-- Avatar -->
                                                 <div class="avatar me-3">
                                                     <img class="avatar-img rounded-circle shadow"
-                                                        src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}" alt="avatar">
+                                                        src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                                                        alt="avatar">
                                                 </div>
                                                 <div>
                                                     <a class="h6"
@@ -353,6 +360,11 @@
     <script src="{{ asset('vendor/purecounterjs/dist/purecounter_vanilla.js') }}"></script>
     <script src="{{ asset('vendor/apexcharts/js/apexcharts.min.js') }}"></script>
     <script src="{{ asset('vendor/overlay-scrollbar/js/overlayscrollbars.min.js') }}"></script>
+    <script src="{{ asset('vendor/choices/js/choices.min.js')}}"></script>
+    <script src="{{ asset('vendor/aos/aos.js')}}"></script>
+    <script src="{{ asset('vendor/glightbox/js/glightbox.js')}}"></script>
+    <script src="{{ asset('vendor/quill/js/quill.min.js')}}"></script>
+    <script src="{{ asset('vendor/stepper/js/bs-stepper.min.js')}}"></script>
 
     <!-- Template Functions -->
     <script src="{{ asset('js/functions.js') }}"></script>
@@ -365,6 +377,8 @@
 
     <!-- iconpicker -->
     <script src="{{ asset('js/iconpicker.js') }}"></script>
+
+    
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"

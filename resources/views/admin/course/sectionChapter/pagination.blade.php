@@ -1,0 +1,13 @@
+<!-- Pagination START -->
+<div class="d-sm-flex justify-content-sm-center align-items-sm-center">
+
+    <!-- Content -->
+    {{-- <p class="mb-0 text-center text-sm-start">Mostrando {{-- {{$instructors->currentPage}} -- de {{-- {{$instructors->lastPage}} -- paginas</p> --}}
+    <!-- Pagination -->
+{{-- @php
+dd($instructors->render())    
+@endphp --}}
+    {!! $chapters->links('pagination::bootstrap-4') !!}
+    
+</div>
+<!-- Pagination END -->

@@ -10,6 +10,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StateController;
 use App\Http\Controllers\Admin\SubcategoryController;
 use App\Http\Controllers\Admin\LanguageController;
+use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\ChapterController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,6 +23,7 @@ use App\Http\Controllers\Admin\LanguageController;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
 Route::get('/', [HomeController::class, 'index']);
 
 Auth::routes();
@@ -68,6 +71,7 @@ Route::get('/subcategory', [SubcategoryController::class, 'index'])->name('subca
 Route::get('/subcategory/data/{query?}', [SubcategoryController::class, 'data'])->name('subcategory.data');
 Route::post('/subcategory/store', [SubcategoryController::class, 'store'])->name('subcategory.store');
 Route::get('/subcategory/show/{subcategory}', [SubcategoryController::class, 'show'])->name('subcategory.show');
+Route::get('/subcategory/get/{category_id}', [SubcategoryController::class, 'get'])->name('subcategory.get');
 Route::post('/subcategory/update/{subcategory}', [SubcategoryController::class, 'update'])->name('subcategory.update');
 Route::DELETE('/subcategory/destroy/{subcategory}', [SubcategoryController::class, 'delete'])->name('subcategory.delete');
 
@@ -78,3 +82,22 @@ Route::post('/language/store', [LanguageController::class, 'store'])->name('lang
 Route::get('/language/show/{language}', [LanguageController::class, 'show'])->name('language.show');
 Route::post('/language/update/{language}', [LanguageController::class, 'update'])->name('language.update');
 Route::DELETE('/language/destroy/{language}', [LanguageController::class, 'delete'])->name('language.delete');
+
+
+//course
+Route::get('/course', [CourseController::class, 'index'])->name('course');
+Route::get('/course/create', [CourseController::class, 'create'])->name('course.create');
+Route::post('/course/store', [CourseController::class, 'store'])->name('course.store');
+Route::get('/course/edit/{course}', [CourseController::class, 'edit'])->name('course.edit');
+Route::get('/course/show/{course}', [CourseController::class, 'show'])->name('course.show');
+Route::post('/course/update/{course}', [CourseController::class, 'update'])->name('course.update');
+Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->name('course.delete');
+
+
+//course
+Route::get('/chapter/data/{query?}', [ChapterController::class, 'data'])->name('chapter.data');
+Route::post('/chapter/store', [ChapterController::class, 'store'])->name('chapter.store');
+Route::get('/chapter/edit/{chapter}', [ChapterController::class, 'edit'])->name('chapter.edit');
+Route::get('/chapter/show/{chapter}', [ChapterController::class, 'show'])->name('chapter.show');
+Route::post('/chapter/update/{chapter}', [ChapterController::class, 'update'])->name('chapter.update');
+Route::DELETE('/chapter/destroy/{chapter}', [ChapterController::class, 'delete'])->name('chapter.delete');

@@ -16,7 +16,8 @@
             <ul class="navbar-nav flex-column" id="navbar-sidebar">
 
                 <!-- Menu item 1 -->
-                <li class="nav-item"><a href="{{ route('dashboard') }}" class="nav-link{{ url()->current() == route('dashboard') ? 'active' : '' }}"><i
+                <li class="nav-item"><a href="{{ route('dashboard') }}"
+                        class="nav-link{{ url()->current() == route('dashboard') ? 'active' : '' }}"><i
                             class="bi bi-house fa-fw me-2"></i>Dashboard</a></li>
 
                 <!-- menu item 2 -->
@@ -33,9 +34,8 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('subcategory') }}">Subcategorias</a>
                         </li>
-                       {{--  <li class="nav-item"> <a class="nav-link" href="admin-course-category.html">Course
-                                Category</a></li>
-                        <li class="nav-item"> <a class="nav-link" href="admin-course-detail.html">Course
+                        <li class="nav-item"> <a class="nav-link" href="{{ route('course') }}">Cursos</a></li>
+                        {{--   <li class="nav-item"> <a class="nav-link" href="admin-course-detail.html">Course
                                 Detail</a></li> --}}
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('language') }}">Lenguajes de cursos</a>
@@ -126,13 +126,14 @@
                         title="Home">
                         <i class="bi bi-globe"></i>
                     </a>
-                    <a class="h5 mb-0 text-body" href="sign-in.html" data-bs-toggle="tooltip"
-                        data-bs-placement="top" title="Cerra sesion" onclick="event.preventDefault();
+                    <a class="h5 mb-0 text-body" href="sign-in.html" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Cerra sesion"
+                        onclick="event.preventDefault();
                         document.getElementById('logout-form').submit();">
                         <i class="bi bi-power"></i>
                     </a>
                 </div>
-            </div> 
+            </div>
             <!-- Sidebar footer END -->
 
         </div>
