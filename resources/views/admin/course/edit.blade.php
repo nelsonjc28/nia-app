@@ -13,11 +13,9 @@
             @endforeach
         @endif
         @if (session('success'))
-            <div class="alert alert-success">
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <strong>Exito!</strong> {{ $success }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <strong>Exito!</strong> {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
 
