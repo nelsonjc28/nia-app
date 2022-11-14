@@ -44,8 +44,8 @@
                         id="pills-tab" role="tablist">
                         <!-- Grid tab -->
                         <li class="nav-item">
-                            <a href="#course-tab" class="nav-link mb-0 me-2 active" data-bs-toggle="tab"
-                                data-bs-toggle="tooltip" data-bs-placement="top" title="Curso">
+                            <a href="#course-tab" class="nav-link mb-0 me-2" data-bs-toggle="tab" data-bs-toggle="tooltip"
+                                data-bs-placement="top" title="Curso">
                                 <i class="fas fa-fw fa-book"></i>
                             </a>
                         </li>
@@ -57,8 +57,8 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="#chapter-tab" class="nav-link mb-0" data-bs-toggle="tab" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Clases">
+                            <a href="#lesson-tab" class="nav-link mb-0  active" data-bs-toggle="tab"
+                                data-bs-toggle="tooltip" data-bs-placement="top" title="Clases">
                                 <i class="fas fa-fw fa-list-ul"></i>
                             </a>
                         </li>
@@ -77,7 +77,7 @@
             <div class="tab-content">
 
                 <!-- Tabs content item START -->
-                <div class="tab-pane fade show active" id="course-tab">
+                <div class="tab-pane fade" id="course-tab">
                     <div class="bs-stepper-content">
                         <form method="POST" action="{{ route('course.update', $course->id) }}" id="courseForm">
                             <textarea name="detail" style="display:none" id="detailCourse"></textarea>
@@ -310,6 +310,44 @@
                 </div>
                 <!-- Tabs content item END -->
 
+                <!-- Tabs content item START -->
+                <div class="tab-pane fade  show active" id="lesson-tab">
+
+                    <div class="card-header bg-light border-bottom">
+                        <!-- Search and select START -->
+                        <div class="row g-3 align-items-center justify-content-between">
+                            <!-- Search bar -->
+                            <div class="col-md-8">
+                                <form class="rounded position-relative" id="searchFormLesson">
+                                    <input class="form-control bg-body" type="search" placeholder="Search"
+                                        id="searchLesson" aria-label="Search">
+                                    <button
+                                        class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
+                                        type="submit">
+                                        <i class="fas fa-search fs-6 "></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Select option -->
+                            <div class="col-md-1">
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#createLesson">Crear</button>
+                            </div>
+                        </div>
+                        <!-- Search and select END -->
+                    </div>
+                    <div class="card-body px-0">
+                        <div class="table-lesson table-responsive border-0">
+
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent p-0 pagination-lesson">
+
+                    </div>
+                </div>
+                <!-- Tabs content item END -->
+
             </div>
             <!-- Tabs content END -->
         </div>
@@ -395,6 +433,457 @@
             </form>
         </div>
     </div>
+
+    <div class="modal fade" id="createLesson" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="createLessonForm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Crear clase</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <!-- nombre -->
+                            <div class="col-md-6 mb-3">
+                                <label for="state_id" class="form-label">Capitulo *</label>
+                                <select name="chapter_id" class="form-control" id="chapterLesson_id">
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="title" class="form-label">Titulo *</label>
+                                <input type="text" name="title" class="form-control" placeholder="Nombre"
+                                    id="titleLesson" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="state_id" class="form-label">Estatus *</label>
+                                <select name="state_id" class="form-control" id="stateLesson_id">
+                                    <option>Seleccione</option>
+                                    @foreach ($states as $state)
+                                        <option value="{{ $state->id }}">{{ $state->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="state_id" class="form-label">Tipo *</label>
+                                <select name="lesson_type_id" class="form-control" id="lesson_type_id">
+                                    <option>Seleccione</option>
+                                    @foreach ($lessonTypes as $lessonType)
+                                        <option value="{{ $lessonType->id }}">{{ $lessonType->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div id="videoDiv">
+                                <div class="col-12 uploadVideo  mb-3">
+                                    <input type="radio" name="checkVideo" id="checkVideo" value="video">
+                                    <label class="form-label">Video</label>
+
+                                    <input type="radio" name="checkVideo" id="checkUrl" value="url" checked>
+                                    <label class="form-label">Url</label>
+
+                                    <div id="inputVideo">
+                                        <label class="form-label">Video</label>
+                                        <span>
+                                            <input class="form-control" type="file" name="video" id="video" />
+                                        </span>
+                                    </div>
+                                    <div id="inputVideoUrl">
+                                        <label class="form-label">Video url</label>
+                                        <input class="form-control" type="text" name="video_url" id="video_url" />
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="imageDiv">
+                                <div class="col-12 uploadImage  mb-3">
+                                    <input type="radio" name="checkImage" id="checkImage" value="image">
+                                    <label class="form-label">Imagen</label>
+
+                                    <input type="radio" name="checkImage" id="checkImageUrl" value="url" checked>
+                                    <label class="form-label">Url</label>
+
+                                    <div id="inputImage">
+                                        <label class="form-label">Imagen</label>
+                                        <span>
+                                            <input class="form-control" type="file" name="Image" id="image" />
+                                        </span>
+                                    </div>
+                                    <div id="inputImageUrl">
+                                        <label class="form-label">Imagen url</label>
+                                        <input class="form-control" type="text" name="image_url" id="image_url" />
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="zipDiv">
+                                <div class="col-12 uploadZip  mb-3">
+                                    <input type="radio" name="checkZip" id="checkZip" value="Zip">
+                                    <label class="form-label">Zip</label>
+
+                                    <input type="radio" name="checkZip" id="checkZipUrl" value="url" checked>
+                                    <label class="form-label">Url</label>
+
+                                    <div id="inputZip">
+                                        <label class="form-label">Zip</label>
+                                        <span>
+                                            <input class="form-control" type="file" name="zip" id="zip" />
+                                        </span>
+                                    </div>
+                                    <div id="inputZipUrl">
+                                        <label class="form-label">Zip url</label>
+                                        <input class="form-control" type="text" name="zip_url" id="zip_url" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="pdfDiv">
+                                <div class="col-12 uploadPdf  mb-3">
+                                    <input type="radio" name="checkPdf" id="checkPdf" value="Pdf">
+                                    <label class="form-label">Pdf</label>
+
+                                    <input type="radio" name="checkPdf" id="checkPdfUrl" value="url" checked>
+                                    <label class="form-label">Url</label>
+
+                                    <div id="inputPdf">
+                                        <label class="form-label">Pdf</label>
+                                        <span>
+                                            <input class="form-control" type="file" name="pdf" id="pdf" />
+                                        </span>
+                                    </div>
+                                    <div id="inputPdfUrl">
+                                        <label class="form-label">Pdf url</label>
+                                        <input class="form-control" type="text" name="pdf_url" id="pdf_url" />
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="activityDiv">
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Actividad</label>
+                                    <select name="activity_type_id" class="form-control" id="activity_type_id">
+
+                                    </select>
+                                </div>
+
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Titulo de la actividad</label>
+                                    <input name="activity_name" class="form-control" id="activity_name">
+                                </div>
+
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Descripcion de la actividad</label>
+                                    <input name="activity_description" class="form-control" id="activity_description">
+                                </div>
+
+                                <div class="selectMultipleDiv row">
+                                    <div class="col-6 mb-3">
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Pregunta</label>
+                                            <textarea class="form-control" name="question" id="question" cols="10" rows="5" required></textarea>
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Respuesta</label>
+                                            <select name="response_type_id" class="form-control" id="response_type_id">
+                                                <option>Seleccione</option>
+                                                @foreach ($responseTypes as $type)
+                                                    <option value="{{ $type->id }}">{{ $type->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Opcion A</label>
+                                            <input name="option_a" class="form-control" id="option_a">
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Opcion B</label>
+                                            <input name="option_b" class="form-control" id="option_b">
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Opcion C</label>
+                                            <input name="option_c" class="form-control" id="option_c">
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Opcion D</label>
+                                            <input name="option_d" class="form-control" id="option_d">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="readDiv">
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Lectura</label>
+                                    <textarea name="content" class="form-control" id="read_content" cols="12" rows="3">
+
+                                    </textarea>
+                                </div>
+
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label for="state_id" class="form-label">Instrucciones *</label>
+                                <textarea class="form-control" name="instructions" id="instructionLesson" cols="10" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal fade" id="edit_Lesson" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="edit_LessonForm">
+                <input type="hidden" id="lesson_id">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Editar clase</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <!-- nombre -->
+                            <div class="col-md-6 mb-3">
+                                <label for="state_id" class="form-label">Capitulo *</label>
+                                <select name="chapter_id" class="form-control" id="edit_chapterLesson_id">
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="title" class="form-label">Titulo *</label>
+                                <input type="text" name="title" class="form-control" placeholder="Nombre"
+                                    id="edit_titleLesson" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="title" class="form-label">Posicion *</label>
+                                <input type="text" name="position" class="form-control" placeholder="Posicion"
+                                    id="edit_positionLesson" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="state_id" class="form-label">Estatus *</label>
+                                <select name="state_id" class="form-control" id="edit_stateLesson_id">
+                                    <option>Seleccione</option>
+                                    @foreach ($states as $state)
+                                        <option value="{{ $state->id }}">{{ $state->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="state_id" class="form-label">Tipo *</label>
+                                <select name="lesson_type_id" class="form-control" id="edit_lesson_type_id">
+                                    <option>Seleccione</option>
+                                    @foreach ($lessonTypes as $lessonType)
+                                        <option value="{{ $lessonType->id }}">{{ $lessonType->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div id="edit_videoDiv">
+                                <div class="col-12 uploadVideo  mb-3">
+                                    <input type="radio" name="checkVideo" id="edit_checkVideo" value="video">
+                                    <label class="form-label">Video</label>
+
+                                    <input type="radio" name="checkVideo" id="edit_checkUrl" value="url" checked>
+                                    <label class="form-label">Url</label>
+
+                                    <div id="edit_inputVideo">
+                                        <div class="form-group">
+                                            <label class="form-label">Archivo guardado</label>
+                                            <input class="form-control" type="text" id="edit_video_name" readonly />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Video</label>
+                                            <span>
+                                                <input class="form-control" type="file" name="video"
+                                                    id="edit_video" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div id="edit_inputVideoUrl">
+                                        <label class="form-label">Video url</label>
+                                        <input class="form-control" type="text" name="video_url"
+                                            id="edit_video_url" />
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="edit_imageDiv">
+                                <div class="col-12 uploadImage  mb-3">
+                                    <input type="radio" name="checkImage" id="edit_checkImage" value="image">
+                                    <label class="form-label">Imagen</label>
+
+                                    <input type="radio" name="checkImage" id="edit_checkImageUrl" value="url"
+                                        checked>
+                                    <label class="form-label">Url</label>
+
+                                    <div id="edit_inputImage">
+                                        <div class="form-group">
+                                            <label class="form-label">Archivo guardado</label>
+                                            <input class="form-control" type="text" id="edit_image_name" readonly />
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Imagen</label>
+                                            <span>
+                                                <input class="form-control" type="file" name="Image"
+                                                    id="edit_image" />
+                                            </span>
+
+                                        </div>
+                                    </div>
+                                    <div id="edit_inputImageUrl">
+                                        <label class="form-label">Imagen url</label>
+                                        <input class="form-control" type="text" name="image_url"
+                                            id="edit_image_url" />
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="edit_zipDiv">
+                                <div class="col-12 edit_uploadZip  mb-3">
+                                    <input type="radio" name="checkZip" id="edit_checkZip" value="Zip">
+                                    <label class="form-label">Zip</label>
+
+                                    <input type="radio" name="checkZip" id="edit_checkZipUrl" value="url" checked>
+                                    <label class="form-label">Url</label>
+
+                                    <div id="edit_inputZip">
+                                        <div class="form-group">
+                                            <label class="form-label">Archivo guardado</label>
+                                            <input class="form-control" type="text" id="edit_zip_name" readonly />
+                                        </div>
+                                        <div class="form-group">
+
+                                            <label class="form-label">Zip</label>
+                                            <span>
+                                                <input class="form-control" type="file" name="zip"
+                                                    id="edit_zip" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div id="edit_inputZipUrl">
+                                        <label class="form-label">Zip url</label>
+                                        <input class="form-control" type="text" name="zip_url" id="edit_zip_url" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="edit_pdfDiv">
+                                <div class="col-12 uploadPdf  mb-3">
+                                    <input type="radio" name="checkPdf" id="edit_checkPdf" value="Pdf">
+                                    <label class="form-label">Pdf</label>
+
+                                    <input type="radio" name="checkPdf" id="edit_checkPdfUrl" value="url" checked>
+                                    <label class="form-label">Url</label>
+
+                                    <div id="edit_inputPdf">
+                                        <div class="form-group">
+                                            <label class="form-label">Archivo guardado</label>
+                                            <input class="form-control" type="text" id="edit_pdf_name" readonly />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Pdf</label>
+                                            <span>
+                                                <input class="form-control" type="file" name="pdf"
+                                                    id="edit_pdf" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div id="edit_inputPdfUrl">
+                                        <label class="form-label">Pdf url</label>
+                                        <input class="form-control" type="text" name="pdf_url" id="edit_pdf_url" />
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="edit_activityDiv">
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Actividad</label>
+                                    <select name="activity_type_id" class="form-control" id="edit_activity_type_id">
+
+                                    </select>
+                                </div>
+
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Titulo de la actividad</label>
+                                    <input name="activity_name" class="form-control" id="edit_activity_name">
+                                </div>
+
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Descripcion de la actividad</label>
+                                    <input name="activity_description" class="form-control"
+                                        id="edit_activity_description">
+                                </div>
+
+                                <div class="edit_selectMultipleDiv row">
+                                    <div class="col-6 mb-3">
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Pregunta</label>
+                                            <textarea class="form-control" name="question" id="edit_question" cols="10" rows="5"></textarea>
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Respuesta</label>
+                                            <select name="response_type_id" class="form-control"
+                                                id="edit_response_type_id">
+                                                <option>Seleccione</option>
+                                                @foreach ($responseTypes as $type)
+                                                    <option value="{{ $type->id }}">{{ $type->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Opcion A</label>
+                                            <input name="option_a" class="form-control" id="edit_option_a">
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Opcion B</label>
+                                            <input name="option_b" class="form-control" id="edit_option_b">
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Opcion C</label>
+                                            <input name="option_c" class="form-control" id="edit_option_c">
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label class="form-label">Opcion D</label>
+                                            <input name="option_d" class="form-control" id="edit_option_d">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="edit_readDiv">
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Lectura</label>
+                                    <textarea name="content" class="form-control" id="edit_read_content" cols="12" rows="3">
+
+                                    </textarea>
+                                </div>
+
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label for="state_id" class="form-label">Instrucciones *</label>
+                                <textarea class="form-control" name="instructions" id="edit_instructionLesson" cols="10" rows="3"
+                                    required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
 @endsection
 
 @section('script')
@@ -410,12 +899,44 @@
         let subcategory_id = document.querySelector('#subcategory_id');
         let choices = new Choices(subcategory_id);
 
+        //chapters
         let state_id = document.querySelector('#createChapter #stateChapter_id');
         let choicesState = new Choices(state_id);
 
         let editState_id = document.querySelector('#editChapter #editStateChapter_id');
-
         let choicesEditState = new Choices(editState_id);
+
+        //lessons
+        let chapter_id = document.querySelector('#createLesson #chapterLesson_id');
+        let choicesChapterlesson = new Choices(chapter_id);
+
+        let lessonType = document.querySelector('#createLesson #lesson_type_id');
+        let choiceslessonType = new Choices(lessonType);
+
+        let stateLessons_id = document.querySelector('#createLesson #stateLesson_id');
+        let choicesStateLesson = new Choices(stateLessons_id);
+
+        let activityTypeLessons_id = document.querySelector('#createLesson #activity_type_id');
+        let choicesActivityTypeLesson = new Choices(activityTypeLessons_id);
+
+        let response_type_id = document.querySelector('#createLesson #response_type_id');
+        let choicesResponse_type_id = new Choices(response_type_id);
+
+        //edit lesson
+        let edit_chapter_id = document.querySelector('#edit_Lesson #edit_chapterLesson_id');
+        let edit_choicesChapterlesson = new Choices(edit_chapter_id);
+
+        let edit_lessonType = document.querySelector('#edit_Lesson #edit_lesson_type_id');
+        let edit_choiceslessonType = new Choices(edit_lessonType);
+
+        let edit_stateLessons_id = document.querySelector('#edit_Lesson #edit_stateLesson_id');
+        let edit_choicesStateLesson = new Choices(edit_stateLessons_id);
+
+        let edit_activityTypeLessons_id = document.querySelector('#edit_Lesson #edit_activity_type_id');
+        let edit_choicesActivityTypeLesson = new Choices(edit_activityTypeLessons_id);
+
+        let edit_response_type_id = document.querySelector('#edit_Lesson #edit_response_type_id');
+        let edit_choicesResponse_type_id = new Choices(edit_response_type_id);
 
         let getSubcategories = function() {
             let category_id = $('#category_id').val();
@@ -459,9 +980,6 @@
         $(document).ready(function() {
 
             //funciones para editar los datos del curso
-
-
-
             getSubcategories()
 
             $('#category_id').on('change', function() {
@@ -520,8 +1038,9 @@
 
             function getChapterContent() {
                 let query = $('#searchChapter').val();
+                let course_id = $('#editChapter #course_id').val();
                 $.get({
-                    url: window.location.origin + "/chapter/data/" + query,
+                    url: window.location.origin + "/chapter/data/" + course_id + "/" + query,
                     success: function(data) {
                         $('.table-chapter').empty();
                         $('.pagination-chapter').empty();
@@ -553,8 +1072,9 @@
                 e.preventDefault();
                 let query = $('#searchChapter').val();
                 let page = $(this).attr('href').split('page=')[1];
+                let course_id = $('#editChapter #course_id').val();
                 $.ajax({
-                    url: window.location.origin + "/chapter/data/" + query,
+                    url: window.location.origin + "/chapter/data/" + course_id + "/" + query,
                     data: {
                         page: page
                     },
@@ -701,6 +1221,7 @@
                             success: function(data) {
 
                                 getChapterContent();
+                                getLessonContent();
                                 Swal.fire(
                                     'Borrado!',
                                     'El registro a sido eliminado exitosamente.',
@@ -717,6 +1238,1296 @@
 
             }
             // cierre funciones de capitulos
+
+
+
+
+
+            //funciones de clases
+            function hiddenOptions() {
+                $('#createLesson #videoDiv').hide();
+                $('#createLesson #inputVideo').hide();
+
+                $('#createLesson #imageDiv').hide();
+                $('#createLesson #inputImage').hide();
+
+                $('#createLesson #zipDiv').hide();
+                $('#createLesson #inputZip').hide();
+
+                $('#createLesson #pdfDiv').hide();
+                $('#createLesson #inputPdf').hide();
+
+                $('#createLesson #activityDiv').hide();
+                $('#createLesson #readDiv').hide();
+
+                $('#createLesson .selectMultipleDiv').hide();
+            }
+            hiddenOptions();
+
+
+
+            function getLessonContent() {
+                let query = $('#searchLesson').val();
+                let course_id = $('#editChapter #course_id').val();
+                $.get({
+                    url: window.location.origin + "/lesson/data/" + course_id + "/" + query,
+                    success: function(data) {
+                        $('.table-lesson').empty();
+                        $('.pagination-lesson').empty();
+                        $('.table-lesson').append(data[0])
+                        $('.pagination-lesson').append(data[1])
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+            }
+
+            getLessonContent();
+
+            function getChapters(course_id) {
+
+                $.get({
+                    url: window.location.origin + "/chapter/get/chapters/" + course_id,
+                    success: function(data) {
+                        let options = [];
+                        $.each(data, function(i, item) {
+
+                            options.push({
+                                value: item.id,
+                                label: item.name,
+                                disabled: false
+                            });
+
+                        });
+                        options.push({
+                            value: '',
+                            label: 'Seleccione',
+                            selected: true,
+                            disabled: false
+                        });
+                        choicesChapterlesson.clearChoices();
+                        choicesChapterlesson.setChoices(options);
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+            }
+
+            function getTypes() {
+                $.get({
+                    url: window.location.origin + "/activity/type/get/types",
+                    success: function(data) {
+                        let options = [];
+                        $.each(data, function(i, item) {
+
+                            options.push({
+                                value: item.id,
+                                label: item.name,
+                                disabled: false
+                            });
+
+                        });
+                        options.push({
+                            value: '',
+                            label: 'Seleccione',
+                            selected: true,
+                            disabled: false
+                        });
+                        console.log(options);
+                        choicesActivityTypeLesson.clearChoices();
+                        choicesActivityTypeLesson.setChoices(options);
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+            }
+
+            function editGetTypes(id) {
+                $.get({
+                    url: window.location.origin + "/activity/type/get/types",
+                    success: function(data) {
+                        let options = [];
+                        $.each(data, function(i, item) {
+
+                            options.push({
+                                value: item.id,
+                                label: item.name,
+                                selected: item.id == id ? true : false,
+                                disabled: false
+                            });
+
+                        });
+                        options.push({
+                            value: '',
+                            label: 'Seleccione',
+                            disabled: false
+                        });
+                        edit_choicesActivityTypeLesson.clearChoices();
+                        edit_choicesActivityTypeLesson.setChoices(options);
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+            }
+
+            function editGetChapters(course_id, chapter_id) {
+                $.get({
+                    url: window.location.origin + "/chapter/get/chapters/" + course_id,
+                    success: function(data) {
+                        let options = [];
+                        $.each(data, function(i, item) {
+
+                            options.push({
+                                value: item.id,
+                                label: item.name,
+                                selected: item.id == chapter_id ? true : false,
+                                disabled: false
+                            });
+
+                        });
+                        options.push({
+                            value: '',
+                            label: 'Seleccione',
+
+                            disabled: false
+                        });
+                        edit_choicesChapterlesson.clearChoices();
+                        edit_choicesChapterlesson.setChoices(options);
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+            }
+
+            $('#searchFormLesson').on('submit', function(e) {
+                e.preventDefault()
+                getLessonContent();
+            });
+
+            $(document).on('click', '.pagination-lesson .pagination a', function(e) {
+                e.preventDefault();
+                let query = $('#searchLesson').val();
+                let page = $(this).attr('href').split('page=')[1];
+                let course_id = $('#editChapter #course_id').val();
+                $.ajax({
+                    url: window.location.origin + "/lesson/data/" + course_id + "/" + query,
+                    data: {
+                        page: page
+                    },
+                    success: function(data) {
+                        $('.table-lesson').empty();
+                        $('.pagination-lesson').empty();
+                        $('.table-lesson').append(data[0])
+                        $('.pagination-lesson').append(data[1])
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+            })
+
+            $('#createLesson').on('shown.bs.modal', function() {
+                $('#createLesson #titleLesson').val('');
+                hiddenOptions();
+                let course_id = $('#editChapter #course_id').val();
+                getChapters(course_id);
+                getTypes();
+
+                $('#createLesson #instructionLesson').val('');
+                choiceslessonType.setChoiceByValue('Seleccione');
+                choicesStateLesson.setChoiceByValue('Seleccione');
+                choicesActivityTypeLesson.setChoiceByValue('Seleccione');
+
+                $('#createLesson .selectMultipleDiv').hide();
+                $('#createLesson #question').prop('required', false);
+                $('#createLesson #question').val('');
+                $('#createLesson #option_a').prop('required', false);
+                $('#createLesson #option_a').val('');
+                $('#createLesson #option_b').prop('required', false);
+                $('#createLesson #option_b').val('');
+                $('#createLesson #option_c').prop('required', false);
+                $('#createLesson #option_c').val('');
+                $('#createLesson #option_d').prop('required', false);
+                $('#createLesson #option_d').val('');
+            });
+
+            $('#createLesson #lesson_type_id').on('change', function() {
+                let type = $(this).val();
+                if (type == 1) {
+                    $('#createLesson #videoDiv').show();
+                    $('#createLesson #inputVideoUrl').show();
+                    $('#createLesson #inputVideo').hide();
+                    $('#createLesson #video_url').attr('required', true);
+                    $('#createLesson #video_url').val('');
+                    $('#createLesson #video').prop('required', false);
+                    $('#createLesson #video').val('');
+                    $('input[name="checkVideo"][value="url"]').prop('checked', true);
+
+                    //image hiiden
+                    $('#createLesson #imageDiv').hide();
+                    $('#createLesson #imageUrl').prop('required', false);
+                    $('#createLesson #image').prop('required', false);
+
+                    //zip hiiden
+                    $('#createLesson #zipDiv').hide();
+                    $('#createLesson #zipUrl').prop('required', false);
+                    $('#createLesson #zip').prop('required', false);
+
+                    //pdf hiiden
+                    $('#createLesson #pdfDiv').hide();
+                    $('#createLesson #pdfUrl').prop('required', false);
+                    $('#createLesson #pdf').prop('required', false);
+
+                    //activity
+                    $('#createLesson #activityDiv').hide();
+                    $('#createLesson #activity_name').prop('required', false);
+                    $('#createLesson #activity_description').prop('required', false);
+                    $('#createLesson #instructionLesson').prop('required', false);
+                } else if (type == 2) {
+                    $('#createLesson #imageDiv').show();
+                    $('#createLesson #inputImageUrl').show();
+                    $('#createLesson #inputImage').hide();
+                    $('#createLesson #imageUrl').attr('required', true);
+                    $('#createLesson #imageUrl').val('');
+                    $('#createLesson #image').prop('required', false);
+                    $('#createLesson #image').val('');
+                    $('input[name="checkImage"][value="url"]').prop('checked', true);
+
+                    //video hidde
+                    $('#createLesson #videoDiv').hide();
+                    $('#createLesson #video_url').prop('required', false);
+                    $('#createLesson #video').prop('required', false);
+
+                    //zip hiiden
+                    $('#createLesson #zipDiv').hide();
+                    $('#createLesson #zipUrl').prop('required', false);
+                    $('#createLesson #zip').prop('required', false);
+
+                    //pdf hiiden
+                    $('#createLesson #pdfDiv').hide();
+                    $('#createLesson #pdfUrl').prop('required', false);
+                    $('#createLesson #pdf').prop('required', false);
+
+                    //activity
+                    $('#createLesson #activityDiv').hide();
+                    $('#createLesson #activity_name').prop('required', false);
+                    $('#createLesson #activity_description').prop('required', false);
+                    $('#createLesson #instructionLesson').prop('required', false);
+
+                } else if (type == 3) {
+                    $('#createLesson #zipDiv').show();
+                    $('#createLesson #inputZipUrl').show();
+                    $('#createLesson #inputZip').hide();
+                    $('#createLesson #zipUrl').attr('required', true);
+                    $('#createLesson #zipUrl').val('');
+                    $('#createLesson #zip').prop('required', false);
+                    $('#createLesson #zip').val('');
+                    $('input[name="checkZip"][value="url"]').prop('checked', true);
+
+                    //image hiiden
+                    $('#createLesson #imageDiv').hide();
+                    $('#createLesson #imageUrl').prop('required', false);
+                    $('#createLesson #image').prop('required', false);
+
+                    //video hidde
+                    $('#createLesson #videoDiv').hide();
+                    $('#createLesson #video_url').prop('required', false);
+                    $('#createLesson #video').prop('required', false);
+
+                    //pdf hiiden
+                    $('#createLesson #pdfDiv').hide();
+                    $('#createLesson #pdfUrl').prop('required', false);
+                    $('#createLesson #pdf').prop('required', false);
+
+                    //activity
+                    $('#createLesson #activityDiv').hide();
+                    $('#createLesson #activity_name').prop('required', false);
+                    $('#createLesson #activity_description').prop('required', false);
+                    $('#createLesson #instructionLesson').prop('required', false);
+                } else if (type == 4) {
+                    $('#createLesson #pdfDiv').show();
+                    $('#createLesson #inputPdfUrl').show();
+                    $('#createLesson #inputPdf').hide();
+                    $('#createLesson #PdfUrl').attr('required', true);
+                    $('#createLesson #PdfUrl').val('');
+                    $('#createLesson #pdf').prop('required', false);
+                    $('#createLesson #pdf').val('');
+                    $('input[name="checkPdf"][value="url"]').prop('checked', true);
+
+                    //image hiiden
+                    $('#createLesson #imageDiv').hide();
+                    $('#createLesson #imageUrl').prop('required', false);
+                    $('#createLesson #image').prop('required', false);
+
+                    //video hidde
+                    $('#createLesson #videoDiv').hide();
+                    $('#createLesson #video_url').prop('required', false);
+                    $('#createLesson #video').prop('required', false);
+
+                    //activity
+                    $('#createLesson #activityDiv').hide();
+                    $('#createLesson #activity_name').prop('required', false);
+                    $('#createLesson #activity_description').prop('required', false);
+                    $('#createLesson #instructionLesson').prop('required', false);
+
+                } else if (type == 5) {
+                    $('#createLesson #activityDiv').show();
+                    $('#createLesson #activity_name').attr('required', true);
+                    $('#createLesson #activity_name').val('');
+                    $('#createLesson #activity_description').attr('required', true);
+                    $('#createLesson #activity_description').val('');
+                    $('#createLesson #instructionLesson').attr('required', true);
+                    $('#createLesson #instructionLesson').val('');
+                    choicesActivityTypeLesson.setChoiceByValue('Seleccione');
+
+
+                    //image hiiden
+                    $('#createLesson #imageDiv').hide();
+                    $('#createLesson #imageUrl').prop('required', false);
+                    $('#createLesson #image').prop('required', false);
+
+                    //video hidde
+                    $('#createLesson #videoDiv').hide();
+                    $('#createLesson #video_url').prop('required', false);
+                    $('#createLesson #video').prop('required', false);
+
+                } else if (type == 6) {
+                    $('#createLesson #readDiv').show();
+                    $('#createLesson #read_content').attr('required', true);
+                    $('#createLesson #read_content').val('');
+                    /*  $('#createLesson #activity_description').attr('required', true);
+                     $('#createLesson #activity_description').val('');
+                     $('#createLesson #instructionLesson').attr('required', true);
+                     $('#createLesson #instructionLesson').val('');
+                      */
+
+                    //image hiiden
+                    $('#createLesson #imageDiv').hide();
+                    $('#createLesson #imageUrl').prop('required', false);
+                    $('#createLesson #image').prop('required', false);
+
+                    //video hidde
+                    $('#createLesson #videoDiv').hide();
+                    $('#createLesson #video_url').prop('required', false);
+                    $('#createLesson #video').prop('required', false);
+
+                    //activity
+                    $('#createLesson #activityDiv').hide();
+                    $('#createLesson #activity_name').prop('required', false);
+                    $('#createLesson #activity_description').prop('required', false);
+                    $('#createLesson #instructionLesson').prop('required', false);
+
+                }
+            })
+
+            $('#createLesson #checkUrl').on('change', function() {
+                $('#createLesson #inputVideoUrl').show();
+                $('#createLesson #inputVideo').hide();
+                $('#createLesson #video_url').attr('required', true);
+                $('#createLesson #video').prop('required', false);
+                $('#createLesson #video').val('');
+            })
+            $('#createLesson #checkVideo').on('change', function() {
+                $('#createLesson #inputVideoUrl').hide();
+                $('#createLesson #inputVideo').show();
+                $('#createLesson #video_url').prop('required', false);
+                $('#createLesson #video_url').val('');
+                $('#createLesson #video').attr('required', true);
+            })
+
+
+            $('#createLesson #checkZipUrl').on('change', function() {
+                $('#createLesson #inputZipUrl').show();
+                $('#createLesson #inputZip').hide();
+                $('#createLesson #zip_url').attr('required', true);
+                $('#createLesson #zip').prop('required', false);
+                $('#createLesson #zip').val('');
+            })
+
+            $('#createLesson #checkZip').on('change', function() {
+                $('#createLesson #inputZipUrl').hide();
+                $('#createLesson #inputZip').show();
+                $('#createLesson #zip_url').prop('required', false);
+                $('#createLesson #zip_url').val('');
+                $('#createLesson #zip').attr('required', true);
+            })
+
+            $('#createLesson #checkImageUrl').on('change', function() {
+                $('#createLesson #inputImageUrl').show();
+                $('#createLesson #inputImage').hide();
+                $('#createLesson #imageUrl').attr('required', true);
+                $('#createLesson #image').prop('required', false);
+                $('#createLesson #image').val('');
+            })
+            $('#createLesson #checkImage').on('change', function() {
+                $('#createLesson #inputImageUrl').hide();
+                $('#createLesson #inputImage').show();
+                $('#createLesson #image_url').prop('required', false);
+                $('#createLesson #image_url').val('');
+                $('#createLesson #image').attr('required', true);
+            })
+
+            $('#createLesson #checkPdfUrl').on('change', function() {
+                $('#createLesson #inputPdfUrl').show();
+                $('#createLesson #inputPdf').hide();
+                $('#createLesson #pdf_url').attr('required', true);
+                $('#createLesson #pdf').prop('required', false);
+                $('#createLesson #pdf').val('');
+            })
+            $('#createLesson #checkPdf').on('change', function() {
+                $('#createLesson #inputPdfUrl').hide();
+                $('#createLesson #inputPdf').show();
+                $('#createLesson #pdf_url').prop('required', false);
+                $('#createLesson #pdf_url').val('');
+                $('#createLesson #pdf').attr('required', true);
+            })
+            $('#createLesson #activity_type_id').on('change', function() {
+                let activity_type_id = $(this).val();
+                if (activity_type_id == 2) {
+                    $('#createLesson .selectMultipleDiv').show();
+                    $('#createLesson #question').attr('required', true);
+                    $('#createLesson #option_a').attr('required', true);
+                    $('#createLesson #option_b').attr('required', true);
+                    $('#createLesson #option_c').attr('required', true);
+                    $('#createLesson #option_d').attr('required', true);
+                    $('#edit_Lesson #edit_response_type_id').attr('required', true);
+                    choicesResponse_type_id.setChoiceByValue('Seleccione');
+                } else {
+                    $('#createLesson .selectMultipleDiv').hide();
+                    $('#createLesson #question').prop('required', false);
+                    $('#createLesson #option_a').prop('required', false);
+                    $('#createLesson #option_b').prop('required', false);
+                    $('#createLesson #option_c').prop('required', false);
+                    $('#createLesson #option_d').prop('required', false);
+                    $('#edit_Lesson #edit_response_type_id').prop('required', false);
+
+                }
+
+            })
+
+
+
+            $('#createLesson #createLessonForm').on('submit', function(e) {
+                e.preventDefault();
+                let form = $(this)[0];
+                var data = new FormData(form);
+                let activityIsVisible = $('#createLesson #activityDiv').is(":visible");
+                if ($('#createLesson #chapterLesson_id').val() == '' || $(
+                        '#createLesson #lesson_type_id').val() == 'Seleccione' || $(
+                        '#createLesson #stateLesson_id').val() == 'Seleccione') {
+                    e.preventDefault();
+                    toastr.error(
+                        'Debe llenar todos los campos.',
+                        'error!');
+                } else if (activityIsVisible && $('#createLesson #activity_type_id').val() ==
+                    '') {
+                    toastr.error(
+                        'Debe llenar todos los campos.',
+                        'error!');
+                } else {
+
+                    $('#createLesson').modal('hide');
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: window.location.origin + "/lesson/store",
+                        type: 'POST',
+                        data: data,
+                        enctype: 'multipart/form-data',
+                        processData: false,
+                        contentType: false,
+                        success: function(data) {
+                            getLessonContent();
+
+
+                            toastr.success(
+                                'El registro se a completado exitosamente.',
+                                'Exito!');
+                        },
+                        error: function(errors) {
+
+                            $.each(errors.responseJSON.errors, function(i, item) {
+                                toastr.error(
+                                    item[0],
+                                    'Error!')
+                            });
+                        }
+                    })
+
+                }
+
+
+
+
+            });
+
+
+
+
+
+
+            //funciones para edsitar lecciones
+
+
+            function editHiddenOptions() {
+                $('#edit_Lesson #edit_videoDiv').hide();
+                $('#edit_Lesson #edit_inputVideo').hide();
+
+                $('#edit_Lesson #edit_imageDiv').hide();
+                $('#edit_Lesson #edit_inputImage').hide();
+
+                $('#edit_Lesson #edit_zipDiv').hide();
+                $('#edit_Lesson #edit_inputZip').hide();
+
+                $('#edit_Lesson #edit_pdfDiv').hide();
+                $('#edit_Lesson #edit_inputPdf').hide();
+
+                $('#edit_Lesson #edit_activityDiv').hide();
+                $('#edit_Lesson #edit_readDiv').hide();
+
+                $('#edit_Lesson .selectMultipleDiv').hide();
+            }
+            hiddenOptions();
+
+
+            editLesson = function(id) {
+                $.get({
+                    url: window.location.origin + "/lesson/show/" + id,
+                    success: function(data) {
+                        let modal = $('#edit_Lesson').modal('show');
+                        editHiddenOptions();
+                        let course_id = $('#editChapter #course_id').val();
+                        editGetChapters(course_id, data[0].chapter_id);
+                        $('#edit_Lesson #lesson_id').val(data[0].id);
+                        $('#edit_Lesson #edit_titleLesson').val(data[0].title);
+                        $('#edit_Lesson #edit_positionLesson').val(data[0].position);
+                        edit_choicesStateLesson.setChoiceByValue(data[0].state_id.toString());
+                        edit_choiceslessonType.setChoiceByValue(data[0].lesson_type_id.toString());
+                        if (data[0].lesson_type_id == 1) {
+                            $('#edit_Lesson #edit_videoDiv').show();
+
+                            typeVideo = data[3].type;
+                            if (typeVideo == 'url') {
+                                $('#edit_Lesson #edit_inputVideoUrl').show();
+                                $('#edit_Lesson #edit_inputVideo').hide();
+                                $('#edit_Lesson #edit_video_url').attr('required', true);
+                                $('#edit_Lesson #edit_video_url').val(data[3].url);
+                                $('#edit_Lesson #edit_video').prop('required', false);
+                                $('#edit_Lesson #edit_video').val('');
+                                $('#edit_Lesson input[name="checkVideo"][value="' + typeVideo +
+                                        '"]')
+                                    .prop('checked',
+                                        true);
+                            } else {
+                                $('#edit_Lesson #dit_inputVideoUrl').hide();
+                                $('#edit_Lesson #edit_inputVideo').show();
+                                $('#edit_Lesson #edit_video_url').prop('required', false);
+                                $('#edit_Lesson #edit_video_url').val('');
+                                $('#edit_Lesson #edit_video').attr('required', true);
+                                $('#edit_Lesson #edit_video_name').val(data[3].url);
+                                $('#edit_Lesson input[name="checkVideo"][value="' + typeVideo +
+                                        '"]')
+                                    .prop('checked',
+                                        true);
+                            }
+                        } else if (data[0].lesson_type_id == 2) {
+                            $('#edit_Lesson #edit_imageDiv').show();
+
+                            typeImg = data[7].type;
+                            if (typeImg == 'url') {
+                                $('#edit_Lesson #edit_inputImageUrl').show();
+                                $('#edit_Lesson #edit_inputImage').hide();
+                                $('#edit_Lesson #edit_image_url').attr('required', true);
+                                $('#edit_Lesson #edit_image_url').val(data[7].image);
+                                $('#edit_Lesson #edit_image').prop('required', false);
+                                $('#edit_Lesson #edit_image').val('');
+                                $('#edit_Lesson input[name="checkImage"][value="' + typeImg +
+                                    '"]').prop('checked',
+                                    true);
+                            } else {
+                                $('#edit_Lesson #edit_inputImageUrl').hide();
+                                $('#edit_Lesson #edit_inputImage').show();
+                                $('#edit_Lesson #edit_image_url').prop('required', false);
+                                $('#edit_Lesson #edit_image_url').val('');
+                                $('#edit_Lesson #edit_image').attr('required', true);
+                                $('#edit_Lesson #edit_image_name').val(data[7].image);
+                                $('#edit_Lesson input[name="checkImage"][value="' + typeImg +
+                                    '"]').prop('checked',
+                                    true);
+                            }
+                        } else if (data[0].lesson_type_id == 3) {
+                            $('#edit_Lesson #edit_zipDiv').show();
+
+                            typeZip = data[6].type;
+                            if (typeZip == 'url') {
+                                $('#edit_Lesson #edit_inputZipUrl').show();
+                                $('#edit_Lesson #edit_inputZip').hide();
+                                $('#edit_Lesson #edit_zip_url').attr('required', true);
+                                $('#edit_Lesson #edit_zip_url').val(data[6].url);
+                                $('#edit_Lesson #edit_zip').prop('required', false);
+                                $('#edit_Lesson #edit_zip').val('');
+                                $('#edit_Lesson input[name="checkZip"][value="' + typeZip +
+                                    '"]').prop('checked',
+                                    true);
+                            } else {
+                                $('#edit_Lesson #edit_inputZipUrl').hide();
+                                $('#edit_Lesson #edit_inputZip').show();
+                                $('#edit_Lesson #edit_zip_url').prop('required', false);
+                                $('#edit_Lesson #edit_zip_url').val('');
+                                $('#edit_Lesson #edit_zip').attr('required', true);
+                                $('#edit_Lesson #edit_zip_name').val(data[6].url);
+                                $('#edit_Lesson input[name="checkZip"][value="' + typeZip +
+                                    '"]').prop('checked',
+                                    true);
+                            }
+                        } else if (data[0].lesson_type_id == 4) {
+                            $('#edit_Lesson #edit_pdfDiv').show();
+
+                            typeZip = data[4].type;
+                            if (typeZip == 'url') {
+                                $('#edit_Lesson #edit_inputPdfUrl').show();
+                                $('#edit_Lesson #edit_inputPdf').hide();
+                                $('#edit_Lesson #edit_pdf_url').attr('required', true);
+                                $('#edit_Lesson #edit_pdf_url').val(data[4].url);
+                                $('#edit_Lesson #edit_pdf').prop('required', false);
+                                $('#edit_Lesson #edit_pdf').val('');
+                                $('#edit_Lesson input[name="checkPdf"][value="' + typeZip +
+                                    '"]').prop('checked',
+                                    true);
+                            } else {
+                                $('#edit_Lesson #edit_inputPdfUrl').hide();
+                                $('#edit_Lesson #edit_inputPdf').show();
+                                $('#edit_Lesson #edit_pdf_url').prop('required', false);
+                                $('#edit_Lesson #edit_pdf_url').val('');
+                                $('#edit_Lesson #edit_pdf').attr('required', true);
+                                $('#edit_Lesson #edit_pdf_name').val(data[4].url);
+                                $('#edit_Lesson input[name="checkPdf"][value="' + typeZip +
+                                    '"]').prop('checked',
+                                    true);
+                            }
+                        } else if (data[0].lesson_type_id == 5) {
+                            $('#edit_Lesson #edit_activityDiv').show();
+                            $('#edit_Lesson #edit_activity_name').attr('required', true);
+                            $('#edit_Lesson #edit_activity_name').val(data[2][0].title);
+                            $('#edit_Lesson #edit_activity_description').attr('required', true);
+                            $('#edit_Lesson #edit_activity_description').val(data[2][0]
+                                .description);
+                            $('#edit_Lesson #edit_instructionLesson').attr('required', true);
+                            $('#edit_Lesson #edit_instructionLesson').val('');
+
+                            activity_type_id = data[2][0].activity_type_id;
+                            editGetTypes(activity_type_id)
+                            if (activity_type_id == 2) {
+                                $('#edit_Lesson .edit_selectMultipleDiv').show();
+                                $('#edit_Lesson #edit_question').attr('required', true);
+                                $('#edit_Lesson #edit_question').val(data[2][1].question);
+                                $('#edit_Lesson #edit_option_a').attr('required', true);
+                                $('#edit_Lesson #edit_option_a').val(data[2][1].option_a);
+                                $('#edit_Lesson #edit_option_b').attr('required', true);
+                                $('#edit_Lesson #edit_option_b').val(data[2][1].option_b);
+                                $('#edit_Lesson #edit_option_c').attr('required', true);
+                                $('#edit_Lesson #edit_option_c').val(data[2][1].option_c);
+                                $('#edit_Lesson #edit_option_d').attr('required', true);
+                                $('#edit_Lesson #edit_option_d').val(data[2][1].option_d);
+                                let respoonse_type_id = data[2][1].response_type_id;
+
+                                edit_choicesResponse_type_id.setChoiceByValue(respoonse_type_id
+                                    .toString());
+
+                            } else {
+                                $('#edit_Lesson .edit_selectMultipleDiv').hide();
+                                $('#edit_Lesson #edit_question').prop('required', false);
+                                $('#edit_Lesson #edit_question').val('');
+                                $('#edit_Lesson #edit_option_a').prop('required', false);
+                                $('#edit_Lesson #edit_option_a').val('');
+                                $('#edit_Lesson #edit_option_b').prop('required', false);
+                                $('#edit_Lesson #edit_option_b').val('');
+                                $('#edit_Lesson #edit_option_c').prop('required', false);
+                                $('#edit_Lesson #edit_option_c').val('');
+                                $('#edit_Lesson #edit_option_d').prop('required', false);
+                                $('#edit_Lesson #edit_option_d').val('');
+                            }
+
+                        } else if (data[0].lesson_type_id == 6) {
+                            //read hiiden
+                            $('#edit_Lesson #edit_readDiv').show();
+                            $('#edit_Lesson #edit_read_content').attr('required', true);
+                            $('#edit_Lesson #edit_read_content').val(data[5].content);
+
+                        }
+                        $('#edit_Lesson #edit_instructionLesson').val(data[0].instructions);
+                        /*  let state_id = data[0].state_id;
+                         modal.find('#chapter_id').val(data[0].id);
+                         modal.find('#edit_name').val(data[0].name);
+                         modal.find('#edit_position').val(data[0].position);
+                         choicesEditState.setChoiceByValue(state_id.toString()); */
+                    }
+                })
+            };
+
+            $('#edit_Lesson').on('hidden.bs.modal', function() {
+                $('#edit_Lesson #edit_titleLesson').val('');
+                //video hidde
+                $('#edit_Lesson #edit_videoDiv').hide();
+                $('#edit_Lesson #edit_video_url').prop('required', false);
+                $('#edit_Lesson #edit_video_url').val('');
+                $('#edit_Lesson #edit_video').prop('required', false);
+                $('#edit_Lesson #edit_video').val('');
+                //img
+                $('#edit_Lesson #edit_imageDiv').hide();
+                $('#edit_Lesson #edit_image_url').prop('required', false);
+                $('#edit_Lesson #edit_image_url').val('');
+                $('#edit_Lesson #edit_image').prop('required', false);
+                $('#edit_Lesson #edit_image').val('');
+
+                //zip hiiden
+                $('#edit_Lesson #edit_zipDiv').hide();
+                $('#edit_Lesson #edit_zipUrl').prop('required', false);
+                $('#edit_Lesson #edit_zipUrl').val('');
+                $('#edit_Lesson #edit_zip').prop('required', false);
+                $('#edit_Lesson #edit_zip').val('');
+
+                //pdf hiiden
+                $('#edit_Lesson #edit_pdfDiv').hide();
+                $('#edit_Lesson #edit_pdfUrl').prop('required', false);
+                $('#edit_Lesson #edit_pdfUrl').val('');
+                $('#edit_Lesson #edit_pdf').prop('required', false);
+                $('#edit_Lesson #edit_pdf').val('');
+
+                //activity
+                $('#edit_Lesson #edit_activityDiv').hide();
+                $('#edit_Lesson #edit_activity_name').prop('required', false);
+                $('#edit_Lesson #edit_activity_name').val('');
+                $('#edit_Lesson #edit_activity_description').prop('required', false);
+                $('#edit_Lesson #edit_activity_description').val('');
+                $('#edit_Lesson #edit_instructionLesson').prop('required', false);
+                $('#edit_Lesson #edit_instructionLesson').val('');
+
+                //read hiiden
+                $('#edit_Lesson #edit_readDiv').hide();
+                $('#edit_Lesson #edit_read_content').prop('required', false);
+                $('#edit_Lesson #edit_read_content').val('');
+            });
+
+
+
+            $('#edit_Lesson #edit_lesson_type_id').on('change', function() {
+                let type = $(this).val();
+                if (type == 1) {
+                    $('#edit_Lesson #edit_videoDiv').show();
+                    $('#edit_Lesson #edit_inputVideoUrl').show();
+                    $('#edit_Lesson #edit_inputVideo').hide();
+                    $('#edit_Lesson #edit_video_url').attr('required', true);
+                    $('#edit_Lesson #edit_video_url').val('');
+                    $('#edit_Lesson #edit_video').prop('required', false);
+                    $('#edit_Lesson #edit_video').val('');
+                    $('#edit_Lesson input[name="checkVideo"][value="url"]').prop('checked', true);
+
+                    //image hiiden
+                    $('#edit_Lesson #edit_imageDiv').hide();
+                    $('#edit_Lesson #edit_imageUrl').prop('required', false);
+                    $('#edit_Lesson #edit_image').prop('required', false);
+
+                    //zip hiiden
+                    $('#edit_Lesson #edit_zipDiv').hide();
+                    $('#edit_Lesson #edit_zipUrl').prop('required', false);
+                    $('#edit_Lesson #edit_zip').prop('required', false);
+
+                    //pdf hiiden
+                    $('#edit_Lesson #edit_pdfDiv').hide();
+                    $('#edit_Lesson #edit_pdfUrl').prop('required', false);
+                    $('#edit_Lesson #edit_pdf').prop('required', false);
+
+                    //activity
+                    $('#edit_Lesson #edit_activityDiv').hide();
+                    $('#edit_Lesson #edit_activity_name').prop('required', false);
+                    $('#edit_Lesson #edit_activity_description').prop('required', false);
+                    $('#edit_Lesson #edit_instructionLesson').prop('required', false);
+                    $('#edit_Lesson #edit_question').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').val('');
+                    $('#edit_Lesson #edit_option_b').prop('required', false);
+                    $('#edit_Lesson #edit_option_b').val('');
+                    $('#edit_Lesson #edit_option_c').prop('required', false);
+                    $('#edit_Lesson #edit_option_c').val('');
+                    $('#edit_Lesson #edit_option_d').prop('required', false);
+                    $('#edit_Lesson #edit_option_d').val('');
+
+                    //read hiiden
+                    $('#edit_Lesson #edit_readDiv').hide();
+                    $('#edit_Lesson #edit_read_content').prop('required', false);
+
+                } else if (type == 2) {
+                    $('#edit_Lesson #edit_imageDiv').show();
+                    $('#edit_Lesson #edit_inputImageUrl').show();
+                    $('#edit_Lesson #edit_inputImage').hide();
+                    $('#edit_Lesson #edit_imageUrl').attr('required', true);
+                    $('#edit_Lesson #edit_imageUrl').val('');
+                    $('#edit_Lesson #edit_image').prop('required', false);
+                    $('#edit_Lesson #edit_image').val('');
+                    $('#edit_Lesson input[name="checkImage"][value="url"]').prop('checked', true);
+
+                    //video hidde
+                    $('#edit_Lesson #edit_videoDiv').hide();
+                    $('#edit_Lesson #edit_video_url').prop('required', false);
+                    $('#edit_Lesson #edit_video').prop('required', false);
+
+                    //zip hiiden
+                    $('#edit_Lesson #edit_zipDiv').hide();
+                    $('#edit_Lesson #edit_zipUrl').prop('required', false);
+                    $('#edit_Lesson #edit_zip').prop('required', false);
+
+                    //pdf hiiden
+                    $('#edit_Lesson #edit_pdfDiv').hide();
+                    $('#edit_Lesson #edit_pdfUrl').prop('required', false);
+                    $('#edit_Lesson #edit_pdf').prop('required', false);
+
+                    //activity
+                    $('#edit_Lesson #edit_activityDiv').hide();
+                    $('#edit_Lesson #edit_activity_name').prop('required', false);
+                    $('#edit_Lesson #edit_activity_description').prop('required', false);
+                    $('#edit_Lesson #edit_instructionLesson').prop('required', false);
+                    $('#edit_Lesson #edit_question').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').val('');
+                    $('#edit_Lesson #edit_option_b').prop('required', false);
+                    $('#edit_Lesson #edit_option_b').val('');
+                    $('#edit_Lesson #edit_option_c').prop('required', false);
+                    $('#edit_Lesson #edit_option_c').val('');
+                    $('#edit_Lesson #edit_option_d').prop('required', false);
+                    $('#edit_Lesson #edit_option_d').val('');
+                    //read hiiden
+                    $('#edit_Lesson #edit_readDiv').hide();
+                    $('#edit_Lesson #edit_read_content').prop('required', false);
+
+
+                } else if (type == 3) {
+                    $('#edit_Lesson #edit_zipDiv').show();
+                    $('#edit_Lesson #edit_inputZipUrl').show();
+                    $('#edit_Lesson #edit_inputZip').hide();
+                    $('#edit_Lesson #edit_zipUrl').attr('required', true);
+                    $('#edit_Lesson #edit_zipUrl').val('');
+                    $('#edit_Lesson #edit_zip').prop('required', false);
+                    $('#edit_Lesson #edit_zip').val('');
+                    $('input[name="checkZip"][value="url"]').prop('checked', true);
+
+                    //image hiiden
+                    $('#edit_Lesson #edit_imageDiv').hide();
+                    $('#edit_Lesson #edit_imageUrl').prop('required', false);
+                    $('#edit_Lesson #edit_image').prop('required', false);
+
+                    //video hidde
+                    $('#edit_Lesson #edit_videoDiv').hide();
+                    $('#edit_Lesson #edit_video_url').prop('required', false);
+                    $('#edit_Lesson #edit_video').prop('required', false);
+
+                    //zip hiiden
+                    $('#edit_Lesson #edit_zipDiv').hide();
+                    $('#edit_Lesson #edit_zipUrl').prop('required', false);
+                    $('#edit_Lesson #edit_zip').prop('required', false);
+
+                    //pdf hiiden
+                    $('#edit_Lesson #edit_pdfDiv').hide();
+                    $('#edit_Lesson #edit_pdfUrl').prop('required', false);
+                    $('#edit_Lesson #edit_pdf').prop('required', false);
+
+                    //activity
+                    $('#edit_Lesson #edit_activityDiv').hide();
+                    $('#edit_Lesson #edit_activity_name').prop('required', false);
+                    $('#edit_Lesson #edit_activity_description').prop('required', false);
+                    $('#edit_Lesson #edit_instructionLesson').prop('required', false);
+                    $('#edit_Lesson #edit_question').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').val('');
+                    $('#edit_Lesson #edit_option_b').prop('required', false);
+                    $('#edit_Lesson #edit_option_b').val('');
+                    $('#edit_Lesson #edit_option_c').prop('required', false);
+                    $('#edit_Lesson #edit_option_c').val('');
+                    $('#edit_Lesson #edit_option_d').prop('required', false);
+                    $('#edit_Lesson #edit_option_d').val('');
+
+                    //read hiiden
+                    $('#edit_Lesson #edit_readDiv').hide();
+                    $('#edit_Lesson #edit_read_content').prop('required', false);
+
+                } else if (type == 4) {
+                    $('#edit_Lesson #edit_pdfDiv').show();
+                    $('#edit_Lesson #edit_inputPdfUrl').show();
+                    $('#edit_Lesson #edit_inputPdf').hide();
+                    $('#edit_Lesson #edit_PdfUrl').attr('required', true);
+                    $('#edit_Lesson #edit_PdfUrl').val('');
+                    $('#edit_Lesson #edit_pdf').prop('required', false);
+                    $('#edit_Lesson #edit_pdf').val('');
+                    $('#edit_Lesson input[name="checkPdf"][value="url"]').prop('checked', true);
+
+                    //image hiiden
+                    $('#edit_Lesson #edit_imageDiv').hide();
+                    $('#edit_Lesson #edit_imageUrl').prop('required', false);
+                    $('#edit_Lesson #edit_image').prop('required', false);
+
+                    //video hidde
+                    $('#edit_Lesson #edit_videoDiv').hide();
+                    $('#edit_Lesson #edit_video_url').prop('required', false);
+                    $('#edit_Lesson #edit_video').prop('required', false);
+
+                    //zip hiiden
+                    $('#edit_Lesson #edit_zipDiv').hide();
+                    $('#edit_Lesson #edit_zipUrl').prop('required', false);
+                    $('#edit_Lesson #edit_zip').prop('required', false);
+
+                    //activity
+                    $('#edit_Lesson #edit_activityDiv').hide();
+                    $('#edit_Lesson #edit_activity_name').prop('required', false);
+                    $('#edit_Lesson #edit_activity_description').prop('required', false);
+                    $('#edit_Lesson #edit_instructionLesson').prop('required', false);
+                    $('#edit_Lesson #edit_question').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').val('');
+                    $('#edit_Lesson #edit_option_b').prop('required', false);
+                    $('#edit_Lesson #edit_option_b').val('');
+                    $('#edit_Lesson #edit_option_c').prop('required', false);
+                    $('#edit_Lesson #edit_option_c').val('');
+                    $('#edit_Lesson #edit_option_d').prop('required', false);
+                    $('#edit_Lesson #edit_option_d').val('');
+
+                    //read hiiden
+                    $('#edit_Lesson #edit_readDiv').hide();
+                    $('#edit_Lesson #edit_read_content').prop('required', false);
+
+
+                } else if (type == 5) {
+                    $('#edit_Lesson #edit_activityDiv').show();
+                    $('#edit_Lesson #edit_activity_name').attr('required', true);
+                    $('#edit_Lesson #edit_activity_name').val('');
+                    $('#edit_Lesson #edit_activity_description').attr('required', true);
+                    $('#edit_Lesson #edit_activity_description').val('');
+                    $('#edit_Lesson #edit_instructionLesson').attr('required', true);
+                    $('#edit_Lesson #edit_instructionLesson').val('');
+                    choicesActivityTypeLesson.setChoiceByValue('Seleccione');
+
+
+                    //image hiiden
+                    $('#edit_Lesson #edit_imageDiv').hide();
+                    $('#edit_Lesson #edit_imageUrl').prop('required', false);
+                    $('#edit_Lesson #edit_image').prop('required', false);
+
+                    //video hidde
+                    $('#edit_Lesson #edit_videoDiv').hide();
+                    $('#edit_Lesson #edit_video_url').prop('required', false);
+                    $('#edit_Lesson #edit_video').prop('required', false);
+
+                    //zip hiiden
+                    $('#edit_Lesson #edit_zipDiv').hide();
+                    $('#edit_Lesson #edit_zipUrl').prop('required', false);
+                    $('#edit_Lesson #edit_zip').prop('required', false);
+                    //pdf hiiden
+                    $('#edit_Lesson #edit_pdfDiv').hide();
+                    $('#edit_Lesson #edit_pdfUrl').prop('required', false);
+                    $('#edit_Lesson #edit_pdf').prop('required', false);
+
+                    //read hiiden
+                    $('#edit_Lesson #edit_readDiv').hide();
+                    $('#edit_Lesson #edit_read_content').prop('required', false);
+
+                } else if (type == 6) {
+                    $('#edit_Lesson #edit_readDiv').show();
+                    $('#edit_Lesson #edit_read_content').attr('required', true);
+                    $('#edit_Lesson #edit_read_content').val('');
+                    /*  $('#createLesson #activity_description').attr('required', true);
+                     $('#createLesson #activity_description').val('');
+                     $('#createLesson #instructionLesson').attr('required', true);
+                     $('#createLesson #instructionLesson').val('');
+                      */
+
+                    //image hiiden
+                    $('#edit_Lesson #edit_imageDiv').hide();
+                    $('#edit_Lesson #edit_imageUrl').prop('required', false);
+                    $('#edit_Lesson #edit_image').prop('required', false);
+
+                    //video hidde
+                    $('#edit_Lesson #edit_videoDiv').hide();
+                    $('#edit_Lesson #edit_video_url').prop('required', false);
+                    $('#edit_Lesson #edit_video').prop('required', false);
+
+                    //activity
+                    $('#edit_Lesson #edit_activityDiv').hide();
+                    $('#edit_Lesson #edit_activity_name').prop('required', false);
+                    $('#edit_Lesson #edit_activity_description').prop('required', false);
+                    $('#edit_Lesson #edit_instructionLesson').prop('required', false);
+                    $('#edit_Lesson #edit_question').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').val('');
+                    $('#edit_Lesson #edit_option_b').prop('required', false);
+                    $('#edit_Lesson #edit_option_b').val('');
+                    $('#edit_Lesson #edit_option_c').prop('required', false);
+                    $('#edit_Lesson #edit_option_c').val('');
+                    $('#edit_Lesson #edit_option_d').prop('required', false);
+                    $('#edit_Lesson #edit_option_d').val('');
+                    //zip hiiden
+                    $('#edit_Lesson #edit_zipDiv').hide();
+                    $('#edit_Lesson #edit_zipUrl').prop('required', false);
+                    $('#edit_Lesson #edit_zip').prop('required', false);
+
+                    //pdf hiiden
+                    $('#edit_Lesson #edit_pdfDiv').hide();
+                    $('#edit_Lesson #edit_pdfUrl').prop('required', false);
+                    $('#edit_Lesson #edit_pdf').prop('required', false);
+                }
+            })
+
+            $('#edit_Lesson #edit_checkUrl').on('change', function() {
+                $('#edit_Lesson #edit_inputVideoUrl').show();
+                $('#edit_Lesson #edit_inputVideo').hide();
+                $('#edit_Lesson #edit_video_url').attr('required', true);
+                $('#edit_Lesson #edit_video').prop('required', false);
+                $('#edit_Lesson #edit_video').val('');
+                $('#edit_Lesson #edit_video_name').val('');
+
+            })
+            $('#edit_Lesson #edit_checkVideo').on('change', function() {
+                $('#edit_Lesson #edit_inputVideoUrl').hide();
+                $('#edit_Lesson #edit_inputVideo').show();
+                $('#edit_Lesson #edit_video_url').prop('required', false);
+                $('#edit_Lesson #edit_video_url').val('');
+                $('#edit_Lesson #edit_video').attr('required', true);
+            })
+
+
+            $('#edit_Lesson #edit_checkZipUrl').on('change', function() {
+                $('#edit_Lesson #edit_inputZipUrl').show();
+                $('#edit_Lesson #edit_inputZip').hide();
+                $('#edit_Lesson #edit_zip_url').attr('required', true);
+                $('#edit_Lesson #edit_zip').prop('required', false);
+                $('#edit_Lesson #edit_zip').val('');
+                $('#edit_Lesson #edit_zip_name').val('');
+            })
+
+            $('#edit_Lesson #edit_checkZip').on('change', function() {
+                $('#edit_Lesson #edit_inputZipUrl').hide();
+                $('#edit_Lesson #edit_inputZip').show();
+                $('#edit_Lesson #edit_zip_url').prop('required', false);
+                $('#edit_Lesson #edit_zip_url').val('');
+                $('#edit_Lesson #edit_zip').attr('required', true);
+            })
+
+            $('#edit_Lesson #edit_checkImageUrl').on('change', function() {
+                $('#edit_Lesson #edit_inputImageUrl').show();
+                $('#edit_Lesson #edit_inputImage').hide();
+                $('#edit_Lesson #edit_imageUrl').attr('required', true);
+                $('#edit_Lesson #edit_image').prop('required', false);
+                $('#edit_Lesson #edit_image').val('');
+            })
+            $('#edit_Lesson #edit_checkImage').on('change', function() {
+                $('#edit_Lesson #edit_inputImageUrl').hide();
+                $('#edit_Lesson #edit_inputImage').show();
+                $('#edit_Lesson #edit_image_url').prop('required', false);
+                $('#edit_Lesson #edit_image_url').val('');
+                $('#edit_Lesson #edit_image').attr('required', true);
+            })
+
+            $('#edit_Lesson #edit_checkPdfUrl').on('change', function() {
+                $('#edit_Lesson #edit_inputPdfUrl').show();
+                $('#edit_Lesson #edit_inputPdf').hide();
+                $('#edit_Lesson #edit_pdf_url').attr('required', true);
+                $('#edit_Lesson #edit_pdf').prop('required', false);
+                $('#edit_Lesson #edit_pdf').val('');
+                $('#edit_Lesson #edit_pdf_name').val('');
+            })
+            $('#edit_Lesson #edit_checkPdf').on('change', function() {
+                $('#edit_Lesson #edit_inputPdfUrl').hide();
+                $('#edit_Lesson #edit_inputPdf').show();
+                $('#edit_Lesson #edit_pdf_url').prop('required', false);
+                $('#edit_Lesson #edit_pdf_url').val('');
+                $('#edit_Lesson #edit_pdf').attr('required', true);
+            })
+
+            $('#edit_Lesson #edit_activity_type_id').on('change', function() {
+                let activity_type_id = $(this).val();
+                if (activity_type_id == 2) {
+                    $('#edit_Lesson .selectMultipleDiv').show();
+                    $('#edit_Lesson #edit_question').attr('required', true);
+                    $('#edit_Lesson #edit_option_a').attr('required', true);
+                    $('#edit_Lesson #edit_option_b').attr('required', true);
+                    $('#edit_Lesson #edit_option_c').attr('required', true);
+                    $('#edit_Lesson #edit_option_d').attr('required', true);
+                    choicesResponse_type_id.setChoiceByValue('Seleccione');
+                } else {
+                    $('#edit_Lesson .selectMultipleDiv').hide();
+                    $('#edit_Lesson #edit_question').prop('required', false);
+                    $('#edit_Lesson #edit_option_a').prop('required', false);
+                    $('#edit_Lesson #edit_option_b').prop('required', false);
+                    $('#edit_Lesson #edit_option_c').prop('required', false);
+                    $('#edit_Lesson #edit_option_d').prop('required', false);
+                }
+
+            })
+
+            $('#edit_Lesson #edit_LessonForm').on('submit', function(e) {
+                e.preventDefault();
+                e.preventDefault();
+                let form = $(this)[0];
+                var data = new FormData(form);
+                let id = $('#edit_Lesson #lesson_id').val();
+                let activityIsVisible = $('#edit_Lesson #edit_activityDiv').is(":visible");
+                if ($('#edit_Lesson #edit_chapterLesson_id').val() == '' || $(
+                        '#edit_Lesson #edit_lesson_type_id').val() == 'Seleccione' || $(
+                        '#edit_Lesson #edit_stateLesson_id').val() == 'Seleccione') {
+                    e.preventDefault();
+                    toastr.error(
+                        'Debe llenar todos los campos.',
+                        'error!');
+                } else if (activityIsVisible && $('#edit_Lesson #edit_activity_type_id').val() ==
+                    '') {
+                    toastr.error(
+                        'Debe llenar todos los campos.',
+                        'error!');
+                } else {
+                    $('#edit_Lesson').modal('hide');
+
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: window.location.origin + "/lesson/update/" + id,
+                        type: 'POST',
+                        data: data,
+                        enctype: 'multipart/form-data',
+                        processData: false,
+                        contentType: false,
+                        success: function(data) {
+                            getLessonContent();
+
+                            toastr.success(
+                                'El registro se a completado exitosamente.',
+                                'Exito!');
+                        },
+                        error: function(errors) {
+                            if (typeof errors.responseJSON.errors != 'undefined') {
+                                $.each(errors.responseJSON.errors, function(i, item) {
+                                    toastr.error(
+                                        item[0],
+                                        'Error!')
+                                });
+                            } else {
+                                toastr.error(errors.responseJSON.message,
+                                    'Error!')
+                            }
+                        }
+                    })
+                }
+
+            });
+
+            deleteLesson = function(id) {
+
+
+
+                Swal.fire({
+                    title: 'Esta seguro que desea eliminar?',
+                    text: "No podra revertir esta accion!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Si, borrar!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        let url = window.location.origin + "/lesson/destroy/" + id;
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
+                                    'content')
+                            },
+                            url,
+                            type: 'delete',
+                            data: {
+                                'id': id
+                            },
+                            success: function(data) {
+
+                                getLessonContent();
+                                Swal.fire(
+                                    'Borrado!',
+                                    'El registro a sido eliminado exitosamente.',
+                                    'success'
+                                )
+
+                                toastr.success(
+                                    'El registro a sido eliminado exitosamente.',
+                                    'Exito!')
+                            }
+                        })
+                    }
+                })
+
+            }
+
+            createFinalClass = function() {
+
+                let course_id = $('#editChapter #course_id').val();
+
+
+                let url = window.location.origin + "/lesson/final/class/" + course_id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
+                            'content')
+                    },
+                    url,
+                    type: 'POST',
+                    success: function(data) {
+
+                        getChapterContent();
+                        getLessonContent();
+
+                        toastr.success(
+                            'Clase final creada con exito.',
+                            'Exito!')
+                    }
+                })
+
+
+
+            }
+            // cierre funciones de clasess
         })
     </script>
 @endsection

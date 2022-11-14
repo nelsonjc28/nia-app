@@ -548,8 +548,7 @@
                 })
 
             };
-
-
+            
             $('#editInstructor #editInstructorForm').on('submit', function(e) {
                 e.preventDefault();
                 let form = $(this)[0];

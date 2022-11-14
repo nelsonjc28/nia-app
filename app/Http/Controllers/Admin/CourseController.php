@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Chapter;
 use App\Models\Course;
 use App\Models\Subcategory;
 use App\Models\Language;
@@ -11,6 +12,8 @@ use App\Models\State;
 use App\Models\User;
 use Img;
 use App\Models\Image;
+use App\Models\LessonType;
+use App\Models\ResponseType;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use PhpOffice\PhpSpreadsheet\Calculation\TextData\Search;
@@ -23,22 +26,6 @@ class CourseController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
-    }
-
-
-    public function data($query = null)
-    {
-        /* $students = User::where('role_id', self::STUDENT);
-        if ($query) {
-            $students = $students->where('name', 'LIKE', '%' . $query . '%')
-                ->orWhere('last_name', 'LIKE', '%' . $query . '%');
-        }
-
-        $students = $students->groupBy('id')->paginate(12);
-        return response()->json([
-            view('admin.student.section.tcontent', compact('students'))->render(),
-            view('admin.student.section.pagination', compact('students'))->render(),
-        ]); */
     }
 
     /**
@@ -144,7 +131,10 @@ class CourseController extends Controller
         $languages = Language::get();
         $categories =  Category::get();
         $subcategories =  Subcategory::get();
-        return response()->view('admin.course.edit', compact('course', 'users', 'states', 'languages', 'categories', 'subcategories'));
+        $lessonTypes = LessonType::get();
+        $responseTypes = ResponseType::get();
+
+        return response()->view('admin.course.edit', compact('course', 'users', 'states', 'languages', 'categories', 'subcategories', 'lessonTypes' , 'responseTypes'));
     }
 
     public function update(Request $request, Course $course)
@@ -177,7 +167,7 @@ class CourseController extends Controller
 
         $imgInstructor = $this->saveImg($request, $course);
 
-        return redirect()->route('course.edit', $course->id)->with('success','El registro a sido actualizado exitosamente');
+        return redirect()->route('course.edit', $course->id)->with('success', 'El registro a sido actualizado exitosamente');
     }
 
     public function delete(Course $course)

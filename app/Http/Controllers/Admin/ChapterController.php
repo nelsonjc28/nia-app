@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Chapter;
+use App\Models\Lesson;
 use Illuminate\Http\Request;
 
 class ChapterController extends Controller
@@ -15,9 +16,17 @@ class ChapterController extends Controller
         $this->middleware('auth');
     }
 
-    public function data($query = null)
+    public function getChapters($course_id)
+    {
+        $chapters = Chapter::select(['id', 'name', 'state_id', 'course_id'])
+            ->where('course_id', $course_id)->where('state_id', self::ACTIVE)->get();
+        return response()->json($chapters);
+    }
+
+    public function data($course_id, $query = null)
     {
         $chapters = Chapter::query();
+        $chapters = $chapters->where('course_id', $course_id);
         if ($query) {
             $chapters = $chapters->where('name', 'LIKE', '%' . $query . '%');
         }
@@ -124,8 +133,28 @@ class ChapterController extends Controller
 
     public function delete(Chapter $chapter)
     {
+        $this->reorderLesson($chapter);
+
         $chapter->delete();
 
         return response()->json($chapter);
+    }
+
+    public function reorderLesson(Chapter $chapter)
+    {
+        $chapterIds = $this->chapterIds($chapter);
+
+        $totalLessons = $chapter->lesson->count();
+
+        Lesson::whereIn('chapter_id', $chapterIds)->get()->each(function (Lesson $lesson) use ($totalLessons) {
+            $lesson->position = $lesson->position - $totalLessons;
+            $lesson->save();
+        });
+    }
+
+    public function chapterIds(Chapter $chapter)
+    {
+        return Chapter::where('course_id', $chapter->course_id)
+            ->where('position', '>', $chapter->position)->pluck('id');
     }
 }

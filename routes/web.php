@@ -12,6 +12,9 @@ use App\Http\Controllers\Admin\SubcategoryController;
 use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\ChapterController;
+use App\Http\Controllers\Admin\LessonController;
+use App\Http\Controllers\Admin\ActivityTypeController;
+use App\Http\Controllers\Admin\SelectMultipleController;
 
 /*
 |--------------------------------------------------------------------------
@@ -94,10 +97,34 @@ Route::post('/course/update/{course}', [CourseController::class, 'update'])->nam
 Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->name('course.delete');
 
 
-//course
-Route::get('/chapter/data/{query?}', [ChapterController::class, 'data'])->name('chapter.data');
+//chapter
+Route::get('/chapter/get/chapters/{course_id}', [ChapterController::class, 'getChapters'])->name('chapter.getChaters');
+Route::get('/chapter/data/{course_id}/{query?}', [ChapterController::class, 'data'])->name('chapter.data');
 Route::post('/chapter/store', [ChapterController::class, 'store'])->name('chapter.store');
 Route::get('/chapter/edit/{chapter}', [ChapterController::class, 'edit'])->name('chapter.edit');
 Route::get('/chapter/show/{chapter}', [ChapterController::class, 'show'])->name('chapter.show');
 Route::post('/chapter/update/{chapter}', [ChapterController::class, 'update'])->name('chapter.update');
 Route::DELETE('/chapter/destroy/{chapter}', [ChapterController::class, 'delete'])->name('chapter.delete');
+
+
+//lesson
+Route::get('/lesson/data/{course_id}/{query?}', [LessonController::class, 'data'])->name('lesson.data');
+Route::post('/lesson/store', [LessonController::class, 'store'])->name('lesson.store');
+Route::get('/lesson/edit/{lesson}', [LessonController::class, 'edit'])->name('lesson.edit');
+Route::get('/lesson/show/{lesson}', [LessonController::class, 'show'])->name('lesson.show');
+Route::post('/lesson/final/class/{course}', [LessonController::class, 'finalClass'])->name('lesson.finalClass');
+Route::post('/lesson/update/{lesson}', [LessonController::class, 'update'])->name('lesson.update');
+Route::DELETE('/lesson/destroy/{lesson}', [LessonController::class, 'delete'])->name('lesson.delete');
+
+//chapter
+Route::get('/activity/type/get/types', [ActivityTypeController::class, 'getTypes'])->name('chapter.getTypes');
+
+
+//selectMultiple
+Route::get('/select/multiple/{lesson}', [SelectMultipleController::class, 'index'])->name('select_multiple');
+Route::get('/select/multiple/data/{query?}', [SelectMultipleController::class, 'data'])->name('select_multiple.data');
+Route::post('/select/multiple/store', [SelectMultipleController::class, 'store'])->name('select_multiple.store');
+Route::get('/select/multiple/edit/{lesson}', [SelectMultipleController::class, 'edit'])->name('select_multiple.edit');
+Route::get('/select/multiple/show/{lesson}', [SelectMultipleController::class, 'show'])->name('select_multiple.show');
+Route::post('/select/multiple/update/{lesson}', [SelectMultipleController::class, 'update'])->name('select_multiple.update');
+Route::DELETE('/select/multiple/destroy/{lesson}', [SelectMultipleController::class, 'delete'])->name('select_multiple.delete');

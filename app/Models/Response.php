@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Response extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'question',
+        'activity_id',
+        'response_type_id',
+        'option_a',
+        'option_b',
+        'option_c',
+        'option_d',
+    ];
+}

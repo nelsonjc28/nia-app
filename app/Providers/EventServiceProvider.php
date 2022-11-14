@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Models\Chapter;
+use App\Models\Lesson;
 use App\Observers\ChapterObserver;
+use App\Observers\LessonObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -30,5 +32,6 @@ class EventServiceProvider extends ServiceProvider
     public function boot()
     {
         Chapter::observe(ChapterObserver::class);
+        Lesson::observe(LessonObserver::class);
     }
 }

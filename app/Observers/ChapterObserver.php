@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Chapter;
+use App\Models\Lesson;
 
 class ChapterObserver
 {
@@ -47,6 +48,8 @@ class ChapterObserver
                 $chapter->save();
             });
     }
+
+    
     /**
      * Handle the Chapter "restored" event.
      *

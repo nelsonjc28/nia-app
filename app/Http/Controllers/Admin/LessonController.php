@@ -1,0 +1,712 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Img;
+use App\Models\Lesson;
+use App\Models\Video;
+use App\Models\Image;
+use App\Models\Pdf;
+use App\Models\read;
+use App\Models\Activity;
+use App\Models\Chapter;
+use App\Models\Course;
+use App\Models\Compressed;
+use App\Models\Response;
+use Exception;
+use Illuminate\Http\Request;
+
+class LessonController extends Controller
+{
+    protected const VIDEO = 1;
+    protected const IMAGE = 2;
+    protected const COMPRESSED = 3;
+    protected const PDF = 4;
+    protected const ACTIVITY = 5;
+    protected const READ = 6;
+    protected const ACTIVE = 1;
+
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    public function data($course_id, $query = null)
+    {
+        $lessons = Lesson::query();
+
+        $ids = $this->chapterIds($course_id);
+        $lessons = $lessons->whereIn('chapter_id', $ids);
+        if ($query) {
+            $lessons = $lessons->where('title', 'LIKE', '%' . $query . '%')
+                ->orWhere('position', 'LIKE', '%' . $query . '%');
+        }
+
+        $lessons = $lessons->groupBy('id')->orderBy('position', 'ASC')->paginate(12);
+        return response()->json([
+            view('admin.course.sectionLesson.tcontent', compact('lessons'))->render(),
+            view('admin.course.sectionLesson.pagination', compact('lessons'))->render(),
+        ]);
+    }
+
+    public function chapterIds($course_id)
+    {
+        return Chapter::where('course_id', $course_id)->pluck('id');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string:250',
+            'chapter_id' => 'required|integer',
+            'state_id' => 'required|integer',
+            'lesson_type_id' => 'required|integer',
+            'instructions' => 'required|string:250',
+        ]);
+
+        $lesson = Lesson::create([
+            'title' => $request->title,
+            'state_id' => $request->state_id,
+            'chapter_id' => $request->chapter_id,
+            'lesson_type_id' => $request->lesson_type_id,
+            'instructions' => $request->instructions,
+
+
+        ]);
+        //obtenemos el nombre de la funcion a ejecutar y la llamamos
+        $methodName = $this->typeLesson($request->lesson_type_id);
+        $this->$methodName($lesson, $request);
+        return response()->json([
+            $lesson,
+            $lesson->state,
+        ]);
+    }
+
+    public function finalClass(Course $course)
+    {
+
+        $finalChapter = $this->createChapter('Finalizacion', 1, $course->id);
+
+        $lesson = Lesson::create([
+            'title' => "El curso ha finalizado",
+            'state_id' => self::ACTIVE,
+            'chapter_id' => $finalChapter->id,
+            'lesson_type_id' => self::READ,
+            'instructions' => '',
+
+
+        ]);
+
+        return response()->json([
+            $lesson,
+            $lesson->state,
+        ]);
+    }
+    public function createChapter($chapterName, $state, $course)
+    {
+        return Chapter::create([
+            'name' => $chapterName,
+            'state_id' => $state,
+            'course_id' => $course,
+            'position' => $this->createPositionChapter($course),
+
+        ]);
+    }
+    public function createPositionChapter($course_id)
+    {
+        return $this->totalChapters($course_id) + 1;
+    }
+
+    public function typeLesson($lessonType)
+    {
+        if ($lessonType == self::VIDEO) {
+            return 'createVideo';
+        } else if ($lessonType == self::IMAGE) {
+            return 'createImage';
+        } else if ($lessonType == self::COMPRESSED) {
+            return 'createCompressed';
+        } else if ($lessonType == self::PDF) {
+            return 'createPdf';
+        } else if ($lessonType == self::ACTIVITY) {
+            return 'createActivity';
+        } else if ($lessonType == self::READ) {
+            return 'createRead';
+        }
+    }
+
+    public function createVideo(Lesson $lesson, Request $request)
+    {
+        $fileName = '';
+        if ($request->checkVideo == 'url') {
+            $fileName = $request->video_url;
+        } else {
+
+            if ($request->hasFile('video')) {
+                $video = $request->file('video');
+                $destinationPath = 'courses/lessons/video/';
+                $fileName = $this->saveStorege($video, $destinationPath);
+            }
+        }
+
+        Video::create([
+            'type' => $request->checkVideo,
+            'url' => $fileName,
+            'videoable_id' => $lesson->id,
+            'videoable_type' => get_class($lesson),
+        ]);
+    }
+
+    public function createPdf(Lesson $lesson, Request $request)
+    {
+        $fileName = '';
+        if ($request->checkPdf == 'url') {
+            $fileName = $request->pdf_url;
+        } else {
+
+            if ($request->hasFile('pdf')) {
+                $pdf = $request->file('pdf');
+                $destinationPath = 'courses/lessons/pdf/';
+                $fileName = $this->saveStorege($pdf, $destinationPath);
+            }
+        }
+
+        Pdf::create([
+            'type' => $request->checkPdf,
+            'url' => $fileName,
+            'pdfable_id' => $lesson->id,
+            'pdfable_type' => get_class($lesson),
+        ]);
+    }
+
+    public function createCompressed(Lesson $lesson, Request $request)
+    {
+        $fileName = '';
+        if ($request->checkZip == 'url') {
+            $fileName = $request->checkZip;
+        } else {
+
+            if ($request->hasFile('zip')) {
+                $zip = $request->file('zip');
+                $destinationPath = 'courses/lessons/compressed/';
+                $fileName = $this->saveStorege($zip, $destinationPath);
+            }
+        }
+
+        Compressed::create([
+            'type' => $request->checkZip,
+            'url' => $fileName,
+            'compressedable_id' => $lesson->id,
+            'compressedable_type' => get_class($lesson),
+        ]);
+    }
+
+    public function createRead(Lesson $lesson, Request $request)
+    {
+        Read::create([
+            'content' => $request->content,
+            'readable_id' => $lesson->id,
+            'readable_type' => get_class($lesson),
+        ]);
+    }
+
+    public function createActivity(Lesson $lesson, Request $request)
+    {
+        $activity = Activity::create([
+            'title' => $request->title,
+            'description' => $request->activity_description,
+            'activity_type_id' => $request->activity_type_id,
+            'lesson_id' => $lesson->id,
+        ]);
+        if ($activity->activity_type_id == 2) {
+            $this->createSelectMultiple($activity, $request);
+        }
+    }
+
+    public function createSelectMultiple(Activity $activity, Request $request)
+    {
+
+        Response::create([
+            'question' => $request->question,
+            'activity_id' => $activity->id,
+            'response_type_id' => $request->response_type_id,
+            'option_a' => $request->option_a,
+            'option_b' => $request->option_b,
+            'option_c' => $request->option_c,
+            'option_d' => $request->option_d,
+        ]);
+    }
+
+    public function saveStorege($file, $path)
+    {
+        $fileName = time() . '.' . $file->getClientOriginalExtension();
+        $destinationPath = public_path($path);
+        $file->move($destinationPath, $fileName);
+
+        return $fileName;
+    }
+
+    public function createImage(Lesson $lesson, Request $request)
+    {
+        $fileName = '';
+        if ($request->checkImage == 'url') {
+            $fileName = $request->image_url;
+        } else {
+
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                $fileName = time() . '.' . $image->getClientOriginalExtension();
+                $destinationPath = public_path('courses/lessons/image/');
+                $thumbnailImage = Img::make($image);
+                $thumbnailImage->save($destinationPath . $fileName);
+                $thumbnailImage->resize(400, 400);
+                $thumbnailImage->save();
+            }
+        }
+
+        Image::create([
+            'type' => $request->checkImage,
+            'image' => $fileName,
+            'imageable_id' => $lesson->id,
+            'imageable_type' => get_class($lesson),
+        ]);
+    }
+
+    public function createPosition($course_id)
+    {
+        return $this->totalChapters($course_id) + 1;
+    }
+
+
+    public function totalChapters($course_id)
+    {
+        return Chapter::select('course_id')->where('course_id', $course_id)->count();
+    }
+
+    public function show(Lesson $lesson)
+    {
+        return response()->json([
+            $lesson,
+            $lesson->state,
+            [
+                $lesson->activity,
+                $lesson->activity ? ($lesson->activity->response ?  $lesson->activity->response : null) : null,
+            ],
+            $lesson->video,
+            $lesson->pdf,
+            $lesson->read,
+            $lesson->compressed,
+            $lesson->image,
+
+
+        ]);
+    }
+
+    public function update(Request $request, Lesson $lesson)
+    {
+
+        $request->validate([
+            'title' => 'required|string:250',
+            'chapter_id' => 'required|integer',
+            'state_id' => 'required|integer',
+            'lesson_type_id' => 'required|integer',
+            'instructions' => 'required|string:250',
+        ]);
+
+        try {
+            $position = $this->calcNewPosition($lesson, $request);
+            $methodName = $this->updateTypeLesson($request->lesson_type_id);
+            $this->$methodName($lesson, $request);
+            $this->deleteRelation($lesson, $request->lesson_type_id);
+
+            $lesson->update([
+                'title' => $request->title,
+                'state_id' => $request->state_id,
+                'chapter_id' => $request->chapter_id,
+                'position' => $position,
+                'lesson_type_id' => $request->lesson_type_id,
+                'instructions' => $request->instructions,
+            ]);
+
+            return response()->json([
+                $lesson,
+                $lesson->state,
+            ]);
+        } catch (customException $e) {
+            return response()->json(['error' => $e->errorMessage(), 404]);
+        }
+    }
+
+    public function calcNewPosition(Lesson $lesson, Request $request)
+    {
+        if (($lesson->chapter_id != $request->chapter_id) && ($lesson->position == $request->position)) {
+            //optenesmos la posicion del capitulo para saber si es mayor
+            $chapter = Chapter::where('id', $request->chapter_id)->first();
+            //comparamos si es mayor
+            if ($lesson->chapter->position > $chapter->position) {
+                return $this->upgradeUp($lesson, $request, $chapter->position);
+            } else if ($lesson->chapter->position < $chapter->position) {
+                return $this->upgradeDown($lesson, $request, $chapter->position);
+            }
+        } else if (($lesson->chapter_id == $request->chapter_id) && ($lesson->position != $request->position)) {
+
+            $lastClass = $this->lastClassOfChapter($lesson->chapter_id);
+            $firstClass = $this->firstClassOfChapter($lesson->chapter_id);
+            return $this->isWithinRange($lesson, $request, $lastClass, $firstClass);
+        } else if (($lesson->chapter_id != $request->chapter_id) && ($lesson->position != $request->position)) {
+            $chapter = Chapter::where('id', $request->chapter_id)->first();
+
+            $lastClass = $this->lastClassOfChapter($request->chapter_id);
+            $firstClass = $this->firstClassOfChapter($request->chapter_id);
+
+            if ($lesson->chapter->position > $chapter->position) {
+
+                //verificar que el cap contenga clases
+                if ($lastClass && $firstClass) {
+                    //verificar que la nueva posicion este dentro del rango del capitulo
+                    if (($firstClass->position <= intval($request->position)) && ($lastClass->position >= intval($request->position))) {
+                        $lessonBetween = Lesson::whereBetween('position', [$request->position, $lesson->position])
+                            ->where('chapter_id', $request->chapter_id)->whereNotIn('id', [$lesson->id])->get();
+                        $this->addOneFromClasses($lessonBetween);
+                        return $request->position;
+                    }
+                } else {
+                    throw new Exception('este capitulo no posee clases, si desea asignar una clase, solo cambie la clase de capitulo y se le asignara una posicion automaticamente');
+                }
+            } else if ($lesson->chapter->position < $chapter->position) {
+
+                if (($firstClass->position <= intval($request->position)) && ($lastClass->position >= intval($request->position))) {
+
+                    $lessonBetween = $this->getBetween($lesson, $request->position);
+
+                    $this->subtractOneFromClasses($lessonBetween);
+                    return $request->position;
+                }
+            }
+        }
+    }
+
+    public function isWithinRange(Lesson $lesson, Request $request, $lastClass, $firstClass)
+    {
+        if (($firstClass->position <= intval($request->position)) && ($lastClass->position >= intval($request->position))) {
+
+            if ($lesson->position <= intval($request->position)) {
+                $lessonBetween = $this->getBetween($lesson, $request->position);
+                $this->subtractOneFromClasses($lessonBetween);
+            } else if ($lesson->position >= intval($request->position)) {
+
+
+                $lessonBetween = Lesson::whereBetween('position', [$request->position, $lesson->position])
+                    ->where('chapter_id', $lesson->chapter_id)->whereNotIn('id', [$lesson->id])->get();
+
+                $this->addOneFromClasses($lessonBetween);
+            } else {
+                throw new Exception('La posicion de la clase no puede ser mayor que la ultima clase del capitulo ni menor que la primera');
+            }
+            return $request->position;
+        }
+    }
+
+    public function changeChapter(Lesson $lesson, Request $request)
+    {
+        /*  ($lesson->position == $request->position) */
+        $lastlesson = $this->lastClassOfChapter($request->chapter_id);
+        if ($lastlesson) {
+            $this->getBetween($lesson, $request);
+        }
+    }
+    public function totalClassesChapter($chapter_id)
+    {
+        return Lesson::where('chapter_id', $chapter_id)->count();
+    }
+    public function lastClassOfChapter($chapter_id)
+    {
+        return Lesson::where('chapter_id', $chapter_id)->orderBy('position', 'DESC')->first();
+    }
+
+    public function firstClassOfChapter($chapter_id)
+    {
+        return Lesson::where('chapter_id', $chapter_id)->orderBy('position', 'ASC')->first();
+    }
+
+    public function upgradeUp(Lesson $lesson, Request $request, $position)
+    {
+        $lastlesson = $this->lastClassOfChapter($request->chapter_id);
+        $newPosition = '';
+        if ($lastlesson) {
+            $newPosition = $lastlesson->position + 1;
+
+            //optenemos todas las lecciones entre la posisicoon anterior del la clase y la ultima del capitulo
+            $lessonsBetween = $this->getBetween($lesson, $lastlesson->position);
+            //corregimos las posiciones
+            $this->addOneFromClasses($lessonsBetween);
+        } else {
+            //si el capitulo actual no posee clases entonces se toma la ultima clase del anterior
+            $chapter = Chapter::where('position', '<', $position)
+                ->where('course_id', $lesson->chapter->course_id)
+                ->orderBy('position', 'DESC')->first();
+            $lastLessonOfPreviousChapter = $this->lastClassOfChapter($chapter->id);
+            $newPosition = $lastLessonOfPreviousChapter->position + 1;
+            $lessonsBetween = $this->getBetween($lesson, $lastLessonOfPreviousChapter->position);
+            $this->addOneFromClasses($lessonsBetween);
+        }
+
+        return $newPosition;
+    }
+
+    public function upgradeDown(Lesson $lesson, Request $request, $position)
+    {
+        $lastlesson = $this->lastClassOfChapter($request->chapter_id);
+        $newPosition = '';
+        if ($lastlesson) {
+            $newPosition = $lastlesson->position;
+
+            //optenemos todas las lecciones entre la posisicoon anterior del la clase y la ultima del capitulo
+            $lessonsBetween = $this->getBetween($lesson, $lastlesson->position);
+
+            //corregimos las posiciones
+            $this->subtractOneFromClasses($lessonsBetween);
+        } else {
+            //si el capitulo actual no posee clases entonces se toma la ultima clase del anterior
+            $chapter = Chapter::where('position', '<', $position)
+                ->where('course_id', $lesson->chapter->course_id)
+                ->orderBy('position', 'DESC')->first();
+            $lastLessonOfPreviousChapter = $this->lastClassOfChapter($chapter->id);
+            $newPosition = $lastLessonOfPreviousChapter->position;
+            $lessonsBetween = $this->getBetween($lesson, $lastLessonOfPreviousChapter->position);
+            $this->subtractOneFromClasses($lessonsBetween);
+        }
+
+        return $newPosition;
+    }
+
+    public function subtractOneFromClasses($lessonsBetween)
+    {
+        $lessonsBetween->each(function (Lesson $lesson) {
+            $lesson->position = $lesson->position - 1;
+            $lesson->save();
+        });
+    }
+
+    public function addOneFromClasses($lessonsBetween)
+    {
+        $lessonsBetween->each(function (Lesson $lesson) {
+            $lesson->position = $lesson->position + 1;
+            $lesson->save();
+        });
+    }
+
+    public function getBetween(Lesson $lesson, $position)
+    {
+        return Lesson::whereBetween('position', [$lesson->position, $position])
+            ->whereNotIn('id', [$lesson->id])->get();
+    }
+
+    public function UpdateTypeLesson($lessonType)
+    {
+        if ($lessonType == self::VIDEO) {
+            return 'updateVideo';
+        } else if ($lessonType == self::IMAGE) {
+            return 'updateImage';
+        } else if ($lessonType == self::COMPRESSED) {
+            return 'updateCompressed';
+        } else if ($lessonType == self::PDF) {
+            return 'updatePdf';
+        } else if ($lessonType == self::ACTIVITY) {
+            return 'updateActivity';
+        } else if ($lessonType == self::READ) {
+            return 'updateRead';
+        }
+    }
+
+    public function updateVideo(Lesson $lesson, Request $request)
+    {
+        $fileName = '';
+        if ($request->checkVideo == 'url') {
+            $fileName = $request->video_url;
+        } else {
+
+            if ($request->hasFile('video')) {
+                $video = $request->file('video');
+                $destinationPath = 'courses/lessons/video/';
+                $fileName = $this->saveStorege($video, $destinationPath);
+            }
+        }
+
+        $video = $lesson->video;
+        if ($video) {
+            $video->type = $request->checkVideo;
+            $video->url = $fileName;
+            $video->save();
+        } else {
+            $this->createVideo($lesson, $request);
+        }
+    }
+
+    public function updatePdf(Lesson $lesson, Request $request)
+    {
+        $fileName = '';
+        if ($request->checkPdf == 'url') {
+            $fileName = $request->pdf_url;
+        } else {
+
+            if ($request->hasFile('pdf')) {
+                $pdf = $request->file('pdf');
+                $destinationPath = 'courses/lessons/pdf/';
+                $fileName = $this->saveStorege($pdf, $destinationPath);
+            }
+        }
+        $pdf = $lesson->pdf;
+        if ($pdf) {
+            $pdf->type = $request->checkPdf;
+            $pdf->url = $fileName;
+            $pdf->save();
+        } else {
+            $this->createPdf($lesson, $request);
+        }
+    }
+
+    public function updateCompressed(Lesson $lesson, Request $request)
+    {
+        $fileName = '';
+        if ($request->checkZip == 'url') {
+            $fileName = $request->zip_url;
+        } else {
+
+            if ($request->hasFile('zip')) {
+                $zip = $request->file('zip');
+                $destinationPath = 'courses/lessons/compressed/';
+                $fileName = $this->saveStorege($zip, $destinationPath);
+            }
+        }
+        $compressed = $lesson->compressed;
+        if ($compressed) {
+            $compressed->type = $request->checkZip;
+            $compressed->url = $fileName;
+            $compressed->save();
+        } else {
+            $this->createCompressed($lesson, $request);
+        }
+    }
+
+    public function updateRead(Lesson $lesson, Request $request)
+    {
+        $read = $lesson->read;
+        if ($read) {
+            $read->content = $request->content;
+            $read->save();
+        } else {
+            $this->createRead($lesson, $request);
+        }
+    }
+
+    public function updateActivity(Lesson $lesson, Request $request)
+    {
+        $activity = $lesson->activity;
+        $activity->title = $request->title;
+        $activity->description = $request->activity_description;
+        $activity->activity_type_id = $request->activity_type_id;
+        $activity->save();
+
+        if ($activity->activity_type_id == 2) {
+            $this->updateSelectMultiple($activity, $request);
+        }
+    }
+
+    public function updateSelectMultiple(Activity $activity, Request $request)
+    {
+
+        $response = $activity->response;
+        if ($response) {
+            $response->question = $request->question;
+            $response->response_type_id = $request->response_type_id;
+            $response->option_a = $request->option_a;
+            $response->option_b = $request->option_b;
+            $response->option_c = $request->option_c;
+            $response->option_d = $request->option_d;
+            $response->save();
+        } else {
+            $this->createSelectMultiple($activity, $request);
+        }
+    }
+    public function updateImage(Lesson $lesson, Request $request)
+    {
+        $fileName = '';
+        if ($request->checkImage == 'url') {
+            $fileName = $request->image_url;
+        } else {
+            if ($request->hasFile('Image')) {
+                $image = $request->file('Image');
+                $fileName = time() . '.' . $image->getClientOriginalExtension();
+                $destinationPath = public_path('courses/lessons/image/');
+                $thumbnailImage = Img::make($image);
+                $thumbnailImage->save($destinationPath . $fileName);
+                $thumbnailImage->resize(400, 400);
+                $thumbnailImage->save();
+            }
+        }
+        $image = $lesson->image;
+        if ($image) {
+            $image->type = $request->checkImage;
+            $image->image = $fileName;
+            $image->save();
+        } else {
+            $this->createImage($lesson, $request);
+        }
+    }
+
+    public function deleteRelation(Lesson $lesson, $lessonType)
+    {
+        if (($lesson->lesson_type_id != $lessonType) && ($lesson->lesson_type_id == self::VIDEO)) {
+            $lesson->video->delete();
+        } else if (($lesson->lesson_type_id != $lessonType) && ($lesson->lesson_type_id == self::IMAGE)) {
+            $lesson->image->delete();
+        } else if (($lesson->lesson_type_id != $lessonType) && ($lesson->lesson_type_id == self::COMPRESSED)) {
+            $lesson->compressed->delete();
+        } else if (($lesson->lesson_type_id != $lessonType) && ($lesson->lesson_type_id == self::PDF)) {
+            $lesson->pdf->delete();
+        } else if (($lesson->lesson_type_id != $lessonType) && ($lesson->lesson_type_id == self::ACTIVITY)) {
+            if ($lesson->activity)
+                $lesson->activity->delete();
+        } else if (($lesson->lesson_type_id != $lessonType) && ($lesson->lesson_type_id == self::READ)) {
+            $lesson->read->delete();
+        }
+    }
+
+    public function isChangingPosition(Chapter $chapter, $newPosition)
+    {
+        if ($newPosition > $chapter->position) {
+            $this->updateChaptersDown($newPosition, $chapter->position, $chapter->id, $chapter->course_id);
+        } else if ($newPosition < $chapter->position) {
+            $this->updateChaptersUp($newPosition, $chapter->position, $chapter->id, $chapter->course_id);
+        }
+        return $newPosition;
+    }
+
+    public function updateChaptersDown($newPosition, $oldPosition, $currentClassId, $course_id)
+    {
+        Chapter::where('course_id', $course_id)->whereNotIn('id', [$currentClassId])
+            ->whereBetween('position', [$oldPosition, $newPosition])->get()
+            ->each(function (Chapter $chapter) {
+                dump($chapter);
+                $chapter->position = $chapter->position - 1;
+                $chapter->save();
+            });
+    }
+
+    public function updateChaptersUp($newPosition, $oldPosition, $currentClassId, $course_id)
+    {
+        Chapter::where('course_id', $course_id)->whereNotIn('id', [$currentClassId])->whereBetween('position', [$newPosition, $oldPosition])
+            ->get()->each(function (Chapter $chapter) {
+                $chapter->position = $chapter->position + 1;
+                $chapter->save();
+            });
+    }
+
+    public function delete(Lesson $lesson)
+    {
+        $lesson->delete();
+
+        return response()->json($lesson);
+    }
+}

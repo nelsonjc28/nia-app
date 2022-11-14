@@ -20,6 +20,9 @@ class DatabaseSeeder extends Seeder
             UsersTableSeeder::class,
             CategoriesTableSeeder::class,
             SubcategoriesTableSeeder::class,
+            LessonTypesTableSeeder::class,
+            ActivityTypesTableSeeder::class,
+            ResponseTypesTableSeeder::class,
         ]);
     }
 }

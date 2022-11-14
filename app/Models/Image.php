@@ -11,6 +11,7 @@ class Image extends Model
 
     protected $fillable = [
         'image',
+        'type',
         'imageable_id',
         'imageable_type',
     ];
