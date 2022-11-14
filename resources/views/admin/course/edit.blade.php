@@ -1177,6 +1177,7 @@
                     data: form,
                     success: function(data) {
                         getChapterContent();
+                        getLessonContent();
                         toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!');

@@ -8,7 +8,7 @@ use App\Models\Lesson;
 use App\Models\Video;
 use App\Models\Image;
 use App\Models\Pdf;
-use App\Models\read;
+use App\Models\Read;
 use App\Models\Activity;
 use App\Models\Chapter;
 use App\Models\Course;
@@ -352,6 +352,7 @@ class LessonController extends Controller
 
             $lastClass = $this->lastClassOfChapter($lesson->chapter_id);
             $firstClass = $this->firstClassOfChapter($lesson->chapter_id);
+
             return $this->isWithinRange($lesson, $request, $lastClass, $firstClass);
         } else if (($lesson->chapter_id != $request->chapter_id) && ($lesson->position != $request->position)) {
             $chapter = Chapter::where('id', $request->chapter_id)->first();
@@ -395,7 +396,6 @@ class LessonController extends Controller
                 $this->subtractOneFromClasses($lessonBetween);
             } else if ($lesson->position >= intval($request->position)) {
 
-
                 $lessonBetween = Lesson::whereBetween('position', [$request->position, $lesson->position])
                     ->where('chapter_id', $lesson->chapter_id)->whereNotIn('id', [$lesson->id])->get();
 
@@ -405,6 +405,7 @@ class LessonController extends Controller
             }
             return $request->position;
         }
+        throw new Exception('La posicion de la clase no puede ser mayor que la ultima clase del capitulo ni menor que la primera');
     }
 
     public function changeChapter(Lesson $lesson, Request $request)

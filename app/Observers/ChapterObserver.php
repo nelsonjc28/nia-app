@@ -26,8 +26,22 @@ class ChapterObserver
      */
     public function updated(Chapter $chapter)
     {
-        //
+        /* $startingPointPosition = 0;
+        //validamos que la nueva posicion sea mayor que 1
+        if ($chapter->position > 1) {
+            $previousChapter = $this->getPreviousChapter($chapter->course_id, $chapter->position);
+            $lastCLass = $this->getLasttCLassOfChapter($previousChapter->id);
+            //la ultima clase del capitulo actual  para saber hasta donde actualizar
+            $lastCLassOfCHapter = $this->getLasttCLassOfChapter($chapter->id);
+            // punto de partida para las nuevas posiciones
+            $startingPointPosition = $lastCLass->position + 1;
+            
+
+        }
+
+        $lessons = $this->getLessons($chapter->id); */
     }
+
 
     /**
      * Handle the Chapter "deleted" event.
@@ -37,19 +51,37 @@ class ChapterObserver
      */
     public function deleted(Chapter $chapter)
     {
-        $this->reorderChapters($chapter->position, $chapter->course_id);
     }
 
-    public function reorderChapters($position, $course_id)
+    public function getLasttCLassOfChapter($chapter_id)
     {
-        Chapter::where('course_id', $course_id)->where('position', '>', $position)
-            ->get()->each(function (Chapter $chapter) {
-                $chapter->position = $chapter->position - 1;
-                $chapter->save();
-            });
+        return Lesson::where('course_id', $chapter_id)->orderBy('position', 'DESC')->first();
     }
 
-    
+    public function getPreviousCHapter($course_id, $position)
+    {
+        return Lesson::where('course_id', $course_id)->where('position', '<', $position)
+            ->orderBy('position', 'DESC')->first();
+    }
+
+
+    public function getLessons($chapter_id)
+    {
+        return Lesson::where('chapter_id', $chapter_id)->orderBy('position', 'ASC')->get();
+    }
+
+    public function reorderLessons($lessons, $newPosition)
+    {
+        $lessons->each(function (Chapter $chapter) use (&$newPosition) {
+            $chapter->position = $newPosition;
+            $chapter->save();
+
+            $newPosition = $newPosition + 1;
+        });
+        return $newPosition;
+    }
+
+
     /**
      * Handle the Chapter "restored" event.
      *
