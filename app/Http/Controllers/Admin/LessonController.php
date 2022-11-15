@@ -42,11 +42,11 @@ class LessonController extends Controller
             $lessons = $lessons->where('title', 'LIKE', '%' . $query . '%')
                 ->orWhere('position', 'LIKE', '%' . $query . '%');
         }
-
+        $haveFinalClass = Lesson::whereIn('chapter_id', $ids)->where('title', 'El curso ha finalizado')->count();
         $lessons = $lessons->groupBy('id')->orderBy('position', 'ASC')->paginate(12);
         return response()->json([
             view('admin.course.sectionLesson.tcontent', compact('lessons'))->render(),
-            view('admin.course.sectionLesson.pagination', compact('lessons'))->render(),
+            view('admin.course.sectionLesson.pagination', compact('lessons','haveFinalClass'))->render(),
         ]);
     }
 
@@ -385,6 +385,7 @@ class LessonController extends Controller
                 }
             }
         }
+        return $request->position;
     }
 
     public function isWithinRange(Lesson $lesson, Request $request, $lastClass, $firstClass)
@@ -537,7 +538,7 @@ class LessonController extends Controller
         $video = $lesson->video;
         if ($video) {
             $video->type = $request->checkVideo;
-            $video->url = $fileName;
+            $video->url = $fileName == '' ? $video->url : $fileName;
             $video->save();
         } else {
             $this->createVideo($lesson, $request);
@@ -560,7 +561,7 @@ class LessonController extends Controller
         $pdf = $lesson->pdf;
         if ($pdf) {
             $pdf->type = $request->checkPdf;
-            $pdf->url = $fileName;
+            $pdf->url = $fileName == '' ?  $pdf->url : $fileName;
             $pdf->save();
         } else {
             $this->createPdf($lesson, $request);
@@ -583,7 +584,7 @@ class LessonController extends Controller
         $compressed = $lesson->compressed;
         if ($compressed) {
             $compressed->type = $request->checkZip;
-            $compressed->url = $fileName;
+            $compressed->url = $fileName == '' ? $compressed->url : $fileName;
             $compressed->save();
         } else {
             $this->createCompressed($lesson, $request);
@@ -649,7 +650,7 @@ class LessonController extends Controller
         $image = $lesson->image;
         if ($image) {
             $image->type = $request->checkImage;
-            $image->image = $fileName;
+            $image->image = $fileName == '' ? $image->image  : $fileName;
             $image->save();
         } else {
             $this->createImage($lesson, $request);

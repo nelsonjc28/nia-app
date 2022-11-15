@@ -53,7 +53,7 @@ class CourseController extends Controller
 
     public function create()
     {
-        $users = User::select(['id', 'name', 'last_name'])->get();
+        $users = User::select(['id', 'name', 'last_name', 'role_id'])->where('role_id', self::INSTRUCTOR)->get();
         $states = State::get();
         $languages = Language::get();
         $categories =  Category::get();
@@ -126,7 +126,7 @@ class CourseController extends Controller
 
     public function edit(Course $course)
     {
-        $users = User::select(['id', 'name', 'last_name'])->get();
+        $users = User::select(['id', 'name', 'last_name', 'role_id'])->where('role_id', self::INSTRUCTOR)->get();
         $states = State::get();
         $languages = Language::get();
         $categories =  Category::get();
@@ -134,7 +134,7 @@ class CourseController extends Controller
         $lessonTypes = LessonType::get();
         $responseTypes = ResponseType::get();
 
-        return response()->view('admin.course.edit', compact('course', 'users', 'states', 'languages', 'categories', 'subcategories', 'lessonTypes' , 'responseTypes'));
+        return response()->view('admin.course.edit', compact('course', 'users', 'states', 'languages', 'categories', 'subcategories', 'lessonTypes', 'responseTypes'));
     }
 
     public function update(Request $request, Course $course)

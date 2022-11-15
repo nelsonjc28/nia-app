@@ -218,7 +218,7 @@ class ChapterController extends Controller
 
     public function reorderLesson(Chapter $chapter)
     {
-        $chapterIds = $this->chapterIds($chapter->course_id, $chapter->position);
+        $chapterIds = $this->chapterIds($chapter);
 
         $totalLessons = $chapter->lesson->count();
 

@@ -1861,7 +1861,7 @@
                                 $('#edit_Lesson #edit_inputVideo').show();
                                 $('#edit_Lesson #edit_video_url').prop('required', false);
                                 $('#edit_Lesson #edit_video_url').val('');
-                                $('#edit_Lesson #edit_video').attr('required', true);
+                                /* $('#edit_Lesson #edit_video').attr('required', true); */
                                 $('#edit_Lesson #edit_video_name').val(data[3].url);
                                 $('#edit_Lesson input[name="checkVideo"][value="' + typeVideo +
                                         '"]')
@@ -1887,7 +1887,7 @@
                                 $('#edit_Lesson #edit_inputImage').show();
                                 $('#edit_Lesson #edit_image_url').prop('required', false);
                                 $('#edit_Lesson #edit_image_url').val('');
-                                $('#edit_Lesson #edit_image').attr('required', true);
+                                /* $('#edit_Lesson #edit_image').attr('required', true); */
                                 $('#edit_Lesson #edit_image_name').val(data[7].image);
                                 $('#edit_Lesson input[name="checkImage"][value="' + typeImg +
                                     '"]').prop('checked',
@@ -1912,7 +1912,7 @@
                                 $('#edit_Lesson #edit_inputZip').show();
                                 $('#edit_Lesson #edit_zip_url').prop('required', false);
                                 $('#edit_Lesson #edit_zip_url').val('');
-                                $('#edit_Lesson #edit_zip').attr('required', true);
+                                /* $('#edit_Lesson #edit_zip').attr('required', true); */
                                 $('#edit_Lesson #edit_zip_name').val(data[6].url);
                                 $('#edit_Lesson input[name="checkZip"][value="' + typeZip +
                                     '"]').prop('checked',
@@ -1921,15 +1921,15 @@
                         } else if (data[0].lesson_type_id == 4) {
                             $('#edit_Lesson #edit_pdfDiv').show();
 
-                            typeZip = data[4].type;
-                            if (typeZip == 'url') {
+                            typePdf = data[4].type;
+                            if (typePdf == 'url') {
                                 $('#edit_Lesson #edit_inputPdfUrl').show();
                                 $('#edit_Lesson #edit_inputPdf').hide();
                                 $('#edit_Lesson #edit_pdf_url').attr('required', true);
                                 $('#edit_Lesson #edit_pdf_url').val(data[4].url);
                                 $('#edit_Lesson #edit_pdf').prop('required', false);
                                 $('#edit_Lesson #edit_pdf').val('');
-                                $('#edit_Lesson input[name="checkPdf"][value="' + typeZip +
+                                $('#edit_Lesson input[name="checkPdf"][value="' + typePdf +
                                     '"]').prop('checked',
                                     true);
                             } else {
@@ -1937,9 +1937,9 @@
                                 $('#edit_Lesson #edit_inputPdf').show();
                                 $('#edit_Lesson #edit_pdf_url').prop('required', false);
                                 $('#edit_Lesson #edit_pdf_url').val('');
-                                $('#edit_Lesson #edit_pdf').attr('required', true);
+                                /* $('#edit_Lesson #edit_pdf').attr('required', true); */
                                 $('#edit_Lesson #edit_pdf_name').val(data[4].url);
-                                $('#edit_Lesson input[name="checkPdf"][value="' + typeZip +
+                                $('#edit_Lesson input[name="checkPdf"][value="' + typePdf +
                                     '"]').prop('checked',
                                     true);
                             }
