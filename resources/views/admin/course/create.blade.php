@@ -35,7 +35,7 @@
                 <div class="card-body">
                     <!-- Step content START -->
                     <div class="bs-stepper-content">
-                        <form method="POST" action="{{ route('course.store') }}" id="courseForm">
+                        <form method="POST" action="{{ route('course.store') }}" enctype="multipart/form-data" id="courseForm">
                             <textarea name="detail" style="display:none" id="detailCourse"></textarea>
                             @csrf
                             <!-- Step 1 content START -->

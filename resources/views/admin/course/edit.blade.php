@@ -26,7 +26,7 @@
 
                 <!-- Search bar -->
                 <div class="col-md-8">
-                    <h1 class="h3 mb-2 mb-sm-0">{{ $course->title }}</h1>
+                    <h1 class="h3 mb-2 mb-sm-0"> {{ $course->title}} </h1>
                     {{-- <form class="rounded position-relative">
                         <input class="form-control bg-transparent" type="search" placeholder="Search" aria-label="Search">
                         <button
@@ -95,7 +95,9 @@
                                     <div class="col-12">
                                         <label class="form-label">Titulo</label>
                                         <input class="form-control" name="title" id="title" type="text"
-                                            placeholder="Nombre del curso" value="{{ $course->title }}" required>
+                                            placeholder="Nombre del curso"
+                                            value="{{ $course->title}}"
+                                            required>
                                     </div>
 
                                     <!-- Short description -->

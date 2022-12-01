@@ -110,8 +110,10 @@
                                             <img src="assets/images/courses/4by3/08.jpg" class="rounded" alt="">
                                         </div>
                                         <!-- Title -->
+                                        
                                         <h6 class="table-responsive-title mb-0 ms-2">
-                                            <a href="#" class="stretched-link">{{ $course->title }}</a>
+                                            <a href="#"
+                                                class="stretched-link">{{ $course->title }}</a>
                                         </h6>
                                     </div>
                                 </td>

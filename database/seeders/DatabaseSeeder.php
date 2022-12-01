@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             LessonTypesTableSeeder::class,
             ActivityTypesTableSeeder::class,
             ResponseTypesTableSeeder::class,
+            LanguagesSeeder::class,
         ]);
     }
 }

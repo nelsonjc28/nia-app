@@ -4,11 +4,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use PhpParser\Builder\Use_;
+use Spatie\Translatable\HasTranslations;
 
 class Course extends Model
 {
     use HasFactory;
+
+    use HasTranslations;
+
+    public $translatable = ['title', 'short_detail', 'detail', 'requirements'];
+
 
     protected $fillable = [
         'state_id',
@@ -25,13 +30,16 @@ class Course extends Model
 
     protected $casts = [
         'detail' => 'array',
+        'title' => 'json',
+        'short_detail' => 'array',
+        'requirements' => 'array',
     ];
 
     public function user()
     {
         return $this->belongsTo(User::class);
     }
-    
+
     public function state()
     {
         return $this->BelongsTo(State::class);

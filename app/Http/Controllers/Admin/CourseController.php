@@ -96,6 +96,7 @@ class CourseController extends Controller
 
     public function saveImg(Request $request, Course $course)
     {
+       
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $fileName = time() . '.' . $image->getClientOriginalExtension();
@@ -118,6 +119,7 @@ class CourseController extends Controller
                 'image' => $fileName,
                 'imageable_id' => $course->id,
                 'imageable_type' => Course::class,
+                'type' => 'image',
             ]);
 
             return $imgUser;
