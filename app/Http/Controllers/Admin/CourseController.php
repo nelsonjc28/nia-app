@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Activity;
 use App\Models\Category;
 use App\Models\Chapter;
+use App\Models\Compressed;
 use App\Models\Course;
 use App\Models\Subcategory;
 use App\Models\Language;
@@ -12,8 +14,13 @@ use App\Models\State;
 use App\Models\User;
 use Img;
 use App\Models\Image;
+use App\Models\Lesson;
 use App\Models\LessonType;
+use App\Models\Pdf;
+use App\Models\Read;
+use App\Models\Response;
 use App\Models\ResponseType;
+use App\Models\Video;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use PhpOffice\PhpSpreadsheet\Calculation\TextData\Search;
@@ -22,6 +29,12 @@ class CourseController extends Controller
 {
     protected const INSTRUCTOR = 2;
     protected const ACTIVE = 1;
+    protected const VIDEO = 1;
+    protected const IMAGE = 2;
+    protected const COMPRESSED = 3;
+    protected const PDF = 4;
+    protected const ACTIVITY = 5;
+    protected const READ = 6;
 
     public function __construct()
     {
@@ -96,7 +109,7 @@ class CourseController extends Controller
 
     public function saveImg(Request $request, Course $course)
     {
-       
+
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $fileName = time() . '.' . $image->getClientOriginalExtension();
@@ -170,6 +183,178 @@ class CourseController extends Controller
         $imgInstructor = $this->saveImg($request, $course);
 
         return redirect()->route('course.edit', $course->id)->with('success', 'El registro a sido actualizado exitosamente');
+    }
+
+    public function copy(Course $course)
+    {
+        ini_set('max_execution_time', -1);
+        $courseCopy = Course::create([
+            'state_id' => $course->state_id,
+            'category_id' => $course->category_id,
+            'subcategory_id' => $course->subcategory_id,
+            'user_id' => $course->user_id,
+            'language_id' => $course->language_id,
+            'title' => $course->title . ' - copia',
+            'short_detail' => $course->short_detail,
+            'requirements' => $course->requeriments,
+            'detail' => $course->detail,
+            'includes_certificate' => $course->includes_certificate
+        ]);
+
+        $this->imgCopy($courseCopy->id, $course->image);
+        $this->chaptersCopy($courseCopy->id, $course->chapters);
+
+        return redirect()->route('course')->with('success', 'El curso a sido copiado exitosamente');
+    }
+
+    public function imgCopy($id, Image $image)
+    {
+        Image::create([
+            'image' => $image->image,
+            'type' => $image->type,
+            'imageable_id' => $id,
+            'imageable_type' => $image->imageable_type,
+        ]);
+    }
+
+    public function chaptersCopy($id, $chapters)
+    {
+        $chapters->each(function (Chapter $chapter) use ($id) {
+            $chapterCopy = Chapter::create([
+                'state_id' => $chapter->state_id,
+                'course_id' => $id,
+                'name' => $chapter->name,
+                'position' => $chapter->position
+            ]);
+            $this->lessonsCopy($chapterCopy->id, $chapter->lesson);
+        });
+    }
+
+    public function lessonsCopy($id, $lessons)
+    {
+        $lessons->each(function (Lesson $lesson) use ($id) {
+            $lessonCopy = Lesson::create([
+                'state_id' => $lesson->state_id,
+                'chapter_id' => $id,
+                'lesson_type_id' => $lesson->lesson_type_id,
+                'position' => $lesson->position,
+                'title' => $lesson->title,
+                'instructions'  => $lesson->instructions,
+            ]);
+            $methodName = $this->typeLesson($lesson->lesson_type_id);
+            $this->$methodName($lessonCopy->id, $lesson);
+        });
+    }
+    public function typeLesson($lessonType)
+    {
+        if ($lessonType == self::VIDEO) {
+            return 'createVideo';
+        } else if ($lessonType == self::IMAGE) {
+            return 'createImage';
+        } else if ($lessonType == self::COMPRESSED) {
+            return 'createCompressed';
+        } else if ($lessonType == self::PDF) {
+            return 'createPdf';
+        } else if ($lessonType == self::ACTIVITY) {
+            return 'createActivity';
+        } else if ($lessonType == self::READ) {
+            return 'createRead';
+        }
+    }
+
+    public function createVideo($id, Lesson $lesson)
+    {
+        $video = $lesson->video;
+        Video::create([
+            'type' => $video->type,
+            'url' => $video->url,
+            'videoable_id' => $id,
+            'videoable_type' => get_class($lesson),
+        ]);
+    }
+
+    public function createPdf($id, Lesson $lesson)
+    {
+        $pdf = $lesson->pdf;
+        if ($pdf) {
+            Pdf::create([
+                'type' => $pdf->type,
+                'url' => $pdf->url,
+                'pdfable_id' => $id,
+                'pdfable_type' => get_class($lesson),
+            ]);
+        }
+    }
+
+    public function createCompressed($id, Lesson $lesson)
+    {
+        $compressed = $lesson->compressed;
+        /* dd($compressed); */
+        if ($compressed) {
+            Compressed::create([
+                'type' => $compressed->type,
+                'url' => $compressed->url,
+                'compressedable_id' => $id,
+                'compressedable_type' => get_class($lesson),
+            ]);
+        }
+    }
+
+    public function createRead($id, Lesson $lesson)
+    {
+        $read = $lesson->read;
+        Read::create([
+            'content' => $read->content,
+            'readable_id' => $id,
+            'readable_type' => get_class($lesson),
+        ]);
+    }
+
+    public function createActivity($id, Lesson $lesson)
+    {
+        $act = $lesson->activity;
+        if ($act) {
+
+            $activity = Activity::create([
+                'title' => $act->title,
+                'description' => $act->description,
+                'activity_type_id' => $act->activity_type_id,
+                'lesson_id' => $id,
+            ]);
+            if ($act->activity_type_id == 2) {
+                $this->createSelectMultiple($activity->id, $act);
+            }
+        }
+    }
+
+    public function createSelectMultiple($id, Activity $activity)
+    {
+        $response = $activity->response;
+        if ($response) {
+            Response::create([
+                'question' => $response->question,
+                'activity_id' => $id,
+                'response_type_id' => $response->response_type_id,
+                'option_a' => $response->option_a,
+                'option_b' => $response->option_b,
+                'option_c' => $response->option_c,
+                'option_d' => $response->option_d,
+            ]);
+        }
+    }
+
+
+    public function createImage($id, Lesson $lesson)
+    {
+        $img = $lesson->image;
+        if ($img) {
+            Image::create([
+                'type' => $img->type,
+                'image' => $img->image,
+                'imageable_id' => $id,
+                'imageable_type' => get_class($lesson),
+            ]);
+        }
     }
 
     public function delete(Course $course)

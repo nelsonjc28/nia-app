@@ -117,8 +117,11 @@ class ChapterController extends Controller
             $lastClassOfThisChapter = $this->getLastCLass($chapter->id);
             //total de clases para saber cuanto se les deben sumar
             $totalCLass = $this->getTotalCLass($chapter->id);
-            $this->updateclass($chapter->id, $newPosition);
-            $this->updateclassDown($chapter, $lastClassOfThisChapter->position , $newPositionClass, $totalCLass);
+            $this->updateclassDown($chapter, $lastClassOfThisChapter->position, $newPositionClass, $totalCLass);
+            //refrescamos la info de la ultima clase del capitulo previo
+            $lastCLass = $lastCLass->refresh();
+            $newPositionClass = $lastCLass->position;
+            $this->updateclass($chapter->id, $newPositionClass);
         } else if ($newPosition < $chapter->position) {
             $previousChapter = $this->getChapter($chapter->course_id, $newPosition);
             $newPositionClass = 0;
@@ -200,12 +203,15 @@ class ChapterController extends Controller
 
     public function updateCLassDown(Chapter $chapter, $startPosition, $endPosition, $totalCLass)
     {
+        dump($startPosition, $endPosition, $totalCLass);
+
         $chaptersIds = $this->getChapterIds($chapter->course_id);
         Lesson::whereIn('chapter_id', $chaptersIds)->whereNotIn('chapter_id', [$chapter->id])->whereBetween('position', [$startPosition, $endPosition])->get()
             ->each(function (Lesson $lesson) use ($totalCLass) {
                 $lesson->position = $lesson->position - $totalCLass;
                 $lesson->save();
             });
+        dump('down');
     }
     public function delete(Chapter $chapter)
     {

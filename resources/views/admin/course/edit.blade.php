@@ -26,7 +26,7 @@
 
                 <!-- Search bar -->
                 <div class="col-md-8">
-                    <h1 class="h3 mb-2 mb-sm-0"> {{ $course->title}} </h1>
+                    <h1 class="h3 mb-2 mb-sm-0"> {{ $course->title }} </h1>
                     {{-- <form class="rounded position-relative">
                         <input class="form-control bg-transparent" type="search" placeholder="Search" aria-label="Search">
                         <button
@@ -95,9 +95,7 @@
                                     <div class="col-12">
                                         <label class="form-label">Titulo</label>
                                         <input class="form-control" name="title" id="title" type="text"
-                                            placeholder="Nombre del curso"
-                                            value="{{ $course->title}}"
-                                            required>
+                                            placeholder="Nombre del curso" value="{{ $course->title }}" required>
                                     </div>
 
                                     <!-- Short description -->
@@ -1154,8 +1152,16 @@
                     success: function(data) {
                         let modal = $('#editChapter').modal('show');
                         let state_id = data[0].state_id;
+                        let name = '';
+
+                        if (typeof data[0].name === 'object') {
+                            name = data[0].name.es;
+                        } else {
+                            name = data[0].name;
+                        }
+
                         modal.find('#chapter_id').val(data[0].id);
-                        modal.find('#edit_name').val(data[0].name);
+                        modal.find('#edit_name').val(name);
                         modal.find('#edit_position').val(data[0].position);
                         choicesEditState.setChoiceByValue(state_id.toString());
                     }
@@ -1300,10 +1306,17 @@
                     success: function(data) {
                         let options = [];
                         $.each(data, function(i, item) {
+                            let name = '';
+
+                            if (typeof data[0].name === 'object') {
+                                name = data[0].name.es;
+                            } else {
+                                name = data[0].name;
+                            }
 
                             options.push({
                                 value: item.id,
-                                label: item.name,
+                                label: name,
                                 disabled: false
                             });
 
@@ -1402,11 +1415,19 @@
                     url: window.location.origin + "/chapter/get/chapters/" + course_id,
                     success: function(data) {
                         let options = [];
+                        let name = '';
+
                         $.each(data, function(i, item) {
+
+                            if (typeof item.name === 'object') {
+                                name = item.name.es;
+                            } else {
+                                name = item.name;
+                            }
 
                             options.push({
                                 value: item.id,
-                                label: item.name,
+                                label: name,
                                 selected: item.id == chapter_id ? true : false,
                                 disabled: false
                             });
@@ -1838,8 +1859,17 @@
                         editHiddenOptions();
                         let course_id = $('#editChapter #course_id').val();
                         editGetChapters(course_id, data[0].chapter_id);
+
+                        let title = '';
+
+                        if (typeof data[0].title === 'object') {
+                            title = data[0].title.es;
+                        } else {
+                            title = data[0].title;
+                        }
+
                         $('#edit_Lesson #lesson_id').val(data[0].id);
-                        $('#edit_Lesson #edit_titleLesson').val(data[0].title);
+                        $('#edit_Lesson #edit_titleLesson').val(title);
                         $('#edit_Lesson #edit_positionLesson').val(data[0].position);
                         edit_choicesStateLesson.setChoiceByValue(data[0].state_id.toString());
                         edit_choiceslessonType.setChoiceByValue(data[0].lesson_type_id.toString());

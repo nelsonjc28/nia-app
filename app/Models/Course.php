@@ -44,4 +44,14 @@ class Course extends Model
     {
         return $this->BelongsTo(State::class);
     }
+
+    public function chapters()
+    {
+        return $this->hasMany(Chapter::class);
+    }
+
+    public function image()
+    {
+        return $this->morphOne(Image::class, 'imageable');
+    }
 }

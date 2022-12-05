@@ -110,10 +110,9 @@
                                             <img src="assets/images/courses/4by3/08.jpg" class="rounded" alt="">
                                         </div>
                                         <!-- Title -->
-                                        
+
                                         <h6 class="table-responsive-title mb-0 ms-2">
-                                            <a href="#"
-                                                class="stretched-link">{{ $course->title }}</a>
+                                            <a href="#" class="stretched-link">{{ $course->title }}</a>
                                         </h6>
                                     </div>
                                 </td>
@@ -157,7 +156,18 @@
                                     <div class="row">
                                         <div class="col-md-4">
                                             <a href="{{ route('course.edit', $course->id) }}"
-                                                class="btn btn-sm btn-dark me-1 mb-1 mb-md-0">Editar</a>
+                                                class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Editar">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <a href="{{ route('course.copy', $course->id) }}"
+                                                class="btn btn-info-soft btn-round me-1 mb-1 mb-md-0"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Copiar">
+                                                <i class="bi bi-clipboard-data"></i>
+                                            </a>
                                         </div>
 
                                         <div class="col-md-3">
@@ -165,8 +175,9 @@
                                                 class="form-horizontal form-label-left">
                                                 @csrf
                                                 {{ method_field('DELETE') }}
-                                                <button type="button"
-                                                    class="btn btn-sm btn-danger me-1 mb-1 mb-md-0 btn-delete">Eliminar</button>
+                                                <button type="button" class="btn btn-danger-soft btn-round mb-0 btn-delete"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Borrar"><i
+                                                        class="bi bi-trash"></i></button>
                                             </form>
                                         </div>
                                     </div>

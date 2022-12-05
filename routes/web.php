@@ -94,6 +94,7 @@ Route::post('/course/store', [CourseController::class, 'store'])->name('course.s
 Route::get('/course/edit/{course}', [CourseController::class, 'edit'])->name('course.edit');
 Route::get('/course/show/{course}', [CourseController::class, 'show'])->name('course.show');
 Route::post('/course/update/{course}', [CourseController::class, 'update'])->name('course.update');
+Route::get('/course/copy/{course}', [CourseController::class, 'copy'])->name('course.copy');
 Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->name('course.delete');
 
 
