@@ -284,7 +284,7 @@
                                             <hr class="dropdown-divider">
                                         </li>
                                         <!-- Links -->
-                                        <li> <a class="dropdown-item" href="{{ route('dashboard') }}"><i
+                                        <li> <a class="dropdown-item" href="{{ (Auth::user()->role_id == 1 || Auth::user()->role_id == 2)? route('dashboard'):'#' }}"><i
                                                     class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
                                         <li>
                                         <li><a class="dropdown-item" href="#"><i

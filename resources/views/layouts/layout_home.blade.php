@@ -788,7 +788,7 @@
                                     <!-- Avatar -->
                                     <div class="avatar me-3">
                                         <img class="avatar-img rounded-circle shadow"
-                                            src="{{ asset('images/avatar/01.jpg') }}" alt="avatar">
+                                            src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}" alt="avatar">
                                     </div>
                                     <div>
                                         <a class="h6" href="#">{{ Auth::user()->full_name }}</a>
@@ -800,7 +800,7 @@
                                 <hr class="dropdown-divider">
                             </li>
                             <!-- Links -->
-                            <li> <a class="dropdown-item" href="{{ route('dashboard') }}"><i
+                            <li> <a class="dropdown-item" href="{{ (Auth::user()->role_id == 1 || Auth::user()->role_id == 2)? route('dashboard'):route('dashboard.student') }}"><i
                                         class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
                             <li>
                             <li><a class="dropdown-item" href="#"><i class="bi bi-person fa-fw me-2"></i>Edit
@@ -1265,8 +1265,8 @@ Popular course START -->
                 <!-- Title -->
                 <div class="row mb-4">
                     <div class="col-lg-8 mx-auto text-center">
-                        <h2 class="fs-1">Most Popular Courses</h2>
-                        <p class="mb-0">Choose from hundreds of courses from specialist organizations</p>
+                        <h2 class="fs-1">Cursos</h2>
+                        <p class="mb-0">Elija entre cientos de cursos</p>
                     </div>
                 </div>
 

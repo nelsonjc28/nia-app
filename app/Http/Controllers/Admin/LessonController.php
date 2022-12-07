@@ -46,7 +46,7 @@ class LessonController extends Controller
         $lessons = $lessons->groupBy('id')->orderBy('position', 'ASC')->paginate(12);
         return response()->json([
             view('admin.course.sectionLesson.tcontent', compact('lessons'))->render(),
-            view('admin.course.sectionLesson.pagination', compact('lessons','haveFinalClass'))->render(),
+            view('admin.course.sectionLesson.pagination', compact('lessons', 'haveFinalClass'))->render(),
         ]);
     }
 
@@ -315,18 +315,18 @@ class LessonController extends Controller
 
         try {
             $position = $this->calcNewPosition($lesson, $request);
-            $methodName = $this->updateTypeLesson($request->lesson_type_id);
+             $methodName = $this->updateTypeLesson($request->lesson_type_id);
             $this->$methodName($lesson, $request);
             $this->deleteRelation($lesson, $request->lesson_type_id);
 
             $lesson->update([
                 'title' => $request->title,
                 'state_id' => $request->state_id,
-                'chapter_id' => $request->chapter_id,
                 'position' => $position,
                 'lesson_type_id' => $request->lesson_type_id,
                 'instructions' => $request->instructions,
             ]);
+
 
             return response()->json([
                 $lesson,
@@ -344,10 +344,13 @@ class LessonController extends Controller
             $chapter = Chapter::where('id', $request->chapter_id)->first();
             //comparamos si es mayor
             if ($lesson->chapter->position > $chapter->position) {
-                return $this->upgradeUp($lesson, $request, $chapter->position);
+                $newPosition = $this->upgradeUp($lesson, $request, $chapter->position);
             } else if ($lesson->chapter->position < $chapter->position) {
-                return $this->upgradeDown($lesson, $request, $chapter->position);
+                $newPosition = $this->upgradeDown($lesson, $request, $chapter->position);
             }
+            //actualizamos el capitulo de la clase
+            $this->changeChapter($lesson, $chapter->id);
+            return $newPosition;
         } else if (($lesson->chapter_id == $request->chapter_id) && ($lesson->position != $request->position)) {
 
             $lastClass = $this->lastClassOfChapter($lesson->chapter_id);
@@ -366,10 +369,10 @@ class LessonController extends Controller
                 if ($lastClass && $firstClass) {
                     //verificar que la nueva posicion este dentro del rango del capitulo
                     if (($firstClass->position <= intval($request->position)) && ($lastClass->position >= intval($request->position))) {
-                        $lessonBetween = Lesson::whereBetween('position', [$request->position, $lesson->position])
+                        $chapterIds = $this->chapterIds($lesson->chapter->course_id);
+                        $lessonBetween = Lesson::whereIn('chapter_id', $chapterIds)->whereBetween('position', [$request->position, $lesson->position])
                             ->where('chapter_id', $request->chapter_id)->whereNotIn('id', [$lesson->id])->get();
                         $this->addOneFromClasses($lessonBetween);
-                        return $request->position;
                     }
                 } else {
                     throw new Exception('este capitulo no posee clases, si desea asignar una clase, solo cambie la clase de capitulo y se le asignara una posicion automaticamente');
@@ -381,10 +384,13 @@ class LessonController extends Controller
                     $lessonBetween = $this->getBetween($lesson, $request->position);
 
                     $this->subtractOneFromClasses($lessonBetween);
-                    return $request->position;
                 }
             }
+            //actualizamos el capitulo de la clase
+            $this->changeChapter($lesson, $chapter->id);
+            return $request->position;
         }
+
         return $request->position;
     }
 
@@ -397,25 +403,55 @@ class LessonController extends Controller
                 $this->subtractOneFromClasses($lessonBetween);
             } else if ($lesson->position >= intval($request->position)) {
 
+
                 $lessonBetween = Lesson::whereBetween('position', [$request->position, $lesson->position])
                     ->where('chapter_id', $lesson->chapter_id)->whereNotIn('id', [$lesson->id])->get();
 
                 $this->addOneFromClasses($lessonBetween);
-            } else {
-                throw new Exception('La posicion de la clase no puede ser mayor que la ultima clase del capitulo ni menor que la primera');
             }
-            return $request->position;
+        } else if ($firstClass->position > intval($request->position)) {
+            $findLessonInPosition = Lesson::join('chapters', 'lessons.chapter_id', '=', 'chapters.id')
+                ->select([
+                    'lessons.id as id',
+                    'lessons.position as position',
+                    'chapters.course_id as course_id',
+                    'chapters.id as chapter_id',
+
+                ])->where('chapters.course_id', $lesson->chapter->course_id)->where('lessons.position', $request->position)->first();
+
+            $chapterIds = $this->chapterIds($lesson->chapter->course_id);
+            $lessonBetween = Lesson::whereIn('chapter_id', $chapterIds)
+                ->whereBetween('position', [$request->position, $lesson->position])
+                ->whereNotIn('id', [$lesson->id])->get();
+
+            $this->addOneFromClasses($lessonBetween);
+            //pasamos la leccion al capitulo al que pertenece la nueva posicion
+
+            $this->changeChapter($lesson, $findLessonInPosition->chapter_id);
+        } else if ($lastClass->position < intval($request->position)) {
+
+            $findLessonInPosition = Lesson::join('chapters', 'lessons.chapter_id', '=', 'chapters.id')
+                ->select([
+                    'chapters.course_id as course_id',
+                    'lessons.chapter_id as chapter_id',
+                    'lessons.id as id',
+                    'lessons.position as position',
+                ])->where('chapters.course_id', $lesson->chapter->course_id)
+                ->where('lessons.position', $request->position)->first();
+
+            $lessonBetween = $this->getBetween($lesson, $request->position);
+            $this->subtractOneFromClasses($lessonBetween);
+            //pasamos la leccion al capitulo al que pertenece la nueva posicion
+
+            $this->changeChapter($lesson, $findLessonInPosition->chapter_id);
         }
-        throw new Exception('La posicion de la clase no puede ser mayor que la ultima clase del capitulo ni menor que la primera');
+        return $request->position;
     }
 
-    public function changeChapter(Lesson $lesson, Request $request)
+    public function changeChapter(Lesson $lesson, $chapter_id)
     {
-        /*  ($lesson->position == $request->position) */
-        $lastlesson = $this->lastClassOfChapter($request->chapter_id);
-        if ($lastlesson) {
-            $this->getBetween($lesson, $request);
-        }
+        $lesson->chapter_id = $chapter_id;
+        $lesson->save();
     }
     public function totalClassesChapter($chapter_id)
     {
@@ -500,7 +536,9 @@ class LessonController extends Controller
 
     public function getBetween(Lesson $lesson, $position)
     {
-        return Lesson::whereBetween('position', [$lesson->position, $position])
+        $chapterIds = $this->chapterIds($lesson->chapter->course_id);
+        return Lesson::whereIn('chapter_id', $chapterIds)
+            ->whereBetween('position', [$lesson->position, $position])
             ->whereNotIn('id', [$lesson->id])->get();
     }
 

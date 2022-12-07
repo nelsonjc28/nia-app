@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Student\DashboardController as DashboardStudentController;
 use App\Http\Controllers\Admin\InstructorController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\GenderController;
@@ -35,6 +36,7 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 //dashboard
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+Route::get('/dashboard/student', [DashboardStudentController::class, 'index'])->name('dashboard.student');
 
 //state
 Route::get('/state', [StateController::class, 'getStates'])->name('getState');

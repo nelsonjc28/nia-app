@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>Dashboard</title>
+
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Webestica.com">
+    <meta name="description" content="Eduport- LMS, Education and Course Theme">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}">
+
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/font-awesome/css/all.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/apexcharts/css/apexcharts.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/overlay-scrollbar/css/OverlayScrollbars.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/choices/css/choices.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/aos/aos.css') }}">
+    <!-- Theme CSS -->
+    <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header START -->
+    <header class="navbar-light navbar-sticky">
+        <!-- Logo Nav START -->
+        <nav class="navbar navbar-expand-xl">
+            <div class="container">
+                <!-- Logo START -->
+                <a class="navbar-brand" href="{{route('home')}}">
+                    <img class="light-mode-item navbar-brand-item" src="{{asset('images/logo.svg')}}" alt="logo">
+                    <img class="dark-mode-item navbar-brand-item" src="{{asset('images/logo-light.svg')}}" alt="logo">
+                </a>
+                <!-- Logo END -->
+
+                <!-- Responsive navbar toggler -->
+                <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-animation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+
+                <!-- Main navbar START -->
+                <div class="navbar-collapse w-100 collapse" id="navbarCollapse">
+
+                    <!-- Nav Main menu END -->
+
+                    <!-- Nav Search START -->
+                    
+                    <!-- Nav Search END -->
+                </div>
+                <!-- Main navbar END -->
+
+                <!-- Profile START -->
+                <div class="dropdown ms-1 ms-lg-0">
+                    <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
+                        data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <img class="avatar-img rounded-circle" src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                            alt="avatar">
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
+                        aria-labelledby="profileDropdown">
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                            @csrf
+                        </form>
+                        <!-- Profile info -->
+                        <li class="px-3 mb-3">
+                            <div class="d-flex align-items-center">
+                                <!-- Avatar -->
+                                <div class="avatar me-3">
+                                    <img class="avatar-img rounded-circle shadow"
+                                        src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}" alt="avatar">
+                                </div>
+                                <div>
+                                    <a class="h6" href="#">{{ Auth::user()->full_name }}</a>
+                                    <p class="small m-0">{{ Auth::user()->email }}</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <!-- Links -->
+                        <li> <a class="dropdown-item" href="{{ (Auth::user()->role_id == 1 || Auth::user()->role_id == 2)? route('dashboard'):route('dashboard.student') }}"><i
+                                    class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
+                        <li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person fa-fw me-2"></i>Edit
+                                Profile</a></li>
+                        {{-- <li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account
+                                Settings</a></li> --}}
+                        {{-- <li><a class="dropdown-item" href="#"><i
+                                    class="bi bi-info-circle fa-fw me-2"></i>Help</a></li> --}}
+                        <li><a class="dropdown-item bg-danger-soft-hover" href="{{ route('logout') }}"
+                                onclick="event.preventDefault();
+                                      document.getElementById('logout-form').submit();"><i
+                                    class="bi bi-power fa-fw me-2"></i>Cerrar sesion</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <!-- Dark mode switch START -->
+                        <li>
+                            <div class="modeswitch-wrap" id="darkModeSwitch">
+                                <div class="modeswitch-item">
+                                    <div class="modeswitch-icon"></div>
+                                </div>
+                                <span>Dark mode</span>
+                            </div>
+                        </li>
+                        <!-- Dark mode switch END -->
+                    </ul>
+                </div>
+                <!-- Profile START -->
+            </div>
+        </nav>
+        <!-- Logo Nav END -->
+    </header>
+    <!-- Header END -->
+
+    <!-- **************** MAIN CONTENT START **************** -->
+    <main>
+
+        @yield('content')
+
+
+    </main>
+    <!-- **************** MAIN CONTENT END **************** -->
+
+    <!-- =======================
+Footer START -->
+    <footer class="bg-dark p-3">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Widget -->
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <!-- Logo START -->
+                    <a href="index.html"> <img class="h-20px" src="{{asset('images/logo-light.svg')}}" alt="logo">
+                    </a>
+                </div>
+
+                <!-- Widget -->
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="text-center text-white">
+                        Copyrights ©2021 <a href="#" class="text-reset btn-link">Eduport</a>. All rights
+                        reserved.
+                    </div>
+                </div>
+                <!-- Widget -->
+                <div class="col-md-4">
+                    <!-- Rating -->
+                    <ul class="list-inline mb-0 text-center text-md-end">
+                        <li class="list-inline-item ms-2"><a href="#"><i
+                                    class="text-white fab fa-facebook"></i></a></li>
+                        <li class="list-inline-item ms-2"><a href="#"><i
+                                    class="text-white fab fa-instagram"></i></a></li>
+                        <li class="list-inline-item ms-2"><a href="#"><i
+                                    class="text-white fab fa-linkedin-in"></i></a></li>
+                        <li class="list-inline-item ms-2"><a href="#"><i
+                                    class="text-white fab fa-twitter"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- =======================
+Footer END -->
+
+    <!-- Back to top -->
+    <div class="back-top"><i class="bi bi-arrow-up-short position-absolute top-50 start-50 translate-middle"></i>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="{{ asset('vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+
+    <!-- Vendors -->
+    <script src="{{ asset('vendor/choices/js/choices.min.js') }}"></script>
+    <script src="{{ asset('vendor/purecounterjs/dist/purecounter_vanilla.js') }}"></script>
+    <script src="{{ asset('vendor/aos/aos.js') }}"></script>
+
+    <!-- Template Functions -->
+    <script src="{{ asset('js/functions.js') }}"></script>
+
+    @yield('script')
+
+</body>
+
+</html>
