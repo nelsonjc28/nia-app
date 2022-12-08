@@ -12,7 +12,7 @@ class Course extends Model
 
     use HasTranslations;
 
-    public $translatable = ['title', 'short_detail', 'detail', 'requirements'];
+    public $translatable = ['title', 'short_detail',  'detail',  'requirements'];
 
 
     protected $fillable = [
@@ -29,11 +29,20 @@ class Course extends Model
     ];
 
     protected $casts = [
-        'detail' => 'array',
+        'detail' => 'json',
         'title' => 'json',
-        'short_detail' => 'array',
-        'requirements' => 'array',
+        'short_detail' => 'json',
+        'requirements' => 'json',
     ];
+
+    protected $appends = [
+        'sub_short_detail',
+    ];
+
+    public function getSubShortDetailAttribute()
+    {
+        return substr($this->short_detail, 0, 60);
+    }
 
     public function user()
     {
@@ -48,6 +57,16 @@ class Course extends Model
     public function chapters()
     {
         return $this->hasMany(Chapter::class);
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function language()
+    {
+        return $this->belongsTo(Language::class);
     }
 
     public function image()

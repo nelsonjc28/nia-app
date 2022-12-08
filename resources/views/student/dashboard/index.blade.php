@@ -1,8 +1,13 @@
 @extends('layouts.student.app_student')
 
+@section('title')
+    <title>Dashboard</title>
+@endsection
+
+
 @section('content')
     <!-- =======================
-            Page Banner START -->
+                Page Banner START -->
     <section class="pt-0">
         <div class="container-fluid px-0">
             <div class="card bg-blue h-100px h-md-200px rounded-0"
@@ -68,10 +73,10 @@
         </div>
     </section>
     <!-- =======================
-            Page Banner END -->
+                Page Banner END -->
 
     <!-- =======================
-            Page content START -->
+                Page content START -->
     <section class="pt-0">
         <div class="container">
             <div class="row">
@@ -115,7 +120,8 @@
                                     <a class="list-group-item text-danger bg-danger-soft-hover" href="#"><i
                                             class="fas fa-sign-out-alt fa-fw me-2"
                                             onclick="event.preventDefault();
-                                            document.getElementById('logout-form').submit();"></i>Cerrar sesion</a>
+                                            document.getElementById('logout-form').submit();"></i>Cerrar
+                                        sesion</a>
                                 </div>
                             </div>
                         </div>
@@ -481,5 +487,5 @@
         </div>
     </section>
     <!-- =======================
-            Page content END -->
+                Page content END -->
 @endsection

@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\ChapterController;
 use App\Http\Controllers\Admin\LessonController;
 use App\Http\Controllers\Admin\ActivityTypeController;
 use App\Http\Controllers\Admin\SelectMultipleController;
+use App\Http\Controllers\CourseDetailController;
 
 /*
 |--------------------------------------------------------------------------
@@ -98,6 +99,9 @@ Route::get('/course/show/{course}', [CourseController::class, 'show'])->name('co
 Route::post('/course/update/{course}', [CourseController::class, 'update'])->name('course.update');
 Route::get('/course/copy/{course}', [CourseController::class, 'copy'])->name('course.copy');
 Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->name('course.delete');
+
+//course detail
+Route::get('/course/detail/{course}', [CourseDetailController::class, 'index'])->name('coursedetail');
 
 
 //chapter

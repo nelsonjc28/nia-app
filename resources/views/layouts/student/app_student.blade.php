@@ -2,7 +2,7 @@
 <html lang="es">
 
 <head>
-    <title>Dashboard</title>
+    @yield('title')
 
     <!-- Meta Tags -->
     <meta charset="utf-8">
@@ -39,9 +39,10 @@
         <nav class="navbar navbar-expand-xl">
             <div class="container">
                 <!-- Logo START -->
-                <a class="navbar-brand" href="{{route('home')}}">
-                    <img class="light-mode-item navbar-brand-item" src="{{asset('images/logo.svg')}}" alt="logo">
-                    <img class="dark-mode-item navbar-brand-item" src="{{asset('images/logo-light.svg')}}" alt="logo">
+                <a class="navbar-brand" href="{{ route('home') }}">
+                    <img class="light-mode-item navbar-brand-item" src="{{ asset('images/logo.svg') }}" alt="logo">
+                    <img class="dark-mode-item navbar-brand-item" src="{{ asset('images/logo-light.svg') }}"
+                        alt="logo">
                 </a>
                 <!-- Logo END -->
 
@@ -62,71 +63,86 @@
                     <!-- Nav Main menu END -->
 
                     <!-- Nav Search START -->
-                    
+
                     <!-- Nav Search END -->
                 </div>
                 <!-- Main navbar END -->
 
                 <!-- Profile START -->
-                <div class="dropdown ms-1 ms-lg-0">
-                    <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
-                        data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        <img class="avatar-img rounded-circle" src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
-                            alt="avatar">
-                    </a>
+                @guest
+                    <div class="nav-item col-md-1">
+                        <a class="nav-link" href="{{ route('login') }}">Iniciar sesion</a>
+                    </div>
 
-                    <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
-                        aria-labelledby="profileDropdown">
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                            @csrf
-                        </form>
-                        <!-- Profile info -->
-                        <li class="px-3 mb-3">
-                            <div class="d-flex align-items-center">
-                                <!-- Avatar -->
-                                <div class="avatar me-3">
-                                    <img class="avatar-img rounded-circle shadow"
-                                        src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}" alt="avatar">
+                    <div class="nav-item col-md-1  ms-3">
+                        <a class="nav-link" href="{{ route('register') }}">Registrate</a>
+                    </div>
+                @else
+                    <div class="dropdown ms-1 ms-lg-0">
+                        <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
+                            data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <img class="avatar-img rounded-circle"
+                                src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                                alt="avatar">
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
+                            aria-labelledby="profileDropdown">
+                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                @csrf
+                            </form>
+                            <!-- Profile info -->
+                            <li class="px-3 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <!-- Avatar -->
+                                    <div class="avatar me-3">
+                                        <img class="avatar-img rounded-circle shadow"
+                                            src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                                            alt="avatar">
+                                    </div>
+                                    <div>
+                                        <a class="h6" href="#">{{ Auth::user()->full_name }}</a>
+                                        <p class="small m-0">{{ Auth::user()->email }}</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <a class="h6" href="#">{{ Auth::user()->full_name }}</a>
-                                    <p class="small m-0">{{ Auth::user()->email }}</p>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <!-- Links -->
+                            <li> <a class="dropdown-item"
+                                    href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 ? route('dashboard') : route('dashboard.student') }}"><i
+                                        class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
+                            <li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person fa-fw me-2"></i>Edit
+                                    Profile</a></li>
+                            {{-- <li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account
+                                    Settings</a></li> --}}
+                            {{-- <li><a class="dropdown-item" href="#"><i
+                                        class="bi bi-info-circle fa-fw me-2"></i>Help</a></li> --}}
+                            <li><a class="dropdown-item bg-danger-soft-hover" href="{{ route('logout') }}"
+                                    onclick="event.preventDefault();
+                                          document.getElementById('logout-form').submit();"><i
+                                        class="bi bi-power fa-fw me-2"></i>Cerrar sesion</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <!-- Dark mode switch START -->
+                            <li>
+                                <div class="modeswitch-wrap" id="darkModeSwitch">
+                                    <div class="modeswitch-item">
+                                        <div class="modeswitch-icon"></div>
+                                    </div>
+                                    <span>Dark mode</span>
                                 </div>
-                            </div>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-                        <!-- Links -->
-                        <li> <a class="dropdown-item" href="{{ (Auth::user()->role_id == 1 || Auth::user()->role_id == 2)? route('dashboard'):route('dashboard.student') }}"><i
-                                    class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
-                        <li>
-                        <li><a class="dropdown-item" href="#"><i class="bi bi-person fa-fw me-2"></i>Edit
-                                Profile</a></li>
-                        {{-- <li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account
-                                Settings</a></li> --}}
-                        {{-- <li><a class="dropdown-item" href="#"><i
-                                    class="bi bi-info-circle fa-fw me-2"></i>Help</a></li> --}}
-                        <li><a class="dropdown-item bg-danger-soft-hover" href="{{ route('logout') }}"
-                                onclick="event.preventDefault();
-                                      document.getElementById('logout-form').submit();"><i
-                                    class="bi bi-power fa-fw me-2"></i>Cerrar sesion</a></li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-                        <!-- Dark mode switch START -->
-                        <li>
-                            <div class="modeswitch-wrap" id="darkModeSwitch">
-                                <div class="modeswitch-item">
-                                    <div class="modeswitch-icon"></div>
-                                </div>
-                                <span>Dark mode</span>
-                            </div>
-                        </li>
-                        <!-- Dark mode switch END -->
-                    </ul>
-                </div>
+                            </li>
+                            <!-- Dark mode switch END -->
+                        </ul>
+                    </div>
+                @endguest
+
+
                 <!-- Profile START -->
             </div>
         </nav>
@@ -151,7 +167,8 @@ Footer START -->
                 <!-- Widget -->
                 <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
                     <!-- Logo START -->
-                    <a href="index.html"> <img class="h-20px" src="{{asset('images/logo-light.svg')}}" alt="logo">
+                    <a href="index.html"> <img class="h-20px" src="{{ asset('images/logo-light.svg') }}"
+                            alt="logo">
                     </a>
                 </div>
 
@@ -192,6 +209,9 @@ Footer END -->
     <!-- Vendors -->
     <script src="{{ asset('vendor/choices/js/choices.min.js') }}"></script>
     <script src="{{ asset('vendor/purecounterjs/dist/purecounter_vanilla.js') }}"></script>
+    <script src="{{ asset('vendor/tiny-slider/tiny-slider.js') }}"></script>
+    <script src="{{ asset('vendor/glightbox/js/glightbox.js') }}"></script>
+    <script src="{{ asset('vendor/choices/js/choices.min.js') }}"></script>
     <script src="{{ asset('vendor/aos/aos.js') }}"></script>
 
     <!-- Template Functions -->
