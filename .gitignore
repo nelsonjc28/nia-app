@@ -1,6 +1,7 @@
 /public/hot
 node_modules
 /public/storage
+/public/courses
 /storage/*.key
 /vendor
 .env

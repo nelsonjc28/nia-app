@@ -203,7 +203,6 @@ class ChapterController extends Controller
 
     public function updateCLassDown(Chapter $chapter, $startPosition, $endPosition, $totalCLass)
     {
-        dump($startPosition, $endPosition, $totalCLass);
 
         $chaptersIds = $this->getChapterIds($chapter->course_id);
         Lesson::whereIn('chapter_id', $chaptersIds)->whereNotIn('chapter_id', [$chapter->id])->whereBetween('position', [$startPosition, $endPosition])->get()
@@ -211,7 +210,6 @@ class ChapterController extends Controller
                 $lesson->position = $lesson->position - $totalCLass;
                 $lesson->save();
             });
-        dump('down');
     }
     public function delete(Chapter $chapter)
     {
