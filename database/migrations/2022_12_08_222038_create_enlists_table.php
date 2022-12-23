@@ -15,6 +15,21 @@ class CreateEnlistsTable extends Migration
     {
         Schema::create('enlists', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('state_id');
+            $table->unsignedBigInteger('course_id');
+            $table->unsignedBigInteger('user_id');
+
+            $table->foreign('state_id')->references('id')->on('states')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
+
+            $table->foreign('course_id')->references('id')->on('courses')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
+
+            $table->foreign('user_id')->references('id')->on('users')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
             $table->timestamps();
         });
     }
