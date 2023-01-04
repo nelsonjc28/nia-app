@@ -7,7 +7,7 @@
 
 @section('content')
     <!-- =======================
-                                Page intro START -->
+                                                                        Page intro START -->
     <section class="bg-light py-0 py-sm-5">
         <div class="container">
             <div class="row py-5">
@@ -35,10 +35,10 @@
         </div>
     </section>
     <!-- =======================
-                                Page intro END -->
+                                                                        Page intro END -->
 
     <!-- =======================
-                                Page content START -->
+                                                                        Page content START -->
     <section class="pb-0 py-lg-5">
         <div class="container">
             <div class="row">
@@ -92,10 +92,17 @@
                         <div class="card-body p-4">
                             <div class="tab-content pt-2" id="course-pills-tabContent">
                                 <!-- Content START -->
+                                @if (session()->has('success'))
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        <strong>Exito!</strong> {{ session()->get('success') }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                            aria-label="Close"></button>
+                                    </div>
+                                @endif
                                 <div class="tab-pane fade show active" id="course-pills-1" role="tabpanel"
                                     aria-labelledby="course-pills-tab-1">
                                     <!-- Course detail START -->
-                                    <h5 class="mb-3">Description del Curso</h5>
+                                    <h5 class="mb-3">Descripcion del Curso</h5>
                                     <p class="mb-3">{{ $course->detail }}</p>
 
                                     <h5 class="mt-4">Requisitos</h5>
@@ -1758,10 +1765,22 @@
                                     </div>
 
                                     <!-- Buttons -->
-                                    <div class="mt-3 d-sm-flex justify-content-sm-between">
-                                        <a href="#" class="btn btn-outline-primary mb-0">Enlístate ahora</a>
-                                        {{-- <a href="#" class="btn btn-success mb-0">Buy course</a> --}}
-                                    </div>
+                                    @if ($listedUser->id)
+                                        <div class="mt-3 d-grid gap-2">
+                                            <a href="{{route('courseContent',$listedUser->id)}}" class="btn btn-primary mb-0">Ir al curso</a>
+                                        </div>
+                                    @else
+                                        <form action="{{ route('enlist.store', $course->id) }}" method="POST">
+                                            @csrf
+                                            <div class="mt-3 d-grid gap-2">
+                                                <button type="submit" class="btn btn-primary mb-0">Enlístate
+                                                    ahora</button>
+                                            </div>
+
+                                        </form>
+                                    @endif
+
+                                    {{-- <a href="#" class="btn btn-success mb-0">Buy course</a> --}}
                                 </div>
                             </div>
                             <!-- Video END -->
@@ -1794,10 +1813,10 @@
         </div>
     </section>
     <!-- =======================
-                                Page content END -->
+                                                                        Page content END -->
 
     <!-- =======================
-                                Listed courses START -->
+                                                                        Listed courses START -->
     {{-- <section class="pt-0">
         <div class="container">
             <!-- Title -->
@@ -2052,5 +2071,5 @@
         </div>
     </section> --}}
     <!-- =======================
-                                Listed courses END -->
+                                                                        Listed courses END -->
 @endsection
