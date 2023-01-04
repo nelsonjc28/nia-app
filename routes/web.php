@@ -17,6 +17,8 @@ use App\Http\Controllers\Admin\LessonController;
 use App\Http\Controllers\Admin\ActivityTypeController;
 use App\Http\Controllers\Admin\SelectMultipleController;
 use App\Http\Controllers\CourseDetailController;
+use App\Http\Controllers\Student\EnlistController;
+use App\Http\Controllers\Student\CourseContentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -102,6 +104,13 @@ Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->
 
 //course detail
 Route::get('/course/detail/{course}', [CourseDetailController::class, 'index'])->name('coursedetail');
+
+
+//Enlist
+Route::post('/course/enlist/{course}', [EnlistController::class, 'store'])->name('enlist.store');
+
+//courseContent
+Route::get('/course/content/{enlist}', [CourseContentController::class, 'index'])->name('courseContent');
 
 
 //chapter
