@@ -25,6 +25,7 @@ class Course extends Model
         'short_detail',
         'requirements',
         'detail',
+        'position',
         'includes_certificate'
     ];
 

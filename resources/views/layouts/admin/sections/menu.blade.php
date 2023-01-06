@@ -40,6 +40,9 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('language') }}">Lenguajes de cursos</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('coursePosition') }}">Posiciones de cursos</a>
+                        </li>
                     </ul>
                 </li>
 

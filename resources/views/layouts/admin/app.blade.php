@@ -284,7 +284,8 @@
                                             <hr class="dropdown-divider">
                                         </li>
                                         <!-- Links -->
-                                        <li> <a class="dropdown-item" href="{{ (Auth::user()->role_id == 1 || Auth::user()->role_id == 2)? route('dashboard'):'#' }}"><i
+                                        <li> <a class="dropdown-item"
+                                                href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 ? route('dashboard') : '#' }}"><i
                                                     class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
                                         <li>
                                         <li><a class="dropdown-item" href="#"><i
@@ -347,6 +348,9 @@
     <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
         crossorigin="anonymous"></script>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"
+        integrity="sha512-uto9mlQzrs59VwILcLiRYeLKPPbS/bT71da/OEBYEwcdNUk8jYIy+D176RYoop1Da+f9mvkYrmj5MCLZWEtQuA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- toastr -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"
@@ -385,6 +389,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"
         integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5sortable/0.13.3/html5sortable.min.js"
+        integrity="sha512-3btxfhQfasdVcv1dKYZph5P7jFeeLRcF1gDVzFA+k9AiwwhB1MNI7O58zCK0uVItuMHNDR5pMoF2nqlCGzUwZQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
 
     @yield('script')
 

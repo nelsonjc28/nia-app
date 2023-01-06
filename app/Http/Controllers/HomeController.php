@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Category;
+use App\Models\CourseFront;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -14,7 +16,7 @@ class HomeController extends Controller
      */
     public function __construct()
     {
-       /*  $this->middleware('auth'); */
+        /*  $this->middleware('auth'); */
     }
 
     /**
@@ -24,7 +26,18 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $courses = Course::all();
-        return view('home', compact('courses'));
+        $courses = CourseFront::with('course')->get()->map(function ($courseFront) {
+            return [
+                'id' => $courseFront->course_id,
+                'title' => $courseFront->course->title,
+                'sub_short_detail' => $courseFront->course->sub_short_detail,
+                'category' => $courseFront->course->category->name,
+                'image' => $courseFront->course->image->image,
+            ];
+        });
+
+        $categories = Category::select(['id', 'name'])->get();
+
+        return view('home', compact('courses', 'categories'));
     }
 }

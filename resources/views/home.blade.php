@@ -57,22 +57,22 @@
                         <!-- Card item START -->
                         @foreach ($courses as $course)
                             <div class="col-sm-6 col-lg-4 col-xl-3">
-                                <a href="{{ route('coursedetail', $course->id) }}">
+                                <a href="{{ route('coursedetail', $course['id']) }}">
                                     <div class="card shadow h-100">
                                         <!-- Image -->
-                                        <img src="{{ asset('images/courses/4by3/08.jpg') }}" class="card-img-top"
-                                            alt="course image">
+                                        <img src="{{ asset('courses/coverimg/'.$course['image']) }}" class="card-img-top"
+                                            alt="course image" style="height: 160px">
                                         <!-- Card body -->
                                         <div class="card-body pb-0">
                                             <!-- Badge and favorite -->
                                             <div class="d-flex justify-content-between mb-2">
                                                 <a href="#"
-                                                    class="badge bg-purple bg-opacity-10 text-purple">{{ $course->category->name }}</a>
+                                                    class="badge bg-purple bg-opacity-10 text-purple">{{ $course['category'] }}</a>
                                                 <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
                                             </div>
                                             <!-- Title -->
-                                            <h5 class="card-title fw-normal"><a href="#">{{ $course->name }}</a></h5>
-                                            <p class="mb-2 text-truncate-2">{{ $course->sub_short_detail }}</p>
+                                            <h5 class="card-title fw-normal"><a href="#">{{ $course['title'] }}</a></h5>
+                                            <p class="mb-2 text-truncate-2">{{ $course['sub_short_detail'] }}</p>
                                             <!-- Rating star -->
                                         </div>
                                         <!-- Card footer -->

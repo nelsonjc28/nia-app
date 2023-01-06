@@ -12,6 +12,7 @@ use App\Http\Controllers\StateController;
 use App\Http\Controllers\Admin\SubcategoryController;
 use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\CoursePositionController;
 use App\Http\Controllers\Admin\ChapterController;
 use App\Http\Controllers\Admin\LessonController;
 use App\Http\Controllers\Admin\ActivityTypeController;
@@ -105,9 +106,14 @@ Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->
 //course detail
 Route::get('/course/detail/{course}', [CourseDetailController::class, 'index'])->name('coursedetail');
 
+//coursePosition
+Route::get('/course/position', [CoursePositionController::class, 'index'])->name('coursePosition');
+Route::get('/course/position/data/{search}', [CoursePositionController::class, 'data'])->name('coursePosition.data');
+Route::post('/course/position/store', [CoursePositionController::class, 'store'])->name('coursePosition.store');
+
 
 //Enlist
-Route::post('/course/enlist/{course}', [EnlistController::class, 'store'])->name('enlist.store');
+Route::post('/course/enlist/{course?}', [EnlistController::class, 'store'])->name('enlist.store');
 
 //courseContent
 Route::get('/course/content/{enlist}', [CourseContentController::class, 'index'])->name('courseContent');
