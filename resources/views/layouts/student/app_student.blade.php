@@ -31,7 +31,7 @@
     <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
 </head>
 
-<body>
+<body class="bg-danger d-flex flex-column min-vh-100 ">
 
     <!-- Header START -->
     <header class="navbar-light navbar-sticky">
@@ -40,8 +40,9 @@
             <div class="container">
                 <!-- Logo START -->
                 <a class="navbar-brand" href="{{ route('home') }}">
-                    <img class="light-mode-item navbar-brand-item" src="{{ asset('images/logo.svg') }}" alt="logo">
-                    <img class="dark-mode-item navbar-brand-item" src="{{ asset('images/logo-light.svg') }}"
+                    <img class="light-mode-item navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}"
+                        alt="logo">
+                    <img class="dark-mode-item navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}"
                         alt="logo">
                 </a>
                 <!-- Logo END -->
@@ -149,76 +150,69 @@
         <!-- Logo Nav END -->
     </header>
     <!-- Header END -->
-
     <!-- **************** MAIN CONTENT START **************** -->
     <main>
-
         @yield('content')
-
-
     </main>
     <!-- **************** MAIN CONTENT END **************** -->
-
-    <!-- =======================
-Footer START -->
-    <footer class="bg-dark p-3">
-        <div class="container">
-            <div class="row align-items-center">
-                <!-- Widget -->
-                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
-                    <!-- Logo START -->
-                    <a href="index.html"> <img class="h-20px" src="{{ asset('images/logo-light.svg') }}"
-                            alt="logo">
-                    </a>
-                </div>
-
-                <!-- Widget -->
-                <div class="col-md-4 mb-3 mb-md-0">
-                    <div class="text-center text-white">
-                        Copyrights ©2021 <a href="#" class="text-reset btn-link">Eduport</a>. All rights
-                        reserved.
-                    </div>
-                </div>
-                <!-- Widget -->
-                <div class="col-md-4">
-                    <!-- Rating -->
-                    <ul class="list-inline mb-0 text-center text-md-end">
-                        <li class="list-inline-item ms-2"><a href="#"><i
-                                    class="text-white fab fa-facebook"></i></a></li>
-                        <li class="list-inline-item ms-2"><a href="#"><i
-                                    class="text-white fab fa-instagram"></i></a></li>
-                        <li class="list-inline-item ms-2"><a href="#"><i
-                                    class="text-white fab fa-linkedin-in"></i></a></li>
-                        <li class="list-inline-item ms-2"><a href="#"><i
-                                    class="text-white fab fa-twitter"></i></a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <!-- =======================
-Footer END -->
-
     <!-- Back to top -->
     <div class="back-top"><i class="bi bi-arrow-up-short position-absolute top-50 start-50 translate-middle"></i>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="{{ asset('vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
-
-    <!-- Vendors -->
-    <script src="{{ asset('vendor/choices/js/choices.min.js') }}"></script>
-    <script src="{{ asset('vendor/purecounterjs/dist/purecounter_vanilla.js') }}"></script>
-    <script src="{{ asset('vendor/tiny-slider/tiny-slider.js') }}"></script>
-    <script src="{{ asset('vendor/glightbox/js/glightbox.js') }}"></script>
-    <script src="{{ asset('vendor/choices/js/choices.min.js') }}"></script>
-    <script src="{{ asset('vendor/aos/aos.js') }}"></script>
-
-    <!-- Template Functions -->
-    <script src="{{ asset('js/functions.js') }}"></script>
-
-    @yield('script')
-
 </body>
+<!-- =======================Footer START -->
+<footer class="bg-dark p-3 mt-auto">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Widget -->
+            <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                <!-- Logo START -->
+                <a href="index.html"> <img class="h-20px" src="{{ asset('images/logo-light.svg') }}"
+                        alt="logo">
+                </a>
+            </div>
+
+            <!-- Widget -->
+            <div class="col-md-4 mb-3 mb-md-0">
+                <div class="text-center text-white">
+                    Copyrights ©2021 <a href="#" class="text-reset btn-link">Eduport</a>. All rights
+                    reserved.
+                </div>
+            </div>
+            <!-- Widget -->
+            <div class="col-md-4">
+                <!-- Rating -->
+                <ul class="list-inline mb-0 text-center text-md-end">
+                    <li class="list-inline-item ms-2"><a href="#"><i
+                                class="text-white fab fa-facebook"></i></a></li>
+                    <li class="list-inline-item ms-2"><a href="#"><i
+                                class="text-white fab fa-instagram"></i></a></li>
+                    <li class="list-inline-item ms-2"><a href="#"><i
+                                class="text-white fab fa-linkedin-in"></i></a></li>
+                    <li class="list-inline-item ms-2"><a href="#"><i class="text-white fab fa-twitter"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- =======================Footer END -->
+
+
+<!-- Vendors -->
+<script src="{{ asset('vendor/choices/js/choices.min.js') }}"></script>
+<script src="{{ asset('vendor/purecounterjs/dist/purecounter_vanilla.js') }}"></script>
+<script src="{{ asset('vendor/tiny-slider/tiny-slider.js') }}"></script>
+<script src="{{ asset('vendor/glightbox/js/glightbox.js') }}"></script>
+<script src="{{ asset('vendor/choices/js/choices.min.js') }}"></script>
+<script src="{{ asset('vendor/aos/aos.js') }}"></script>
+
+<!-- Bootstrap JS -->
+<script src="{{ asset('vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+
+<!-- Template Functions -->
+<script src="{{ asset('js/functions.js') }}"></script>
+
+@yield('script')
 
 </html>
