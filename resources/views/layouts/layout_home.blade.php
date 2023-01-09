@@ -187,8 +187,8 @@ Main Banner START -->
 
                         <div class="d-sm-flex align-items-center justify-content-center justify-content-lg-start">
                             <form class="position-relative">
-                                <input class="form-control pe-5" type="search"
-                                    placeholder="Busca cursos" aria-label="Cursos Nia School">
+                                <input class="form-control pe-5" type="search" placeholder="Busca cursos"
+                                    aria-label="Cursos Nia School">
                                 <button
                                     class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
                                     type="submit">
@@ -319,11 +319,13 @@ Action box START -->
                                         <!-- Title -->
                                         <div class="col-lg-7">
                                             <h3 class="text-white">Nia School</h3>
-                                            <p class="text-white mb-3 mb-lg-0">Con la confianza de empresas de todos los tamaños.</p>
+                                            <p class="text-white mb-3 mb-lg-0">Con la confianza de empresas de todos
+                                                los tamaños.</p>
                                         </div>
                                         <!-- Content and input -->
                                         <div class="col-lg-5 text-lg-end">
-                                            <a class="btn btn-outline-primary mb-0" href="{{ route('register') }}">Registrate</a>
+                                            <a class="btn btn-outline-primary mb-0"
+                                                href="{{ route('register') }}">Registrate</a>
                                         </div>
                                     </div>
                                 </div>
@@ -920,7 +922,8 @@ Footer START -->
                 <div class="col-lg-3">
                     <!-- logo -->
                     <a class="me-0" href="index.html">
-                        <img class="light-mode-item h-40px" src="{{ asset('images/logo/logo-nia.png') }}" alt="logo">
+                        <img class="light-mode-item h-40px" src="{{ asset('images/logo/logo-nia.png') }}"
+                            alt="logo">
                     </a>
                     <p class="my-3">Eduport education theme, built specifically for the education centers which is
                         dedicated to teaching and involve learners.</p>
@@ -1013,7 +1016,7 @@ Footer START -->
                     <div class="d-lg-flex justify-content-between align-items-center py-3 text-center text-md-left">
                         <!-- copyright text -->
                         <div class="text-primary-hover"> Copyrights <a href="#" class="text-body">©2022
-                            Powered By 789.mx</a>. All rights reserved. </div>
+                                Powered By 789.mx</a>. All rights reserved. </div>
                         <!-- copyright links-->
                         <div class="justify-content-center mt-3 mt-lg-0">
                             <ul class="nav list-inline justify-content-center mb-0">
@@ -1036,9 +1039,11 @@ Footer START -->
                                         </ul>
                                     </div>
                                 </li> --}}
-                                <li class="list-inline-item"><a class="nav-link" href="#">Términos y Condiciones</a>
+                                <li class="list-inline-item"><a class="nav-link" href="#">Términos y
+                                        Condiciones</a>
                                 </li>
-                                <li class="list-inline-item"><a class="nav-link pe-0" href="#">Política de privacidad</a></li>
+                                <li class="list-inline-item"><a class="nav-link pe-0" href="#">Política de
+                                        privacidad</a></li>
                             </ul>
                         </div>
                     </div>
