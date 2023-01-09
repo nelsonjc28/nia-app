@@ -17,15 +17,17 @@
                 <li class="nav-item me-2 me-sm-5">
                     <button class="nav-link mb-2 mb-md-0 active" id="course-pills-tab-1" data-bs-toggle="pill"
                         data-bs-target="#course-pills-tabs-1" type="button" role="tab"
-                        aria-controls="course-pills-tabs-1" aria-selected="false">Web Design</button>
+                        aria-controls="course-pills-tabs-1" aria-selected="false">Top</button>
                 </li>
                 <!-- Tab item -->
-                <li class="nav-item me-2 me-sm-5">
-                    <button class="nav-link mb-2 mb-md-0" id="course-pills-tab-2" data-bs-toggle="pill"
-                        data-bs-target="#course-pills-tabs-2" type="button" role="tab"
-                        aria-controls="course-pills-tabs-2" aria-selected="false">Development</button>
-                </li>
-                <!-- Tab item -->
+                @foreach ($categories as $category)
+                    <li class="nav-item me-2 me-sm-5">
+                        <a href="#" class="nav-link mb-2 mb-md-0" id="course-pills-tab-2" data-bs-toggle="pill"
+                            data-bs-target="#course-pills-tabs-2" type="button" role="tab"
+                            aria-controls="course-pills-tabs-2" aria-selected="false">{{ $category->name }}</a>
+                    </li>
+                @endforeach
+               {{--  <!-- Tab item -->
                 <li class="nav-item me-2 me-sm-5">
                     <button class="nav-link mb-2 mb-md-0" id="course-pills-tab-3" data-bs-toggle="pill"
                         data-bs-target="#course-pills-tabs-3" type="button" role="tab"
@@ -42,7 +44,7 @@
                     <button class="nav-link mb-2 mb-md-0" id="course-pills-tab-5" data-bs-toggle="pill"
                         data-bs-target="#course-pills-tabs-5" type="button" role="tab"
                         aria-controls="course-pills-tabs-5" aria-selected="false">Finance</button>
-                </li>
+                </li> --}}
             </ul>
             <!-- Tabs END -->
 
