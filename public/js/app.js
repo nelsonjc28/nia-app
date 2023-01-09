@@ -5302,6 +5302,49 @@ module.exports = {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/index/IndexComponent.vue?vue&type=script&lang=js&":
 /*!***************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/index/IndexComponent.vue?vue&type=script&lang=js& ***!
@@ -5313,12 +5356,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _menu_MenuComponent__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../menu/MenuComponent */ "./resources/js/components/menu/MenuComponent.vue");
-/* harmony import */ var _video_VideoComponent__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../video/VideoComponent */ "./resources/js/components/video/VideoComponent.vue");
+/* harmony import */ var _content_ContentClass__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../content/ContentClass */ "./resources/js/components/content/ContentClass.vue");
+/* harmony import */ var _video_VideoComponent__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../video/VideoComponent */ "./resources/js/components/video/VideoComponent.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+//
+//
+//
 //
 //
 //
@@ -5363,7 +5410,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   components: {
     menuComponent: _menu_MenuComponent__WEBPACK_IMPORTED_MODULE_0__["default"],
-    videoComponent: _video_VideoComponent__WEBPACK_IMPORTED_MODULE_1__["default"]
+    videoComponent: _video_VideoComponent__WEBPACK_IMPORTED_MODULE_2__["default"],
+    contentClass: _content_ContentClass__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
     return {};
@@ -5377,7 +5425,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   methods: {
     /* ...mapMutations(['definedEnlistId']) */
   },
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_2__.mapState)(['enlist_id']))
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapState)(["enlist_id"]))
 });
 
 /***/ }),
@@ -5622,351 +5670,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: 'menuComponent',
+  name: "menuComponent",
   data: function data() {
     return {};
   },
-  mounted: function mounted() {
-    this.$store.dispatch('getMenuLessons');
+  beforeMount: function beforeMount() {
+    this.screen();
   },
-  methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapMutations)(['setMenuLessons'])),
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(['menuLessons', 'enlist_id']))
+  mounted: function mounted() {
+    this.$store.dispatch("getMenuLessons");
+  },
+  methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapMutations)(["setMenuLessons"])), {}, {
+    screen: function screen() {
+      var alto = window.innerHeight;
+      console.log("alto: ", alto);
+    } /* getMenuLessons: function () {
+              console.log(this.$store.state)
+              /* axios.get(`${window.location.origin}/api/menu/data/${state.enlist_id}`)
+                  .then(function (response) {
+                      // handle success
+                      console.log(response);
+                  }) 
+          } */
+  }),
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["menuLessons", "enlist_id"]))
 });
 
 /***/ }),
@@ -11409,6 +11139,54 @@ defineJQueryPlugin(Toast);
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, ".bg-grey[data-v-0a9390c0] {\n  background-color: rgb(240, 240, 240);\n}\n.mx-15[data-v-0a9390c0] {\n  margin-left: 10%;\n  margin-right: 10%;\n}\n.list-item[data-v-0a9390c0] {\n  list-style-type: lower-alpha;\n}", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, ".pointer[data-v-2c26ffce] {\n  cursor: pointer;\n}\n.h-menu[data-v-2c26ffce] {\n  height: calc(100vh - 195px);\n  overflow-y: auto;\n  overflow-x: hidden;\n}\n.h-menu[data-v-2c26ffce]::-webkit-scrollbar {\n  width: 0.5em;\n}\n.h-menu[data-v-2c26ffce]::-webkit-scrollbar-track {\n  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);\n}\n.h-menu[data-v-2c26ffce]::-webkit-scrollbar-thumb {\n  background-color: rgb(97, 97, 97);\n  border-radius: 50px;\n  outline: 1px solid rgb(111, 120, 129);\n}\n.nameLesson[data-v-2c26ffce] {\n  width: 75%;\n  line-height: 1;\n  font-size: 14px;\n}\n.accordion.accordion-border .accordion-button[data-v-2c26ffce] {\n  border-top: 1px solid #dde0e3 !important;\n  border-bottom: 1px solid #dde0e3 !important;\n  border-left: 1px solid transparent !important;\n  border-right: 1px solid transparent !important;\n}", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/video.js/dist/video-js.css":
 /*!*********************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/video.js/dist/video-js.css ***!
@@ -11457,7 +11235,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-640f1fda]:first-child {\r\n    border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-640f1fda] {\r\n    padding: 0.5rem 1rem;\r\n    margin-bottom: 0;\r\n    background-color: rgba(0, 0, 0, .03);\r\n    border-bottom: 1px px solid rgba(0, 0, 0, .125);\n}\r\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-640f1fda]:first-child {\r\n  border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-640f1fda] {\r\n  padding: 0.5rem 1rem;\r\n  margin-bottom: 0;\r\n  background-color: rgba(0, 0, 0, 0.03);\r\n  border-bottom: 1px px solid rgba(0, 0, 0, 0.125);\n}\n.fill[data-v-640f1fda] {\r\n  min-height: calc(100vh - 0px);\r\n  height: 100%;\n}\n.min-h-responsive[data-v-640f1fda] {\r\n  min-height: 40vh;\r\n  max-height: 100%;\r\n  overflow-y: auto;\n}\n@media  (width < 767px) {\n.min-h-responsive[data-v-640f1fda] {\r\n    min-height: 40vh;\r\n    max-height: 50vh;\r\n    overflow-y: auto;\n}\n}\r\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -28888,12 +28666,9 @@ var __WEBPACK_AMD_DEFINE_RESULT__;/**
 /*!*********************************!*\
   !*** ./resources/sass/app.scss ***!
   \*********************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (() => {
 
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
+throw new Error("Module build failed: Error: Cannot find module './lib/join-function'\nRequire stack:\n- C:\\xampp\\htdocs\\nia-app\\node_modules\\resolve-url-loader\\index.js\n- C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack\\lib\\ProgressPlugin.js\n- C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack\\lib\\index.js\n- C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack-cli\\lib\\webpack-cli.js\n- C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack-cli\\lib\\bootstrap.js\n- C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack-cli\\bin\\cli.js\n- C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack\\bin\\webpack.js\n    at Function.Module._resolveFilename (node:internal/modules/cjs/loader:956:15)\n    at Function.Module._load (node:internal/modules/cjs/loader:804:27)\n    at Module.require (node:internal/modules/cjs/loader:1028:19)\n    at require (node:internal/modules/cjs/helpers:102:18)\n    at Object.<anonymous> (C:\\xampp\\htdocs\\nia-app\\node_modules\\resolve-url-loader\\index.js:16:24)\n    at Module._compile (node:internal/modules/cjs/loader:1126:14)\n    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1180:10)\n    at Module.load (node:internal/modules/cjs/loader:1004:32)\n    at Function.Module._load (node:internal/modules/cjs/loader:839:12)\n    at Module.require (node:internal/modules/cjs/loader:1028:19)\n    at require (node:internal/modules/cjs/helpers:102:18)\n    at C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack\\lib\\ProgressPlugin.js:412:9\n    at Hook.eval [as call] (eval at create (C:\\xampp\\htdocs\\nia-app\\node_modules\\tapable\\lib\\HookCodeFactory.js:19:10), <anonymous>:7:1)\n    at NormalModule._doBuild (C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack\\lib\\NormalModule.js:809:24)\n    at NormalModule.build (C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack\\lib\\NormalModule.js:963:15)\n    at C:\\xampp\\htdocs\\nia-app\\node_modules\\webpack\\lib\\Compilation.js:1371:12");
 
 /***/ }),
 
@@ -29154,6 +28929,66 @@ function SafeParseTuple(obj, reviver) {
     return [error, json]
 }
 
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_ContentClass_vue_vue_type_style_index_0_id_0a9390c0_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_ContentClass_vue_vue_type_style_index_0_id_0a9390c0_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_ContentClass_vue_vue_type_style_index_0_id_0a9390c0_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_style_index_0_id_2c26ffce_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_style_index_0_id_2c26ffce_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_style_index_0_id_2c26ffce_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
 
 /***/ }),
 
@@ -56936,6 +56771,47 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/content/ContentClass.vue":
+/*!**********************************************************!*\
+  !*** ./resources/js/components/content/ContentClass.vue ***!
+  \**********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _ContentClass_vue_vue_type_template_id_0a9390c0_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ContentClass.vue?vue&type=template&id=0a9390c0&scoped=true& */ "./resources/js/components/content/ContentClass.vue?vue&type=template&id=0a9390c0&scoped=true&");
+/* harmony import */ var _ContentClass_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ContentClass.vue?vue&type=script&lang=js& */ "./resources/js/components/content/ContentClass.vue?vue&type=script&lang=js&");
+/* harmony import */ var _ContentClass_vue_vue_type_style_index_0_id_0a9390c0_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true& */ "./resources/js/components/content/ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+;
+
+
+/* normalize component */
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _ContentClass_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ContentClass_vue_vue_type_template_id_0a9390c0_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _ContentClass_vue_vue_type_template_id_0a9390c0_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "0a9390c0",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/content/ContentClass.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
 /***/ "./resources/js/components/index/IndexComponent.vue":
 /*!**********************************************************!*\
   !*** ./resources/js/components/index/IndexComponent.vue ***!
@@ -56988,23 +56864,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _MenuComponent_vue_vue_type_template_id_2c26ffce___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./MenuComponent.vue?vue&type=template&id=2c26ffce& */ "./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&");
+/* harmony import */ var _MenuComponent_vue_vue_type_template_id_2c26ffce_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./MenuComponent.vue?vue&type=template&id=2c26ffce&scoped=true& */ "./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&scoped=true&");
 /* harmony import */ var _MenuComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./MenuComponent.vue?vue&type=script&lang=js& */ "./resources/js/components/menu/MenuComponent.vue?vue&type=script&lang=js&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* harmony import */ var _MenuComponent_vue_vue_type_style_index_0_id_2c26ffce_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true& */ "./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
+;
 
 
 /* normalize component */
-;
-var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _MenuComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _MenuComponent_vue_vue_type_template_id_2c26ffce___WEBPACK_IMPORTED_MODULE_0__.render,
-  _MenuComponent_vue_vue_type_template_id_2c26ffce___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  _MenuComponent_vue_vue_type_template_id_2c26ffce_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _MenuComponent_vue_vue_type_template_id_2c26ffce_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
   false,
   null,
-  null,
+  "2c26ffce",
   null
   
 )
@@ -57052,6 +56930,22 @@ var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__
 if (false) { var api; }
 component.options.__file = "resources/js/components/video/VideoComponent.vue"
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/content/ContentClass.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************!*\
+  !*** ./resources/js/components/content/ContentClass.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ContentClass_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ContentClass.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ContentClass_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -57103,6 +56997,32 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/content/ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true&":
+/*!********************************************************************************************************************!*\
+  !*** ./resources/js/components/content/ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true& ***!
+  \********************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_ContentClass_vue_vue_type_style_index_0_id_0a9390c0_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=style&index=0&id=0a9390c0&lang=scss&scoped=true&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true&":
+/*!******************************************************************************************************************!*\
+  !*** ./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true& ***!
+  \******************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_style_index_0_id_2c26ffce_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true&");
+
+
+/***/ }),
+
 /***/ "./resources/js/components/index/IndexComponent.vue?vue&type=style&index=0&id=640f1fda&scoped=true&lang=css&":
 /*!*******************************************************************************************************************!*\
   !*** ./resources/js/components/index/IndexComponent.vue?vue&type=style&index=0&id=640f1fda&scoped=true&lang=css& ***!
@@ -57149,6 +57069,23 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/content/ContentClass.vue?vue&type=template&id=0a9390c0&scoped=true&":
+/*!*****************************************************************************************************!*\
+  !*** ./resources/js/components/content/ContentClass.vue?vue&type=template&id=0a9390c0&scoped=true& ***!
+  \*****************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ContentClass_vue_vue_type_template_id_0a9390c0_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ContentClass_vue_vue_type_template_id_0a9390c0_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ContentClass_vue_vue_type_template_id_0a9390c0_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ContentClass.vue?vue&type=template&id=0a9390c0&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=template&id=0a9390c0&scoped=true&");
+
+
+/***/ }),
+
 /***/ "./resources/js/components/index/IndexComponent.vue?vue&type=template&id=640f1fda&scoped=true&":
 /*!*****************************************************************************************************!*\
   !*** ./resources/js/components/index/IndexComponent.vue?vue&type=template&id=640f1fda&scoped=true& ***!
@@ -57166,19 +57103,19 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&":
-/*!***************************************************************************************!*\
-  !*** ./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce& ***!
-  \***************************************************************************************/
+/***/ "./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&scoped=true&":
+/*!***************************************************************************************************!*\
+  !*** ./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&scoped=true& ***!
+  \***************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_template_id_2c26ffce___WEBPACK_IMPORTED_MODULE_0__.render),
-/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_template_id_2c26ffce___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_template_id_2c26ffce_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_template_id_2c26ffce_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_template_id_2c26ffce___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./MenuComponent.vue?vue&type=template&id=2c26ffce& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&");
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_MenuComponent_vue_vue_type_template_id_2c26ffce_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./MenuComponent.vue?vue&type=template&id=2c26ffce&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&scoped=true&");
 
 
 /***/ }),
@@ -57234,6 +57171,89 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=template&id=0a9390c0&scoped=true&":
+/*!********************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/content/ContentClass.vue?vue&type=template&id=0a9390c0&scoped=true& ***!
+  \********************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render),
+/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _vm._m(0)
+}
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("section", { staticClass: "container" }, [
+      _c("h3", { staticClass: "text-primary" }, [_vm._v("Nombre de la clase")]),
+      _vm._v(" "),
+      _c("br"),
+      _vm._v(" "),
+      _c("p", [_vm._v("Instrucciones:")]),
+      _vm._v(" "),
+      _c("p", [_vm._v("Responde con tus propias palabras.")]),
+      _vm._v(" "),
+      _c("div", { staticClass: "bg-grey py-3" }, [
+        _c("div", { staticClass: "mx-15" }, [
+          _c("h5", [_vm._v("Descripción de la actividad")]),
+          _vm._v(" "),
+          _c("ol", { staticClass: "list-item" }, [
+            _c("li", [
+              _vm._v("¿Cuál es tu meta dentro de Nia School y en la vida?"),
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _vm._v("¿Qué te gustaría mejorar o cambiar en este mundo?"),
+            ]),
+            _vm._v(" "),
+            _c("li", [_vm._v("¿Qué te gustaría dejarles a los niños?")]),
+            _vm._v(" "),
+            _c("li", [
+              _vm._v(
+                "Vuelve a ver la meta de Nia, compara tu meta con la de Nía y escrib si va en la misma dirección"
+              ),
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _vm._v(
+                "Vuelve a ver la meta de Nia, compara tu meta con la de Nía y escrib si va en la misma dirección asd asd asd asdweqwdasd qwdqwdasdasd qwdqwdasdasd qwddas asdasd sasda asdasd"
+              ),
+            ]),
+          ]),
+          _vm._v(" "),
+          _c("h6", [_vm._v("Estado de actividad")]),
+          _vm._v(" "),
+          _c("p", [
+            _c("i", { staticClass: "fas fa-info-circle" }),
+            _vm._v(" En Revisión\n      "),
+          ]),
+          _vm._v(" "),
+          _c("p", [
+            _vm._v(
+              "Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam ex officia eligendi tempore atque pariatur soluta libero nihil exercitationem id debitis esse ipsum consequuntur aspernatur architecto eos, rerum harum dicta repellat ipsam labore consectetur cumque. Sapiente, itaque eaque numquam et nostrum pariatur minima, minus vitae, eos ipsum dolor reprehenderit? Optio iusto quia voluptas modi velit odit fuga, nostrum fugit laboriosam beatae earum exercitationem quos, aut, vitae aperiam distinctio illo at? Doloribus, nihil. Cumque blanditiis vitae exercitationem porro commodi eius laboriosam error voluptatem necessitatibus architecto excepturi repudiandae nihil delectus, placeat quidem nisi, magnam tenetur. Ipsum repellat quibusdam, consequuntur impedit illum sed in. Fugiat, molestias tempora quam, accusamus eum, reprehenderit provident iusto harum aliquam eius hic animi laboriosam iste blanditiis nam repellat consequuntur velit facere. Libero, hic rerum! Quia facilis dolorem, quae placeat vero quo accusamus inventore excepturi aliquam eaque. Itaque ipsa et est vitae architecto at consequuntur inventore repellat doloremque quasi minima, facere aliquid consectetur sunt esse expedita dicta dolor, quos dolorem quidem corporis. Laborum neque repellat explicabo iusto animi tempore, perspiciatis tempora vero porro necessitatibus quisquam, voluptatibus nam soluta facere sed, cum beatae. Molestiae accusamus sed voluptas deserunt enim corporis distinctio iste a. Expedita nemo nihil accusamus maxime odit soluta repellendus recusandae beatae id molestiae totam laborum nam et, aut dolore eius alias, vero reiciendis ratione quis? Numquam quas maiores minima nostrum repudiandae eveniet. Repellendus ratione fuga voluptate nobis mollitia id blanditiis voluptates excepturi, at suscipit explicabo voluptatibus commodi inventore illo possimus eveniet esse ad accusamus dolor odio. Est nobis soluta nostrum perferendis praesentium iusto adipisci, rerum harum cupiditate distinctio maxime obcaecati illum tempore sapiente, iure atque dolorem aliquam sequi exercitationem quas temporibus, eligendi facere tempora! Quam, repellendus suscipit. Vero numquam reprehenderit cumque velit exercitationem. Ut suscipit perspiciatis sed maiores odit sequi, porro nihil reiciendis recusandae, ab excepturi iste. Quibusdam dolorem inventore fuga magni esse nisi quis corporis! At aut velit itaque quae quo molestiae est corporis earum! Repellat exercitationem, provident amet quo voluptatibus aperiam, rem molestias ut repudiandae tempora minima sint quidem dicta architecto earum officia debitis delectus possimus quisquam, perferendis sapiente. Officia molestias recusandae odit perspiciatis facere iure provident illum nostrum quaerat id assumenda alias suscipit minima, ipsum, dolorum esse nobis earum aliquid corporis aut? Praesentium, repellendus quae nihil fugit reprehenderit eius, quibusdam doloremque quis voluptatem accusamus quasi, maxime magni eum amet est impedit a aliquid laboriosam vero repellat dignissimos fuga adipisci? Esse, labore nam, dolores velit eveniet similique dignissimos culpa ut, repellendus incidunt illum unde sint atque fugiat error eum voluptatibus quaerat aperiam quas architecto minus. Excepturi quaerat assumenda labore veniam expedita maiores, aperiam dicta animi illum quos necessitatibus obcaecati. Nihil, facilis sequi. Ducimus ex iure ad dolores voluptatibus impedit dolorum pariatur voluptate sequi? Animi minima quisquam nisi voluptates! Dolore odit rem minus, adipisci voluptas voluptatem aliquid animi pariatur deleniti a! Blanditiis magnam nesciunt quia voluptatem nihil eligendi aperiam beatae molestias, quae dolore consectetur at architecto tenetur nostrum voluptas labore quam minima. Possimus atque aperiam expedita quas dolor, perferendis cumque tenetur porro, vitae ut similique sed error."
+            ),
+          ]),
+        ]),
+      ]),
+    ])
+  },
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/index/IndexComponent.vue?vue&type=template&id=640f1fda&scoped=true&":
 /*!********************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/index/IndexComponent.vue?vue&type=template&id=640f1fda&scoped=true& ***!
@@ -57252,15 +57272,21 @@ var render = function () {
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "container-fluid" }, [
     _c("div", { staticClass: "row" }, [
-      _c("div", { staticClass: "col-md-3" }, [
-        _vm._m(0),
-        _vm._v(" "),
-        _c("div", { staticClass: "col-md-12" }, [_c("menu-component")], 1),
-      ]),
+      _c(
+        "div",
+        {
+          staticClass: "col-12 col-md-3 order-2 order-md-1 px-0",
+          staticStyle: { "background-color": "rgb(250 250 250)" },
+        },
+        [_vm._m(0), _vm._v(" "), _c("div", {}, [_c("menu-component")], 1)]
+      ),
       _vm._v(" "),
-      _c("div", { staticClass: "col-md-9" }, [
-        _c("h1", [_vm._v(_vm._s(_vm.enlist_id))]),
-      ]),
+      _c(
+        "div",
+        { staticClass: "col-12 col-md-9 order-1 order-md-2 min-h-responsive" },
+        [_c("content-class")],
+        1
+      ),
     ]),
   ])
 }
@@ -57270,16 +57296,13 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "card" }, [
-      _c("div", { staticClass: "card-header-2" }, [
-        _vm._v("\n                    Featured\n                "),
-      ]),
-      _vm._v(" "),
       _c("div", { staticClass: "card-body" }, [
         _c("div", { staticClass: "progress" }, [
           _c(
             "div",
             {
-              staticClass: "progress-bar",
+              staticClass:
+                "progress-bar progress-bar-striped progress-bar-animated",
               staticStyle: { width: "25%" },
               attrs: {
                 role: "progressbar",
@@ -57288,7 +57311,7 @@ var staticRenderFns = [
                 "aria-valuemax": "100",
               },
             },
-            [_vm._v("25%")]
+            [_vm._v("\n              25%\n            ")]
           ),
         ]),
       ]),
@@ -57301,10 +57324,10 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&":
-/*!******************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce& ***!
-  \******************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&scoped=true&":
+/*!******************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=template&id=2c26ffce&scoped=true& ***!
+  \******************************************************************************************************************************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -57320,29 +57343,30 @@ var render = function () {
   return _c(
     "div",
     {
-      staticClass: "accordion accordion-icon accordion-border row",
+      staticClass: "accordion accordion-icon accordion-border h-menu",
       attrs: { id: "accordionExample2" },
     },
     [
+      _c("h4", { staticClass: "ms-3 p-2" }, [_vm._v("Contenido del curso")]),
+      _vm._v(" "),
       _vm._l(_vm.menuLessons, function (item) {
         return _c(
           "div",
-          { key: item[0].id, staticClass: "accordion-item mb-3 col-md-12" },
+          { key: item[0].id, staticClass: "col-12 accordion-item px-0" },
           [
             _c(
-              "h6",
+              "div",
               {
                 staticClass: "accordion-header font-base",
                 attrs: { id: "heading-1" },
               },
               [
                 _c(
-                  "button",
+                  "a",
                   {
                     staticClass:
-                      "accordion-button fw-bold rounded d-flex collapsed",
+                      "accordion-button rounded-0 d-flex justify-content-between collapsed px-2 pointer",
                     attrs: {
-                      type: "button",
                       "data-bs-toggle": "collapse",
                       "data-bs-target": ".collapse-" + item[0].id,
                       "aria-expanded": "true",
@@ -57350,15 +57374,34 @@ var render = function () {
                     },
                   },
                   [
-                    typeof item[0].name === "object"
-                      ? _c("span", {
-                          domProps: { innerHTML: _vm._s(item[0].name.es) },
-                        })
-                      : _c("span", {
-                          domProps: { innerHTML: _vm._s(item[0].name.es) },
-                        }),
-                    _vm._v(" "),
-                    _vm._m(0, true),
+                    _c(
+                      "div",
+                      {
+                        staticClass: "d-flex justify-content-between",
+                        staticStyle: { width: "90%" },
+                      },
+                      [
+                        _c("div", { staticClass: "d-flex" }, [
+                          _vm._m(0, true),
+                          _vm._v(" "),
+                          typeof item[0].name === "object"
+                            ? _c(
+                                "p",
+                                { staticClass: "text-break mb-0 nameLesson" },
+                                [
+                                  _vm._v(
+                                    "\n              " +
+                                      _vm._s(item[0].name.es) +
+                                      "\n            "
+                                  ),
+                                ]
+                              )
+                            : _c("span", [_vm._v(_vm._s(item[0].name.es))]),
+                        ]),
+                        _vm._v(" "),
+                        _c("p", { staticClass: "mb-0" }, [_vm._v("1/1")]),
+                      ]
+                    ),
                   ]
                 ),
               ]
@@ -57383,43 +57426,32 @@ var render = function () {
                       _c(
                         "div",
                         {
-                          staticClass:
-                            "d-inline-flex flex-row justify-content-between align-items-center",
+                          staticClass: "d-inline-flex align-items-center ms-3",
                         },
                         [
-                          _c(
-                            "div",
-                            { staticClass: "d-inline-flex align-items-center" },
-                            [
-                              _vm._m(1, true),
-                              _vm._v(" "),
-                              _c("div", { staticClass: "ms-3" }, [
-                                _c(
-                                  "a",
-                                  {
-                                    staticClass:
-                                      "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-200px",
-                                    attrs: { href: "#" },
-                                  },
-                                  [
-                                    _c("span", {
-                                      domProps: {
-                                        innerHTML: _vm._s(lesson.lesson_title),
-                                      },
-                                    }),
-                                  ]
-                                ),
-                                _vm._v(" "),
-                                _vm._m(2, true),
-                              ]),
-                            ]
-                          ),
+                          _vm._m(1, true),
                           _vm._v(" "),
-                          _vm._m(3, true),
+                          _c("div", { staticClass: "ms-3" }, [
+                            _c(
+                              "a",
+                              {
+                                staticClass:
+                                  "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-200px",
+                                attrs: { href: "#" },
+                              },
+                              [
+                                _c("span", {
+                                  domProps: {
+                                    innerHTML: _vm._s(lesson.lesson_title),
+                                  },
+                                }),
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _vm._m(2, true),
+                          ]),
                         ]
                       ),
-                      _vm._v(" "),
-                      _c("hr"),
                     ])
                   }),
                   0
@@ -57429,12 +57461,6 @@ var render = function () {
           ]
         )
       }),
-      _vm._v(" "),
-      _vm._m(4),
-      _vm._v(" "),
-      _vm._m(5),
-      _vm._v(" "),
-      _vm._m(6),
     ],
     2
   )
@@ -57447,58 +57473,15 @@ var staticRenderFns = [
     return _c(
       "span",
       {
-        staticClass: "text-secondary ms-auto pe-4",
+        staticClass: "text-secondary pe-2",
         attrs: {
           "data-bs-toggle": "tooltip",
           "data-bs-placement": "top",
-          title: "Mark as completed",
+          title: "Completado",
         },
       },
       [_c("i", { staticClass: "bi bi-check-circle-fill" })]
     )
-  },
-  function () {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c(
-      "a",
-      {
-        staticClass: "icon-md position-relative",
-        attrs: {
-          "data-glightbox": "",
-          "data-gallery": "office-tour",
-          href: "https://www.youtube.com/embed/tXHviS-4ygo",
-        },
-      },
-      [
-        _c("img", {
-          staticClass: "rounded-1",
-          attrs: { src: "assets/images/courses/4by3/01.jpg", alt: "" },
-        }),
-        _vm._v(" "),
-        _c(
-          "small",
-          {
-            staticClass:
-              "text-white position-absolute top-50 start-50 translate-middle",
-          },
-          [_c("i", { staticClass: "fas fa-play me-0" })]
-        ),
-      ]
-    )
-  },
-  function () {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("ul", { staticClass: "nav nav-divider small mb-0" }, [
-      _c("li", { staticClass: "nav-item" }, [
-        _c("a", { staticClass: "text-success", attrs: { href: "#" } }, [
-          _vm._v("Enviado"),
-        ]),
-      ]),
-    ])
   },
   function () {
     var _vm = this
@@ -57522,1054 +57505,12 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "accordion-item mb-3" }, [
-      _c(
-        "h6",
-        {
-          staticClass: "accordion-header font-base",
-          attrs: { id: "heading-2" },
-        },
-        [
-          _c(
-            "button",
-            {
-              staticClass: "accordion-button fw-bold collapsed rounded d-flex",
-              attrs: {
-                type: "button",
-                "data-bs-toggle": "collapse",
-                "data-bs-target": "#collapse-2",
-                "aria-expanded": "false",
-                "aria-controls": "collapse-2",
-              },
-            },
-            [
-              _vm._v("\n                Week 2 -\n                "),
-              _c("span", { staticClass: "small ms-2" }, [
-                _vm._v("April 22 - 24"),
-              ]),
-              _vm._v(" "),
-              _c(
-                "span",
-                { staticClass: "small ms-0 ms-sm-2 d-none d-sm-block" },
-                [_vm._v("(3 Items)")]
-              ),
-            ]
-          ),
-        ]
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        {
-          staticClass: "accordion-collapse collapse",
-          attrs: {
-            id: "collapse-2",
-            "aria-labelledby": "heading-2",
-            "data-bs-parent": "#accordionExample2",
-          },
-        },
-        [
-          _c("div", { staticClass: "accordion-body mt-3 row" }, [
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center col-md-12",
-              },
-              [
-                _c(
-                  "div",
-                  {
-                    staticClass: "position-relative d-flex align-items-center",
-                  },
-                  [
-                    _c("div", { staticClass: "d-flex align-items-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass:
-                            "icon-md mb-0 position-static flex-shrink-0 text-body",
-                          attrs: { href: "#" },
-                        },
-                        [
-                          _c("i", {
-                            staticClass: "fas fa-fw fa-file-signature fs-5",
-                          }),
-                        ]
-                      ),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "ms-3" }, [
-                        _c(
-                          "a",
-                          {
-                            staticClass:
-                              "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                            attrs: { href: "#" },
-                          },
-                          [
-                            _vm._v(
-                              "Assignments\n                                    2 - Research about customer life cycle"
-                            ),
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "ul",
-                          { staticClass: "nav nav-divider small mb-0" },
-                          [
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("20pts"),
-                            ]),
-                            _vm._v(" "),
-                            _c("li", { staticClass: "nav-item" }, [
-                              _c("a", { attrs: { href: "#" } }, [
-                                _vm._v("Submit"),
-                              ]),
-                            ]),
-                          ]
-                        ),
-                      ]),
-                    ]),
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      href: "#",
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-            _vm._v(" "),
-            _c("hr"),
-            _vm._v(" "),
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c(
-                  "div",
-                  {
-                    staticClass: "position-relative d-flex align-items-center",
-                  },
-                  [
-                    _c("div", { staticClass: "d-flex align-items-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass:
-                            "icon-md mb-0 position-static flex-shrink-0 text-body",
-                          attrs: { href: "#" },
-                        },
-                        [
-                          _c("i", {
-                            staticClass: "fas fa-fw fa-file-signature fs-5",
-                          }),
-                        ]
-                      ),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "ms-3" }, [
-                        _c(
-                          "a",
-                          {
-                            staticClass:
-                              "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                            attrs: { href: "#" },
-                          },
-                          [
-                            _vm._v(
-                              "Assignments\n                                    3 - SEO Optimization"
-                            ),
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "ul",
-                          { staticClass: "nav nav-divider small mb-0" },
-                          [
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("20pts"),
-                            ]),
-                            _vm._v(" "),
-                            _c("li", { staticClass: "nav-item" }, [
-                              _c("a", { attrs: { href: "#" } }, [
-                                _vm._v("Submit"),
-                              ]),
-                            ]),
-                          ]
-                        ),
-                      ]),
-                    ]),
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      href: "#",
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-            _vm._v(" "),
-            _c("hr"),
-            _vm._v(" "),
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c(
-                  "div",
-                  {
-                    staticClass: "position-relative d-flex align-items-center",
-                  },
-                  [
-                    _c("div", { staticClass: "d-flex align-items-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass:
-                            "icon-md mb-0 position-static flex-shrink-0 text-body",
-                          attrs: { href: "#" },
-                        },
-                        [_c("i", { staticClass: "fas fa-fw fa-file-alt fs-5" })]
-                      ),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "ms-3" }, [
-                        _c(
-                          "a",
-                          {
-                            staticClass:
-                              "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                            attrs: {
-                              href: "#",
-                              "data-bs-toggle": "modal",
-                              "data-bs-target": "#slideModal",
-                            },
-                          },
-                          [
-                            _vm._v(
-                              "\n                                    Slide - Type of Marketing\n                                "
-                            ),
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "ul",
-                          { staticClass: "nav nav-divider small mb-0" },
-                          [
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("View"),
-                            ]),
-                            _vm._v(" "),
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("05 Slide"),
-                            ]),
-                          ]
-                        ),
-                      ]),
-                    ]),
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      href: "#",
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-          ]),
-        ]
-      ),
-    ])
-  },
-  function () {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "accordion-item mb-3" }, [
-      _c(
-        "h6",
-        {
-          staticClass: "accordion-header font-base",
-          attrs: { id: "heading-3" },
-        },
-        [
-          _c(
-            "button",
-            {
-              staticClass: "accordion-button fw-bold collapsed rounded d-flex",
-              attrs: {
-                type: "button",
-                "data-bs-toggle": "collapse",
-                "data-bs-target": "#collapse-3",
-                "aria-expanded": "false",
-                "aria-controls": "collapse-3",
-              },
-            },
-            [
-              _vm._v("\n                Week 3 -\n                "),
-              _c("span", { staticClass: "small ms-2" }, [
-                _vm._v("April 28 - May 05"),
-              ]),
-              _vm._v(" "),
-              _c(
-                "span",
-                { staticClass: "small ms-0 ms-sm-2 d-none d-sm-block" },
-                [_vm._v("(3 Items)")]
-              ),
-            ]
-          ),
-        ]
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        {
-          staticClass: "accordion-collapse collapse",
-          attrs: {
-            id: "collapse-3",
-            "aria-labelledby": "heading-3",
-            "data-bs-parent": "#accordionExample2",
-          },
-        },
-        [
-          _c("div", { staticClass: "accordion-body mt-3" }, [
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c(
-                  "div",
-                  {
-                    staticClass: "position-relative d-flex align-items-center",
-                  },
-                  [
-                    _c("div", { staticClass: "d-flex align-items-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass:
-                            "icon-md mb-0 position-static flex-shrink-0 text-body",
-                          attrs: { href: "#" },
-                        },
-                        [
-                          _c("i", {
-                            staticClass: "fas fa-fw fa-file-signature fs-5",
-                          }),
-                        ]
-                      ),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "ms-3" }, [
-                        _c(
-                          "a",
-                          {
-                            staticClass:
-                              "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                            attrs: { href: "#" },
-                          },
-                          [
-                            _vm._v(
-                              "Assignments\n                                    2 - Research about customer life cycle"
-                            ),
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "ul",
-                          { staticClass: "nav nav-divider small mb-0" },
-                          [
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("20pts"),
-                            ]),
-                            _vm._v(" "),
-                            _c("li", { staticClass: "nav-item" }, [
-                              _c("a", { attrs: { href: "#" } }, [
-                                _vm._v("Submit"),
-                              ]),
-                            ]),
-                          ]
-                        ),
-                      ]),
-                    ]),
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      href: "#",
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-            _vm._v(" "),
-            _c("hr"),
-            _vm._v(" "),
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c(
-                  "div",
-                  {
-                    staticClass: "position-relative d-flex align-items-center",
-                  },
-                  [
-                    _c("div", { staticClass: "d-flex align-items-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass:
-                            "icon-md mb-0 position-static flex-shrink-0 text-body",
-                          attrs: { href: "#" },
-                        },
-                        [
-                          _c("i", {
-                            staticClass: "fas fa-fw fa-file-signature fs-5",
-                          }),
-                        ]
-                      ),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "ms-3" }, [
-                        _c(
-                          "a",
-                          {
-                            staticClass:
-                              "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                            attrs: { href: "#" },
-                          },
-                          [
-                            _vm._v(
-                              "Assignments\n                                    3 - SEO Optimization"
-                            ),
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "ul",
-                          { staticClass: "nav nav-divider small mb-0" },
-                          [
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("20pts"),
-                            ]),
-                            _vm._v(" "),
-                            _c("li", { staticClass: "nav-item" }, [
-                              _c("a", { attrs: { href: "#" } }, [
-                                _vm._v("Submit"),
-                              ]),
-                            ]),
-                          ]
-                        ),
-                      ]),
-                    ]),
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      href: "#",
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-            _vm._v(" "),
-            _c("hr"),
-            _vm._v(" "),
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c(
-                  "div",
-                  {
-                    staticClass: "position-relative d-flex align-items-center",
-                  },
-                  [
-                    _c("div", { staticClass: "d-flex align-items-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass:
-                            "icon-md mb-0 position-static flex-shrink-0 text-body",
-                          attrs: { href: "#" },
-                        },
-                        [_c("i", { staticClass: "fas fa-fw fa-file-alt fs-5" })]
-                      ),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "ms-3" }, [
-                        _c(
-                          "a",
-                          {
-                            staticClass:
-                              "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                            attrs: {
-                              href: "#",
-                              "data-bs-toggle": "modal",
-                              "data-bs-target": "#slideModal",
-                            },
-                          },
-                          [
-                            _vm._v(
-                              "\n                                    Slide - Type of Marketing\n                                "
-                            ),
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "ul",
-                          { staticClass: "nav nav-divider small mb-0" },
-                          [
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("View"),
-                            ]),
-                            _vm._v(" "),
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("05 Slide"),
-                            ]),
-                          ]
-                        ),
-                      ]),
-                    ]),
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      href: "#",
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-          ]),
-        ]
-      ),
-    ])
-  },
-  function () {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "accordion-item mb-3" }, [
-      _c(
-        "h6",
-        {
-          staticClass: "accordion-header font-base",
-          attrs: { id: "heading-4" },
-        },
-        [
-          _c(
-            "button",
-            {
-              staticClass: "accordion-button fw-bold rounded d-flex collapsed",
-              attrs: {
-                type: "button",
-                "data-bs-toggle": "collapse",
-                "data-bs-target": "#collapse-4",
-                "aria-expanded": "false",
-                "aria-controls": "collapse-4",
-              },
-            },
-            [
-              _vm._v("\n                Week 4 -\n                "),
-              _c("span", { staticClass: "small ms-2" }, [
-                _vm._v("May 08 - 15"),
-              ]),
-              _vm._v(" "),
-              _c(
-                "span",
-                { staticClass: "small ms-0 ms-sm-2 d-none d-sm-block" },
-                [_vm._v("(4 Items)")]
-              ),
-            ]
-          ),
-        ]
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        {
-          staticClass: "accordion-collapse collapse",
-          attrs: {
-            id: "collapse-4",
-            "aria-labelledby": "heading-4",
-            "data-bs-parent": "#accordionExample2",
-          },
-        },
-        [
-          _c("div", { staticClass: "accordion-body mt-3" }, [
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c("div", { staticClass: "d-flex align-items-center" }, [
-                  _c(
-                    "a",
-                    {
-                      staticClass: "icon-md position-relative",
-                      attrs: {
-                        "data-glightbox": "",
-                        "data-gallery": "office-tour",
-                        href: "https://www.youtube.com/embed/tXHviS-4ygo",
-                      },
-                    },
-                    [
-                      _c("img", {
-                        staticClass: "rounded-1",
-                        attrs: {
-                          src: "assets/images/courses/4by3/01.jpg",
-                          alt: "",
-                        },
-                      }),
-                      _vm._v(" "),
-                      _c(
-                        "small",
-                        {
-                          staticClass:
-                            "text-white position-absolute top-50 start-50 translate-middle",
-                        },
-                        [_c("i", { staticClass: "fas fa-play me-0" })]
-                      ),
-                    ]
-                  ),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "ms-3" }, [
-                    _c(
-                      "a",
-                      {
-                        staticClass:
-                          "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                        attrs: { href: "#" },
-                      },
-                      [
-                        _vm._v(
-                          "\n                                What is Digital Marketing What is Digital Marketing"
-                        ),
-                      ]
-                    ),
-                    _vm._v(" "),
-                    _c("ul", { staticClass: "nav nav-divider small mb-0" }, [
-                      _c("li", { staticClass: "nav-item" }, [
-                        _vm._v("15m 10s"),
-                      ]),
-                      _vm._v(" "),
-                      _c("li", { staticClass: "nav-item" }, [_vm._v("20pts")]),
-                      _vm._v(" "),
-                      _c("li", { staticClass: "nav-item" }, [
-                        _c("a", { attrs: { href: "#" } }, [_vm._v("Submit")]),
-                      ]),
-                    ]),
-                  ]),
-                ]),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-            _vm._v(" "),
-            _c("hr"),
-            _vm._v(" "),
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c("div", { staticClass: "d-flex align-items-center" }, [
-                  _c(
-                    "a",
-                    {
-                      staticClass: "icon-md position-relative",
-                      attrs: {
-                        "data-glightbox": "",
-                        "data-gallery": "office-tour",
-                        href: "https://www.youtube.com/embed/tXHviS-4ygo",
-                      },
-                    },
-                    [
-                      _c("img", {
-                        staticClass: "rounded-1",
-                        attrs: {
-                          src: "assets/images/courses/4by3/01.jpg",
-                          alt: "",
-                        },
-                      }),
-                      _vm._v(" "),
-                      _c(
-                        "small",
-                        {
-                          staticClass:
-                            "text-white position-absolute top-50 start-50 translate-middle",
-                        },
-                        [_c("i", { staticClass: "fas fa-play me-0" })]
-                      ),
-                    ]
-                  ),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "ms-3" }, [
-                    _c(
-                      "a",
-                      {
-                        staticClass:
-                          "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                        attrs: { href: "#" },
-                      },
-                      [
-                        _vm._v(
-                          "\n                                Measuring SEO Effectiveness"
-                        ),
-                      ]
-                    ),
-                    _vm._v(" "),
-                    _c("ul", { staticClass: "nav nav-divider small mb-0" }, [
-                      _c("li", { staticClass: "nav-item" }, [
-                        _vm._v("30m 10s"),
-                      ]),
-                      _vm._v(" "),
-                      _c("li", { staticClass: "nav-item" }, [_vm._v("20pts")]),
-                      _vm._v(" "),
-                      _c("li", { staticClass: "nav-item" }, [
-                        _c("a", { attrs: { href: "#" } }, [_vm._v("Submit")]),
-                      ]),
-                    ]),
-                  ]),
-                ]),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-            _vm._v(" "),
-            _c("hr"),
-            _vm._v(" "),
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c("div", { staticClass: "d-flex align-items-center" }, [
-                  _c(
-                    "a",
-                    {
-                      staticClass: "icon-md position-relative",
-                      attrs: {
-                        "data-glightbox": "",
-                        "data-gallery": "office-tour",
-                        href: "https://www.youtube.com/embed/tXHviS-4ygo",
-                      },
-                    },
-                    [
-                      _c("img", {
-                        staticClass: "rounded-1",
-                        attrs: {
-                          src: "assets/images/courses/4by3/01.jpg",
-                          alt: "",
-                        },
-                      }),
-                      _vm._v(" "),
-                      _c(
-                        "small",
-                        {
-                          staticClass:
-                            "text-white position-absolute top-50 start-50 translate-middle",
-                        },
-                        [_c("i", { staticClass: "fas fa-play me-0" })]
-                      ),
-                    ]
-                  ),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "ms-3" }, [
-                    _c(
-                      "a",
-                      {
-                        staticClass:
-                          "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                        attrs: { href: "#" },
-                      },
-                      [
-                        _vm._v(
-                          "\n                                Keywords in Blog and Articles"
-                        ),
-                      ]
-                    ),
-                    _vm._v(" "),
-                    _c("ul", { staticClass: "nav nav-divider small mb-0" }, [
-                      _c("li", { staticClass: "nav-item" }, [
-                        _vm._v("30m 10s"),
-                      ]),
-                      _vm._v(" "),
-                      _c("li", { staticClass: "nav-item" }, [_vm._v("20pts")]),
-                      _vm._v(" "),
-                      _c("li", { staticClass: "nav-item" }, [
-                        _c("a", { attrs: { href: "#" } }, [_vm._v("Submit")]),
-                      ]),
-                    ]),
-                  ]),
-                ]),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-            _vm._v(" "),
-            _c("hr"),
-            _vm._v(" "),
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c(
-                  "div",
-                  {
-                    staticClass: "position-relative d-flex align-items-center",
-                  },
-                  [
-                    _c("div", { staticClass: "d-flex align-items-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass:
-                            "icon-md mb-0 position-static flex-shrink-0 text-body",
-                          attrs: { href: "#" },
-                        },
-                        [_c("i", { staticClass: "fas fa-fw fa-file-alt fs-5" })]
-                      ),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "ms-3" }, [
-                        _c(
-                          "a",
-                          {
-                            staticClass:
-                              "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                            attrs: {
-                              href: "#",
-                              "data-bs-toggle": "modal",
-                              "data-bs-target": "#slideModal",
-                            },
-                          },
-                          [
-                            _vm._v(
-                              "\n                                    Slide - Digital Marketing\n                                "
-                            ),
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "ul",
-                          { staticClass: "nav nav-divider small mb-0" },
-                          [
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("View"),
-                            ]),
-                            _vm._v(" "),
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("05 Slide"),
-                            ]),
-                          ]
-                        ),
-                      ]),
-                    ]),
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      href: "#",
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-            _vm._v(" "),
-            _c("hr"),
-            _vm._v(" "),
-            _c(
-              "div",
-              {
-                staticClass:
-                  "d-flex justify-content-between align-items-center",
-              },
-              [
-                _c(
-                  "div",
-                  {
-                    staticClass: "position-relative d-flex align-items-center",
-                  },
-                  [
-                    _c("div", { staticClass: "d-flex align-items-center" }, [
-                      _c(
-                        "a",
-                        {
-                          staticClass:
-                            "icon-md mb-0 position-static flex-shrink-0 text-body",
-                          attrs: { href: "#" },
-                        },
-                        [
-                          _c("i", {
-                            staticClass: "fas fa-question-circle fa-fw fs-5",
-                          }),
-                        ]
-                      ),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "ms-3" }, [
-                        _c(
-                          "a",
-                          {
-                            staticClass:
-                              "d-inline-block text-truncate mb-0 h6 fw-normal w-100px w-sm-200px w-md-400px",
-                            attrs: { href: "#" },
-                          },
-                          [
-                            _vm._v(
-                              "Quiz\n                                    - Digital Marketing"
-                            ),
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "ul",
-                          { staticClass: "nav nav-divider small mb-0" },
-                          [
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("12 April"),
-                            ]),
-                            _vm._v(" "),
-                            _c("li", { staticClass: "nav-item" }, [
-                              _vm._v("10 pts"),
-                            ]),
-                          ]
-                        ),
-                      ]),
-                    ]),
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "p-2 mb-0 text-secondary",
-                    attrs: {
-                      href: "#",
-                      "data-bs-toggle": "tooltip",
-                      "data-bs-placement": "top",
-                      title: "Mark as Complete",
-                    },
-                  },
-                  [_c("i", { staticClass: "bi bi-check-circle-fill" })]
-                ),
-              ]
-            ),
-          ]),
-        ]
-      ),
+    return _c("ul", { staticClass: "nav nav-divider small mb-0" }, [
+      _c("li", { staticClass: "nav-item" }, [
+        _c("a", { staticClass: "text-success", attrs: { href: "#" } }, [
+          _vm._v("Enviado"),
+        ]),
+      ]),
     ])
   },
 ]
@@ -75465,42 +74406,7 @@ module.exports = JSON.parse('{"_from":"axios@^0.21","_id":"axios@0.21.4","_inBun
 /******/ 		return module.exports;
 /******/ 	}
 /******/ 	
-/******/ 	// expose the modules object (__webpack_modules__)
-/******/ 	__webpack_require__.m = __webpack_modules__;
-/******/ 	
 /************************************************************************/
-/******/ 	/* webpack/runtime/chunk loaded */
-/******/ 	(() => {
-/******/ 		var deferred = [];
-/******/ 		__webpack_require__.O = (result, chunkIds, fn, priority) => {
-/******/ 			if(chunkIds) {
-/******/ 				priority = priority || 0;
-/******/ 				for(var i = deferred.length; i > 0 && deferred[i - 1][2] > priority; i--) deferred[i] = deferred[i - 1];
-/******/ 				deferred[i] = [chunkIds, fn, priority];
-/******/ 				return;
-/******/ 			}
-/******/ 			var notFulfilled = Infinity;
-/******/ 			for (var i = 0; i < deferred.length; i++) {
-/******/ 				var [chunkIds, fn, priority] = deferred[i];
-/******/ 				var fulfilled = true;
-/******/ 				for (var j = 0; j < chunkIds.length; j++) {
-/******/ 					if ((priority & 1 === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every((key) => (__webpack_require__.O[key](chunkIds[j])))) {
-/******/ 						chunkIds.splice(j--, 1);
-/******/ 					} else {
-/******/ 						fulfilled = false;
-/******/ 						if(priority < notFulfilled) notFulfilled = priority;
-/******/ 					}
-/******/ 				}
-/******/ 				if(fulfilled) {
-/******/ 					deferred.splice(i--, 1)
-/******/ 					var r = fn();
-/******/ 					if (r !== undefined) result = r;
-/******/ 				}
-/******/ 			}
-/******/ 			return result;
-/******/ 		};
-/******/ 	})();
-/******/ 	
 /******/ 	/* webpack/runtime/compat get default export */
 /******/ 	(() => {
 /******/ 		// getDefaultExport function for compatibility with non-harmony modules
@@ -75562,60 +74468,6 @@ module.exports = JSON.parse('{"_from":"axios@^0.21","_id":"axios@0.21.4","_inBun
 /******/ 		};
 /******/ 	})();
 /******/ 	
-/******/ 	/* webpack/runtime/jsonp chunk loading */
-/******/ 	(() => {
-/******/ 		// no baseURI
-/******/ 		
-/******/ 		// object to store loaded and loading chunks
-/******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
-/******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
-/******/ 		var installedChunks = {
-/******/ 			"/js/app": 0,
-/******/ 			"css/app": 0
-/******/ 		};
-/******/ 		
-/******/ 		// no chunk on demand loading
-/******/ 		
-/******/ 		// no prefetching
-/******/ 		
-/******/ 		// no preloaded
-/******/ 		
-/******/ 		// no HMR
-/******/ 		
-/******/ 		// no HMR manifest
-/******/ 		
-/******/ 		__webpack_require__.O.j = (chunkId) => (installedChunks[chunkId] === 0);
-/******/ 		
-/******/ 		// install a JSONP callback for chunk loading
-/******/ 		var webpackJsonpCallback = (parentChunkLoadingFunction, data) => {
-/******/ 			var [chunkIds, moreModules, runtime] = data;
-/******/ 			// add "moreModules" to the modules object,
-/******/ 			// then flag all "chunkIds" as loaded and fire callback
-/******/ 			var moduleId, chunkId, i = 0;
-/******/ 			if(chunkIds.some((id) => (installedChunks[id] !== 0))) {
-/******/ 				for(moduleId in moreModules) {
-/******/ 					if(__webpack_require__.o(moreModules, moduleId)) {
-/******/ 						__webpack_require__.m[moduleId] = moreModules[moduleId];
-/******/ 					}
-/******/ 				}
-/******/ 				if(runtime) var result = runtime(__webpack_require__);
-/******/ 			}
-/******/ 			if(parentChunkLoadingFunction) parentChunkLoadingFunction(data);
-/******/ 			for(;i < chunkIds.length; i++) {
-/******/ 				chunkId = chunkIds[i];
-/******/ 				if(__webpack_require__.o(installedChunks, chunkId) && installedChunks[chunkId]) {
-/******/ 					installedChunks[chunkId][0]();
-/******/ 				}
-/******/ 				installedChunks[chunkId] = 0;
-/******/ 			}
-/******/ 			return __webpack_require__.O(result);
-/******/ 		}
-/******/ 		
-/******/ 		var chunkLoadingGlobal = self["webpackChunk"] = self["webpackChunk"] || [];
-/******/ 		chunkLoadingGlobal.forEach(webpackJsonpCallback.bind(null, 0));
-/******/ 		chunkLoadingGlobal.push = webpackJsonpCallback.bind(null, chunkLoadingGlobal.push.bind(chunkLoadingGlobal));
-/******/ 	})();
-/******/ 	
 /******/ 	/* webpack/runtime/nonce */
 /******/ 	(() => {
 /******/ 		__webpack_require__.nc = undefined;
@@ -75625,10 +74477,9 @@ module.exports = JSON.parse('{"_from":"axios@^0.21","_id":"axios@0.21.4","_inBun
 /******/ 	
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
-/******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
-/******/ 	__webpack_require__.O(undefined, ["css/app"], () => (__webpack_require__("./resources/js/app.js")))
-/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["css/app"], () => (__webpack_require__("./resources/sass/app.scss")))
-/******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
+/******/ 	__webpack_require__("./resources/js/app.js");
+/******/ 	// This entry module doesn't tell about it's top-level declarations so it can't be inlined
+/******/ 	var __webpack_exports__ = __webpack_require__("./resources/sass/app.scss");
 /******/ 	
 /******/ })()
 ;

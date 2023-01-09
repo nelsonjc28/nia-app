@@ -14,16 +14,16 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
-            GenderSeeder::class,
-            RoleSeeder::class,
-            StateSeeder::class,
-            UsersTableSeeder::class,
-            CategoriesTableSeeder::class,
-            SubcategoriesTableSeeder::class,
-            LessonTypesTableSeeder::class,
-            ActivityTypesTableSeeder::class,
-            ResponseTypesTableSeeder::class,
-            LanguagesSeeder::class,
+            // GenderSeeder::class,
+            // RoleSeeder::class,
+            // StateSeeder::class,
+            // UsersTableSeeder::class,
+            // CategoriesTableSeeder::class,
+            // SubcategoriesTableSeeder::class,
+            // LessonTypesTableSeeder::class,
+            // ActivityTypesTableSeeder::class,
+            // ResponseTypesTableSeeder::class,
+            // LanguagesSeeder::class,
             StatusLessonTableSeeder::class,
         ]);
     }
