@@ -2,7 +2,7 @@
 <html lang="es">
 
 <head>
-    <title>Cursos Nia - home</title>
+    @yield('title')
 
     <!-- Meta Tags -->
     {{-- <meta charset="utf-8"> --}}
@@ -174,34 +174,7 @@
 
         <!-- =======================
 Main Banner START -->
-        <section class="position-relative overflow-hidden pt-5 bg-img-banner">
-            <!-- Content START -->
-            <div class="container">
-                <!-- Title -->
-                <div class="row align-items-center g-5">
-                    <!-- Left content START -->
-                    <div class="col-lg-12 position-relative z-index-1 text-center text-lg-start mb-5 mb-sm-0">
-                        <!-- Title -->
-                        <h1 class="mb-0 display-6 text-white">Nia School
-                        </h1>
 
-                        <div class="d-sm-flex align-items-center justify-content-center justify-content-lg-start">
-                            <form class="position-relative">
-                                <input class="form-control pe-5" type="search" placeholder="Busca cursos"
-                                    aria-label="Cursos Nia School">
-                                <button
-                                    class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
-                                    type="submit">
-                                    <i class="fas fa-search fs-6 text-primary"></i>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                    <!-- Left content END -->
-                </div>
-            </div>
-            <!-- Content END -->
-        </section>
         <!-- =======================
 Main Banner END -->
 
@@ -301,38 +274,43 @@ Action box START -->
                 </figure>
                 <!-- SVG decoration END -->
 
-                <div class="row">
-                    <div class="col-12">
-                        <div class="bg-success p-4 p-sm-5 rounded-3">
-                            <div class="row position-relative">
-                                <!-- Svg decoration -->
-                                <figure
-                                    class="fill-white opacity-1 position-absolute top-50 start-0 translate-middle-y">
-                                    <svg width="141px" height="141px">
-                                        <path
-                                            d="M140.520,70.258 C140.520,109.064 109.062,140.519 70.258,140.519 C31.454,140.519 -0.004,109.064 -0.004,70.258 C-0.004,31.455 31.454,-0.003 70.258,-0.003 C109.062,-0.003 140.520,31.455 140.520,70.258 Z" />
-                                    </svg>
-                                </figure>
-                                <!-- Action box -->
-                                <div class="col-11 mx-auto position-relative">
-                                    <div class="row align-items-center">
-                                        <!-- Title -->
-                                        <div class="col-lg-7">
-                                            <h3 class="text-white">Nia School</h3>
-                                            <p class="text-white mb-3 mb-lg-0">Con la confianza de empresas de todos
-                                                los tamaños.</p>
-                                        </div>
-                                        <!-- Content and input -->
-                                        <div class="col-lg-5 text-lg-end">
-                                            <a class="btn btn-outline-primary mb-0"
-                                                href="{{ route('register') }}">Registrate</a>
+                @guest
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="bg-success p-4 p-sm-5 rounded-3">
+                                <div class="row position-relative">
+                                    <!-- Svg decoration -->
+                                    <figure
+                                        class="fill-white opacity-1 position-absolute top-50 start-0 translate-middle-y">
+                                        <svg width="141px" height="141px">
+                                            <path
+                                                d="M140.520,70.258 C140.520,109.064 109.062,140.519 70.258,140.519 C31.454,140.519 -0.004,109.064 -0.004,70.258 C-0.004,31.455 31.454,-0.003 70.258,-0.003 C109.062,-0.003 140.520,31.455 140.520,70.258 Z" />
+                                        </svg>
+                                    </figure>
+                                    <!-- Action box -->
+                                    <div class="col-11 mx-auto position-relative">
+                                        <div class="row align-items-center">
+                                            <!-- Title -->
+                                            <div class="col-lg-7">
+                                                <h3 class="text-white">Nia School</h3>
+                                                <p class="text-white mb-3 mb-lg-0">Con la confianza de empresas de
+                                                    todos
+                                                    los tamaños.</p>
+                                            </div>
+                                            <!-- Content and input -->
+                                            <div class="col-lg-5 text-lg-end">
+                                                <a class="btn btn-outline-primary mb-0"
+                                                    href="{{ route('register') }}">Registrate</a>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div> <!-- Row END -->
+
+                                </div> <!-- Row END -->
+                            </div>
                         </div>
-                    </div>
-                </div> <!-- Row END -->
+                    </div> <!-- Row END -->
+                @endguest
+
             </div>
         </section>
         <!-- =======================

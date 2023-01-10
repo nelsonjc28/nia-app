@@ -38,11 +38,25 @@ class Course extends Model
 
     protected $appends = [
         'sub_short_detail',
+        'total_lessons',
     ];
+
 
     public function getSubShortDetailAttribute()
     {
         return substr($this->short_detail, 0, 60);
+    }
+
+    public function getChapterIds()
+    {
+        return Chapter::where('course_id', $this->id)
+            ->pluck('id');
+    }
+
+    public function getTotalLessonsAttribute()
+    {
+        return Lesson::whereIn('chapter_id', $this->getChapterIds())
+            ->count();
     }
 
     public function user()

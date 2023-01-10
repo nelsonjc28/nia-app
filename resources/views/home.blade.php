@@ -1,5 +1,36 @@
 @extends('layouts.layout_home')
+@section('title')
+<title>Cursos Nia - home</title>
+@endsection
 @section('content')
+    <section class="position-relative overflow-hidden pt-5 bg-img-banner">
+        <!-- Content START -->
+        <div class="container">
+            <!-- Title -->
+            <div class="row align-items-center g-5">
+                <!-- Left content START -->
+                <div class="col-lg-12 position-relative z-index-1 text-center text-lg-start mb-5 mb-sm-0">
+                    <!-- Title -->
+                    <h1 class="mb-0 display-6 text-white">Nia School
+                    </h1>
+
+                    <div class="d-sm-flex align-items-center justify-content-center justify-content-lg-start">
+                        <form class="position-relative">
+                            <input class="form-control pe-5" type="search" placeholder="Busca cursos"
+                                aria-label="Cursos Nia School">
+                            <button
+                                class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
+                                type="submit">
+                                <i class="fas fa-search fs-6 text-primary"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Left content END -->
+            </div>
+        </div>
+        <!-- Content END -->
+    </section>
     <section>
         <div class="container">
             <!-- Title -->
@@ -22,12 +53,11 @@
                 <!-- Tab item -->
                 @foreach ($categories as $category)
                     <li class="nav-item me-2 me-sm-5">
-                        <a href="#" class="nav-link mb-2 mb-md-0" id="course-pills-tab-2" data-bs-toggle="pill"
-                            data-bs-target="#course-pills-tabs-2" type="button" role="tab"
-                            aria-controls="course-pills-tabs-2" aria-selected="false">{{ $category->name }}</a>
+                        <a href="{{ route('categoryCourses', $category->id) }}"
+                            class="nav-link mb-2 mb-md-0">{{ $category->name }}</a>
                     </li>
                 @endforeach
-               {{--  <!-- Tab item -->
+                {{--  <!-- Tab item -->
                 <li class="nav-item me-2 me-sm-5">
                     <button class="nav-link mb-2 mb-md-0" id="course-pills-tab-3" data-bs-toggle="pill"
                         data-bs-target="#course-pills-tabs-3" type="button" role="tab"
@@ -144,8 +174,7 @@
                         <div class="col-sm-6 col-lg-4 col-xl-3">
                             <div class="card shadow h-100">
                                 <!-- Image -->
-                                <img src="{{ asset('images/cards/parents.jpg') }}" class="card-img-top"
-                                    alt="course image">
+                                <img src="{{ asset('images/cards/parents.jpg') }}" class="card-img-top" alt="course image">
                                 <div class="card-body pb-0">
                                     <!-- Badge and favorite -->
                                     <div class="d-flex justify-content-between mb-2">

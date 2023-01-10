@@ -20,4 +20,14 @@ class Category extends Model
     {
         return $this->BelongsTo(State::class);
     }
+
+    public function courses()
+    {
+        return $this->hasMany(Course::class);
+    }
+
+    public function subcategories()
+    {
+        return $this->hasMany(Subcategory::class);
+    }
 }

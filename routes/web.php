@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\CategoryCoursesController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Student\DashboardController as DashboardStudentController;
 use App\Http\Controllers\Admin\InstructorController;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StateController;
 use App\Http\Controllers\Admin\SubcategoryController;
+use App\Http\Controllers\SubcategoryCoursesController;
 use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CoursePositionController;
@@ -74,6 +76,9 @@ Route::get('/category/show/{category}', [CategoryController::class, 'show'])->na
 Route::post('/category/update/{category}', [CategoryController::class, 'update'])->name('category.update');
 Route::DELETE('/category/destroy/{category}', [CategoryController::class, 'delete'])->name('category.delete');
 
+//categoryCourses
+Route::get('/category/courses/{category}', [CategoryCoursesController::class, 'index'])->name('categoryCourses');
+
 
 //subcategory
 Route::get('/subcategory', [SubcategoryController::class, 'index'])->name('subcategory');
@@ -83,6 +88,10 @@ Route::get('/subcategory/show/{subcategory}', [SubcategoryController::class, 'sh
 Route::get('/subcategory/get/{category_id}', [SubcategoryController::class, 'get'])->name('subcategory.get');
 Route::post('/subcategory/update/{subcategory}', [SubcategoryController::class, 'update'])->name('subcategory.update');
 Route::DELETE('/subcategory/destroy/{subcategory}', [SubcategoryController::class, 'delete'])->name('subcategory.delete');
+
+//subcategoryCourses
+Route::get('/subcategory/courses/{subcategory}', [SubcategoryCoursesController::class, 'index'])->name('subcategoryCourses');
+
 
 //language
 Route::get('/language', [LanguageController::class, 'index'])->name('language');
