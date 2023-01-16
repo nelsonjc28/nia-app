@@ -85,6 +85,7 @@ const store = new Vuex.Store({
                 .then(function (response) {
                     dispatch('getCurrentLessons');
                     dispatch('getClientProgress');
+                    dispatch('getMenuLessons');
                     toast.s("Exito!", "clase aprobada");
                 })
         },

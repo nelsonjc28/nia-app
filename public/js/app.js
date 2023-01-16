@@ -6109,6 +6109,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       axios.post("".concat(window.location.origin, "/api/activity/answer/approved/lesson/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
         dispatch('getCurrentLessons');
         dispatch('getClientProgress');
+        dispatch('getMenuLessons');
         toast.s("Exito!", "clase aprobada");
       });
     },
