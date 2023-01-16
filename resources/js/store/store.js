@@ -5,8 +5,20 @@ Vue.use(Vuex)
 
 const store = new Vuex.Store({
     state: {
-        currentLesson: [],
+        currentLesson: {
+            enlist: '',
+            lesson: {
+                lessonContent: '',
+                lessonResource: '',
+                lesson_type_id: 0,
+                urlFile: null
+            },
+        },
+        isDisabledNextButton: false,
+        position: null,
         menuLessons: [],
+        progress: 0,
+        chapter_id: '',
         enlist_id: document.getElementById("enlist_id").value,
 
     },
@@ -15,24 +27,86 @@ const store = new Vuex.Store({
             state.menuLessons = [...menu];
 
         },
-        getLesson(state, enlist_id, enlist_lesson_id) {
-            /* axios.get(`${window.location.origin}/`)
-            .then(function (response) {
-              // handle success
-              console.log(response); 
-            })*/
+        setCurrentLesson(state, currentLesson) {
+            state.position = currentLesson.lesson.lessonContent.position;
+            state.currentLesson.enlist = currentLesson.enlist;
+            state.currentLesson.lesson.lessonContent = currentLesson.lesson.lessonContent;
+            state.currentLesson.lesson.lessonResource = currentLesson.lesson.lessonResource;
+
+            let lesson_type_id = currentLesson.lesson.lesson_type_id;
+            state.currentLesson.lesson.lesson_type_id = lesson_type_id;
+            state.chapter_id = currentLesson.lesson.lessonContent.chapter_id;
+
+            if (lesson_type_id == 4) {
+                state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/pdf/${currentLesson.lesson.lessonResource.url}`;
+            }
+        },
+        setIsDisabledButtonNext(state, booleanVal) {
+            //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
+            state.isDisabledButtonNext = booleanVal;
+        },
+        setClientProgress(state, progress) {
+            state.progress = progress;
         }
     },
     actions: {
         definedEnlistId(context, enlist_id) {
-           /*  context.commit('definedEnlistId', enlist_id) */
+            /*  context.commit('definedEnlistId', enlist_id) */
         },
         getMenuLessons(context) {
-            console.log(this.state.enlist_id);
             axios.get(`${window.location.origin}/api/menu/data/${this.state.enlist_id}`)
                 .then(function (response) {
                     context.commit('setMenuLessons', response.data)
                 })
+        },
+        getClientProgress(context) {
+            axios.get(`${window.location.origin}/api/menu/client/progress/${this.state.enlist_id}`)
+                .then(function (response) {
+                    context.commit('setClientProgress', response.data)
+                })
+        },
+        getCurrentLessons(context) {
+            axios.get(`${window.location.origin}/api/get/lesson/${this.state.enlist_id}`)
+                .then(function (response) {
+                    context.commit('setCurrentLesson', response.data)
+                    let lesson_type_id = response.data.lesson.lesson_type_id;
+
+                    let booleanVal = false;
+                    if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 4 || lesson_type_id == 6) {
+                        booleanVal = false;
+                    }
+
+                    context.commit('setIsDisabledButtonNext', booleanVal)
+                })
+        },
+
+        approvedLesson({ context, dispatch }, toast) {
+            axios.post(`${window.location.origin}/api/activity/answer/approved/lesson/${this.state.currentLesson.enlist.id}`)
+                .then(function (response) {
+                    dispatch('getCurrentLessons');
+                    dispatch('getClientProgress');
+                    toast.s("Exito!", "clase aprobada");
+                })
+        },
+
+        saveTest({ context, dispatch }, responseActivity) {
+            axios.post(`${window.location.origin}/api/activity/answer/save/test/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
+                .then(function (response) {
+                    responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
+                    dispatch('getCurrentLessons');
+                })
+        },
+
+        loadLesson(context, enlist_lesson_id) {
+            axios.get(`${window.location.origin}/api/load/lesson/${enlist_lesson_id}`)
+                .then(function (response) {
+                    context.commit('setCurrentLesson', response.data)
+                })
+        },
+        IsDisabledButtonNext(state, booleanVal) {
+            //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
+            state.isDisabledButtonNext = booleanVal;
+
         },
     }
 })

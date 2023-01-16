@@ -22,6 +22,23 @@ class Chapter extends Model
         'position'
     ];
 
+    protected $appends = [
+        'first_lesson',
+        'last_lesson',
+    ];
+
+    public function getFirstLessonAttribute()
+    {
+        return Lesson::where('chapter_id', $this->id)->orderBy('position', 'ASC')
+            ->first()->position;
+    }
+
+    public function getLastLessonAttribute()
+    {
+        return Lesson::where('chapter_id', $this->id)
+            ->orderBy('position', 'DESC')
+            ->first()->position;
+    }
     public function state()
     {
         return $this->belongsTo(State::class);
@@ -36,5 +53,4 @@ class Chapter extends Model
     {
         return $this->hasMany(Lesson::class);
     }
-    
 }

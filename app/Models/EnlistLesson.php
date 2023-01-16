@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\BelongsToRelationship;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EnlistLesson extends Model
 {
@@ -14,4 +16,19 @@ class EnlistLesson extends Model
         'enlist_id',
         'lesson_id',
     ];
+
+    public function lesson()
+    {
+        return $this->belongsTo(Lesson::class);
+    }
+
+    public function enlist()
+    {
+        return $this->belongsTo(Enlist::class);
+    }
+
+    public function activityAnswer()
+    {
+        return $this->hasOne(ActivityAnswer::class);
+    }
 }

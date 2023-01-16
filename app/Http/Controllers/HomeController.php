@@ -35,17 +35,18 @@ class HomeController extends Controller
             $ListedUser = 0;
             $chapterIds = $this->getChapterIds($courseFront->course_id);
             if (Auth::check()) {
-                $ListedUser = Enlist::where('course_id', $courseFront->course_id)
+                $listedUserQuery = Enlist::where('course_id', $courseFront->course_id)
                     ->where('user_id', Auth::user()->id)->first();
+                $ListedUser = $listedUserQuery != null ? $listedUserQuery->id : 0;
             }
-
+          /*   dd($ListedUser); */
             return [
                 'id' => $courseFront->course_id,
                 'title' => $courseFront->course->title,
                 'sub_short_detail' => $courseFront->course->sub_short_detail,
                 'category' => $courseFront->course->category->name,
                 'image' => $courseFront->course->image->image,
-                'listedUser' => $ListedUser != 0 ? $ListedUser->id : $ListedUser,
+                'listedUser' => $ListedUser,
                 'totalLessons' => $this->getTotalLessons($chapterIds),
             ];
         });

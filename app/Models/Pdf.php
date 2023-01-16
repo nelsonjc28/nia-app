@@ -16,6 +16,14 @@ class Pdf extends Model
         'pdfable_type',
     ];
 
+    protected $appends = [
+        'Full_url',
+    ];
+    public function getFullUrlAttribute()
+    {
+        return public_path('courses/lessons/pdf/') . $this->url;
+    }
+
     public function pdfable()
     {
         return $this->morphTo();

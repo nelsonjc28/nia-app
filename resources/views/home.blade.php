@@ -1,6 +1,6 @@
 @extends('layouts.layout_home')
 @section('title')
-<title>Cursos Nia - home</title>
+    <title>Cursos Nia - home</title>
 @endsection
 @section('content')
     <section class="position-relative overflow-hidden pt-5 bg-img-banner">
@@ -122,8 +122,8 @@
                                                         </div>
                                                     </form>
                                                 @else
-                                                    <a href="{{ route('courseContent', $listedUser->id) }}"
-                                                        class="btn btn-primary">Ir al curso</button>
+                                                    <a href="{{ route('courseContent', $course['listedUser']) }}"
+                                                        class="btn btn-primary">Ir al curso</a>
                                                 @endif
                                                 <span class="h6 fw-light mb-0">
                                                     <i class="fas fa-table text-orange me-2"></i>

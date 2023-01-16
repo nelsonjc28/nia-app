@@ -20,4 +20,8 @@ class Enlist extends Model
     public function course(){
         return $this->BelongsTo(course::class);
     }
+
+    public function enlistLessons(){
+        return $this->hasMany(EnlistLesson::class);
+    }
 }

@@ -14,7 +14,8 @@ class CourseDetailController extends Controller
         $listedUser = 0;
 
         if (Auth::check()) {
-            $listedUser = Enlist::where('course_id', $course->id)->where('user_id', Auth::user()->id)->first();
+            $listedUserQuery = Enlist::where('course_id', $course->id)->where('user_id', Auth::user()->id)->first();
+            $listedUser = $listedUserQuery != null ? $listedUserQuery->id : 0;
         }
         return response()->view('student.courseDetail.index', compact('course', 'listedUser'));
     }

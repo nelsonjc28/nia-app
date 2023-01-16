@@ -1765,12 +1765,10 @@
                                     </div>
 
                                     <!-- Buttons -->
-                                    @if ($listedUser)
-                                    @if ($listedUser->id)
+                                    @if ($listedUser !=0)
                                         <div class="mt-3 d-grid gap-2">
-                                            <a href="{{route('courseContent',$listedUser->id)}}" class="btn btn-primary mb-0">Ir al curso</a>
+                                            <a href="{{route('courseContent',$listedUser)}}" class="btn btn-primary mb-0">Ir al curso</a>
                                         </div>
-                                        @endif
                                     @else
                                         <form action="{{ route('enlist.store', $course->id) }}" method="POST">
                                             @csrf

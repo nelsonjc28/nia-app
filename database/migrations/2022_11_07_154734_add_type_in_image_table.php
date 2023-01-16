@@ -25,7 +25,7 @@ class AddTypeInImageTable extends Migration
      */
     public function down()
     {
-        Schema::table('image', function (Blueprint $table) {
+        Schema::table('images', function (Blueprint $table) {
             $table->dropColumn('type');
             
         });
