@@ -22,7 +22,7 @@ class CreateCoursesTable extends Migration
             $table->unsignedBigInteger('language_id');
             $table->string('title');
             $table->string('short_detail');
-            $table->string('requirements');
+            $table->longText('requirements');
             $table->longText('detail');
             $table->boolean('includes_certificate');
             
