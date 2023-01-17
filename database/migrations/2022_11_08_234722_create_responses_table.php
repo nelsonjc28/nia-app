@@ -17,11 +17,11 @@ class CreateResponsesTable extends Migration
             $table->id();
             $table->unsignedBigInteger('activity_id');
             $table->unsignedBigInteger('response_type_id');
-            $table->string('question');
-            $table->string('option_a');
-            $table->string('option_b');
-            $table->string('option_c');
-            $table->string('option_d');
+            $table->longText('question');
+            $table->longText('option_a');
+            $table->longText('option_b');
+            $table->longText('option_c');
+            $table->longText('option_d');
 
             $table->foreign('response_type_id')->references('id')->on('response_types')
                 ->onUpdate('cascade')
