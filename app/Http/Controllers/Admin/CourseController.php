@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Chapter;
 use App\Models\Compressed;
 use App\Models\Course;
+use App\Models\Enlist;
 use App\Models\Subcategory;
 use App\Models\Language;
 use App\Models\State;
@@ -23,6 +24,7 @@ use App\Models\ResponseType;
 use App\Models\Video;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Calculation\TextData\Search;
 
 class CourseController extends Controller
@@ -362,5 +364,12 @@ class CourseController extends Controller
         $course->delete();
 
         return redirect()->back();
+    }
+
+    public function myCourses()
+    {
+        $enlists = Enlist::where('user_id', Auth::user()->id)->get();
+
+        return response()->view('student.myCourses.index', compact('enlists'));
     }
 }

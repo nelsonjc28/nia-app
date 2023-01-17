@@ -81,6 +81,9 @@
                         <a class="nav-link" href="{{ route('register') }}">Registrate</a>
                     </div>
                 @else
+                <div class="nav-item col-md-1">
+                    <a class="nav-link" href="{{ route('myCourses') }}">Mis cursos</a>
+                </div>
                     <div class="dropdown ms-1 ms-lg-0">
                         <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
                             data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"

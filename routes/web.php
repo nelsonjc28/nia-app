@@ -159,3 +159,7 @@ Route::get('/select/multiple/edit/{lesson}', [SelectMultipleController::class, '
 Route::get('/select/multiple/show/{lesson}', [SelectMultipleController::class, 'show'])->name('select_multiple.show');
 Route::post('/select/multiple/update/{lesson}', [SelectMultipleController::class, 'update'])->name('select_multiple.update');
 Route::DELETE('/select/multiple/destroy/{lesson}', [SelectMultipleController::class, 'delete'])->name('select_multiple.delete');
+
+
+//myCourses
+Route::get('/my/courses', [CourseController::class, 'myCourses'])->name('myCourses');
