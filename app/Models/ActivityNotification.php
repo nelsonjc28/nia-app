@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ActivityNotification extends Model
+{
+    use HasFactory;
+
+     protected $fillable = [
+        'enlist_lesson_id',
+    ];
+}

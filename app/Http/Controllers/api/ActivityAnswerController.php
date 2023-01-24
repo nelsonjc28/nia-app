@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use App\Models\EnlistLesson;
 use App\Models\ActivityAnswer;
+use App\Models\ActivityNotification;
 use App\Models\ActivityResponse;
 use App\Models\ExamAttempt;
 use App\Models\ExamHit;
@@ -55,6 +56,10 @@ class ActivityAnswerController extends Controller
         $enlistLesson->status_lesson_id = self::SIN_REVISAR;
         $enlistLesson->save();
 
+        ActivityNotification::create([
+            'enlist_lesson_id' => $enlistLesson->id
+        ]);
+
         return response()->json($enlistLesson);
     }
 
@@ -100,6 +105,10 @@ class ActivityAnswerController extends Controller
         $enlistLesson->status_lesson_id = self::SIN_REVISAR;
         $enlistLesson->save();
 
+        ActivityNotification::create([
+            'enlist_lesson_id' => $enlistLesson->id
+        ]);
+
         return response()->json($enlistLesson);
     }
 
@@ -143,6 +152,11 @@ class ActivityAnswerController extends Controller
             $enlistLesson->status_lesson_id = self::SIN_REVISAR;
             $enlistLesson->save();
         }
+
+        ActivityNotification::create([
+            'enlist_lesson_id' => $enlistLesson->id
+        ]);
+
         return response()->json($enlistLesson);
         /* $this->notification($courclass, $activityAnswer); */
     }
