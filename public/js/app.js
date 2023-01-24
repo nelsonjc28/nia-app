@@ -5927,6 +5927,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 
@@ -6503,6 +6506,8 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/courses/lessons/pdf/").concat(currentLesson.lesson.lessonResource.url);
       } else if (lesson_type_id == 3) {
         state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/download/compressed/").concat(currentLesson.lesson.lessonResource.url);
+      } else if (lesson_type_id == 1) {
+        state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/courses/lessons/video/").concat(currentLesson.lesson.lessonResource.url);
       } else {
         state.currentLesson.lesson.urlFile = null;
       }
@@ -48130,6 +48135,10 @@ var render = function () {
           _vm.isLoading
             ? [_c("spinner-component")]
             : [
+                _vm.currentLesson.lesson.lesson_type_id == 1
+                  ? [_c("compressed-component")]
+                  : _vm._e(),
+                _vm._v(" "),
                 _vm.currentLesson.lesson.lesson_type_id == 3
                   ? [_c("compressed-component")]
                   : _vm._e(),

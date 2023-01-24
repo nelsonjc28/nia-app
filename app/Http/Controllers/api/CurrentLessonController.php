@@ -75,7 +75,9 @@ class CurrentLessonController extends Controller
     {
         $multiple = null;
         if ($lesson->lesson_type_id == self::VIDEO) {
+            $lessonResource = $lesson->video;
         } else if ($lesson->lesson_type_id == self::IMAGE) {
+            dd($lesson);
         } else if ($lesson->lesson_type_id == self::COMPRESSED) {
             $lessonResource = $lesson->compressed;
         } else if ($lesson->lesson_type_id == self::PDF) {

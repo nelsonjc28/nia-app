@@ -47,6 +47,8 @@ const store = new Vuex.Store({
                 state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/pdf/${currentLesson.lesson.lessonResource.url}`;
             }else if (lesson_type_id == 3) {
                 state.currentLesson.lesson.urlFile = `${window.location.origin}/download/compressed/${currentLesson.lesson.lessonResource.url}`;
+            }else if (lesson_type_id == 1) {
+                state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/video/${currentLesson.lesson.lessonResource.url}`;
             } else {
                 state.currentLesson.lesson.urlFile = null;
 

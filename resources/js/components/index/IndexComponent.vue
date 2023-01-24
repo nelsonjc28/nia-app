@@ -26,6 +26,9 @@
           <spinner-component></spinner-component>
         </template>
         <template v-else>
+          <template v-if="currentLesson.lesson.lesson_type_id == 1">
+            <compressed-component></compressed-component>
+          </template>
           <template v-if="currentLesson.lesson.lesson_type_id == 3">
             <compressed-component></compressed-component>
           </template>
