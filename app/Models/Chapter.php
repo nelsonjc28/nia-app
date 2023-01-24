@@ -29,15 +29,18 @@ class Chapter extends Model
 
     public function getFirstLessonAttribute()
     {
-        return Lesson::where('chapter_id', $this->id)->orderBy('position', 'ASC')
-            ->first()->position;
+        $lesson = Lesson::where('chapter_id', $this->id)->orderBy('position', 'ASC')
+            ->first();
+        return $lesson != null ? $lesson->position : '';
     }
 
     public function getLastLessonAttribute()
     {
-        return Lesson::where('chapter_id', $this->id)
+        $lesson =  Lesson::where('chapter_id', $this->id)
             ->orderBy('position', 'DESC')
-            ->first()->position;
+            ->first();
+            
+        return $lesson != null ? $lesson->position : '';
     }
     public function state()
     {

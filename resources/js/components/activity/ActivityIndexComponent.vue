@@ -23,15 +23,25 @@
         <template v-if="currentLesson.lesson.lessonResource.activity_type_id == 1">
             <testComponent></testComponent>
         </template>
+        <template v-if="currentLesson.lesson.lessonResource.activity_type_id == 2">
+            <select-multiple-component></select-multiple-component>
+        </template>
+        <template v-if="currentLesson.lesson.lessonResource.activity_type_id == 3">
+            <upload-file-component></upload-file-component>
+        </template>
     </section>
 </template>
 
 <script>
 import { mapMutations, mapState } from "vuex";
 import testComponent from "./test/TestComponent.vue";
+import selectMultipleComponent from "./selectMultiple/SelectMultipleComponent.vue";
+import uploadFileComponent from "./uploadFile/UploadFileComponent.vue";
 export default {
     components: {
         testComponent,
+        selectMultipleComponent,
+        uploadFileComponent,
     },
     data() {
         return {};

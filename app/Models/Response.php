@@ -18,4 +18,9 @@ class Response extends Model
         'option_c',
         'option_d',
     ];
+
+    public function activityResponse()
+    {
+        return $this->hasOne(ActivityResponse::class);
+    }
 }

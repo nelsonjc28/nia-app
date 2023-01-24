@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\SelectMultipleController;
 use App\Http\Controllers\CourseDetailController;
 use App\Http\Controllers\Student\EnlistController;
 use App\Http\Controllers\Student\CourseContentController;
+use App\Http\Controllers\DownloadFileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -163,3 +164,6 @@ Route::DELETE('/select/multiple/destroy/{lesson}', [SelectMultipleController::cl
 
 //myCourses
 Route::get('/my/courses', [CourseController::class, 'myCourses'])->name('myCourses');
+
+//download
+Route::get('/download/compressed/{file}', [DownloadFileController::class, 'compressed'])->name('download.compressed');

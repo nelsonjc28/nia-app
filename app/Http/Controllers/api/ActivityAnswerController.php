@@ -4,8 +4,15 @@ namespace App\Http\Controllers\api;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Activity;
 use App\Models\EnlistLesson;
 use App\Models\ActivityAnswer;
+use App\Models\ActivityResponse;
+use App\Models\ExamAttempt;
+use App\Models\ExamHit;
+use App\Models\Compressed;
+use App\Models\Image;
+use App\Models\Pdf;
 use Illuminate\Notifications\Action;
 
 class ActivityAnswerController extends Controller
@@ -49,5 +56,103 @@ class ActivityAnswerController extends Controller
         $enlistLesson->save();
 
         return response()->json($enlistLesson);
+    }
+
+    public function saveFile(Request $request, EnlistLesson $enlistLesson)
+    {
+        $request->validate([
+            'file' => 'required',
+        ]);
+        $fileName = '';
+
+        if ($request->hasFile('file')) {
+            $file = $request->file('file');
+            $destinationPath = 'courses/student_file/';
+            $fileName = $this->saveStorege($file, $destinationPath);
+
+            $extencion = $file->getClientOriginalExtension();
+
+            if ($extencion == 'zip' || $extencion == 'rar') {
+                Compressed::create([
+                    'type' => 'Zip',
+                    'url' => $fileName,
+                    'compressedable_id' => $enlistLesson->id,
+                    'compressedable_type' => get_class($enlistLesson),
+                ]);
+            } else if ($extencion == 'jpeg' || $extencion == 'png') {
+                Image::create([
+                    'type' => 'image',
+                    'url' => $fileName,
+                    'imageable_id' => $enlistLesson->id,
+                    'imageable_type' => get_class($enlistLesson),
+                ]);
+            } else if ($extencion == 'pdf') {
+
+                Pdf::create([
+                    'type' => 'pdf',
+                    'url' => $fileName,
+                    'pdfable_id' => $enlistLesson->id,
+                    'pdfable_type' => get_class($enlistLesson),
+                ]);
+            }
+        }
+
+        $enlistLesson->status_lesson_id = self::SIN_REVISAR;
+        $enlistLesson->save();
+
+        return response()->json($enlistLesson);
+    }
+
+    public function saveMultiple(Request $request, EnlistLesson $enlistLesson)
+    {
+        $request->validate([
+            'response' => 'required',
+        ]);
+
+        foreach ($request->response['response'] as $key => $response) {
+            $activityResponseCount = ActivityResponse::where('response_id', $response['response_id'])->count();
+            if ($activityResponseCount == 0) {
+                $activityResponse = ActivityResponse::create([
+                    'response_id' => $response['response_id'],
+                    'selected_option' => $response['val'],
+                ]);
+
+                ExamAttempt::create([
+                    'activity_response_id' => $activityResponse->id,
+                    'quantity' => $request->response['attempts'][$key],
+                ]);
+                ExamHit::create([
+                    'activity_response_id' => $activityResponse->id,
+                    'quantity' => $request->response['hits'][$key],
+                ]);
+            } else {
+                $activityResponse = ActivityResponse::where('response_id', $response['response_id'])->first();
+                $activityResponse->selected_option = $response['val'];
+                $activityResponse->save();
+
+                $examAttempt = ExamAttempt::where('activity_response_id', $activityResponse->id)->first();
+                $examAttempt->quantity = $examAttempt->quantity + $request->response['attempts'][$key];
+                $examAttempt->save();
+
+                $examHit = ExamHit::where('activity_response_id', $activityResponse->id)->first();
+                $examHit->quantity = $request->response['hits'][$key];
+                $examHit->save();
+            }
+
+
+            $enlistLesson->status_lesson_id = self::SIN_REVISAR;
+            $enlistLesson->save();
+        }
+        return response()->json($enlistLesson);
+        /* $this->notification($courclass, $activityAnswer); */
+    }
+
+    public function saveStorege($file, $path)
+    {
+        $fileName = time() . '.' . $file->getClientOriginalExtension();
+        $destinationPath = public_path($path);
+        $file->move($destinationPath, $fileName);
+
+        return $fileName;
     }
 }

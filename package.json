@@ -35,6 +35,7 @@
         "vue-pdf-embed": "^1.1.5",
         "vue-quill-editor": "^3.0.6",
         "vue-router": "^3.0.12",
+        "vue-spinner": "^1.0.4",
         "vue-toastr": "^2.1.2",
         "vue-video-player": "^4.0.0",
         "vuex": "^3.2.0"

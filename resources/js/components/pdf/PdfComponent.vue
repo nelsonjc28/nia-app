@@ -11,7 +11,7 @@
         <div>
             <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
             <div class="">
-                <pdf-component :src="currentLesson.lesson.urlFile" style="width:100%;margin:20px auto;"></pdf-component>
+                <pdf-component :source="currentLesson.lesson.urlFile" ></pdf-component>
             </div>
         </div>
     </section>
@@ -22,12 +22,17 @@ import { mapMutations, mapState } from "vuex";
 /* import 'quill/dist/quill.core.css'
 import 'quill/dist/quill.snow.css' */
 /*import 'quill/dist/quill.bubble.css' */
-import Pdf from 'pdfvuer'
-import 'pdfjs-dist/build/pdf.worker.entry'
+/* import VuePdfApp from "vue-pdf-app";
+// import this to use default icons for buttons
+import "vue-pdf-app/dist/icons/main.css"; */
+import VuePdfEmbed from 'vue-pdf-embed/dist/vue2-pdf-embed'
 
+/* import Pdf from 'pdfvuer'
+import 'pdfjs-dist/build/pdf.worker.entry'
+ */
 export default {
     components: {
-        'pdfComponent': Pdf,
+        'pdfComponent': VuePdfEmbed,
     },
     data() {
         return {

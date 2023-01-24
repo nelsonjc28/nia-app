@@ -22,20 +22,26 @@
       </div>
       <div class="col-12 col-md-9 order-1 order-md-2 min-h-responsive">
         <!-- <p>{{ currentLesson[1][0].lesson_type_id }}</p> -->
-
-        <template v-if="currentLesson.lesson.lesson_type_id == 4">
-          <pdf-component></pdf-component>
+        <template v-if="isLoading">
+          <spinner-component></spinner-component>
         </template>
+        <template v-else>
+          <template v-if="currentLesson.lesson.lesson_type_id == 3">
+            <compressed-component></compressed-component>
+          </template>
+          <template v-if="currentLesson.lesson.lesson_type_id == 4">
+            <pdf-component></pdf-component>
+          </template>
 
-        <template v-if="currentLesson.lesson.lesson_type_id == 5">
-          <activity-component></activity-component>
+          <template v-if="currentLesson.lesson.lesson_type_id == 5">
+            <activity-component></activity-component>
+          </template>
+
+          <template v-else-if="currentLesson.lesson.lesson_type_id == 6">
+            <read-component></read-component>
+          </template>
+
         </template>
-
-        <template v-else-if="currentLesson.lesson.lesson_type_id == 6">
-          <read-component></read-component>
-
-        </template>
-
 
         <div class="col-md-10">
           <buttons-component></buttons-component>
@@ -56,6 +62,8 @@ import activityComponent from "../activity/ActivityIndexComponent";
 import buttonsComponent from "../buttons/ButtonsComponent";
 import videoComponent from "../video/VideoComponent";
 import pdfComponent from "../pdf/PdfComponent";
+import compressedComponent from "../compressed/CompressedComponent";
+import spinnerComponent from "../spinner/SpinnerComponent";
 export default {
   components: {
     menuComponent,
@@ -63,7 +71,9 @@ export default {
     readComponent,
     activityComponent,
     buttonsComponent,
-    pdfComponent
+    spinnerComponent,
+    pdfComponent,
+    compressedComponent,
   },
   data() {
     return {};
@@ -76,7 +86,7 @@ export default {
     ...mapMutations(["setCurrentLessons", "setClientProgress"]),
   },
   computed: {
-    ...mapState(["enlist_id", "currentLesson", "progress"]),
+    ...mapState(["enlist_id", "currentLesson", "progress", "isLoading"]),
   },
 };
 </script>

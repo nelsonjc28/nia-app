@@ -27,10 +27,13 @@ Route::get('/menu/client/progress/{enlist}', [MenuController::class, 'getClientP
 Route::get('/get/lesson/{enlist}', [CurrentLessonController::class, 'data'])->middleware('auth');
 Route::get('/load/lesson/{enlistLesson}', [CurrentLessonController::class, 'getLesson'])->middleware('auth');
 Route::get('/lesson/get/response/test/{enlistLesson}', [CurrentLessonController::class, 'getResponseTest'])->middleware('auth');
+Route::get('/lesson/get/response/multiple/{enlistLesson}', [CurrentLessonController::class, 'getResponseMultiple'])->middleware('auth');
 
 
 //activityAnswer
 Route::post('/activity/answer/approved/lesson/{enlistLesson}', [ActivityAnswerController::class, 'approvedlesson'])->middleware('auth');
 Route::post('/activity/answer/{enlistLesson}', [ActivityAnswerController::class, 'store'])->middleware('auth');
 Route::post('/activity/answer/save/test/{enlistLesson}', [ActivityAnswerController::class, 'saveTest'])->middleware('auth');
+Route::post('/activity/answer/save/multiple/{enlistLesson}', [ActivityAnswerController::class, 'saveMultiple'])->middleware('auth');
+Route::post('/activity/answer/save/file/{enlistLesson}', [ActivityAnswerController::class, 'saveFile'])->middleware('auth');
 /* Route::get('/course/content/{enlist}', [CourseContentController::class, 'index']); */

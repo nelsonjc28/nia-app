@@ -41,6 +41,7 @@ class Lesson extends Model
     {
         return $this->morphOne(Video::class,'videoable');
     }
+    
     public function pdf()
     {
         return $this->morphOne(Pdf::class, 'pdfable');

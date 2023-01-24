@@ -10,11 +10,13 @@ const store = new Vuex.Store({
             lesson: {
                 lessonContent: '',
                 lessonResource: '',
+                selectMultiple: null,
                 lesson_type_id: 0,
                 urlFile: null
             },
         },
         isDisabledNextButton: false,
+        isLoading: false,
         position: null,
         menuLessons: [],
         progress: 0,
@@ -32,6 +34,10 @@ const store = new Vuex.Store({
             state.currentLesson.enlist = currentLesson.enlist;
             state.currentLesson.lesson.lessonContent = currentLesson.lesson.lessonContent;
             state.currentLesson.lesson.lessonResource = currentLesson.lesson.lessonResource;
+            if (currentLesson.lesson.selectMultiple) {
+                state.currentLesson.lesson.selectMultiple = currentLesson.lesson.selectMultiple;
+
+            }
 
             let lesson_type_id = currentLesson.lesson.lesson_type_id;
             state.currentLesson.lesson.lesson_type_id = lesson_type_id;
@@ -39,6 +45,11 @@ const store = new Vuex.Store({
 
             if (lesson_type_id == 4) {
                 state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/pdf/${currentLesson.lesson.lessonResource.url}`;
+            }else if (lesson_type_id == 3) {
+                state.currentLesson.lesson.urlFile = `${window.location.origin}/download/compressed/${currentLesson.lesson.lessonResource.url}`;
+            } else {
+                state.currentLesson.lesson.urlFile = null;
+
             }
         },
         setIsDisabledButtonNext(state, booleanVal) {
@@ -47,6 +58,9 @@ const store = new Vuex.Store({
         },
         setClientProgress(state, progress) {
             state.progress = progress;
+        },
+        setIsLoading(state, booleanVal) {
+            state.isLoading = booleanVal;
         }
     },
     actions: {
@@ -80,24 +94,61 @@ const store = new Vuex.Store({
                 })
         },
 
-        approvedLesson({ context, dispatch }, toast) {
+        approvedLesson({ context, dispatch, commit }, toast) {
+
+            this.commit('setIsLoading', true);
+
             axios.post(`${window.location.origin}/api/activity/answer/approved/lesson/${this.state.currentLesson.enlist.id}`)
                 .then(function (response) {
                     dispatch('getCurrentLessons');
                     dispatch('getClientProgress');
                     dispatch('getMenuLessons');
+                    commit('setIsLoading', false);
+
                     toast.s("Exito!", "clase aprobada");
                 })
         },
 
-        saveTest({ context, dispatch }, responseActivity) {
+        saveTest({ context, dispatch, commit }, responseActivity) {
+            this.commit('setIsLoading', true);
             axios.post(`${window.location.origin}/api/activity/answer/save/test/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
                     responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
                     dispatch('getCurrentLessons');
+                    dispatch('getMenuLessons');
+                    commit('setIsLoading', false);
+
                 })
         },
 
+        saveMultiple({ context, dispatch, commit }, responseActivity) {
+            this.commit('setIsLoading', true);
+            axios.post(`${window.location.origin}/api/activity/answer/save/multiple/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
+                .then(function (response) {
+                    responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
+                    dispatch('getCurrentLessons');
+                    dispatch('getMenuLessons');
+                    commit('setIsLoading', false);
+
+                })
+        },
+        submitFile({ context, dispatch, commit }, fileData) {
+            this.commit('setIsLoading', true);
+            axios.post(`${window.location.origin}/api/activity/answer/save/file/${this.state.currentLesson.enlist.id}`, fileData.file,
+                {
+                    headers:
+                    {
+                        'Content-Type': 'multipart/form-data',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+
+                    }
+                }).then((response) => {
+                    fileData.toast.i("Exito!", "La clase se encuentra en revision");
+                    dispatch('getCurrentLessons');
+                    dispatch('getMenuLessons');
+                    commit('setIsLoading', false);
+                });
+        },
         loadLesson(context, enlist_lesson_id) {
             axios.get(`${window.location.origin}/api/load/lesson/${enlist_lesson_id}`)
                 .then(function (response) {
