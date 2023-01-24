@@ -1,7 +1,44 @@
 <template>
-    <video-player :options="playerOptions"></video-player>
+    <section class="container">
+
+        <h3 class="text-primary" v-if="typeof currentLesson.lesson.lessonContent.title === 'object'">
+            {{ currentLesson.lesson.lessonContent.title.es }}</h3>
+
+        <h3 class="text-primary" v-else>
+            {{ currentLesson.lesson.lessonContent.title }}</h3>
+        <br />
+        <p>Instrucciones:</p>
+        <div>
+            <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
+            <div class="">
+
+                <div class="col align-self-center">
+                    <video class="embed-responsive-item" width="750px" height="300px" controls
+                        v-if="currentLesson.lesson.lessonResource.type == 'video'">
+                        <source :src="currentLesson.lesson.urlFile" type="video/mp4">
+                    </video>
+                    <iframe :src="currentLesson.lesson.lessonResource.url" class="embed-responsive-item" width="750px"
+                        height="300px" controls v-else>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!--                 <a v-if="currentLesson.lesson.lessonResource.type == 'Zip'"
+            :href="currentLesson.lesson.urlFile"
+            download="16745073283izi1e.rar" title="Descargar .Zip"><i
+                class="far fa-file-archive"></i>&nbsp;Descargar</a>
+
+        <a v-else :href="currentLesson.lesson.lessonResource.url" target="_blank"
+            download="16745073283izi1e.rar" title="Descargar .Zip"><i
+                class="far fa-file-archive"></i>&nbsp;Descargar</a>
+                -->
 </template>
 <script>
+import { mapMutations, mapState } from "vuex";
 export default {
     name: 'videoComponent',
     data() {
@@ -22,6 +59,9 @@ export default {
 
             }
         }
+    },
+    computed: {
+        ...mapState(["enlist_id", "currentLesson", "progress", "isLoading"]),
     },
 }
 </script>

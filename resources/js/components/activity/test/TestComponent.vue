@@ -4,7 +4,8 @@
             <editor-component v-model="response" class="mt-3 col-md-12"></editor-component>
         </div>
         <div class="d-flex justify-content-center">
-            <button class="btn btn-primary mt-3" @click="saveTest()">Guardar</button>
+            <button class="btn btn-primary mt-3" @click="saveTest()"
+                :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 3 ? false : true">Guardar</button>
 
         </div>
     </div>

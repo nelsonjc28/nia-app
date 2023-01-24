@@ -9,6 +9,8 @@ use App\Models\EnlistLesson;
 use App\Models\Lesson;
 use App\Models\Pdf;
 use App\Models\Response;
+use App\Models\ActivityAnswer;
+use App\Models\ActivityResponse;
 
 class CurrentLessonController extends Controller
 {
@@ -34,7 +36,6 @@ class CurrentLessonController extends Controller
     {
         $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
             ->where('status_lesson_id', self::SIN_REALIZAR)->first();
-
         $lesson = $this->getDataLesson($enlistLesson->lesson);
 
         return response()->json([
@@ -54,18 +55,22 @@ class CurrentLessonController extends Controller
 
     public function getResponseTest(EnlistLesson $enlistLesson)
     {
-        return response()->json($enlistLesson->activityAnswer);
+        $activityAnswer = ActivityAnswer::where('enlist_lesson_id', $enlistLesson->id)
+            ->orderBy('created_at', 'DESC')->first();
+
+        return response()->json($activityAnswer);
     }
 
     public function getResponseMultiple(EnlistLesson $enlistLesson)
     {
         $lessonResource = $enlistLesson->lesson->activity;
-        $multiple = $lessonResource->response->map(function (Response $response) {
-
+        $multiple = $lessonResource->response->map(function (Response $response) use ($enlistLesson) {
+            $activityResponse = ActivityResponse::where('enlist_lesson_id', $enlistLesson->id)
+                ->where('response_id', $response->id)->first();
             return [
-                $response->activityResponse,
-                $response->activityResponse->attempt,
-                $response->activityResponse->examHit,
+                $activityResponse,
+                $activityResponse->attempt,
+                $activityResponse->examHit,
             ];
         });
         return response()->json($multiple);
@@ -77,7 +82,7 @@ class CurrentLessonController extends Controller
         if ($lesson->lesson_type_id == self::VIDEO) {
             $lessonResource = $lesson->video;
         } else if ($lesson->lesson_type_id == self::IMAGE) {
-            dd($lesson);
+            $lessonResource = $lesson->image;
         } else if ($lesson->lesson_type_id == self::COMPRESSED) {
             $lessonResource = $lesson->compressed;
         } else if ($lesson->lesson_type_id == self::PDF) {

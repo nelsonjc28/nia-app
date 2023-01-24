@@ -119,9 +119,12 @@ class ActivityAnswerController extends Controller
         ]);
 
         foreach ($request->response['response'] as $key => $response) {
-            $activityResponseCount = ActivityResponse::where('response_id', $response['response_id'])->count();
+            $activityResponseCount = ActivityResponse::where('enlist_lesson_id', $enlistLesson->id)
+                ->where('response_id', $response['response_id'])->count();
+                
             if ($activityResponseCount == 0) {
                 $activityResponse = ActivityResponse::create([
+                    'enlist_lesson_id' => $enlistLesson->id,
                     'response_id' => $response['response_id'],
                     'selected_option' => $response['val'],
                 ]);

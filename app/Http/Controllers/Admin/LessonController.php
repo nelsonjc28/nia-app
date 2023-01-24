@@ -252,9 +252,8 @@ class LessonController extends Controller
         if ($request->checkImage == 'url') {
             $fileName = $request->image_url;
         } else {
-
-            if ($request->hasFile('image')) {
-                $image = $request->file('image');
+            if ($request->hasFile('Image')) {
+                $image = $request->file('Image');
                 $fileName = time() . '.' . $image->getClientOriginalExtension();
                 $destinationPath = public_path('courses/lessons/image/');
                 $thumbnailImage = Img::make($image);
@@ -315,7 +314,7 @@ class LessonController extends Controller
 
         try {
             $position = $this->calcNewPosition($lesson, $request);
-             $methodName = $this->updateTypeLesson($request->lesson_type_id);
+            $methodName = $this->updateTypeLesson($request->lesson_type_id);
             $this->$methodName($lesson, $request);
             $this->deleteRelation($lesson, $request->lesson_type_id);
 

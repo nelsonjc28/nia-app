@@ -11,6 +11,7 @@ class ActivityResponse extends Model
 
     protected $fillable = [
         'response_id',
+        'enlist_lesson_id',
         'selected_option',
     ];
 

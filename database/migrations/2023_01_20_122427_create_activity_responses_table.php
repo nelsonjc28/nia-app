@@ -15,9 +15,13 @@ class CreateActivityResponsesTable extends Migration
     {
         Schema::create('activity_responses', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('enlist_lesson_id');
             $table->unsignedBigInteger('response_id');
             $table->longText('selected_option');
 
+            $table->foreign('enlist_lesson_id')->references('id')->on('enlist_lessons')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
             $table->foreign('response_id')->references('id')->on('responses')
                 ->onUpdate('cascade')
                 ->onDelete('cascade');

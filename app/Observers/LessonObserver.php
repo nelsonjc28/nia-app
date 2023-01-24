@@ -65,15 +65,13 @@ class LessonObserver
 
     public function createPosition($chapter_id, $course_id)
     {
-        $lastChapter = $this->isLastChapter($chapter_id);
+        $lastChapter = $this->isLastChapter($course_id, $chapter_id);
+
         $totalLessons = $this->totalLessons($course_id);
         //si es o no la ultima clase, y no existen mas clases entonces se crea la primera clase
-
-
-        if ((!$lastChapter || $lastChapter) && ($totalLessons == 1)) {
+        if (($lastChapter == false || $lastChapter == true) && ($totalLessons == 1)) {
             return $totalLessons;
-        } else if (!$lastChapter && $totalLessons > 1) {
-
+        } else if ($lastChapter == false && $totalLessons > 1) {
             $lastLesson = $this->lastLessons($chapter_id);
             //verificamos que la consulta nos retorne la ultima posicion
             if ($lastLesson->position) {
@@ -86,14 +84,17 @@ class LessonObserver
                 return $newPosition;
             }
         } else {
+
+
             //esta condicion se cumple cuando es el ultimo capitulo y la cantidad de lecciones es mayor que 0
             return $totalLessons;
         }
     }
 
-    public function isLastChapter($chapter_id)
+    public function isLastChapter($course_id, $chapter_id)
     {
-        $lastChapter = Chapter::select(['id', 'position'])->orderBy('position', 'DESC')->first();
+        $lastChapter = Chapter::select(['id', 'course_id', 'position'])->where('course_id', $course_id)
+            ->orderBy('position', 'DESC')->first();
 
         return $lastChapter->id == $chapter_id;
     }
@@ -141,7 +142,7 @@ class LessonObserver
     {
         $chapterIds = $this->chapterIds($lesson->chapter->course_id);
 
-        Lesson::whereIn('chapter_id', $chapterIds)->where('position', '>', $lesson->chapter)->get()
+        Lesson::whereIn('chapter_id', $chapterIds)->where('position', '>', $lesson->position)->get()
             ->each(function (Lesson $lesson) {
                 $lesson->position = $lesson->position - 1;
                 $lesson->save();

@@ -29,6 +29,6 @@ class EnlistLesson extends Model
 
     public function activityAnswer()
     {
-        return $this->hasOne(ActivityAnswer::class);
+        return $this->hasMany(ActivityAnswer::class);
     }
 }

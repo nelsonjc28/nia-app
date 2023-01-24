@@ -27,8 +27,13 @@
         </template>
         <template v-else>
           <template v-if="currentLesson.lesson.lesson_type_id == 1">
-            <compressed-component></compressed-component>
+            <video-component></video-component>
           </template>
+
+          <template v-if="currentLesson.lesson.lesson_type_id == 2">
+            <image-component></image-component>
+          </template>
+
           <template v-if="currentLesson.lesson.lesson_type_id == 3">
             <compressed-component></compressed-component>
           </template>
@@ -66,6 +71,7 @@ import buttonsComponent from "../buttons/ButtonsComponent";
 import videoComponent from "../video/VideoComponent";
 import pdfComponent from "../pdf/PdfComponent";
 import compressedComponent from "../compressed/CompressedComponent";
+import imageComponent from "../image/ImageComponent";
 import spinnerComponent from "../spinner/SpinnerComponent";
 export default {
   components: {
@@ -77,6 +83,7 @@ export default {
     spinnerComponent,
     pdfComponent,
     compressedComponent,
+    imageComponent,
   },
   data() {
     return {};

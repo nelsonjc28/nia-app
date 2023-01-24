@@ -5605,6 +5605,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -5848,6 +5849,83 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/image/ImageComponent.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/image/ImageComponent.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: 'videoComponent',
+  data: function data() {
+    return {
+      playerOptions: {
+        // videojs options
+        muted: false,
+        responsive: true,
+        height: 500,
+        width: 900,
+        controls: true,
+        autoplay: true,
+        language: 'en',
+        sources: [{
+          type: 'video/mp4',
+          src: window.location.origin + "/courses/lessons/video/video_course_1590539798.mp4"
+        }]
+      }
+    };
+  },
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["enlist_id", "currentLesson", "progress", "isLoading"]))
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/index/IndexComponent.vue?vue&type=script&lang=js&":
 /*!***************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/index/IndexComponent.vue?vue&type=script&lang=js& ***!
@@ -5859,7 +5937,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _menu_MenuComponent__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../menu/MenuComponent */ "./resources/js/components/menu/MenuComponent.vue");
 /* harmony import */ var _read_ReadComponent__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../read/ReadComponent */ "./resources/js/components/read/ReadComponent.vue");
 /* harmony import */ var _activity_ActivityIndexComponent__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../activity/ActivityIndexComponent */ "./resources/js/components/activity/ActivityIndexComponent.vue");
@@ -5867,7 +5945,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _video_VideoComponent__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../video/VideoComponent */ "./resources/js/components/video/VideoComponent.vue");
 /* harmony import */ var _pdf_PdfComponent__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../pdf/PdfComponent */ "./resources/js/components/pdf/PdfComponent.vue");
 /* harmony import */ var _compressed_CompressedComponent__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../compressed/CompressedComponent */ "./resources/js/components/compressed/CompressedComponent.vue");
-/* harmony import */ var _spinner_SpinnerComponent__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../spinner/SpinnerComponent */ "./resources/js/components/spinner/SpinnerComponent.vue");
+/* harmony import */ var _image_ImageComponent__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../image/ImageComponent */ "./resources/js/components/image/ImageComponent.vue");
+/* harmony import */ var _spinner_SpinnerComponent__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../spinner/SpinnerComponent */ "./resources/js/components/spinner/SpinnerComponent.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -5930,6 +6009,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+
 
 
 
@@ -5947,9 +6032,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     readComponent: _read_ReadComponent__WEBPACK_IMPORTED_MODULE_1__["default"],
     activityComponent: _activity_ActivityIndexComponent__WEBPACK_IMPORTED_MODULE_2__["default"],
     buttonsComponent: _buttons_ButtonsComponent__WEBPACK_IMPORTED_MODULE_3__["default"],
-    spinnerComponent: _spinner_SpinnerComponent__WEBPACK_IMPORTED_MODULE_7__["default"],
+    spinnerComponent: _spinner_SpinnerComponent__WEBPACK_IMPORTED_MODULE_8__["default"],
     pdfComponent: _pdf_PdfComponent__WEBPACK_IMPORTED_MODULE_5__["default"],
-    compressedComponent: _compressed_CompressedComponent__WEBPACK_IMPORTED_MODULE_6__["default"]
+    compressedComponent: _compressed_CompressedComponent__WEBPACK_IMPORTED_MODULE_6__["default"],
+    imageComponent: _image_ImageComponent__WEBPACK_IMPORTED_MODULE_7__["default"]
   },
   data: function data() {
     return {};
@@ -5958,8 +6044,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch("getCurrentLessons");
     this.$store.dispatch("getClientProgress");
   },
-  methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_8__.mapMutations)(["setCurrentLessons", "setClientProgress"])),
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_8__.mapState)(["enlist_id", "currentLesson", "progress", "isLoading"]))
+  methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_9__.mapMutations)(["setCurrentLessons", "setClientProgress"])),
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_9__.mapState)(["enlist_id", "currentLesson", "progress", "isLoading"]))
 });
 
 /***/ }),
@@ -6303,9 +6389,50 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'videoComponent',
@@ -6326,7 +6453,8 @@ __webpack_require__.r(__webpack_exports__);
         }]
       }
     };
-  }
+  },
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["enlist_id", "currentLesson", "progress", "isLoading"]))
 });
 
 /***/ }),
@@ -6506,6 +6634,8 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/courses/lessons/pdf/").concat(currentLesson.lesson.lessonResource.url);
       } else if (lesson_type_id == 3) {
         state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/download/compressed/").concat(currentLesson.lesson.lessonResource.url);
+      } else if (lesson_type_id == 2) {
+        state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/courses/lessons/image/").concat(currentLesson.lesson.lessonResource.url);
       } else if (lesson_type_id == 1) {
         state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/courses/lessons/video/").concat(currentLesson.lesson.lessonResource.url);
       } else {
@@ -46578,6 +46708,45 @@ component.options.__file = "resources/js/components/compressed/CompressedCompone
 
 /***/ }),
 
+/***/ "./resources/js/components/image/ImageComponent.vue":
+/*!**********************************************************!*\
+  !*** ./resources/js/components/image/ImageComponent.vue ***!
+  \**********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _ImageComponent_vue_vue_type_template_id_5973e1fe___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ImageComponent.vue?vue&type=template&id=5973e1fe& */ "./resources/js/components/image/ImageComponent.vue?vue&type=template&id=5973e1fe&");
+/* harmony import */ var _ImageComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ImageComponent.vue?vue&type=script&lang=js& */ "./resources/js/components/image/ImageComponent.vue?vue&type=script&lang=js&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+;
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _ImageComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ImageComponent_vue_vue_type_template_id_5973e1fe___WEBPACK_IMPORTED_MODULE_0__.render,
+  _ImageComponent_vue_vue_type_template_id_5973e1fe___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/image/ImageComponent.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
 /***/ "./resources/js/components/index/IndexComponent.vue":
 /*!**********************************************************!*\
   !*** ./resources/js/components/index/IndexComponent.vue ***!
@@ -46913,6 +47082,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CompressedComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./CompressedComponent.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/compressed/CompressedComponent.vue?vue&type=script&lang=js&");
  /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CompressedComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/image/ImageComponent.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************!*\
+  !*** ./resources/js/components/image/ImageComponent.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ImageComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ImageComponent.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/image/ImageComponent.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ImageComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -47319,6 +47504,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CompressedComponent_vue_vue_type_template_id_c98a6e4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
 /* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CompressedComponent_vue_vue_type_template_id_c98a6e4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./CompressedComponent.vue?vue&type=template&id=c98a6e4e&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/compressed/CompressedComponent.vue?vue&type=template&id=c98a6e4e&scoped=true&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/image/ImageComponent.vue?vue&type=template&id=5973e1fe&":
+/*!*****************************************************************************************!*\
+  !*** ./resources/js/components/image/ImageComponent.vue?vue&type=template&id=5973e1fe& ***!
+  \*****************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ImageComponent_vue_vue_type_template_id_5973e1fe___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ImageComponent_vue_vue_type_template_id_5973e1fe___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ImageComponent_vue_vue_type_template_id_5973e1fe___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ImageComponent.vue?vue&type=template&id=5973e1fe& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/image/ImageComponent.vue?vue&type=template&id=5973e1fe&");
 
 
 /***/ }),
@@ -47848,6 +48050,13 @@ var render = function () {
         "button",
         {
           staticClass: "btn btn-primary mt-3",
+          attrs: {
+            disabled:
+              _vm.currentLesson.enlist.status_lesson_id == 2 ||
+              _vm.currentLesson.enlist.status_lesson_id == 3
+                ? false
+                : true,
+          },
           on: {
             click: function ($event) {
               return _vm.saveTest()
@@ -48069,6 +48278,68 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/image/ImageComponent.vue?vue&type=template&id=5973e1fe&":
+/*!********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/image/ImageComponent.vue?vue&type=template&id=5973e1fe& ***!
+  \********************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render),
+/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("section", { staticClass: "container" }, [
+    typeof _vm.currentLesson.lesson.lessonContent.title === "object"
+      ? _c("h3", { staticClass: "text-primary" }, [
+          _vm._v(
+            "\n        " +
+              _vm._s(_vm.currentLesson.lesson.lessonContent.title.es)
+          ),
+        ])
+      : _c("h3", { staticClass: "text-primary" }, [
+          _vm._v(
+            "\n        " + _vm._s(_vm.currentLesson.lesson.lessonContent.title)
+          ),
+        ]),
+    _vm._v(" "),
+    _c("br"),
+    _vm._v(" "),
+    _c("p", [_vm._v("Instrucciones:")]),
+    _vm._v(" "),
+    _c("div", [
+      _c("p", [
+        _vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions)),
+      ]),
+      _vm._v(" "),
+      _c("div", {}, [
+        _c("div", { staticClass: "col align-self-center" }, [
+          _vm.currentLesson.lesson.lessonResource.type == "image"
+            ? _c("img", {
+                staticClass: "img-fluid",
+                attrs: { src: _vm.currentLesson.lesson.urlFile },
+              })
+            : _c("img", {
+                staticClass: "img-fluid",
+                attrs: { src: _vm.currentLesson.lesson.url },
+              }),
+        ]),
+      ]),
+    ]),
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/index/IndexComponent.vue?vue&type=template&id=640f1fda&scoped=true&":
 /*!********************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/index/IndexComponent.vue?vue&type=template&id=640f1fda&scoped=true& ***!
@@ -48136,7 +48407,11 @@ var render = function () {
             ? [_c("spinner-component")]
             : [
                 _vm.currentLesson.lesson.lesson_type_id == 1
-                  ? [_c("compressed-component")]
+                  ? [_c("video-component")]
+                  : _vm._e(),
+                _vm._v(" "),
+                _vm.currentLesson.lesson.lesson_type_id == 2
+                  ? [_c("image-component")]
                   : _vm._e(),
                 _vm._v(" "),
                 _vm.currentLesson.lesson.lesson_type_id == 3
@@ -48638,7 +48913,60 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("video-player", { attrs: { options: _vm.playerOptions } })
+  return _c("section", { staticClass: "container" }, [
+    typeof _vm.currentLesson.lesson.lessonContent.title === "object"
+      ? _c("h3", { staticClass: "text-primary" }, [
+          _vm._v(
+            "\n        " +
+              _vm._s(_vm.currentLesson.lesson.lessonContent.title.es)
+          ),
+        ])
+      : _c("h3", { staticClass: "text-primary" }, [
+          _vm._v(
+            "\n        " + _vm._s(_vm.currentLesson.lesson.lessonContent.title)
+          ),
+        ]),
+    _vm._v(" "),
+    _c("br"),
+    _vm._v(" "),
+    _c("p", [_vm._v("Instrucciones:")]),
+    _vm._v(" "),
+    _c("div", [
+      _c("p", [
+        _vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions)),
+      ]),
+      _vm._v(" "),
+      _c("div", {}, [
+        _c("div", { staticClass: "col align-self-center" }, [
+          _vm.currentLesson.lesson.lessonResource.type == "video"
+            ? _c(
+                "video",
+                {
+                  staticClass: "embed-responsive-item",
+                  attrs: { width: "750px", height: "300px", controls: "" },
+                },
+                [
+                  _c("source", {
+                    attrs: {
+                      src: _vm.currentLesson.lesson.urlFile,
+                      type: "video/mp4",
+                    },
+                  }),
+                ]
+              )
+            : _c("iframe", {
+                staticClass: "embed-responsive-item",
+                attrs: {
+                  src: _vm.currentLesson.lesson.lessonResource.url,
+                  width: "750px",
+                  height: "300px",
+                  controls: "",
+                },
+              }),
+        ]),
+      ]),
+    ]),
+  ])
 }
 var staticRenderFns = []
 render._withStripped = true
