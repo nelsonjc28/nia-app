@@ -58,6 +58,7 @@ class EnlistController extends Controller
         foreach ($enlists as $key => $enlist) {
         $courses[$key] = Course::where('id', $enlist->course_id)->first();
         }
+        
         // dd($courses);
         return view('admin.enlist.index', compact('enlists', 'courses'));
     }
