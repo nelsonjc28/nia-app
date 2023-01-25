@@ -55,7 +55,6 @@ class EnlistController extends Controller
     {
         $enlists = Enlist::with('state', 'user')->get();
         $courses = []; 
-
         foreach ($enlists as $key => $enlist) {
         $courses[$key] = Course::where('id', $enlist->course_id)->first();
         }
