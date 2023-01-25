@@ -53,6 +53,7 @@ class EnlistController extends Controller
 
     public function index()
     {
+        
         $enlists = Enlist::with('state', 'user')->get();
         $courses = []; 
         foreach ($enlists as $key => $enlist) {
