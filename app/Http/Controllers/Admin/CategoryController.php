@@ -21,8 +21,10 @@ class CategoryController extends Controller
         if ($query) {
             $categories = $categories->where('name', 'LIKE', '%' . $query . '%');
         }
-
+        
         $categories = $categories->groupBy('id')->paginate(12);
+        // return response()->json($categories);
+
         return response()->json([
             view('admin.category.section.tcontent', compact('categories'))->render(),
             view('admin.category.section.pagination', compact('categories'))->render(),

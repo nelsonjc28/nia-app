@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CoursePositionController;
 use App\Http\Controllers\Admin\ChapterController;
 use App\Http\Controllers\Admin\LessonController;
+use App\Http\Controllers\Admin\EnlistController as EnlistAdminController;
 use App\Http\Controllers\Admin\ActivityTypeController;
 use App\Http\Controllers\Admin\SelectMultipleController;
 use App\Http\Controllers\CourseDetailController;
@@ -124,6 +125,11 @@ Route::post('/course/position/store', [CoursePositionController::class, 'store']
 
 //Enlist
 Route::post('/course/enlist/{course?}', [EnlistController::class, 'store'])->name('enlist.store');
+Route::get('/enlists/data/{query?}', [EnlistAdminController::class, 'data'])->name('enlist.data');
+Route::get('/enlists', [EnlistAdminController::class, 'index'])->name('enlist');
+Route::DELETE('/enlists/destroy/{id}', [EnlistAdminController::class, 'delete'])->name('enlist.delete');
+
+
 
 //courseContent
 Route::get('/course/content/{enlist}', [CourseContentController::class, 'index'])->name('courseContent');

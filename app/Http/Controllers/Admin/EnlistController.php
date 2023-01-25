@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Enlist;
+use App\Models\Course;
 
 class EnlistController extends Controller
 {
@@ -23,9 +24,11 @@ class EnlistController extends Controller
         }
 
         $categories = $categories->groupBy('id')->paginate(12);
+        // return response()->json($categories);
+
         return response()->json([
-            view('admin.category.section.tcontent', compact('categories'))->render(),
-            view('admin.category.section.pagination', compact('categories'))->render(),
+            view('admin.enlist.section.tcontent', compact('categories'))->render(),
+            view('admin.enlist.section.pagination', compact('categories'))->render(),
         ]);
     }
 
@@ -50,7 +53,22 @@ class EnlistController extends Controller
 
     public function index()
     {
-        return response()->view('admin.category.index');
+        $enlists = Enlist::with('state', 'user')->get();
+        $courses = [];
+        foreach ($enlists as $key => $enlist) {
+        $courses[$key] = Course::where('id', $enlist->course_id)->first();
+        }
+        // dd($courses);
+        return view('admin.enlist.index', compact('enlists', 'courses'));
+    }
+
+    public function delete($id)
+    {  
+        $enlist = Enlist::where('id', $id)->first();
+        // dd($enlist);
+        $enlist->delete();
+        return redirect()->back()->with('success', 'Enlist deleted succesfully');
+        
     }
 
 }

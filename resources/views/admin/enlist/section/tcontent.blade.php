@@ -5,8 +5,8 @@
             <!-- Table head -->
             <thead>
                 <tr>
-                    <th scope="col" class="border-0 rounded-start">Nombre</th>
-                    <th scope="col" class="border-0">Icono</th>
+                    <th scope="col" class="border-0 rounded-start">Estudiante</th>
+                    <th scope="col" class="border-0">Curso</th>
                     <th scope="col" class="border-0">Estatus</th>
                     <th scope="col" class="border-0 rounded-end">Acciones</th>
                 </tr>
@@ -20,12 +20,13 @@
                         <td>
                             <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
                                 <h6 class="mb-0"><a href="#"
-                                        class=" nameCategory">{{ $category->name }}</a></h6>
+                                        class=" nameCategory">{{ $category->user->name }}</a></h6>
                             </div>
                         </td>
 
                         <!-- Table data -->
-                        <td><i class="iconCategory {{ $category->icon }}"></i></td>
+                        <td class="courseCategory">{{ $category->courses->title }}</td>
+                        
 
                         <!-- Table data -->
                         <td class="stateCategory">{{ $category->state->name }}</td>

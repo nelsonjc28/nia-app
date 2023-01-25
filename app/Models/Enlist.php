@@ -17,11 +17,22 @@ class Enlist extends Model
         'user_id',
     ];
 
-    public function course(){
-        return $this->BelongsTo(course::class);
+    public function state()
+    {
+        return $this->BelongsTo(State::class);
+    }
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function courses()
+    {
+        return $this->belongsTo(Course::class);
     }
 
     public function enlistLessons(){
         return $this->hasMany(EnlistLesson::class);
     }
+
 }
