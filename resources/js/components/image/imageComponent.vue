@@ -15,7 +15,7 @@
                 <div class="col align-self-center">
                     <img class="img-fluid" :src="currentLesson.lesson.urlFile"
                         v-if="currentLesson.lesson.lessonResource.type == 'image'"></img>
-                    <img class="img-fluid" :src="currentLesson.lesson.url" v-else></img>
+                    <img class="img-fluid" :src="currentLesson.lesson.image" v-else></img>
                 </div>
             </div>
         </div>

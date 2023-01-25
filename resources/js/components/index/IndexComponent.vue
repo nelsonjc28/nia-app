@@ -90,6 +90,7 @@ export default {
   },
   mounted() {
     this.$store.dispatch("getCurrentLessons");
+    this.$store.dispatch("getLastLesson");
     this.$store.dispatch("getClientProgress");
   },
   methods: {

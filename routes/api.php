@@ -25,6 +25,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::get('/menu/data/{enlist}', [MenuController::class, 'data'])->middleware('auth:web');
 Route::get('/menu/client/progress/{enlist}', [MenuController::class, 'getClientProgress'])->middleware('auth:web');
 Route::get('/get/lesson/{enlist}', [CurrentLessonController::class, 'data'])->middleware('auth');
+Route::get('/get/previous/lesson/{enlist}/{position}', [CurrentLessonController::class, 'previousLesson'])->middleware('auth');
+Route::get('/get/last/lesson/{enlist}', [CurrentLessonController::class, 'lastLesson'])->middleware('auth');
 Route::get('/load/lesson/{enlistLesson}', [CurrentLessonController::class, 'getLesson'])->middleware('auth');
 Route::get('/lesson/get/response/test/{enlistLesson}', [CurrentLessonController::class, 'getResponseTest'])->middleware('auth');
 Route::get('/lesson/get/response/multiple/{enlistLesson}', [CurrentLessonController::class, 'getResponseMultiple'])->middleware('auth');
@@ -36,4 +38,5 @@ Route::post('/activity/answer/{enlistLesson}', [ActivityAnswerController::class,
 Route::post('/activity/answer/save/test/{enlistLesson}', [ActivityAnswerController::class, 'saveTest'])->middleware('auth');
 Route::post('/activity/answer/save/multiple/{enlistLesson}', [ActivityAnswerController::class, 'saveMultiple'])->middleware('auth');
 Route::post('/activity/answer/save/file/{enlistLesson}', [ActivityAnswerController::class, 'saveFile'])->middleware('auth');
+Route::post('/activity/answer/final/survey/{enlistLesson}', [ActivityAnswerController::class, 'saveFinalSurvey'])->middleware('auth');
 /* Route::get('/course/content/{enlist}', [CourseContentController::class, 'index']); */

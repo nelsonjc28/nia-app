@@ -18,6 +18,7 @@ const store = new Vuex.Store({
         isDisabledNextButton: false,
         isLoading: false,
         position: null,
+        last_position: null,
         menuLessons: [],
         progress: 0,
         chapter_id: '',
@@ -45,11 +46,11 @@ const store = new Vuex.Store({
 
             if (lesson_type_id == 4) {
                 state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/pdf/${currentLesson.lesson.lessonResource.url}`;
-            }else if (lesson_type_id == 3) {
+            } else if (lesson_type_id == 3) {
                 state.currentLesson.lesson.urlFile = `${window.location.origin}/download/compressed/${currentLesson.lesson.lessonResource.url}`;
-            }else if (lesson_type_id == 2) {
-                state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/image/${currentLesson.lesson.lessonResource.url}`;
-            }else if (lesson_type_id == 1) {
+            } else if (lesson_type_id == 2) {
+                state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/image/${currentLesson.lesson.lessonResource.image}`;
+            } else if (lesson_type_id == 1) {
                 state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/video/${currentLesson.lesson.lessonResource.url}`;
             } else {
                 state.currentLesson.lesson.urlFile = null;
@@ -59,6 +60,9 @@ const store = new Vuex.Store({
         setIsDisabledButtonNext(state, booleanVal) {
             //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
             state.isDisabledButtonNext = booleanVal;
+        },
+        setLastLesson(state, val) {
+            state.last_position = val;
         },
         setClientProgress(state, progress) {
             state.progress = progress;
@@ -98,6 +102,20 @@ const store = new Vuex.Store({
                 })
         },
 
+        getPreviousLesson({ context, commit }, position) {
+            axios.get(`${window.location.origin}/api/get/previous/lesson/${this.state.enlist_id}/${position}`)
+                .then(function (response) {
+                    commit('setCurrentLesson', response.data)
+                })
+        },
+
+        getLastLesson(context) {
+            axios.get(`${window.location.origin}/api/get/last/lesson/${this.state.enlist_id}`)
+                .then(function (response) {
+                    context.commit('setLastLesson', response.data)
+                })
+        },
+
         approvedLesson({ context, dispatch, commit }, toast) {
 
             this.commit('setIsLoading', true);
@@ -130,6 +148,17 @@ const store = new Vuex.Store({
             axios.post(`${window.location.origin}/api/activity/answer/save/multiple/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
                     responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
+                    dispatch('getCurrentLessons');
+                    dispatch('getMenuLessons');
+                    commit('setIsLoading', false);
+
+                })
+        },
+        saveFinalSurvey({ context, dispatch, commit }, finalSurvey) {
+            this.commit('setIsLoading', true);
+            axios.post(`${window.location.origin}/api/activity/answer/final/survey/${this.state.currentLesson.enlist.id}`, { response: finalSurvey.response })
+                .then(function (response) {
+                    finalSurvey.toast.i("Exito!", "Encuesta completada");
                     dispatch('getCurrentLessons');
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);

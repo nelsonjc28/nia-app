@@ -3,9 +3,9 @@
 
         <div class="col-md-2" v-if="position > 1">
             <button type="button" class="btn btn-primary"
-                @click="previousLesson(currentLesson.lesson.lesson_type_id)">Anterior</button>
+                @click="previousLesson(currentLesson.lesson.lessonContent.position)">Anterior</button>
         </div>
-        <div class="col-md-1">
+        <div class="col-md-1" v-if="currentLesson.lesson.lessonContent.position != last_position">
             <button type="button" class="btn btn-primary" @click="nextLesson(currentLesson.lesson.lesson_type_id)"
                 :disabled="isDisabledButtonNext">Siguiente</button>
         </div>
@@ -21,8 +21,9 @@ export default {
     },
     methods: {
         ...mapMutations(["setCurrentLessons"]),
-        previousLesson() {
-            console.log('PrevLessons')
+        previousLesson(currentPosition) {
+            currentPosition = currentPosition - 1;
+                this.$store.dispatch('getPreviousLesson',currentPosition);
         },
         nextLesson(lesson_type_id) {
 
@@ -34,7 +35,7 @@ export default {
         }
     },
     computed: {
-        ...mapState(["position", "currentLesson", "isDisabledButtonNext"]),
+        ...mapState(["position","last_position", "currentLesson", "isDisabledButtonNext"]),
     },
 };
 </script>

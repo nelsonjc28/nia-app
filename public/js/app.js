@@ -5776,8 +5776,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     return {};
   },
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapMutations)(["setCurrentLessons"])), {}, {
-    previousLesson: function previousLesson() {
-      console.log('PrevLessons');
+    previousLesson: function previousLesson(currentPosition) {
+      currentPosition = currentPosition - 1;
+      this.$store.dispatch('getPreviousLesson', currentPosition);
     },
     nextLesson: function nextLesson(lesson_type_id) {
       if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
@@ -5787,7 +5788,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     }
   }),
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["position", "currentLesson", "isDisabledButtonNext"]))
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["position", "last_position", "currentLesson", "isDisabledButtonNext"]))
 });
 
 /***/ }),
@@ -5845,6 +5846,380 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {},
   methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapMutations)(["setCurrentLessons"])),
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["position", "currentLesson"]))
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  data: function data() {
+    return {
+      finalSurvey: {
+        q1: null,
+        q2: null,
+        q3: null,
+        q3_explanation: null,
+        q4: null,
+        q4_explanation: null,
+        q5: null,
+        q5_explanation: null,
+        q6: null,
+        q6_explanation: null,
+        q7: null,
+        q7_explanation: null,
+        q8: null,
+        q8_explanation: null,
+        q9: null,
+        q9_explanation: null,
+        q10: null
+      }
+    };
+  },
+  mounted: function mounted() {},
+  methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapMutations)(["setCurrentLessons"])), {}, {
+    savefinalSurvey: function savefinalSurvey() {
+      if (this.finalSurvey.q1 != null && this.finalSurvey.q2 != null && this.finalSurvey.q3 != null && this.finalSurvey.q3_explanation != null && this.finalSurvey.q4 != null && this.finalSurvey.q4_explanation != null && this.finalSurvey.q5 != null && this.finalSurvey.q5_explanation != null && this.finalSurvey.q6 != null && this.finalSurvey.q6_explanation != null && this.finalSurvey.q7 != null && this.finalSurvey.q7_explanation != null && this.finalSurvey.q8 != null && this.finalSurvey.q8_explanation != null && this.finalSurvey.q9 != null && this.finalSurvey.q9_explanation != null && this.finalSurvey.q10 != null) {
+        this.$store.dispatch('saveFinalSurvey', {
+          response: this.finalSurvey,
+          toast: this.$toastr
+        });
+      } else {
+        this.$toastr.e("Debe responder a la actividad");
+      }
+    }
+  }),
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["enlist_id", "currentLesson"]))
 });
 
 /***/ }),
@@ -6042,6 +6417,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   mounted: function mounted() {
     this.$store.dispatch("getCurrentLessons");
+    this.$store.dispatch("getLastLesson");
     this.$store.dispatch("getClientProgress");
   },
   methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_9__.mapMutations)(["setCurrentLessons", "setClientProgress"])),
@@ -6283,7 +6659,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _finalSurvey_FinalSurveyComponent_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../finalSurvey/FinalSurveyComponent.vue */ "./resources/js/components/finalSurvey/FinalSurveyComponent.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -6307,15 +6684,48 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  components: {
+    finalSurveyComponent: _finalSurvey_FinalSurveyComponent_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
   data: function data() {
     return {};
   },
   mounted: function mounted() {},
-  methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapMutations)(["setCurrentLessons"])),
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["enlist_id", "currentLesson"]))
+  methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapMutations)(["setCurrentLessons"])),
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(["enlist_id", "currentLesson"]))
 });
 
 /***/ }),
@@ -6610,6 +7020,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
     isDisabledNextButton: false,
     isLoading: false,
     position: null,
+    last_position: null,
     menuLessons: [],
     progress: 0,
     chapter_id: '',
@@ -6635,7 +7046,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       } else if (lesson_type_id == 3) {
         state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/download/compressed/").concat(currentLesson.lesson.lessonResource.url);
       } else if (lesson_type_id == 2) {
-        state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/courses/lessons/image/").concat(currentLesson.lesson.lessonResource.url);
+        state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/courses/lessons/image/").concat(currentLesson.lesson.lessonResource.image);
       } else if (lesson_type_id == 1) {
         state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/courses/lessons/video/").concat(currentLesson.lesson.lessonResource.url);
       } else {
@@ -6645,6 +7056,9 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
     setIsDisabledButtonNext: function setIsDisabledButtonNext(state, booleanVal) {
       //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
       state.isDisabledButtonNext = booleanVal;
+    },
+    setLastLesson: function setLastLesson(state, val) {
+      state.last_position = val;
     },
     setClientProgress: function setClientProgress(state, progress) {
       state.progress = progress;
@@ -6678,10 +7092,22 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         context.commit('setIsDisabledButtonNext', booleanVal);
       });
     },
-    approvedLesson: function approvedLesson(_ref, toast) {
+    getPreviousLesson: function getPreviousLesson(_ref, position) {
       var context = _ref.context,
-        dispatch = _ref.dispatch,
         commit = _ref.commit;
+      axios.get("".concat(window.location.origin, "/api/get/previous/lesson/").concat(this.state.enlist_id, "/").concat(position)).then(function (response) {
+        commit('setCurrentLesson', response.data);
+      });
+    },
+    getLastLesson: function getLastLesson(context) {
+      axios.get("".concat(window.location.origin, "/api/get/last/lesson/").concat(this.state.enlist_id)).then(function (response) {
+        context.commit('setLastLesson', response.data);
+      });
+    },
+    approvedLesson: function approvedLesson(_ref2, toast) {
+      var context = _ref2.context,
+        dispatch = _ref2.dispatch,
+        commit = _ref2.commit;
       this.commit('setIsLoading', true);
       axios.post("".concat(window.location.origin, "/api/activity/answer/approved/lesson/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
         dispatch('getCurrentLessons');
@@ -6691,10 +7117,10 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         toast.s("Exito!", "clase aprobada");
       });
     },
-    saveTest: function saveTest(_ref2, responseActivity) {
-      var context = _ref2.context,
-        dispatch = _ref2.dispatch,
-        commit = _ref2.commit;
+    saveTest: function saveTest(_ref3, responseActivity) {
+      var context = _ref3.context,
+        dispatch = _ref3.dispatch,
+        commit = _ref3.commit;
       this.commit('setIsLoading', true);
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/test/").concat(this.state.currentLesson.enlist.id), {
         response: responseActivity.response
@@ -6705,10 +7131,10 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit('setIsLoading', false);
       });
     },
-    saveMultiple: function saveMultiple(_ref3, responseActivity) {
-      var context = _ref3.context,
-        dispatch = _ref3.dispatch,
-        commit = _ref3.commit;
+    saveMultiple: function saveMultiple(_ref4, responseActivity) {
+      var context = _ref4.context,
+        dispatch = _ref4.dispatch,
+        commit = _ref4.commit;
       this.commit('setIsLoading', true);
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/multiple/").concat(this.state.currentLesson.enlist.id), {
         response: responseActivity.response
@@ -6719,10 +7145,24 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit('setIsLoading', false);
       });
     },
-    submitFile: function submitFile(_ref4, fileData) {
-      var context = _ref4.context,
-        dispatch = _ref4.dispatch,
-        commit = _ref4.commit;
+    saveFinalSurvey: function saveFinalSurvey(_ref5, finalSurvey) {
+      var context = _ref5.context,
+        dispatch = _ref5.dispatch,
+        commit = _ref5.commit;
+      this.commit('setIsLoading', true);
+      axios.post("".concat(window.location.origin, "/api/activity/answer/final/survey/").concat(this.state.currentLesson.enlist.id), {
+        response: finalSurvey.response
+      }).then(function (response) {
+        finalSurvey.toast.i("Exito!", "Encuesta completada");
+        dispatch('getCurrentLessons');
+        dispatch('getMenuLessons');
+        commit('setIsLoading', false);
+      });
+    },
+    submitFile: function submitFile(_ref6, fileData) {
+      var context = _ref6.context,
+        dispatch = _ref6.dispatch,
+        commit = _ref6.commit;
       this.commit('setIsLoading', true);
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/file/").concat(this.state.currentLesson.enlist.id), fileData.file, {
         headers: {
@@ -14089,6 +14529,30 @@ __webpack_require__.r(__webpack_exports__);
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, ".bg-grey[data-v-c98a6e4e] {\n  background-color: rgb(240, 240, 240);\n}\n.mx-15[data-v-c98a6e4e] {\n  margin-left: 10%;\n  margin-right: 10%;\n}\n.list-item[data-v-c98a6e4e] {\n  list-style-type: lower-alpha;\n}", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, ".bg-grey[data-v-4f153117] {\n  background-color: rgb(240, 240, 240);\n}\n.mx-15[data-v-4f153117] {\n  margin-left: 10%;\n  margin-right: 10%;\n}\n.list-item[data-v-4f153117] {\n  list-style-type: lower-alpha;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -43759,6 +44223,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_FinalSurveyComponent_vue_vue_type_style_index_0_id_4f153117_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_FinalSurveyComponent_vue_vue_type_style_index_0_id_4f153117_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_FinalSurveyComponent_vue_vue_type_style_index_0_id_4f153117_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true&":
 /*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/menu/MenuComponent.vue?vue&type=style&index=0&id=2c26ffce&lang=scss&scoped=true& ***!
@@ -46708,6 +47202,47 @@ component.options.__file = "resources/js/components/compressed/CompressedCompone
 
 /***/ }),
 
+/***/ "./resources/js/components/finalSurvey/FinalSurveyComponent.vue":
+/*!**********************************************************************!*\
+  !*** ./resources/js/components/finalSurvey/FinalSurveyComponent.vue ***!
+  \**********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _FinalSurveyComponent_vue_vue_type_template_id_4f153117_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FinalSurveyComponent.vue?vue&type=template&id=4f153117&scoped=true& */ "./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=template&id=4f153117&scoped=true&");
+/* harmony import */ var _FinalSurveyComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FinalSurveyComponent.vue?vue&type=script&lang=js& */ "./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=script&lang=js&");
+/* harmony import */ var _FinalSurveyComponent_vue_vue_type_style_index_0_id_4f153117_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true& */ "./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+;
+
+
+/* normalize component */
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _FinalSurveyComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FinalSurveyComponent_vue_vue_type_template_id_4f153117_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _FinalSurveyComponent_vue_vue_type_template_id_4f153117_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "4f153117",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/finalSurvey/FinalSurveyComponent.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
 /***/ "./resources/js/components/image/ImageComponent.vue":
 /*!**********************************************************!*\
   !*** ./resources/js/components/image/ImageComponent.vue ***!
@@ -47085,6 +47620,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************!*\
+  !*** ./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FinalSurveyComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./FinalSurveyComponent.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FinalSurveyComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
 /***/ "./resources/js/components/image/ImageComponent.vue?vue&type=script&lang=js&":
 /*!***********************************************************************************!*\
   !*** ./resources/js/components/image/ImageComponent.vue?vue&type=script&lang=js& ***!
@@ -47271,6 +47822,19 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_CompressedComponent_vue_vue_type_style_index_0_id_c98a6e4e_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./CompressedComponent.vue?vue&type=style&index=0&id=c98a6e4e&lang=scss&scoped=true& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/compressed/CompressedComponent.vue?vue&type=style&index=0&id=c98a6e4e&lang=scss&scoped=true&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true&":
+/*!********************************************************************************************************************************!*\
+  !*** ./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true& ***!
+  \********************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_FinalSurveyComponent_vue_vue_type_style_index_0_id_4f153117_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=style&index=0&id=4f153117&lang=scss&scoped=true&");
 
 
 /***/ }),
@@ -47504,6 +48068,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CompressedComponent_vue_vue_type_template_id_c98a6e4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
 /* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CompressedComponent_vue_vue_type_template_id_c98a6e4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./CompressedComponent.vue?vue&type=template&id=c98a6e4e&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/compressed/CompressedComponent.vue?vue&type=template&id=c98a6e4e&scoped=true&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=template&id=4f153117&scoped=true&":
+/*!*****************************************************************************************************************!*\
+  !*** ./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=template&id=4f153117&scoped=true& ***!
+  \*****************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FinalSurveyComponent_vue_vue_type_template_id_4f153117_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FinalSurveyComponent_vue_vue_type_template_id_4f153117_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FinalSurveyComponent_vue_vue_type_template_id_4f153117_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./FinalSurveyComponent.vue?vue&type=template&id=4f153117&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=template&id=4f153117&scoped=true&");
 
 
 /***/ }),
@@ -48161,7 +48742,7 @@ var render = function () {
               on: {
                 click: function ($event) {
                   return _vm.previousLesson(
-                    _vm.currentLesson.lesson.lesson_type_id
+                    _vm.currentLesson.lesson.lessonContent.position
                   )
                 },
               },
@@ -48171,21 +48752,23 @@ var render = function () {
         ])
       : _vm._e(),
     _vm._v(" "),
-    _c("div", { staticClass: "col-md-1" }, [
-      _c(
-        "button",
-        {
-          staticClass: "btn btn-primary",
-          attrs: { type: "button", disabled: _vm.isDisabledButtonNext },
-          on: {
-            click: function ($event) {
-              return _vm.nextLesson(_vm.currentLesson.lesson.lesson_type_id)
+    _vm.currentLesson.lesson.lessonContent.position != _vm.last_position
+      ? _c("div", { staticClass: "col-md-1" }, [
+          _c(
+            "button",
+            {
+              staticClass: "btn btn-primary",
+              attrs: { type: "button", disabled: _vm.isDisabledButtonNext },
+              on: {
+                click: function ($event) {
+                  return _vm.nextLesson(_vm.currentLesson.lesson.lesson_type_id)
+                },
+              },
             },
-          },
-        },
-        [_vm._v("Siguiente")]
-      ),
-    ]),
+            [_vm._v("Siguiente")]
+          ),
+        ])
+      : _vm._e(),
   ])
 }
 var staticRenderFns = []
@@ -48278,6 +48861,1672 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=template&id=4f153117&scoped=true&":
+/*!********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/finalSurvey/FinalSurveyComponent.vue?vue&type=template&id=4f153117&scoped=true& ***!
+  \********************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render),
+/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    { staticClass: "question-block", attrs: { id: " question_block" } },
+    [
+      _c("div", { staticClass: "question", attrs: { id: "question-div" } }, [
+        _c("label", { staticClass: "form-control-label h4" }, [
+          _vm._v("Encuesta final de curso"),
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "content-description-class" }),
+        _vm._v(" "),
+        _c("br"),
+        _vm._v(" "),
+        _c("div", { staticClass: "col-md-12 d-flex justify-content-center" }, [
+          _c("div", { staticClass: "row" }, [
+            _c("div", { staticClass: "col-md-12 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(0),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-12 col-md-12" }, [
+                  _c("textarea", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q1,
+                        expression: "finalSurvey.q1",
+                      },
+                    ],
+                    staticClass: "form-control",
+                    attrs: { required: "", name: "q1", cols: "3", rows: "3" },
+                    domProps: { value: _vm.finalSurvey.q1 },
+                    on: {
+                      input: function ($event) {
+                        if ($event.target.composing) {
+                          return
+                        }
+                        _vm.$set(_vm.finalSurvey, "q1", $event.target.value)
+                      },
+                    },
+                  }),
+                ]),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", {
+              staticClass: "col-md-12",
+              staticStyle: {
+                "margin-bottom": "10px",
+                height: "1px",
+                "border-top": "1px solid   gray",
+              },
+            }),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-md-12 mt-2 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(1),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q2,
+                        expression: "finalSurvey.q2",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q2",
+                      id: "q24",
+                      value: "4",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q2, "4") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q2", "4")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q24" },
+                    },
+                    [_vm._v("Mejor de lo esperado")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q2,
+                        expression: "finalSurvey.q2",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q2",
+                      id: "q23",
+                      value: "3",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q2, "3") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q2", "3")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q23" },
+                    },
+                    [_vm._v("Muy bueno")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q2,
+                        expression: "finalSurvey.q2",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q2",
+                      id: "q22",
+                      value: "2",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q2, "2") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q2", "2")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q22" },
+                    },
+                    [_vm._v(" Bueno")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q2,
+                        expression: "finalSurvey.q2",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q2",
+                      id: "q21",
+                      value: "1",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q2, "1") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q2", "1")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q21" },
+                    },
+                    [_vm._v("No me gustó")]
+                  ),
+                ]),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", {
+              staticClass: "col-md-12",
+              staticStyle: {
+                "margin-bottom": "10px",
+                height: "1px",
+                "border-top": "1px solid   gray",
+              },
+            }),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-md-12 mt-2 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(2),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q3,
+                        expression: "finalSurvey.q3",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q3",
+                      id: "q34",
+                      value: "4",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q3, "4") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q3", "4")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q34" },
+                    },
+                    [_vm._v("Si mucho")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q3,
+                        expression: "finalSurvey.q3",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q3",
+                      id: "q33",
+                      value: "3",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q3, "3") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q3", "3")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q33" },
+                    },
+                    [_vm._v(" Algunas cosas")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q3,
+                        expression: "finalSurvey.q3",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q3",
+                      id: "q32",
+                      value: "2",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q3, "2") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q3", "2")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q32" },
+                    },
+                    [_vm._v(" Muy pocas cosas")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q3,
+                        expression: "finalSurvey.q3",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q3",
+                      id: "q31",
+                      value: "1",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q3, "1") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q3", "1")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q31" },
+                    },
+                    [_vm._v(" No")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("textarea", {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.finalSurvey.q3_explanation,
+                      expression: "finalSurvey.q3_explanation",
+                    },
+                  ],
+                  staticClass: "form-control",
+                  attrs: {
+                    required: "",
+                    name: "q3_explanation",
+                    cols: "3",
+                    rows: "3",
+                  },
+                  domProps: { value: _vm.finalSurvey.q3_explanation },
+                  on: {
+                    input: function ($event) {
+                      if ($event.target.composing) {
+                        return
+                      }
+                      _vm.$set(
+                        _vm.finalSurvey,
+                        "q3_explanation",
+                        $event.target.value
+                      )
+                    },
+                  },
+                }),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", {
+              staticClass: "col-md-12",
+              staticStyle: {
+                "margin-bottom": "10px",
+                height: "1px",
+                "border-top": "1px solid   gray",
+              },
+            }),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-md-12 mt-2 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(3),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q4,
+                        expression: "finalSurvey.q4",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q4",
+                      id: "q42",
+                      value: "2",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q4, "2") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q4", "2")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q42" },
+                    },
+                    [_vm._v("Si")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q4,
+                        expression: "finalSurvey.q4",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q4",
+                      id: "q41",
+                      value: "1",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q4, "1") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q4", "1")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q41" },
+                    },
+                    [_vm._v(" No")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("textarea", {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.finalSurvey.q4_explanation,
+                      expression: "finalSurvey.q4_explanation",
+                    },
+                  ],
+                  staticClass: "form-control",
+                  attrs: {
+                    required: "",
+                    name: "q4_explanation",
+                    cols: "3",
+                    rows: "3",
+                  },
+                  domProps: { value: _vm.finalSurvey.q4_explanation },
+                  on: {
+                    input: function ($event) {
+                      if ($event.target.composing) {
+                        return
+                      }
+                      _vm.$set(
+                        _vm.finalSurvey,
+                        "q4_explanation",
+                        $event.target.value
+                      )
+                    },
+                  },
+                }),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", {
+              staticClass: "col-md-12",
+              staticStyle: {
+                "margin-bottom": "10px",
+                height: "1px",
+                "border-top": "1px solid   gray",
+              },
+            }),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-md-12 mt-2 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(4),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q5,
+                        expression: "finalSurvey.q5",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q5",
+                      id: "q54",
+                      value: "4",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q5, "4") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q5", "4")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q54" },
+                    },
+                    [_vm._v("Mejor de lo esperado")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q5,
+                        expression: "finalSurvey.q5",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q5",
+                      id: "q53",
+                      value: "3",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q5, "3") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q5", "3")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q53" },
+                    },
+                    [_vm._v("Muy bien")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q5,
+                        expression: "finalSurvey.q5",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q5",
+                      id: "q52",
+                      value: "2",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q5, "2") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q5", "2")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q52" },
+                    },
+                    [_vm._v("Bien")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q5,
+                        expression: "finalSurvey.q5",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q5",
+                      id: "q51",
+                      value: "1",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q5, "1") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q5", "1")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q51" },
+                    },
+                    [_vm._v("Muy largo")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("textarea", {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.finalSurvey.q5_explanation,
+                      expression: "finalSurvey.q5_explanation",
+                    },
+                  ],
+                  staticClass: "form-control",
+                  attrs: {
+                    required: "",
+                    name: "q5_explanation",
+                    cols: "3",
+                    rows: "3",
+                  },
+                  domProps: { value: _vm.finalSurvey.q5_explanation },
+                  on: {
+                    input: function ($event) {
+                      if ($event.target.composing) {
+                        return
+                      }
+                      _vm.$set(
+                        _vm.finalSurvey,
+                        "q5_explanation",
+                        $event.target.value
+                      )
+                    },
+                  },
+                }),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", {
+              staticClass: "col-md-12",
+              staticStyle: {
+                "margin-bottom": "10px",
+                height: "1px",
+                "border-top": "1px solid   gray",
+              },
+            }),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-md-12 mt-2 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(5),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q6,
+                        expression: "finalSurvey.q6",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q6",
+                      id: "q64",
+                      value: "4",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q6, "4") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q6", "4")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q64" },
+                    },
+                    [_vm._v("Mejor de lo esperado")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q6,
+                        expression: "finalSurvey.q6",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q6",
+                      id: "q63",
+                      value: "3",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q6, "3") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q6", "3")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q63" },
+                    },
+                    [_vm._v("Muy bueno")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q6,
+                        expression: "finalSurvey.q6",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q6",
+                      id: "q62",
+                      value: "2",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q6, "2") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q6", "2")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q62" },
+                    },
+                    [_vm._v("Bueno")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q6,
+                        expression: "finalSurvey.q6",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q6",
+                      id: "q61",
+                      value: "1",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q6, "1") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q6", "1")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q61" },
+                    },
+                    [_vm._v("No me gustó")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("textarea", {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.finalSurvey.q6_explanation,
+                      expression: "finalSurvey.q6_explanation",
+                    },
+                  ],
+                  staticClass: "form-control",
+                  attrs: {
+                    required: "",
+                    name: "q6_explanation",
+                    cols: "3",
+                    rows: "3",
+                  },
+                  domProps: { value: _vm.finalSurvey.q6_explanation },
+                  on: {
+                    input: function ($event) {
+                      if ($event.target.composing) {
+                        return
+                      }
+                      _vm.$set(
+                        _vm.finalSurvey,
+                        "q6_explanation",
+                        $event.target.value
+                      )
+                    },
+                  },
+                }),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", {
+              staticClass: "col-md-12",
+              staticStyle: {
+                "margin-bottom": "10px",
+                height: "1px",
+                "border-top": "1px solid   gray",
+              },
+            }),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-md-12 mt-2 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(6),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q7,
+                        expression: "finalSurvey.q7",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q7",
+                      id: "q74",
+                      value: "4",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q7, "4") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q7", "4")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q74" },
+                    },
+                    [_vm._v("Si")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q7,
+                        expression: "finalSurvey.q7",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q7",
+                      id: "q73",
+                      value: "3",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q7, "3") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q7", "3")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q73" },
+                    },
+                    [_vm._v(" En su mayoría")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q7,
+                        expression: "finalSurvey.q7",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q7",
+                      id: "q72",
+                      value: "2",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q7, "2") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q7", "2")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q72" },
+                    },
+                    [_vm._v("Algunos")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q7,
+                        expression: "finalSurvey.q7",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q7",
+                      id: "q71",
+                      value: "1",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q7, "1") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q7", "1")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q71" },
+                    },
+                    [_vm._v("No ")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("textarea", {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.finalSurvey.q7_explanation,
+                      expression: "finalSurvey.q7_explanation",
+                    },
+                  ],
+                  staticClass: "form-control",
+                  attrs: {
+                    required: "",
+                    name: "q7_explanation",
+                    cols: "3",
+                    rows: "3",
+                  },
+                  domProps: { value: _vm.finalSurvey.q7_explanation },
+                  on: {
+                    input: function ($event) {
+                      if ($event.target.composing) {
+                        return
+                      }
+                      _vm.$set(
+                        _vm.finalSurvey,
+                        "q7_explanation",
+                        $event.target.value
+                      )
+                    },
+                  },
+                }),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", {
+              staticClass: "col-md-12",
+              staticStyle: {
+                "margin-bottom": "10px",
+                height: "1px",
+                "border-top": "1px solid   gray",
+              },
+            }),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-md-12 mt-2 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(7),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q8,
+                        expression: "finalSurvey.q8",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q8",
+                      id: "q84",
+                      value: "4",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q8, "4") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q8", "4")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q84" },
+                    },
+                    [_vm._v("Si")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q8,
+                        expression: "finalSurvey.q8",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q8",
+                      id: "q83",
+                      value: "3",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q8, "3") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q8", "3")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q83" },
+                    },
+                    [_vm._v(" En su mayoría")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q8,
+                        expression: "finalSurvey.q8",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q8",
+                      id: "q82",
+                      value: "2",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q8, "2") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q8", "2")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q82" },
+                    },
+                    [_vm._v("Algunos")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q8,
+                        expression: "finalSurvey.q8",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q8",
+                      id: "q81",
+                      value: "1",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q8, "1") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q8", "1")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q81" },
+                    },
+                    [_vm._v("No ")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("textarea", {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.finalSurvey.q8_explanation,
+                      expression: "finalSurvey.q8_explanation",
+                    },
+                  ],
+                  staticClass: "form-control",
+                  attrs: {
+                    required: "",
+                    name: "q8_explanation",
+                    cols: "3",
+                    rows: "3",
+                  },
+                  domProps: { value: _vm.finalSurvey.q8_explanation },
+                  on: {
+                    input: function ($event) {
+                      if ($event.target.composing) {
+                        return
+                      }
+                      _vm.$set(
+                        _vm.finalSurvey,
+                        "q8_explanation",
+                        $event.target.value
+                      )
+                    },
+                  },
+                }),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", {
+              staticClass: "col-md-12",
+              staticStyle: {
+                "margin-bottom": "10px",
+                height: "1px",
+                "border-top": "1px solid   gray",
+              },
+            }),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-md-12 mt-2 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(8),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q9,
+                        expression: "finalSurvey.q9",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q9",
+                      id: "q94",
+                      value: "4",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q9, "4") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q9", "4")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q94" },
+                    },
+                    [_vm._v("Si")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q9,
+                        expression: "finalSurvey.q9",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q9",
+                      id: "q93",
+                      value: "3",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q9, "3") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q9", "3")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q93" },
+                    },
+                    [_vm._v(" En su mayoría")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q9,
+                        expression: "finalSurvey.q9",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q9",
+                      id: "q92",
+                      value: "2",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q9, "2") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q9", "2")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q92" },
+                    },
+                    [_vm._v("Algunos")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-3 col-md-3 input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q9,
+                        expression: "finalSurvey.q9",
+                      },
+                    ],
+                    staticClass: "btn-check",
+                    attrs: {
+                      type: "radio",
+                      name: "q9",
+                      id: "q91",
+                      value: "1",
+                      required: "",
+                    },
+                    domProps: { checked: _vm._q(_vm.finalSurvey.q9, "1") },
+                    on: {
+                      change: function ($event) {
+                        return _vm.$set(_vm.finalSurvey, "q9", "1")
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass: "btn btn-outline-primary w-100",
+                      attrs: { for: "q91" },
+                    },
+                    [_vm._v("No ")]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("textarea", {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.finalSurvey.q9_explanation,
+                      expression: "finalSurvey.q9_explanation",
+                    },
+                  ],
+                  staticClass: "form-control",
+                  attrs: {
+                    required: "",
+                    name: "q9_explanation",
+                    cols: "3",
+                    rows: "3",
+                  },
+                  domProps: { value: _vm.finalSurvey.q9_explanation },
+                  on: {
+                    input: function ($event) {
+                      if ($event.target.composing) {
+                        return
+                      }
+                      _vm.$set(
+                        _vm.finalSurvey,
+                        "q9_explanation",
+                        $event.target.value
+                      )
+                    },
+                  },
+                }),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", {
+              staticClass: "col-md-12",
+              staticStyle: {
+                "margin-bottom": "10px",
+                height: "1px",
+                "border-top": "1px solid   gray",
+              },
+            }),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-md-12 mt-2 mb-4" }, [
+              _c("div", { staticClass: "row" }, [
+                _vm._m(9),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-12 col-md-12" }, [
+                  _c("textarea", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.finalSurvey.q10,
+                        expression: "finalSurvey.q10",
+                      },
+                    ],
+                    staticClass: "form-control",
+                    attrs: { name: "q10", cols: "3", rows: "3", required: "" },
+                    domProps: { value: _vm.finalSurvey.q10 },
+                    on: {
+                      input: function ($event) {
+                        if ($event.target.composing) {
+                          return
+                        }
+                        _vm.$set(_vm.finalSurvey, "q10", $event.target.value)
+                      },
+                    },
+                  }),
+                ]),
+              ]),
+            ]),
+          ]),
+        ]),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "col-md-12 d-flex justify-content-center" }, [
+        _c(
+          "button",
+          {
+            staticClass: "btn btn-md btn-primary",
+            attrs: { type: "submit" },
+            on: {
+              click: function ($event) {
+                return _vm.savefinalSurvey()
+              },
+            },
+          },
+          [_vm._v("Enviar encuesta")]
+        ),
+      ]),
+    ]
+  )
+}
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "¿Qué fue lo que más te gusto del\n                curso?\n              "
+        ),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "Califica el curso por su valor y\n                utilidad.\n              "
+        ),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "¿Sientes que puedes aplicar el curso a\n                tu puesto y a tu vida? Explica tu respuesta"
+        ),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "¿Se te hizo práctico realizar el curso\n                en\n                línea? Explica tu respuesta"
+        ),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "Califica la longitud del curso.\n                Explica tu\n                respuesta"
+        ),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "Califica las referencias y los datos\n                del\n                curso. Explica tu respuesta."
+        ),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "¿Los ensayos te hicieron reflexionar y\n                te\n                ayudaron a retener y aplicar el conocimiento? Explica tu\n                respuesta."
+        ),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "¿Los demos te ayudaron a comprender\n                mejor\n                los conceptos y a aplicarlos a tu puesto? Explica tu\n                respuesta.\n              "
+        ),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "¿Los ejercicios prácticos\n                presenciales\n                te ayudaron a aplicar los escenarios en tu puesto y en tu\n                vida?\n                Explica tu respuesta.\n              "
+        ),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-12 col-md-12" }, [
+      _c("p", { staticClass: "h5" }, [
+        _vm._v(
+          "10. ¿Qué mejorarías del curso? Se\n                detallado. De esta forma nos ayudas a que el resto del\n                personal\n                se beneficie de los cambios realizados.\n              "
+        ),
+      ]),
+    ])
+  },
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/image/ImageComponent.vue?vue&type=template&id=5973e1fe&":
 /*!********************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/image/ImageComponent.vue?vue&type=template&id=5973e1fe& ***!
@@ -48326,7 +50575,7 @@ var render = function () {
               })
             : _c("img", {
                 staticClass: "img-fluid",
-                attrs: { src: _vm.currentLesson.lesson.url },
+                attrs: { src: _vm.currentLesson.lesson.image },
               }),
         ]),
       ]),
@@ -48817,38 +51066,125 @@ var render = function () {
   var _c = _vm._self._c || _h
   return _c("section", { staticClass: "container" }, [
     typeof _vm.currentLesson.lesson.lessonContent.title === "object"
-      ? _c("h3", { staticClass: "text-primary" }, [
-          _vm._v(
-            "\n    " + _vm._s(_vm.currentLesson.lesson.lessonContent.title.es)
-          ),
+      ? _c("div", [
+          _c("h3", { staticClass: "text-primary" }, [
+            _vm._v(
+              "\n      " +
+                _vm._s(_vm.currentLesson.lesson.lessonContent.title.es)
+            ),
+          ]),
+          _vm._v(" "),
+          _c("br"),
+          _vm._v(" "),
+          _c("p", [_vm._v("Instrucciones:")]),
+          _vm._v(" "),
+          _c("div", [
+            _c("p", [
+              _vm._v(
+                _vm._s(_vm.currentLesson.lesson.lessonContent.instructions)
+              ),
+            ]),
+            _vm._v(" "),
+            _c("div", [
+              _vm.currentLesson.lesson.lessonContent.title.es ==
+              "El curso ha finalizado"
+                ? _c(
+                    "div",
+                    { staticClass: "mr-2" },
+                    [_vm._m(0), _vm._v(" "), _c("final-survey-component")],
+                    1
+                  )
+                : _c("div", { staticClass: "mr-2" }, [
+                    _c("div", {
+                      staticClass: "mr-2",
+                      domProps: {
+                        innerHTML: _vm._s(
+                          _vm.currentLesson.lesson.lessonResource.content
+                        ),
+                      },
+                    }),
+                  ]),
+            ]),
+          ]),
         ])
-      : _c("h3", { staticClass: "text-primary" }, [
-          _vm._v(
-            "\n    " + _vm._s(_vm.currentLesson.lesson.lessonContent.title)
-          ),
+      : _c("div", [
+          _c("h3", { staticClass: "text-primary" }, [
+            _vm._v(
+              "\n      " + _vm._s(_vm.currentLesson.lesson.lessonContent.title)
+            ),
+          ]),
+          _vm._v(" "),
+          _c("br"),
+          _vm._v(" "),
+          _c("p", [_vm._v("Instrucciones:")]),
+          _vm._v(" "),
+          _c("div", [
+            _c("p", [
+              _vm._v(
+                _vm._s(_vm.currentLesson.lesson.lessonContent.instructions)
+              ),
+            ]),
+            _vm._v(" "),
+            _vm.currentLesson.lesson.lessonContent.title ==
+            "El curso ha finalizado"
+              ? _c(
+                  "div",
+                  { staticClass: "mr-2" },
+                  [_vm._m(1), _vm._v(" "), _c("final-survey-component")],
+                  1
+                )
+              : _c("div", { staticClass: "mr-2" }, [
+                  _c("div", {
+                    staticClass: "mr-2",
+                    domProps: {
+                      innerHTML: _vm._s(
+                        _vm.currentLesson.lesson.lessonResource.content
+                      ),
+                    },
+                  }),
+                ]),
+          ]),
         ]),
-    _vm._v(" "),
-    _c("br"),
-    _vm._v(" "),
-    _c("p", [_vm._v("Instrucciones:")]),
-    _vm._v(" "),
-    _c("div", [
-      _c("p", [
-        _vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions)),
-      ]),
-      _vm._v(" "),
-      _c("div", { staticClass: "mr-2" }, [
-        _c("div", {
-          staticClass: "mr-2",
-          domProps: {
-            innerHTML: _vm._s(_vm.currentLesson.lesson.lessonResource.content),
-          },
-        }),
-      ]),
-    ]),
   ])
 }
-var staticRenderFns = []
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c(
+      "div",
+      { staticClass: "alert alert-success", attrs: { role: "alert" } },
+      [
+        _c("h4", { staticClass: "alert-heading" }, [
+          _vm._v("El curso ha finalizado!"),
+        ]),
+        _vm._v(" "),
+        _c("p", [
+          _vm._v("Gracias por haber culminado nuentro curso.\n            "),
+        ]),
+      ]
+    )
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c(
+      "div",
+      { staticClass: "alert alert-success", attrs: { role: "alert" } },
+      [
+        _c("h4", { staticClass: "alert-heading" }, [
+          _vm._v("El curso ha finalizado!"),
+        ]),
+        _vm._v(" "),
+        _c("p", [
+          _vm._v("Gracias por haber culminado nuentro curso.\n          "),
+        ]),
+      ]
+    )
+  },
+]
 render._withStripped = true
 
 

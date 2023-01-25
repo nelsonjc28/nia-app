@@ -11,6 +11,7 @@ use App\Models\Pdf;
 use App\Models\Response;
 use App\Models\ActivityAnswer;
 use App\Models\ActivityResponse;
+use App\Models\Chapter;
 
 class CurrentLessonController extends Controller
 {
@@ -44,6 +45,25 @@ class CurrentLessonController extends Controller
         ]);
     }
 
+
+    public function previousLesson(Enlist $enlist, $position)
+    {
+        $ids = $this->getChapters($enlist->course_id);
+        $lessonPrevious = Lesson::whereIn('chapter_id', $ids)
+            ->where('position', $position)->first();
+
+        $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
+            ->where('lesson_id', $lessonPrevious->id)->first();
+
+        $lesson = $this->getDataLesson($enlistLesson->lesson);
+
+        return response()->json([
+            'enlist' => $enlistLesson,
+            'lesson' => $lesson
+        ]);
+    }
+
+
     public function getLesson(EnlistLesson $enlistLesson)
     {
         $lesson = $this->getDataLesson($enlistLesson->lesson);
@@ -51,6 +71,26 @@ class CurrentLessonController extends Controller
             'enlist' => $enlistLesson,
             'lesson' => $lesson
         ]);
+    }
+
+    public function getChapters($course_id)
+    {
+        return Chapter::where('course_id', $course_id)->pluck('id');
+    }
+
+    public function getLastLesson($arrChapter_id)
+    {
+        $lastLesson = Lesson::whereIn('chapter_id', $arrChapter_id)->orderBy('position', 'DESC')->first();
+        return $lastLesson->position;
+    }
+
+
+    public function lastLesson(Enlist $enlist)
+    {
+        $course_id = $enlist->course_id;
+        $ids = $this->getChapters($course_id);
+        $lastLesson = $this->getLastLesson($ids);
+        return response()->json($lastLesson);
     }
 
     public function getResponseTest(EnlistLesson $enlistLesson)

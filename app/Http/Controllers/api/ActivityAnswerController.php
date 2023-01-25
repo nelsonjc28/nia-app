@@ -121,7 +121,7 @@ class ActivityAnswerController extends Controller
         foreach ($request->response['response'] as $key => $response) {
             $activityResponseCount = ActivityResponse::where('enlist_lesson_id', $enlistLesson->id)
                 ->where('response_id', $response['response_id'])->count();
-                
+
             if ($activityResponseCount == 0) {
                 $activityResponse = ActivityResponse::create([
                     'enlist_lesson_id' => $enlistLesson->id,
@@ -159,6 +159,41 @@ class ActivityAnswerController extends Controller
         ActivityNotification::create([
             'enlist_lesson_id' => $enlistLesson->id
         ]);
+
+        return response()->json($enlistLesson);
+        /* $this->notification($courclass, $activityAnswer); */
+    }
+
+    public function saveFinalSurvey(Request $request, EnlistLesson $enlistLesson)
+    {
+        $request->validate([
+            'response' => 'required',
+        ]);
+
+        $finalSurvey = FinalSurvey::create([
+            'enlist_id' => $enlistLesson->enlist_id,
+            'q1' => $request->response['q1'],
+            'q2' => $request->response['q2'],
+            'q3' => $request->response['q3'],
+            'q3_explanation' => $request->response['q3_explanation'],
+            'q4' => $request->response['q4'],
+            'q4_explanation' => $request->response['q4_explanation'],
+            'q5' => $request->response['q5'],
+            'q5_explanation' => $request->response['q5_explanation'],
+            'q6' => $request->response['q6'],
+            'q6_explanation' => $request->response['q6_explanation'],
+            'q7' => $request->response['q7'],
+            'q7_explanation' => $request->response['q7_explanation'],
+            'q8' => $request->response['q8'],
+            'q8_explanation' => $request->response['q8_explanation'],
+            'q9' => $request->response['q9'],
+            'q9_explanation' => $request->response['q9_explanation'],
+            'q10' => $request->response['q10'],
+            'q10' => $request->response['q10'],
+        ]);
+
+        $enlistLesson->status_lesson_id = self::APROBADO;
+        $enlistLesson->save();
 
         return response()->json($enlistLesson);
         /* $this->notification($courclass, $activityAnswer); */
