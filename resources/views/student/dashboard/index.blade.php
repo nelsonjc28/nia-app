@@ -97,11 +97,11 @@
                             <div class="bg-dark border rounded-3 pb-0 p-3 w-100">
                                 <!-- Dashboard menu -->
                                 <div class="list-group list-group-dark list-group-borderless">
-                                    <a class="list-group-item active" href="student-dashboard.html"><i
+                                    <a class="list-group-item {{ url()->current() == route('dashboard.student') ? 'active' : '' }}" href="{{route('dashboard.student')}}"><i
                                             class="bi bi-ui-checks-grid fa-fw me-2"></i>Dashboard</a>
                                     <a class="list-group-item" href="student-subscription.html"><i
                                             class="bi bi-card-checklist fa-fw me-2"></i>Mis Subscripciones</a>
-                                    <a class="list-group-item" href="student-course-list.html"><i
+                                    <a class="list-group-item {{ url()->current() == route('myCourses') ? 'active' : '' }}" href="{{ route('myCourses') }}"><i
                                             class="bi bi-basket fa-fw me-2"></i>Mis Cursos</a>
                                     <a class="list-group-item" href="student-course-resume.html"><i
                                             class="far fa-fw fa-file-alt me-2"></i>Curso Resumen</a>
