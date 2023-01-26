@@ -90,6 +90,13 @@
                                 </li>
                             @endif
                         @endguest
+                        @if (Auth::check())
+                            @if (Auth::user()->role_id == 3)
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('myCourses') }}">Mis cursos</a>
+                                    </l1>
+                            @endif
+                        @endif
                     </ul>
                     <!-- Nav Main menu END -->
                 </div>

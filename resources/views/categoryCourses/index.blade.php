@@ -90,7 +90,7 @@
                                 <div class="card shadow overflow-hidden p-2">
                                     <div class="row g-0">
                                         <div class="col-md-5 overflow-hidden">
-                                            <img src="{{ $course->image? asset('courses/coverimg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
+                                            <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
                                                 class="rounded-2" alt="Card image" style="height: 240px; width: 280px">
                                             <!-- Ribbon -->
                                             <div class="card-img-overlay">

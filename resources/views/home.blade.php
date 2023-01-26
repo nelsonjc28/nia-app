@@ -92,7 +92,7 @@
                                 <a href="{{ route('coursedetail', $course['id']) }}">
                                     <div class="card shadow h-100">
                                         <!-- Image -->
-                                        <img src="{{ asset('courses/coverimg/' . $course['image']) }}" class="card-img-top"
+                                        <img src="{{ asset('courses/coverImg/' . $course['image']) }}" class="card-img-top"
                                             alt="course image" style="height: 160px">
                                         <!-- Card body -->
                                         <div class="card-body pb-0">
