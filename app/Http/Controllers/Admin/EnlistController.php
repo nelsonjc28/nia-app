@@ -8,6 +8,9 @@ use App\Models\Enlist;
 use App\Models\EnlistLesson;
 use App\Models\Course;
 use App\Models\User;
+use App\Models\Chapter;
+use App\Models\Activity;
+use App\Models\StatusLesson;
 
 class EnlistController extends Controller
 {
@@ -78,8 +81,11 @@ class EnlistController extends Controller
     {
         $enlist_lessons = EnlistLesson::with('lesson', 'enlist', 'statusLesson')->where('id', $id)->first();
         $user = User::where('id', $enlist_lessons->enlist->user_id)->first();
-        // dd($enlist_lessons, $user);
-        return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user'));
+        $chapter = Chapter::where('id', $enlist_lessons->lesson->chapter_id)->first();
+        $activity = Activity::where('lesson_id', $enlist_lessons->lesson_id)->first();
+        $statusLesson = StatusLesson::all();
+        // dd($enlist_lessons, $user, $chapter, $activity);
+        return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson'));
       
     }
 
