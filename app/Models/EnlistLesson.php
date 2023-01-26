@@ -26,6 +26,10 @@ class EnlistLesson extends Model
     {
         return $this->belongsTo(Enlist::class);
     }
+    public function statusLesson()
+    {
+        return $this->belongsTo(StatusLesson::class);
+    }
 
     public function activityAnswer()
     {

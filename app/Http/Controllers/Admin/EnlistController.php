@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Enlist;
+use App\Models\EnlistLesson;
 use App\Models\Course;
 
 class EnlistController extends Controller
@@ -59,10 +60,26 @@ class EnlistController extends Controller
         foreach ($enlists as $key => $enlist) {
         $courses[$key] = Course::where('id', $enlist->course_id)->first();
         }
-        // dd($courses);
+        // dd($enlists);
         return view('admin.enlist.index', compact('enlists', 'courses'));
     }
 
+    public function show($id)
+    {
+        $enlist_lessons = EnlistLesson::with('lesson', 'enlist', 'statusLesson')->where('enlist_id', $id)->get();
+        // dd($enlist_lessons);
+        return view('admin.enlist.show', compact('enlist_lessons'));
+        
+      
+    }
+
+    public function evaluarEnlistLesson($id)
+    {
+        dd($id);
+        $enlist_lessons = EnlistLesson::with('lesson', 'enlist', 'statusLesson')->where('enlist_id', $id)->get();
+        return view('admin.enlist.show', compact('enlist_lessons'));
+      
+    }
 
     public function delete($id)
     {  
@@ -70,6 +87,15 @@ class EnlistController extends Controller
         // dd($enlist);
         $enlist->delete();
         return redirect()->back()->with('success', 'Enlist deleted succesfully');
+        
+    }
+
+    public function deleteLesson($id)
+    {  
+        $enlist_lesson = EnlistLesson::where('id', $id)->first();
+        dd($enlist_lesson);
+        $enlist_lesson->delete();
+        return redirect()->back()->with('success', 'Enlist Lesson deleted succesfully');
         
     }
 
