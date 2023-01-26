@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Enlist;
 use App\Models\EnlistLesson;
 use App\Models\Course;
+use App\Models\User;
 
 class EnlistController extends Controller
 {
@@ -69,15 +70,16 @@ class EnlistController extends Controller
         $enlist_lessons = EnlistLesson::with('lesson', 'enlist', 'statusLesson')->where('enlist_id', $id)->get();
         // dd($enlist_lessons);
         return view('admin.enlist.show', compact('enlist_lessons'));
-        
+
       
     }
 
     public function evaluarEnlistLesson($id)
     {
-        dd($id);
-        $enlist_lessons = EnlistLesson::with('lesson', 'enlist', 'statusLesson')->where('enlist_id', $id)->get();
-        return view('admin.enlist.show', compact('enlist_lessons'));
+        $enlist_lessons = EnlistLesson::with('lesson', 'enlist', 'statusLesson')->where('id', $id)->first();
+        $user = User::where('id', $enlist_lessons->enlist->user_id)->first();
+        // dd($enlist_lessons, $user);
+        return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user'));
       
     }
 
