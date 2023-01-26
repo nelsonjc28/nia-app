@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\LessonController;
 use App\Http\Controllers\Admin\EnlistController as EnlistAdminController;
 use App\Http\Controllers\Admin\ActivityTypeController;
 use App\Http\Controllers\Admin\SelectMultipleController;
+use App\Http\Controllers\Admin\FinalSurveyController;
 use App\Http\Controllers\CourseDetailController;
 use App\Http\Controllers\Student\EnlistController;
 use App\Http\Controllers\Student\CourseContentController;
@@ -173,3 +174,14 @@ Route::get('/my/courses', [CourseController::class, 'myCourses'])->name('myCours
 
 //download
 Route::get('/download/compressed/{file}', [DownloadFileController::class, 'compressed'])->name('download.compressed');
+
+
+//finalsurvey
+Route::get('finalSurvey/data/{course_id?}', [FinalSurveyController::class, 'data'])->name('finalSurvey.data');
+Route::post('finalSurvey/generateExcel', [FinalSurveyController::class, 'generateExcel'])->name('finalSurvey.generateExcel');
+Route::post('finalSurvey/generate/multiple/choice/Excel', [FinalSurveyController::class, 'generateMultipleChoiceExcel'])->name('finalSurvey.generateMultipleChoiceExcel');
+
+Route::get('finalSurvey', [FinalSurveyController::class, 'index'])->name('finalSurvey.index');
+Route::get('finalSurvey/create/{enlist}', [FinalSurveyController::class, 'create'])->name('finalSurvey.create');
+Route::post('finalSurvey/store/{enlist}', [FinalSurveyController::class, 'store'])->name('finalSurvey.store');
+Route::get('finalSurvey/show/{enlist}', [FinalSurveyController::class, 'show'])->name('finalSurvey.show');

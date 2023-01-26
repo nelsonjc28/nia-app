@@ -55,9 +55,14 @@
                 <li class="nav-item"> <a class="nav-link {{ url()->current() == route('instructor') ? 'active' : '' }}"
                         href="{{ route('instructor') }}"> <i class="fas fa-user-tie fa-fw me-2"></i>Instructores</a>
                 </li>
-                
+
                 <li class="nav-item"> <a class="nav-link {{ url()->current() == route('enlist') ? 'active' : '' }}"
                         href="{{ route('enlist') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Enlists</a>
+                </li>
+                <li class="nav-item"> <a
+                        class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
+                        href="{{ route('finalSurvey.index') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Encuesta Final del
+                        curso</a>
                 </li>
                 {{-- <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#collapseinstructors" role="button"

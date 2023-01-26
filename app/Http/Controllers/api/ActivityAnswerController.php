@@ -14,6 +14,7 @@ use App\Models\ExamHit;
 use App\Models\Compressed;
 use App\Models\Image;
 use App\Models\Pdf;
+use App\Models\FinalSurvey;
 use Illuminate\Notifications\Action;
 
 class ActivityAnswerController extends Controller
