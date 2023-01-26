@@ -30,20 +30,6 @@
                         </button>
                     </form>
                 </div>
-
-                <!-- Select option -->
-                {{-- <div class="col-md-3">
-                    <!-- Short by filter -->
-                    <form>
-                        <select class="form-select js-choice border-0 z-index-9" aria-label=".form-select-sm">
-                            <option value="">Sort by</option>
-                            <option>Newest</option>
-                            <option>Oldest</option>
-                            <option>Accepted</option>
-                            <option>Rejected</option>
-                        </select>
-                    </form>
-                </div> --}}
             </div>
             <!-- Search and select END -->
         </div>
@@ -104,7 +90,13 @@
                                 <!-- Table data -->
                                 <td>
                                     <div class="row">
-                                        
+                                        <div class="col-md-3">
+                                            <a href="{{ route('enlist.show', $enlist->id) }}"
+                                                class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Show">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        </div>
                                         <div class="col-md-3">
                                             <form method="post" action="{{ route('enlist.delete', $enlist->id) }}"
                                                 class="form-horizontal form-label-left">
@@ -128,16 +120,6 @@
             <!-- Course table END -->
         </div>
         <!-- Card body END -->
-
-        <!-- Card footer START -->
-        <div class="card-footer bg-transparent pt-0">
-            <!-- Pagination START -->
-            {{-- <div class="d-sm-flex justify-content-sm-between align-items-sm-center">
-                {!! $courses->links('pagination::bootstrap-4') !!}
-            </div> --}}
-            <!-- Pagination END -->
-        </div>
-        <!-- Card footer END -->
     </div>
     <!-- Card END -->
 @endsection
