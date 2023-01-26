@@ -1305,13 +1305,17 @@
                     url: window.location.origin + "/chapter/get/chapters/" + course_id,
                     success: function(data) {
                         let options = [];
+                        console.log(data)
+
                         $.each(data, function(i, item) {
                             let name = '';
+                            if (typeof item.name === 'object') {
+                                name = item.name.es;
+                                console.log(item.name)
 
-                            if (typeof data[0].name === 'object') {
-                                name = data[0].name.es;
                             } else {
-                                name = data[0].name;
+                                console.log(item.name)
+                                name = item.name;
                             }
 
                             options.push({
