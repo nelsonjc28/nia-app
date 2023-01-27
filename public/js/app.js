@@ -6593,6 +6593,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* import 'quill/dist/quill.core.css'
@@ -51028,16 +51043,13 @@ var render = function () {
         _vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions)),
       ]),
       _vm._v(" "),
-      _c(
-        "div",
-        {},
-        [
-          _c("pdf-component", {
-            attrs: { source: _vm.currentLesson.lesson.urlFile },
-          }),
-        ],
-        1
-      ),
+      _c("div", {}, [
+        _c("embed", {
+          staticClass: "col-md-12",
+          staticStyle: { height: "600px" },
+          attrs: { src: _vm.currentLesson.lesson.urlFile },
+        }),
+      ]),
     ]),
   ])
 }

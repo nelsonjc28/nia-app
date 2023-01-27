@@ -11,9 +11,24 @@
         <div>
             <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
             <div class="">
-                <pdf-component :source="currentLesson.lesson.urlFile" ></pdf-component>
+                <embed :src="currentLesson.lesson.urlFile" class="col-md-12" style="height:600px"></embed>
             </div>
         </div>
+        <!-- <div class="container-sm" >
+            <div class="col align-self-center">
+                <embed src="{{ asset('/files/pdf/' . $clas->url . '#toolbar=0') }}" class="pdf">
+
+            </div>
+        </div>
+
+    @else
+        <div class="container-sm">
+            <div class="row">
+                <iframe src="{{ asset('/files/pdf/' . $clas->pdf) }}" class="pdf col-12"></iframe>
+            </div>
+
+        </div>
+    @endif -->
     </section>
 </template>
 
