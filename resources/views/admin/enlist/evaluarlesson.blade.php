@@ -119,6 +119,7 @@
                             id="quilleditor">
                             {!! json_decode($answer->response) !!}
                         </div>
+                        
                         <!-- Step 1 button -->
                         <div class="d-flex justify-content-end mt-3">
                             <button type="submit" class="btn btn-primary next-btn mb-0">Actualizar</button>
