@@ -86,7 +86,6 @@
                                 <td> <span
                                         class="badge bg-warning bg-opacity-15 text-warning">{{ $enlist->state->name }}</span>
                                 </td>
-
                                 <!-- Table data -->
                                 <td>
                                     <div class="row">
