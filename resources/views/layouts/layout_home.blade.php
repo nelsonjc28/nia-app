@@ -40,7 +40,7 @@
         <nav class="navbar navbar-expand-xl">
             <div class="container-fluid px-2 px-xl-5">
                 <!-- Logo START -->
-                <a class="navbar-brand" href="index.html">
+                <a class="navbar-brand" href="/home">
                     <img class="light-mode-item navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}"
                         alt="logo">
                 </a>
