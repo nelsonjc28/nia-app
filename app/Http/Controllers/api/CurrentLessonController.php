@@ -16,6 +16,7 @@ use App\Models\Chapter;
 class CurrentLessonController extends Controller
 {
     protected const SIN_REALIZAR = 2;
+    protected const APROBADO = 1;
 
     protected const VIDEO = 1;
     protected const IMAGE = 2;
@@ -37,6 +38,12 @@ class CurrentLessonController extends Controller
     {
         $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
             ->where('status_lesson_id', self::SIN_REALIZAR)->first();
+
+        if ($enlistLesson == null) {
+            $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
+                ->where('status_lesson_id', self::APROBADO)->orderBy('updated_at', 'DESC')->first();
+        }
+
         $lesson = $this->getDataLesson($enlistLesson->lesson);
 
         return response()->json([

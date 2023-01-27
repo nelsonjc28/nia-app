@@ -58,7 +58,8 @@ class ActivityAnswerController extends Controller
         $enlistLesson->save();
 
         ActivityNotification::create([
-            'enlist_lesson_id' => $enlistLesson->id
+            'enlist_lesson_id' => $enlistLesson->id,
+            'course_id' => $enlistLesson->enlist->course->user_id,
         ]);
 
         return response()->json($enlistLesson);
@@ -107,7 +108,8 @@ class ActivityAnswerController extends Controller
         $enlistLesson->save();
 
         ActivityNotification::create([
-            'enlist_lesson_id' => $enlistLesson->id
+            'enlist_lesson_id' => $enlistLesson->id,
+            'course_id' => $enlistLesson->enlist->course->user_id,
         ]);
 
         return response()->json($enlistLesson);
@@ -158,7 +160,8 @@ class ActivityAnswerController extends Controller
         }
 
         ActivityNotification::create([
-            'enlist_lesson_id' => $enlistLesson->id
+            'enlist_lesson_id' => $enlistLesson->id,
+            'course_id' => $enlistLesson->enlist->course->user_id,
         ]);
 
         return response()->json($enlistLesson);
