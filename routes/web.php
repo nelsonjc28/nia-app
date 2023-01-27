@@ -132,6 +132,7 @@ Route::DELETE('/enlists/destroy/{id}', [EnlistAdminController::class, 'delete'])
 Route::get('/enlists/show/{id}', [EnlistAdminController::class, 'show'])->name('enlist.show');
 Route::DELETE('/enlists-lesson/destroy/{id}', [EnlistAdminController::class, 'deleteLesson'])->name('enlist_lesson.delete');
 Route::get('/enlists-lesson/evaluar/{id}', [EnlistAdminController::class, 'evaluarEnlistLesson'])->name('enlist_lesson.evaluar');
+Route::post('/save/evaluar/{id}', [EnlistAdminController::class, 'saveEvaluar'])->name('save.evaluar');
 
 
 
