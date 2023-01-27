@@ -117,6 +117,7 @@
                         <!-- Main toolbar -->
                         <div class="bg-body border rounded-bottom h-400px overflow-hidden"
                             id="quilleditor">
+                            {!! json_decode($answer->response) !!}
                         </div>
                         <!-- Step 1 button -->
                         <div class="d-flex justify-content-end mt-3">

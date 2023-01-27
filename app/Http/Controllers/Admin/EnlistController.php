@@ -90,7 +90,7 @@ class EnlistController extends Controller
         if ($activity->activity_type_id == '1') {
             $answer = ActivityAnswer::where('enlist_lesson_id', $enlist_lessons->id)->first();
         }
-        // dd($enlist_lessons, $user, $chapter, $activity);
+        // dd($enlist_lessons, $user, $chapter, $activity, $answer);
         return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer'));
       
     }
