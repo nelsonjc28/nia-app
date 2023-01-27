@@ -93,7 +93,6 @@
                                     }
                                     @endphp    
                                     <span class="badge bg-{{ $color }} bg-opacity-15 text-{{ $color }}">{{ $lesson->statusLesson->name }}</span>
-                                    
                                 </td>
                                 <!-- Table data -->
                                 <td>

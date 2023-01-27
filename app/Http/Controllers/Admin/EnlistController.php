@@ -87,11 +87,16 @@ class EnlistController extends Controller
         $chapter = Chapter::where('id', $enlist_lessons->lesson->chapter_id)->first();
         $activity = Activity::where('lesson_id', $enlist_lessons->lesson_id)->first();
         $statusLesson = StatusLesson::all();
-        if ($activity->activity_type_id == '1') {
-            $answer = ActivityAnswer::where('enlist_lesson_id', $enlist_lessons->id)->first();
+        if ($activity != null) {
+            if ($activity->activity_type_id == '1') {
+                $answer = ActivityAnswer::where('enlist_lesson_id', $enlist_lessons->id)->first();
+            }else {
+                $answer = 'no';
+            }
+            return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer'));
+        }else {
+            return redirect('/enlists');
         }
-        // dd($enlist_lessons, $user, $chapter, $activity, $answer);
-        return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer'));
       
     }
 
