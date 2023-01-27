@@ -4,7 +4,8 @@
 @endsection
 @section('content')
     <section>
-        <form method="POST" action="" enctype="multipart/form-data" id="evaluacionForm">
+        <form method="POST" action="{{ route('save.evaluar', [$activity->id]) }}" enctype="multipart/form-data" id="evaluacionForm">
+            @csrf
             <div class="row">
                 <div class="col-6">
                     <div class="card bg-transparent border rounded-3 mb-5">
@@ -61,6 +62,12 @@
                                             </select>
                                         </div>
                                         <div class="col-12">
+                                            <input class="form-control" name="user_id" id="user_id" type="text" value="{{ $user->id }}" hidden>
+                                        </div>
+                                        <div class="col-12">
+                                            <input class="form-control" name="enlist_lesson_id" id="enlist_lesson_id" type="text" value="{{ $enlist_lessons->id }}" hidden>
+                                        </div>
+                                        <div class="col-12">
                                             <label class="form-label">Observación:</label>
                                             <textarea class="form-control" name="observacion" id="observacion" type="text"></textarea>
                                         </div>
@@ -72,9 +79,9 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-12">
+                @if ($activity->activity_type_id == '1')    
                     <div class="col-12">
-                        <label class="form-label">Ensayo de la Actividad</label>
+                        <label class="form-label"><h5>Ensayo de la Actividad</h5></label>
                         <!-- Editor toolbar -->
                         <div class="bg-light border border-bottom-0 rounded-top py-3" id="quilltoolbar">
                             <span class="ql-formats">
@@ -116,7 +123,7 @@
                             <button type="submit" class="btn btn-primary next-btn mb-0">Actualizar</button>
                         </div>
                     </div>
-                </div>
+                @endif
             </div>
         </form>
     </section>

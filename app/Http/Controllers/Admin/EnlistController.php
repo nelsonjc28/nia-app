@@ -11,6 +11,9 @@ use App\Models\User;
 use App\Models\Chapter;
 use App\Models\Activity;
 use App\Models\StatusLesson;
+use App\Models\Comment;
+use App\Models\ActivityAnswer;
+use App\Models\ActivityNotification;
 
 class EnlistController extends Controller
 {
@@ -84,9 +87,40 @@ class EnlistController extends Controller
         $chapter = Chapter::where('id', $enlist_lessons->lesson->chapter_id)->first();
         $activity = Activity::where('lesson_id', $enlist_lessons->lesson_id)->first();
         $statusLesson = StatusLesson::all();
+        if ($activity->activity_type_id == '1') {
+            $answer = ActivityAnswer::where('enlist_lesson_id', $enlist_lessons->id)->first();
+        }
         // dd($enlist_lessons, $user, $chapter, $activity);
-        return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson'));
+        return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer'));
       
+    }
+
+    public function saveEvaluar(Request $request, $id)
+    {
+        // dd($request, $id);
+        if ($request->observacion) {
+            $activity = Activity::where('id', $id)->first();
+            $comment = Comment::create([
+                'mensaje' => $request->observacion,
+                'activity_id' => $id,
+                'activity_type_id' => $activity->activity_type_id,
+                'user_id' => $request->user_id
+            ]);
+        }
+        if ($request->status) {
+            $enlist_lesson = EnlistLesson::where('id', $request->enlist_lesson_id)->first();
+            $enlist_lesson->update([
+                'status_lesson_id' => $request->status
+            ]);
+        }
+        if ($request->status || $request->observacion) {
+            $activity_notification = ActivityNotification::create([
+                'enlist_lesson_id' => $request->enlist_lesson_id,
+                'user_id' => $request->user_id
+            ]);
+            
+        }
+        return redirect('/enlists-lesson/evaluar/' . $request->enlist_lesson_id)->withMessage('Evaluación realizada');
     }
 
     public function delete($id)
