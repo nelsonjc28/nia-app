@@ -32,7 +32,7 @@ class MenuController extends Controller
     {
 
         $menu = Chapter::where('course_id', $enlist->course_id)->orderBy('position', 'ASC')
-            ->get()->map(function (Chapter $chapter) {
+            ->get()->map(function (Chapter $chapter) use($enlist) {
 
                 $lessons = Lesson::join('enlist_lessons', 'lessons.id', '=', 'enlist_lessons.lesson_id')
                     ->select([
@@ -41,7 +41,8 @@ class MenuController extends Controller
                         'lessons.position as lesson_position',
                         'enlist_lessons.id as enlist_lessons_id',
                         'enlist_lessons.status_lesson_id',
-                    ])->where('lessons.chapter_id', $chapter->id)
+                    ])->where('enlist_lessons.enlist_id', $enlist->id)
+                    ->where('lessons.chapter_id', $chapter->id)
                     ->orderBy('lessons.position')->get();
 
                 return [$chapter, $lessons];
