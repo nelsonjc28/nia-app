@@ -33,7 +33,7 @@
     <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
 </head>
 
-<body class="bg-danger d-flex flex-column min-vh-100 ">
+<body class="d-flex flex-column min-vh-100 ">
 
     <!-- Header START -->
     <header class="navbar-light navbar-sticky">
@@ -206,7 +206,7 @@
             <!-- Widget -->
             <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
                 <!-- Logo START -->
-                <a href="index.html"> <img class="h-20px" src="{{ asset('images/logo-light.svg') }}"
+                <a href="index.html"> <img class="h-20px" src="{{ asset('images/logo/logo-nia.png') }}"
                         alt="logo">
                 </a>
             </div>
@@ -287,7 +287,7 @@
                             '</p><u class="small">Ver detalle</u></div></a></li>');
 
                     });
-                    
+
                     toastr.success(
                         'El registro se a completado exitosamente.',
                         'Exito!');

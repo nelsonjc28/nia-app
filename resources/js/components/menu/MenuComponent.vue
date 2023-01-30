@@ -112,7 +112,7 @@ export default {
                 .then(function (response) {
                     // handle success
                     console.log(response);
-                }) 
+                })
         } */
   },
   computed: {
