@@ -14,7 +14,14 @@
               <p>Gracias por haber culminado nuentro curso.
               </p>
             </div>
-            <final-survey-component></final-survey-component>
+            <div v-if="currentLesson.enlist.status_lesson_id == 2">
+              <final-survey-component></final-survey-component>
+            </div>
+            <div v-else>
+              <div v-if="include_certificate == 1">
+                <certificate-component></certificate-component>
+              </div>
+            </div>
           </div>
           <div class="mr-2" v-else>
             <div class="mr-2" v-html="currentLesson.lesson.lessonResource.content">
@@ -36,7 +43,15 @@
             <p>Gracias por haber culminado nuentro curso.
             </p>
           </div>
-          <final-survey-component></final-survey-component>
+          <p>{{ currentLesson.enlist.status_lesson_id }}</p>
+          <div v-if="currentLesson.enlist.status_lesson_id == 2">
+            <final-survey-component></final-survey-component>
+
+          </div>
+          <div v-else>
+            <div v-if="certificate == 1"></div>
+            <certificate-component></certificate-component>
+          </div>
         </div>
         <div class="mr-2" v-else>
           <div class="mr-2" v-html="currentLesson.lesson.lessonResource.content">
@@ -50,21 +65,42 @@
 <script>
 import { mapMutations, mapState } from "vuex";
 import finalSurveyComponent from "../finalSurvey/FinalSurveyComponent.vue";
+import CertificateComponent from "../certificate/CertificateComponent.vue";
 export default {
   components: {
     finalSurveyComponent,
+    CertificateComponent,
   },
   data() {
-    return {};
+    return {
+      include_certificate: 0,
+    };
   },
   mounted() {
-
+    this.loadCourse();
   },
   methods: {
     ...mapMutations(["setCurrentLessons"]),
+
+    loadCourse() {
+      let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
+      let enlist_id = this.$store.state.currentLesson.enlist.enlist_id;
+
+      console.log(status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position);
+      if (status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position) {
+
+        console.log('se ejecuto')
+        axios.get(`${window.location.origin}/api/lesson/get/course/${enlist_id}`)
+          .then((response) => {
+            this.include_certificate = response.data.includes_certificate;
+            console.log(this.include_certificate);
+          })
+
+      }
+    }
   },
   computed: {
-    ...mapState(["enlist_id", "currentLesson"]),
+    ...mapState(["enlist_id", "currentLesson", "position", "last_position"]),
   },
 };
 </script>

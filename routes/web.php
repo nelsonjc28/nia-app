@@ -25,6 +25,7 @@ use App\Http\Controllers\CourseDetailController;
 use App\Http\Controllers\Student\EnlistController;
 use App\Http\Controllers\Student\CourseContentController;
 use App\Http\Controllers\DownloadFileController;
+use App\Http\Controllers\api\CertificateController;
 
 /*
 |--------------------------------------------------------------------------
@@ -189,3 +190,6 @@ Route::get('finalSurvey', [FinalSurveyController::class, 'index'])->name('finalS
 Route::get('finalSurvey/create/{enlist}', [FinalSurveyController::class, 'create'])->name('finalSurvey.create');
 Route::post('finalSurvey/store/{enlist}', [FinalSurveyController::class, 'store'])->name('finalSurvey.store');
 Route::get('finalSurvey/show/{enlist}', [FinalSurveyController::class, 'show'])->name('finalSurvey.show');
+
+//downloadCertificate
+Route::get('/certificate/download/{enlist}', [CertificateController::class, 'pdfDownload'])->middleware('auth');

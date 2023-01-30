@@ -9,6 +9,7 @@ use App\Models\EnlistLesson;
 use App\Models\ActivityAnswer;
 use App\Models\ActivityNotification;
 use App\Models\ActivityResponse;
+use App\Models\Certificate;
 use App\Models\ExamAttempt;
 use App\Models\ExamHit;
 use App\Models\Compressed;
@@ -16,6 +17,7 @@ use App\Models\Image;
 use App\Models\Pdf;
 use App\Models\FinalSurvey;
 use Illuminate\Notifications\Action;
+use Illuminate\Support\Facades\Auth;
 
 class ActivityAnswerController extends Controller
 {
@@ -196,11 +198,28 @@ class ActivityAnswerController extends Controller
             'q10' => $request->response['q10'],
         ]);
 
+        $this->certificate($request, $enlistLesson);
+
         $enlistLesson->status_lesson_id = self::APROBADO;
         $enlistLesson->save();
 
         return response()->json($enlistLesson);
         /* $this->notification($courclass, $activityAnswer); */
+    }
+
+    public function certificate(Request $request, EnlistLesson $enlistLesson)
+    {
+
+        $haveCertificate = $enlistLesson->enlist->course->includes_certificate;
+        $course = $enlistLesson->enlist->course;
+
+        if ($haveCertificate) {
+            Certificate::create([
+                'enlist_id' => $enlistLesson->enlist->id,
+                'course_id' => $course->id,
+                'user_id' => Auth::user()->id,
+            ]);
+        }
     }
 
     public function saveStorege($file, $path)

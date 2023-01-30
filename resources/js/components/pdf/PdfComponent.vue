@@ -34,17 +34,8 @@
 
 <script>
 import { mapMutations, mapState } from "vuex";
-/* import 'quill/dist/quill.core.css'
-import 'quill/dist/quill.snow.css' */
-/*import 'quill/dist/quill.bubble.css' */
-/* import VuePdfApp from "vue-pdf-app";
-// import this to use default icons for buttons
-import "vue-pdf-app/dist/icons/main.css"; */
-import VuePdfEmbed from 'vue-pdf-embed/dist/vue2-pdf-embed'
 
-/* import Pdf from 'pdfvuer'
-import 'pdfjs-dist/build/pdf.worker.entry'
- */
+import VuePdfEmbed from 'vue-pdf-embed/dist/vue2-pdf-embed'
 export default {
     components: {
         'pdfComponent': VuePdfEmbed,

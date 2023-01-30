@@ -100,6 +100,11 @@ class CurrentLessonController extends Controller
         return response()->json($lastLesson);
     }
 
+    public function getCourse(Enlist $enlist)
+    {
+        return response()->json($enlist->course);
+    }
+
     public function getResponseTest(EnlistLesson $enlistLesson)
     {
         $activityAnswer = ActivityAnswer::where('enlist_lesson_id', $enlistLesson->id)

@@ -15,6 +15,12 @@ const store = new Vuex.Store({
                 urlFile: null
             },
         },
+        certificate: {
+            certificate: null,
+            course: null,
+            user: null,
+            urlDownload: null,
+        },
         isDisabledNextButton: false,
         isLoading: false,
         position: null,
@@ -63,6 +69,12 @@ const store = new Vuex.Store({
         },
         setLastLesson(state, val) {
             state.last_position = val;
+        },
+        setCertificate(state, certificate) {
+            state.certificate.certificate = certificate.certificate;
+            state.certificate.user = certificate.user;
+            state.certificate.course = certificate.course;
+            state.certificate.urlDownload = `${window.location.origin}/certificate/download/${this.state.enlist_id}`;
         },
         setClientProgress(state, progress) {
             state.progress = progress;
@@ -113,6 +125,13 @@ const store = new Vuex.Store({
             axios.get(`${window.location.origin}/api/get/last/lesson/${this.state.enlist_id}`)
                 .then(function (response) {
                     context.commit('setLastLesson', response.data)
+                })
+        },
+
+        getCertificate(context) {
+            axios.get(`${window.location.origin}/api/get/certificate/${this.state.enlist_id}`)
+                .then(function (response) {
+                    context.commit('setCertificate', response.data)
                 })
         },
 

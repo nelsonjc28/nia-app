@@ -3,6 +3,7 @@
 use App\Http\Controllers\api\MenuController;
 use App\Http\Controllers\api\CurrentLessonController;
 use App\Http\Controllers\api\ActivityAnswerController;
+use App\Http\Controllers\api\CertificateController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,7 @@ Route::get('/get/last/lesson/{enlist}', [CurrentLessonController::class, 'lastLe
 Route::get('/load/lesson/{enlistLesson}', [CurrentLessonController::class, 'getLesson'])->middleware('auth');
 Route::get('/lesson/get/response/test/{enlistLesson}', [CurrentLessonController::class, 'getResponseTest'])->middleware('auth');
 Route::get('/lesson/get/response/multiple/{enlistLesson}', [CurrentLessonController::class, 'getResponseMultiple'])->middleware('auth');
+Route::get('/lesson/get/course/{enlist}', [CurrentLessonController::class, 'getCourse'])->middleware('auth');
 
 
 //activityAnswer
@@ -40,3 +42,6 @@ Route::post('/activity/answer/save/multiple/{enlistLesson}', [ActivityAnswerCont
 Route::post('/activity/answer/save/file/{enlistLesson}', [ActivityAnswerController::class, 'saveFile'])->middleware('auth');
 Route::post('/activity/answer/final/survey/{enlistLesson}', [ActivityAnswerController::class, 'saveFinalSurvey'])->middleware('auth');
 /* Route::get('/course/content/{enlist}', [CourseContentController::class, 'index']); */
+
+/* certificate */
+Route::get('/get/certificate/{enlist}', [CertificateController::class, 'getCertificate'])->middleware('auth:web');
