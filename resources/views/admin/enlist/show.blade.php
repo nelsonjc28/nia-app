@@ -77,8 +77,22 @@
                                     </div>
                                 </td>
                                 <!-- Table data -->
-                                <td> <span
-                                        class="badge bg-warning bg-opacity-15 text-warning">{{ $lesson->statusLesson->name }}</span>
+                                <td> 
+                                    @php
+                                    if ($lesson->statusLesson->id == '1') {
+                                        $color = 'success';
+                                    }
+                                    if ($lesson->statusLesson->id == '2') {
+                                        $color = 'danger';
+                                    }
+                                    if ($lesson->statusLesson->id == '3') {
+                                        $color = 'warning';
+                                    }
+                                    if ($lesson->statusLesson->id == '4') {
+                                        $color = 'dark';
+                                    }
+                                    @endphp    
+                                    <span class="badge bg-{{ $color }} bg-opacity-15 text-{{ $color }}">{{ $lesson->statusLesson->name }}</span>
                                 </td>
                                 <!-- Table data -->
                                 <td>
