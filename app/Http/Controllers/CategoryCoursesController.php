@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 class CategoryCoursesController extends Controller
 {
+    protected const ACTIVE = 1;
     /* public function __construct()
     {
         $this->middleware('auth');
@@ -15,7 +16,8 @@ class CategoryCoursesController extends Controller
 
     public function index(Category $category)
     {
-        $courses = Course::where('category_id', $category->id)->orderBy('id', 'DESC')->paginate(12);
+        $courses = Course::where('category_id', $category->id)->where('state_id', self::ACTIVE)
+        ->orderBy('id', 'DESC')->paginate(12);
 
         return view('categoryCourses.index', compact('category', 'courses'));
     }
