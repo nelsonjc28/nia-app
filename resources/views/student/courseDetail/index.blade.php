@@ -7,7 +7,7 @@
 
 @section('content')
     <!-- =======================
-                                                                        Page intro START -->
+                                                                                        Page intro START -->
     <section class="bg-light py-0 py-sm-5">
         <div class="container">
             <div class="row py-5">
@@ -21,7 +21,7 @@
                         <li class="list-inline-item h6 me-3 mb-1 mb-sm-0"><i class="fas fa-star text-warning me-2"></i>4.5/5.0
                         </li>
                         <li class="list-inline-item h6 me-3 mb-1 mb-sm-0"><i
-                                class="fas fa-user-graduate text-orange me-2"></i>12k Registrados</li>
+                                class="fas fa-user-graduate text-orange me-2"></i>{{ $studentsCount }} Registrados</li>
                         <li class="list-inline-item h6 me-3 mb-1 mb-sm-0"><i
                                 class="fas fa-signal text-success me-2"></i>Todos los niveles</li>
                         <li class="list-inline-item h6 me-3 mb-1 mb-sm-0"><i
@@ -35,10 +35,10 @@
         </div>
     </section>
     <!-- =======================
-                                                                        Page intro END -->
+                                                                                        Page intro END -->
 
     <!-- =======================
-                                                                        Page content START -->
+                                                                                        Page content START -->
     <section class="pb-0 py-lg-5">
         <div class="container">
             <div class="row">
@@ -79,11 +79,11 @@
                                         aria-controls="course-pills-5" aria-selected="false">FAQs </button>
                                 </li> --}}
                                 <!-- Tab item -->
-                                <li class="nav-item me-2 me-sm-4" role="presentation">
+                                {{-- <li class="nav-item me-2 me-sm-4" role="presentation">
                                     <button class="nav-link mb-2 mb-md-0" id="course-pills-tab-6" data-bs-toggle="pill"
                                         data-bs-target="#course-pills-6" type="button" role="tab"
                                         aria-controls="course-pills-6" aria-selected="false">Comentarios</button>
-                                </li>
+                                </li> --}}
                             </ul>
                         </div>
                         <!-- Tabs END -->
@@ -103,7 +103,7 @@
                                     aria-labelledby="course-pills-tab-1">
                                     <!-- Course detail START -->
                                     <h5 class="mb-3">Descripcion del Curso</h5>
-                                    <p class="mb-3">{{ $course->detail }}</p>
+                                    <p class="mb-3">{!! $course->detail !!}</p>
 
                                     <h5 class="mt-4">Requisitos</h5>
                                     <p class="mb-0">{{ $course->requirements }} </p>
@@ -959,17 +959,17 @@
                                         <div class="row g-0 align-items-center">
                                             <div class="col-md-5">
                                                 <!-- Image -->
-                                                <img src="{{ asset('images/instructor/01.jpg') }}"
+                                                <img src="{{ $course->user->image ? asset('profile/' . $course->user->image->image) : asset('images/user.jpg') }}"
                                                     class="img-fluid rounded-3" alt="instructor-image">
                                             </div>
                                             <div class="col-md-7">
                                                 <!-- Card body -->
                                                 <div class="card-body">
                                                     <!-- Title -->
-                                                    <h3 class="card-title mb-0">Louis Ferguson</h3>
-                                                    <p class="mb-2">Instructor of Marketing</p>
+                                                    <h3 class="card-title mb-0">{{ $course->user->full_name }}</h3>
+                                                    <p class="mb-2">Instructor</p>
                                                     <!-- Social button -->
-                                                    <ul class="list-inline mb-3">
+                                                    {{-- <ul class="list-inline mb-3">
                                                         <li class="list-inline-item me-3">
                                                             <a href="#" class="fs-5 text-twitter"><i
                                                                     class="fab fa-twitter-square"></i></a>
@@ -990,18 +990,18 @@
                                                             <a href="#" class="fs-5 text-youtube"><i
                                                                     class="fab fa-youtube-square"></i></a>
                                                         </li>
-                                                    </ul>
+                                                    </ul> --}}
 
                                                     <!-- Info -->
                                                     <ul class="list-inline">
-                                                        <li class="list-inline-item">
+                                                        {{-- <li class="list-inline-item">
                                                             <div class="d-flex align-items-center me-3 mb-2">
                                                                 <span
                                                                     class="icon-md bg-orange bg-opacity-10 text-orange rounded-circle"><i
                                                                         class="fas fa-user-graduate"></i></span>
                                                                 <span class="h6 fw-light mb-0 ms-2">9.1k</span>
                                                             </div>
-                                                        </li>
+                                                        </li> --}}
                                                         <li class="list-inline-item">
                                                             <div class="d-flex align-items-center me-3 mb-2">
                                                                 <span
@@ -1015,17 +1015,18 @@
                                                                 <span
                                                                     class="icon-md bg-danger bg-opacity-10 text-danger rounded-circle"><i
                                                                         class="fas fa-play"></i></span>
-                                                                <span class="h6 fw-light mb-0 ms-2">29 Courses</span>
+                                                                <span class="h6 fw-light mb-0 ms-2">{{ $coursesCount }}
+                                                                    Cursos</span>
                                                             </div>
                                                         </li>
-                                                        <li class="list-inline-item">
+                                                        {{-- <li class="list-inline-item">
                                                             <div class="d-flex align-items-center me-3 mb-2">
                                                                 <span
                                                                     class="icon-md bg-info bg-opacity-10 text-info rounded-circle"><i
                                                                         class="fas fa-comment-dots"></i></span>
                                                                 <span class="h6 fw-light mb-0 ms-2">205</span>
                                                             </div>
-                                                        </li>
+                                                        </li> --}}
                                                     </ul>
                                                 </div>
                                             </div>
@@ -1034,24 +1035,12 @@
                                     <!-- Card END -->
 
                                     <!-- Instructor info -->
-                                    <h5 class="mb-3">About Instructor</h5>
-                                    <p class="mb-3">Fulfilled direction use continual set him propriety continued. Saw
-                                        met applauded favorite deficient engrossed concealed and her. Concluded boy
-                                        perpetual old supposing. Farther related bed and passage comfort civilly. Dashboard
-                                        see frankness objection abilities. As hastened oh produced prospect formerly up am.
-                                        Placing forming nay looking old married few has. Margaret disposed of add screened
-                                        rendered six say his striking confined. </p>
-                                    <p class="mb-3">As it so contrasted oh estimating instrument. Size like body someone
-                                        had. Are conduct viewing boy minutes warrant the expense? Tolerably behavior may
-                                        admit daughters offending her ask own. Praise effect wishes change way and any
-                                        wanted.</p>
-                                    <!-- Email address -->
+
                                     <div class="col-12">
                                         <ul class="list-group list-group-borderless mb-0">
-                                            <li class="list-group-item pb-0">Mail ID:<a href="#"
-                                                    class="ms-2">hello@email.com</a></li>
-                                            <li class="list-group-item pb-0">Web:<a href="#"
-                                                    class="ms-2">https://eduport.com</a></li>
+                                            <li class="list-group-item pb-0">Correo:<a href="#"
+                                                    class="ms-2">{{ $course->user->email }}</a></li>
+
                                         </ul>
                                     </div>
                                 </div>
@@ -1710,7 +1699,7 @@
                             <!-- Video START -->
                             <div class="card shadow p-2 mb-4 z-index-9">
                                 <div class="overflow-hidden rounded-3">
-                                    <img src="{{ asset('images/courses/4by3/01.jpg') }}" class="card-img"
+                                    <img src="{{ $course->image? asset('courses/coverImg/'.$course->image->image): asset('images/courses/4by3/01.jpg')  }}" class="card-img"
                                         alt="course image">
                                     <!-- Overlay -->
                                     <div class="bg-overlay bg-dark opacity-6"></div>
@@ -1765,9 +1754,10 @@
                                     </div>
 
                                     <!-- Buttons -->
-                                    @if ($listedUser !=0)
+                                    @if ($listedUser != 0)
                                         <div class="mt-3 d-grid gap-2">
-                                            <a href="{{route('courseContent',$listedUser)}}" class="btn btn-primary mb-0">Ir al curso</a>
+                                            <a href="{{ route('courseContent', $listedUser) }}"
+                                                class="btn btn-primary mb-0">Ir al curso</a>
                                         </div>
                                     @else
                                         <form action="{{ route('enlist.store', $course->id) }}" method="POST">
@@ -1813,10 +1803,10 @@
         </div>
     </section>
     <!-- =======================
-                                                                        Page content END -->
+                                                                                        Page content END -->
 
     <!-- =======================
-                                                                        Listed courses START -->
+                                                                                        Listed courses START -->
     {{-- <section class="pt-0">
         <div class="container">
             <!-- Title -->
@@ -2071,5 +2061,5 @@
         </div>
     </section> --}}
     <!-- =======================
-                                                                        Listed courses END -->
+                                                                                        Listed courses END -->
 @endsection
