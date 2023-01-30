@@ -23,6 +23,14 @@
                     $('.dropdown-menu').addClass("show");
                 }
             })
+
+            $('#notification').on('click', function(e) {
+                if ($('#notificationList').hasClass("show")) {
+                    $('#notificationList').removeClass("show");
+                } else {
+                    $('#notificationList').addClass("show");
+                }
+            })
         })
     </script>
 @endsection

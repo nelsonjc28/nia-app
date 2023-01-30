@@ -81,9 +81,43 @@
                         <a class="nav-link" href="{{ route('register') }}">Registrate</a>
                     </div>
                 @else
-                <div class="nav-item col-md-1">
-                    <a class="nav-link" href="{{ route('myCourses') }}">Mis cursos</a>
-                </div>
+                    <div class="nav-item me-3 dropdown" id="notification">
+                        <!-- Notification button -->
+                        <a class="btn btn-light btn-round mb-0" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" data-bs-auto-close="outside">
+                            <i class="bi bi-bell fa-fw"></i>
+                        </a>
+                        <!-- Notification dote -->
+                        {{-- <span class="notif-badge animation-blink"></span> --}}
+
+                        <!-- Notification dropdown menu START -->
+                        <div class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0"
+                            id="notificationList">
+                            <div class="card bg-transparent">
+                                <div
+                                    class="card-header bg-transparent border-bottom py-4 d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0">Notificasiones <span
+                                            class="badge bg-danger bg-opacity-10 text-danger ms-2" id="TotalNotification"></span></h6>
+                                    <a class="small" href="#">Borrar todo</a>
+                                </div>
+                                <div class="card-body p-0">
+                                    <ul class="list-group list-unstyled list-group-flush" id="notificationContent">
+                                        <!-- Notif item -->
+
+                                    </ul>
+                                </div>
+                                <!-- Button -->
+                                {{-- <div class="card-footer bg-transparent border-0 py-3 text-center position-relative">
+                                    <a href="#" class="stretched-link">See all incoming activity</a>
+                                </div> --}}
+                            </div>
+                        </div>
+                        <!-- Notification dropdown menu END -->
+                    </div>
+                    <div class="nav-item col-md-1">
+                        <a class="nav-link" href="{{ route('myCourses') }}">Mis cursos</a>
+                    </div>
+
                     <div class="dropdown ms-1 ms-lg-0">
                         <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
                             data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
@@ -218,6 +252,65 @@
 <!-- Template Functions -->
 <script src="{{ asset('js/functions.js') }}"></script>
 
+<script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
+    crossorigin="anonymous"></script>
+
+<script>
+    $(document).ready(function() {
+
+        function getNotification() {
+            $.get({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: window.location.origin + "/notification/get",
+                success: function(data) {
+                    if (data.length > 0) {
+                        $('#notification').append(`
+    <span class="notif-badge animation-blink"></span>
+    `);
+    $('#TotalNotification').html(data.length+' nuevas')
+                    }
+                    $('#notificationContent').empty();
+                    $.each(data, function(i, item) {
+                        let image = item[2][1] ? window.location.origin +
+                            '/profile/' + item[2][1].image : window.location.origin +
+                            '/images/user.jpg';
+                        $('#notificationContent').append(
+                            '<li><a href="#" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +
+                            '<div class="avatar avatar-md"><img class="avatar-img rounded-circle" src=' +
+                            image +
+                            ' alt="avatar">' +
+                            '</div></div><div><h6 class="mb-1">' + item[2][0]
+                            .full_name + '</h6><p class="small text-body m-0">' +
+                            item[1].mensaje +
+                            '</p><u class="small">Ver detalle</u></div></a></li>');
+
+                    });
+                    
+                    toastr.success(
+                        'El registro se a completado exitosamente.',
+                        'Exito!');
+                },
+                error: function(errors) {
+
+                    $.each(errors.responseJSON.errors, function(i, item) {
+                        toastr.error(
+                            item[0],
+                            'Error!')
+                    });
+                }
+            })
+        }
+
+        getNotification();
+    })
+</script>
+
+
 @yield('script')
+
+
+
 
 </html>

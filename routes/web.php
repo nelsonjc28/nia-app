@@ -26,6 +26,7 @@ use App\Http\Controllers\Student\EnlistController;
 use App\Http\Controllers\Student\CourseContentController;
 use App\Http\Controllers\DownloadFileController;
 use App\Http\Controllers\api\CertificateController;
+use App\Http\Controllers\NotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -193,3 +194,6 @@ Route::get('finalSurvey/show/{enlist}', [FinalSurveyController::class, 'show'])-
 
 //downloadCertificate
 Route::get('/certificate/download/{enlist}', [CertificateController::class, 'pdfDownload'])->middleware('auth');
+
+//notifications
+Route::get('/notification/get', [NotificationController::class, 'getNotification'])->middleware('auth');
