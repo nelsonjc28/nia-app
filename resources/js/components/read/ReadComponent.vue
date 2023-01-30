@@ -25,6 +25,17 @@
           </div>
           <div class="mr-2" v-else>
             <div class="mr-2" v-html="currentLesson.lesson.lessonResource.content">
+
+              <h6>Estado de actividad</h6>
+              <p v-if="currentLesson.enlist.status_lesson_id == 2">
+                <i class="fas fa-times-circle"></i> Sin Realizar
+              </p>
+              <p v-if="currentLesson.enlist.status_lesson_id == 3">
+                <i class="fas fa-info-circle"></i> En Revisión
+              </p>
+              <p v-if="currentLesson.enlist.status_lesson_id == 1">
+                <i class="fas fa-check-circle"></i> Aprobada
+              </p>
             </div>
           </div>
         </div>
@@ -37,6 +48,18 @@
       <p>Instrucciones:</p>
       <div>
         <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
+
+        <h6>Estado de actividad</h6>
+        <p v-if="currentLesson.enlist.status_lesson_id == 2">
+          <i class="fas fa-times-circle"></i> Sin Realizar
+        </p>
+        <p v-if="currentLesson.enlist.status_lesson_id == 3">
+          <i class="fas fa-info-circle"></i> En Revisión
+        </p>
+        <p v-if="currentLesson.enlist.status_lesson_id == 1">
+          <i class="fas fa-check-circle"></i> Aprobada
+        </p>
+
         <div class="mr-2" v-if="currentLesson.lesson.lessonContent.title == 'El curso ha finalizado'">
           <div role="alert" class="alert alert-success">
             <h4 class="alert-heading">El curso ha finalizado!</h4>
@@ -86,10 +109,8 @@ export default {
       let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
       let enlist_id = this.$store.state.currentLesson.enlist.enlist_id;
 
-      console.log(status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position);
       if (status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position) {
 
-        console.log('se ejecuto')
         axios.get(`${window.location.origin}/api/lesson/get/course/${enlist_id}`)
           .then((response) => {
             this.include_certificate = response.data.includes_certificate;

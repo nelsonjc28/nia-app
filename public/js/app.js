@@ -5354,6 +5354,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -5366,9 +5383,30 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     uploadFileComponent: _uploadFile_UploadFileComponent_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
   },
   data: function data() {
-    return {};
+    return {
+      observations: null
+    };
   },
-  methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapMutations)(["setCurrentLessons"])),
+  mounted: function mounted() {
+    this.loadObservation();
+  },
+  methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapMutations)(["setCurrentLessons"])), {}, {
+    loadObservation: function loadObservation() {
+      var _this = this;
+      var status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
+      var enlist_id = this.$store.state.currentLesson.enlist.id;
+      if (status_lesson_id != 2) {
+        axios.get("".concat(window.location.origin, "/api/lesson/get/observation/").concat(enlist_id)).then(function (response) {
+          _this.observations = response.data.mensaje;
+        });
+      }
+    } /*
+      nextLesson(lesson_type_id) {
+         if (lesson_type_id) {
+           this.$store.dispatch('approvedLesson');
+       }
+      } */
+  }),
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapState)(["position", "currentLesson"]))
 });
 
@@ -6730,6 +6768,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -6856,6 +6905,29 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -6878,9 +6950,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this = this;
       var status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
       var enlist_id = this.$store.state.currentLesson.enlist.enlist_id;
-      console.log(status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position);
       if (status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position) {
-        console.log('se ejecuto');
         axios.get("".concat(window.location.origin, "/api/lesson/get/course/").concat(enlist_id)).then(function (response) {
           _this.include_certificate = response.data.includes_certificate;
           console.log(_this.include_certificate);
@@ -70265,6 +70335,39 @@ var render = function () {
                   "\n                "
               ),
             ]),
+            _vm._v(" "),
+            _c("h6", [_vm._v("Estado de actividad")]),
+            _vm._v(" "),
+            _vm.currentLesson.enlist.status_lesson_id == 2
+              ? _c("p", [
+                  _c("i", { staticClass: "fas fa-times-circle" }),
+                  _vm._v(" Sin Realizar\n                "),
+                ])
+              : _vm._e(),
+            _vm._v(" "),
+            _vm.currentLesson.enlist.status_lesson_id == 3
+              ? _c("p", [
+                  _c("i", { staticClass: "fas fa-info-circle" }),
+                  _vm._v(" En Revisión\n                "),
+                ])
+              : _vm._e(),
+            _vm._v(" "),
+            _vm.currentLesson.enlist.status_lesson_id == 1
+              ? _c("p", [
+                  _c("i", { staticClass: "fas fa-check-circle" }),
+                  _vm._v(" Aprobada\n                "),
+                ])
+              : _vm._e(),
+            _vm._v(" "),
+            _c("h6", [_vm._v("Observaciones")]),
+            _vm._v(" "),
+            _c("p", [
+              _vm._v(
+                "\n                    " +
+                  _vm._s(_vm.observations) +
+                  "\n                "
+              ),
+            ]),
           ]),
         ]),
       ]),
@@ -73219,6 +73322,29 @@ var render = function () {
         _vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions)),
       ]),
       _vm._v(" "),
+      _c("h6", [_vm._v("Estado de actividad")]),
+      _vm._v(" "),
+      _vm.currentLesson.enlist.status_lesson_id == 2
+        ? _c("p", [
+            _c("i", { staticClass: "fas fa-times-circle" }),
+            _vm._v(" Sin Realizar\n        "),
+          ])
+        : _vm._e(),
+      _vm._v(" "),
+      _vm.currentLesson.enlist.status_lesson_id == 3
+        ? _c("p", [
+            _c("i", { staticClass: "fas fa-info-circle" }),
+            _vm._v(" En Revisión\n        "),
+          ])
+        : _vm._e(),
+      _vm._v(" "),
+      _vm.currentLesson.enlist.status_lesson_id == 1
+        ? _c("p", [
+            _c("i", { staticClass: "fas fa-check-circle" }),
+            _vm._v(" Aprobada\n        "),
+          ])
+        : _vm._e(),
+      _vm._v(" "),
       _c("div", {}, [
         _c("embed", {
           staticClass: "col-md-12",
@@ -73288,14 +73414,41 @@ var render = function () {
                         ]),
                   ])
                 : _c("div", { staticClass: "mr-2" }, [
-                    _c("div", {
-                      staticClass: "mr-2",
-                      domProps: {
-                        innerHTML: _vm._s(
-                          _vm.currentLesson.lesson.lessonResource.content
-                        ),
+                    _c(
+                      "div",
+                      {
+                        staticClass: "mr-2",
+                        domProps: {
+                          innerHTML: _vm._s(
+                            _vm.currentLesson.lesson.lessonResource.content
+                          ),
+                        },
                       },
-                    }),
+                      [
+                        _c("h6", [_vm._v("Estado de actividad")]),
+                        _vm._v(" "),
+                        _vm.currentLesson.enlist.status_lesson_id == 2
+                          ? _c("p", [
+                              _c("i", { staticClass: "fas fa-times-circle" }),
+                              _vm._v(" Sin Realizar\n            "),
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _vm.currentLesson.enlist.status_lesson_id == 3
+                          ? _c("p", [
+                              _c("i", { staticClass: "fas fa-info-circle" }),
+                              _vm._v(" En Revisión\n            "),
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _vm.currentLesson.enlist.status_lesson_id == 1
+                          ? _c("p", [
+                              _c("i", { staticClass: "fas fa-check-circle" }),
+                              _vm._v(" Aprobada\n            "),
+                            ])
+                          : _vm._e(),
+                      ]
+                    ),
                   ]),
             ]),
           ]),
@@ -73317,6 +73470,29 @@ var render = function () {
                 _vm._s(_vm.currentLesson.lesson.lessonContent.instructions)
               ),
             ]),
+            _vm._v(" "),
+            _c("h6", [_vm._v("Estado de actividad")]),
+            _vm._v(" "),
+            _vm.currentLesson.enlist.status_lesson_id == 2
+              ? _c("p", [
+                  _c("i", { staticClass: "fas fa-times-circle" }),
+                  _vm._v(" Sin Realizar\n      "),
+                ])
+              : _vm._e(),
+            _vm._v(" "),
+            _vm.currentLesson.enlist.status_lesson_id == 3
+              ? _c("p", [
+                  _c("i", { staticClass: "fas fa-info-circle" }),
+                  _vm._v(" En Revisión\n      "),
+                ])
+              : _vm._e(),
+            _vm._v(" "),
+            _vm.currentLesson.enlist.status_lesson_id == 1
+              ? _c("p", [
+                  _c("i", { staticClass: "fas fa-check-circle" }),
+                  _vm._v(" Aprobada\n      "),
+                ])
+              : _vm._e(),
             _vm._v(" "),
             _vm.currentLesson.lesson.lessonContent.title ==
             "El curso ha finalizado"

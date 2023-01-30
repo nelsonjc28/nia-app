@@ -14,9 +14,26 @@
             <div class="mx-15">
                 <h5>Descripción de la actividad</h5>
                 <div class="mr-2">
+
                     <div class="ms-2">
                         {{ currentLesson.lesson.lessonResource.description }}
                     </div>
+
+                    <h6>Estado de actividad</h6>
+                    <p v-if="currentLesson.enlist.status_lesson_id == 2">
+                        <i class="fas fa-times-circle"></i> Sin Realizar
+                    </p>
+                    <p v-if="currentLesson.enlist.status_lesson_id == 3">
+                        <i class="fas fa-info-circle"></i> En Revisión
+                    </p>
+                    <p v-if="currentLesson.enlist.status_lesson_id == 1">
+                        <i class="fas fa-check-circle"></i> Aprobada
+                    </p>
+
+                    <h6>Observaciones</h6>
+                    <p>
+                        {{ observations }}
+                    </p>
                 </div>
             </div>
         </div>
@@ -44,13 +61,26 @@ export default {
         uploadFileComponent,
     },
     data() {
-        return {};
+        return {
+            observations: null,
+        };
+    }, mounted() {
+        this.loadObservation();
     },
     methods: {
         ...mapMutations(["setCurrentLessons"]),
-        /* previousLesson() {
-            console.log('PrevLessons')
-        },
+        loadObservation() {
+            let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
+            let enlist_id = this.$store.state.currentLesson.enlist.id;
+
+            if (status_lesson_id != 2) {
+
+                axios.get(`${window.location.origin}/api/lesson/get/observation/${enlist_id}`)
+                    .then((response) => {
+                        this.observations = response.data.mensaje;
+                    })
+            }
+        }, /*
         nextLesson(lesson_type_id) {
 
             if (lesson_type_id) {

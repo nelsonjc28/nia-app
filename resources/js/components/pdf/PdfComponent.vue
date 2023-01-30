@@ -9,7 +9,18 @@
         <br />
         <p>Instrucciones:</p>
         <div>
+            
             <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
+            <h6>Estado de actividad</h6>
+            <p v-if="currentLesson.enlist.status_lesson_id == 2">
+              <i class="fas fa-times-circle"></i> Sin Realizar
+            </p>
+            <p v-if="currentLesson.enlist.status_lesson_id == 3">
+              <i class="fas fa-info-circle"></i> En Revisión
+            </p>
+            <p v-if="currentLesson.enlist.status_lesson_id == 1">
+              <i class="fas fa-check-circle"></i> Aprobada
+            </p>
             <div class="">
                 <embed :src="currentLesson.lesson.urlFile" class="col-md-12" style="height:600px"></embed>
             </div>

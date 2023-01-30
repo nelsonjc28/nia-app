@@ -32,6 +32,7 @@ Route::get('/load/lesson/{enlistLesson}', [CurrentLessonController::class, 'getL
 Route::get('/lesson/get/response/test/{enlistLesson}', [CurrentLessonController::class, 'getResponseTest'])->middleware('auth');
 Route::get('/lesson/get/response/multiple/{enlistLesson}', [CurrentLessonController::class, 'getResponseMultiple'])->middleware('auth');
 Route::get('/lesson/get/course/{enlist}', [CurrentLessonController::class, 'getCourse'])->middleware('auth');
+Route::get('/lesson/get/observation/{enlistLesson}', [CurrentLessonController::class, 'getObservation'])->middleware('auth');
 
 
 //activityAnswer

@@ -12,6 +12,8 @@ use App\Models\Response;
 use App\Models\ActivityAnswer;
 use App\Models\ActivityResponse;
 use App\Models\Chapter;
+use App\Models\Comment;
+use Illuminate\Support\Facades\Auth;
 
 class CurrentLessonController extends Controller
 {
@@ -111,6 +113,13 @@ class CurrentLessonController extends Controller
             ->orderBy('created_at', 'DESC')->first();
 
         return response()->json($activityAnswer);
+    }
+
+    public function getObservation(EnlistLesson $enlistLesson)
+    {
+        $comment = Comment::where('activity_id', $enlistLesson->lesson->activity->id)
+            ->where('user_id', Auth::user()->id)->orderBy('created_at', 'DESC')->first();
+        return response()->json($comment);
     }
 
     public function getResponseMultiple(EnlistLesson $enlistLesson)
