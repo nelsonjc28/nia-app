@@ -117,10 +117,29 @@
                         <!-- Main toolbar -->
                         <div class="bg-body border rounded-bottom h-400px overflow-hidden"
                             id="quilleditor">
-                            {!! json_decode($answer->response) !!}
+                            @foreach ($answer as $key => $item)
+                            <p><h4>Respuesta:</h4></p>
+                            {!! json_decode($item->response) !!}
+                                @if (array_key_exists($key, $comments))
+                                   <p><h4>Observacion:</h4></p>
+                                    {{ $comments[$key]['mensaje'] }}
+                                @endif
+                                <p><br></p>
+                            @endforeach
                         </div>
                         
                         <!-- Step 1 button -->
+                        <div class="d-flex justify-content-end mt-3">
+                            <button type="submit" class="btn btn-primary next-btn mb-0">Actualizar</button>
+                        </div>
+                    </div>
+                @endif
+                @if ($answer == 'file')    
+                    <div class="col-12">
+                        <label class="form-label"><h5>Descargar Archivos</h5></label>
+                        <br>
+                        <a href="{{ route('download.activityfile', [$enlist_lessons->id])  }}" class="btn btn-success-soft next-btn mb-0"><i class="fas fa-download"></i></a>
+                        
                         <div class="d-flex justify-content-end mt-3">
                             <button type="submit" class="btn btn-primary next-btn mb-0">Actualizar</button>
                         </div>

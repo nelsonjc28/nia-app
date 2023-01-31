@@ -76,6 +76,7 @@ class ActivityAnswerController extends Controller
 
         if ($request->hasFile('file')) {
             $file = $request->file('file');
+
             $destinationPath = 'courses/student_file/';
             $fileName = $this->saveStorege($file, $destinationPath);
 
@@ -91,7 +92,7 @@ class ActivityAnswerController extends Controller
             } else if ($extencion == 'jpeg' || $extencion == 'png') {
                 Image::create([
                     'type' => 'image',
-                    'url' => $fileName,
+                    'image' => $fileName,
                     'imageable_id' => $enlistLesson->id,
                     'imageable_type' => get_class($enlistLesson),
                 ]);

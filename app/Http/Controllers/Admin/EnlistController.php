@@ -14,6 +14,10 @@ use App\Models\StatusLesson;
 use App\Models\Comment;
 use App\Models\ActivityAnswer;
 use App\Models\ActivityNotification;
+use App\Models\Image;
+use App\Models\Compressed;
+use App\Models\Pdf;
+use Response;
 
 class EnlistController extends Controller
 {
@@ -89,11 +93,19 @@ class EnlistController extends Controller
         $statusLesson = StatusLesson::all();
         if ($activity != null) {
             if ($activity->activity_type_id == '1') {
-                $answer = ActivityAnswer::where('enlist_lesson_id', $enlist_lessons->id)->first();
-            }else {
-                $answer = 'no';
+                $answer = ActivityAnswer::where('enlist_lesson_id', $enlist_lessons->id)->get();
+                $comments = Comment::where('activity_id', $activity->id)->where('user_id', $user->id)->get()->toArray();
             }
-            return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer'));
+            if ($activity->activity_type_id == '2') {
+                $answer = 'seleccion';
+                $comments = [];
+            }
+            if ($activity->activity_type_id == '3') {
+                $answer = 'file';
+                $comments = [];
+
+            }
+            return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer', 'comments'));
         }else {
             return redirect('/enlists');
         }
@@ -128,10 +140,31 @@ class EnlistController extends Controller
         return redirect('/enlists-lesson/evaluar/' . $request->enlist_lesson_id)->withMessage('Evaluación realizada');
     }
 
+    public function downloadActivityFile($id)
+    {
+        $file = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)->first();
+        if ($file != null) {
+            $filepath = public_path('courses/student_file/' . $file->image);
+        }
+        if ($file == null) {
+            $file = Compressed::where('compressedable_type', 'App\Models\EnlistLesson')->where('compressedable_id', $id)->first();    
+            if ($file != null) {
+                $filepath = public_path('courses/student_file/' . $file->url);
+            }
+        }
+        if ($file == null) {
+            $file = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)->first();  
+            if ($file != null) {
+                $filepath = public_path('courses/student_file/' . $file->url);
+            }
+        }
+        return Response::download($filepath); 
+
+    }
+
     public function delete($id)
     {  
         $enlist = Enlist::where('id', $id)->first();
-        // dd($enlist);
         $enlist->delete();
         return redirect()->back()->with('success', 'Enlist deleted succesfully');
         
@@ -140,7 +173,6 @@ class EnlistController extends Controller
     public function deleteLesson($id)
     {  
         $enlist_lesson = EnlistLesson::where('id', $id)->first();
-        dd($enlist_lesson);
         $enlist_lesson->delete();
         return redirect()->back()->with('success', 'Enlist Lesson deleted succesfully');
         
