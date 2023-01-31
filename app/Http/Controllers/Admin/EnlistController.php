@@ -95,13 +95,15 @@ class EnlistController extends Controller
             if ($activity->activity_type_id == '1') {
                 $answer = ActivityAnswer::where('enlist_lesson_id', $enlist_lessons->id)->get();
                 $comments = Comment::where('activity_id', $activity->id)->where('user_id', $user->id)->get()->toArray();
-                // dd($answer);
             }
             if ($activity->activity_type_id == '2') {
                 $answer = 'seleccion';
+                $comments = [];
             }
             if ($activity->activity_type_id == '3') {
                 $answer = 'file';
+                $comments = [];
+
             }
             return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer', 'comments'));
         }else {
