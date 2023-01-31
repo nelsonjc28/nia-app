@@ -20,6 +20,7 @@ class NotificationController extends Controller
                 $instructor = [
                     $notification->enlistLesson->enlist->course->user,
                     $notification->enlistLesson->enlist->course->user->image,
+                    $notification->enlistLesson->enlist->course->role_id,
                 ];
 
                 return [$notification, $comment, $instructor];

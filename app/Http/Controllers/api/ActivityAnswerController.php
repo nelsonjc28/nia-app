@@ -16,7 +16,9 @@ use App\Models\Compressed;
 use App\Models\Image;
 use App\Models\Pdf;
 use App\Models\FinalSurvey;
+use App\Notifications\UserAnsweredActivity;
 use Illuminate\Notifications\Action;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Auth;
 
 class ActivityAnswerController extends Controller
@@ -63,6 +65,10 @@ class ActivityAnswerController extends Controller
             'enlist_lesson_id' => $enlistLesson->id,
             'course_id' => $enlistLesson->enlist->course->user_id,
         ]);
+        try {
+            Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
+        } catch (\Exception $e) {
+        }
 
         return response()->json($enlistLesson);
     }
@@ -114,6 +120,11 @@ class ActivityAnswerController extends Controller
             'enlist_lesson_id' => $enlistLesson->id,
             'course_id' => $enlistLesson->enlist->course->user_id,
         ]);
+
+        try {
+            Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
+        } catch (\Exception $e) {
+        }
 
         return response()->json($enlistLesson);
     }
@@ -167,6 +178,10 @@ class ActivityAnswerController extends Controller
             'course_id' => $enlistLesson->enlist->course->user_id,
         ]);
 
+        try {
+            Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
+        } catch (\Exception $e) {
+        }
         return response()->json($enlistLesson);
         /* $this->notification($courclass, $activityAnswer); */
     }

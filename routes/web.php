@@ -83,6 +83,8 @@ Route::DELETE('/category/destroy/{category}', [CategoryController::class, 'delet
 
 //categoryCourses
 Route::get('/category/courses/{category}', [CategoryCoursesController::class, 'index'])->name('categoryCourses');
+Route::post('/category/unlock/{category}', [CategoryCoursesController::class, 'unlock'])->name('categoryCourses.unlock');
+Route::get('/category/unlocked/{category}', [CategoryCoursesController::class, 'unlocked'])->name('categoryCourses.unlocked');
 
 
 //subcategory
