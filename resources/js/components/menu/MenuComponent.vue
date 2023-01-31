@@ -1,6 +1,6 @@
 <template>
   <div class="accordion accordion-icon accordion-border h-menu" id="accordionExample2">
-    <h4 class="ms-3 p-2">Contenido del curso</h4>
+    <h5 class="ms-3 mt-2">Contenido del curso</h5>
     <!-- Item -->
     <div class="col-12 accordion-item px-0" v-for="item in menuLessons" :key="item[0].id">
       <div class="accordion-header font-base" id="heading-1">
@@ -20,7 +20,7 @@
                 <i class="bi bi-check-circle-fill"></i>
               </span>
               <p class="text-break mb-0 nameLesson" v-if="typeof item[0].name === 'object'">
-                {{ item[0].name.es }}
+                {{ item[0].name.es }} asdasdasdasd
               </p>
               <span v-else>{{ item[0].name }}</span>
             </div>
@@ -52,16 +52,17 @@
                 data-bs-placement="top" title="Completed">
                 <i class="bi bi-x-circle-fill"></i>
               </a>
-              <div class="ms-3">
+              <div class="ms-1 d-flex flex-column justify-content-center my-2">
                 <a href="#" class="
                     d-inline-block
-                    text-truncate
+
+                    text-primary
                     mb-0
                     h6
                     fw-normal
                     w-100px w-sm-200px w-md-200px
                   ">
-                  <span v-html="lesson.lesson_title"></span>
+                  <span>{{lesson.lesson_title}} Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </a>
                 <ul class="nav nav-divider small mb-0">
                   <li class="nav-item">
@@ -128,6 +129,7 @@ export default {
 
 .h-menu {
   height: calc(100vh - 195px);
+  min-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
 
@@ -147,8 +149,7 @@ export default {
 }
 
 .nameLesson {
-  width: 75%;
-  line-height: 1;
+  width: 85%;
   font-size: 14px;
 }
 

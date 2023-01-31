@@ -1,14 +1,24 @@
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-12 col-md-3 order-2 order-md-1 px-0" style="background-color: rgb(250 250 250)">
+      <div
+        class="col-12 col-md-3 order-2 order-md-1 px-0"
+        style="background-color: rgb(250 250 250)"
+      >
         <div class="card">
           <!-- <div class="card-header-2">Featured</div> -->
           <div class="card-body">
             <div class="progress">
-              <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" :style="{
-                'width': progress + '%'
-              }" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+              <div
+                class="progress-bar progress-bar-striped progress-bar-animated"
+                role="progressbar"
+                :style="{
+                  width: progress + '%',
+                }"
+                aria-valuenow="25"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
                 {{ progress }}%
               </div>
             </div>
@@ -48,16 +58,11 @@
           <template v-else-if="currentLesson.lesson.lesson_type_id == 6">
             <read-component></read-component>
           </template>
-
         </template>
 
-        <div class="col-md-10">
-          <buttons-component></buttons-component>
-        </div>
+        <buttons-component></buttons-component>
         <!--     <video-component :options="playerOptions"></video-component>-->
       </div>
-
-
     </div>
   </div>
 </template>
@@ -124,7 +129,7 @@ export default {
   overflow-y: auto;
 }
 
-@media (width < 767px) {
+@media (max-width: 767px) {
   .min-h-responsive {
     min-height: 40vh;
     max-height: 50vh;

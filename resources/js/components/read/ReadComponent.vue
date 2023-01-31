@@ -4,7 +4,7 @@
       <h3 class="text-primary">
         {{ currentLesson.lesson.lessonContent.title.es }}</h3>
       <br />
-      <p>Instrucciones:</p>
+      <p class="font-weigth-bold font-italic">Instrucciones:</p>
       <div>
         <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
         <div>
@@ -45,7 +45,7 @@
       <h3 class="text-primary">
         {{ currentLesson.lesson.lessonContent.title }}</h3>
       <br />
-      <p>Instrucciones:</p>
+      <p class="font-weigth-bold font-italic">Instrucciones:</p>
       <div>
         <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
 

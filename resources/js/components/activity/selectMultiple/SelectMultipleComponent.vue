@@ -4,12 +4,11 @@
             v-for="(selectMultiple, index) in currentLesson.lesson.selectMultiple  " :key="index">
             <div class="col-md-9">
                 <!-- Title -->
-                <h4>{{ selectMultiple.response.question }}</h4>
+                <h5 class="mb-3">{{ selectMultiple.response.question }}</h5>
 
-                <hr> <!-- Divider -->
-                <div class="vstack gap-2">
+                <div class="row ">
                     <!-- Feed ques item -->
-                    <div>
+                    <div class="col-12 col-sm-6">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option1' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_a == selectMultiple.responseActivity.selected_option ? true
                         : false) : false">
                         <label class="btn btn-outline-primary w-100" :for="'option1' + index"
@@ -18,7 +17,7 @@
                             }}</label>
                     </div>
                     <!-- Feed ques item -->
-                    <div>
+                    <div class="col-12 col-sm-6">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option2' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_b == selectMultiple.responseActivity.selected_option ? true : false
                         ) : false">
                         <label class="btn btn-outline-primary w-100" :for="'option2' + index"
@@ -27,7 +26,7 @@
                             }}</label>
                     </div>
                     <!-- Feed ques item -->
-                    <div>
+                    <div class="col-12 col-sm-6">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option3' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_c == selectMultiple.responseActivity.selected_option ? true : false
                         ) : false">
                         <label class="btn btn-outline-primary w-100" :for="'option3' + index"
@@ -36,7 +35,7 @@
                             }}</label>
                     </div>
                     <!-- Feed ques item -->
-                    <div>
+                    <div class="col-12 col-sm-6">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option4' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_d == selectMultiple.responseActivity.selected_option ? true : false
                         ) : false">
                         <label class="btn btn-outline-primary w-100" :for="'option4' + index"
@@ -55,7 +54,6 @@
         </div>
         <div class="d-flex justify-content-center">
             <button class="btn btn-primary mt-3" @click="saveMultiple()">Guardar</button>
-
         </div>
     </div>
 

@@ -5,3 +5,70 @@
     background-position: 50% 50%;
     height: 300px;
 }
+
+.btn-notification-custom:hover {
+    border: 1px solid transparent;
+    transform: scale(1.2);
+    -webkit-animation: wobble-hor-bottom 0.8s both;
+    animation: wobble-hor-bottom 0.8s both;
+}
+
+/* @-webkit-keyframes wobble-hor-bottom {
+    0%,
+    100% {
+      -webkit-transform: translateX(0%);
+              transform: translateX(0%);
+      -webkit-transform-origin: 50% 50%;
+              transform-origin: 50% 50%;
+    }
+    15% {
+      -webkit-transform: translateX(-8px) rotate(-6deg);
+              transform: translateX(-8px) rotate(-6deg);
+    }
+    30% {
+      -webkit-transform: translateX(5px) rotate(5deg);
+              transform: translateX(5px) rotate(5deg);
+    }
+    45% {
+      -webkit-transform: translateX(-6px) rotate(-3.6deg);
+              transform: translateX(-6px) rotate(-3.6deg);
+    }
+    60% {
+      -webkit-transform: translateX(7px) rotate(2.4deg);
+              transform: translateX(7px) rotate(2.4deg);
+    }
+    75% {
+      -webkit-transform: translateX(-4px) rotate(-1.2deg);
+              transform: translateX(-4px) rotate(-1.2deg);
+    }
+  } */
+  @keyframes wobble-hor-bottom {
+    0%,
+    100% {
+      -webkit-transform: translateX(1.1);
+              transform: translateX(1.1);
+      -webkit-transform-origin: 50% 50%;
+              transform-origin: 50% 50%;
+    }
+    15% {
+      -webkit-transform: translateX(-4px) rotate(-6deg);
+              transform: translateX(-4px) rotate(-6deg);
+    }
+    30% {
+      -webkit-transform: translateX(4px) rotate(5deg);
+              transform: translateX(4px) rotate(5deg);
+    }
+    45% {
+      -webkit-transform: translateX(-5px) rotate(-3.6deg);
+              transform: translateX(-5px) rotate(-3.6deg);
+    }
+    60% {
+      -webkit-transform: translateX(5px) rotate(2.4deg);
+              transform: translateX(5px) rotate(2.4deg);
+    }
+    75% {
+      -webkit-transform: translateX(-4px) rotate(-1.2deg);
+              transform: translateX(-4px) rotate(-1.2deg);
+    }
+  }
+

@@ -31,6 +31,7 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/aos/aos.css') }}">
     <!-- Theme CSS -->
     <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
+    <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/custom.css') }}">
 </head>
 
 <body class="d-flex flex-column min-vh-100 ">
@@ -38,8 +39,7 @@
     <!-- Header START -->
     <header class="navbar-light navbar-sticky">
         <!-- Logo Nav START -->
-        <nav class="navbar navbar-expand-xl">
-            <div class="container">
+        <nav class="navbar navbar-expand-xl shadow border-bottom border-light px-3 px-md-5">
                 <!-- Logo START -->
                 <a class="navbar-brand" href="{{ route('home') }}">
                     <img class="light-mode-item navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}"
@@ -50,7 +50,7 @@
                 <!-- Logo END -->
 
                 <!-- Responsive navbar toggler -->
-                <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
+                <button class="navbar-toggler ms-auto d-none" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
                     aria-label="Toggle navigation">
                     <span class="navbar-toggler-animation">
@@ -81,11 +81,11 @@
                         <a class="nav-link" href="{{ route('register') }}">Registrate</a>
                     </div>
                 @else
-                    <div class="nav-item me-3 dropdown" id="notification">
+                    <div class="nav-item mx-2 dropdown ms-auto" id="notification">
                         <!-- Notification button -->
-                        <a class="btn btn-light btn-round mb-0" href="#" role="button" data-bs-toggle="dropdown"
+                        <a class="btn btn-notification-custom px-1 mb-0" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false" data-bs-auto-close="outside">
-                            <i class="bi bi-bell fa-fw"></i>
+                            <i class="fas fa-bell fa-lg text-primary"></i>
                         </a>
                         <!-- Notification dote -->
                         {{-- <span class="notif-badge animation-blink"></span> --}}
@@ -114,8 +114,8 @@
                         </div>
                         <!-- Notification dropdown menu END -->
                     </div>
-                    <div class="nav-item col-md-1">
-                        <a class="nav-link" href="{{ route('myCourses') }}">Mis cursos</a>
+                    <div class="nav-item col-auto me-3 d-flex">
+                        <a class="nav-link no-wrap" href="{{ route('myCourses') }}">Mis cursos</a>
                     </div>
 
                     <div class="dropdown ms-1 ms-lg-0">
@@ -123,7 +123,7 @@
                             data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             <img class="avatar-img rounded-circle"
-                                src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                                src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.png') }}"
                                 alt="avatar">
                         </a>
 
@@ -184,7 +184,7 @@
 
 
                 <!-- Profile START -->
-            </div>
+
         </nav>
         <!-- Logo Nav END -->
     </header>

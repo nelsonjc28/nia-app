@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-md-12"></div>
             <div class="col-md-12"></div>
-            <div class="col-10 col-md-10 d-flex justify-content-center">
+            <div class="col-12 d-flex justify-content-center">
                 <pulse-loader></pulse-loader>
             </div>
             <div class="col-md-12"></div>
