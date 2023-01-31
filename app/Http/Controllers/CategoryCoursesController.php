@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
+use Session;
 
 class CategoryCoursesController extends Controller
 {
@@ -16,9 +18,31 @@ class CategoryCoursesController extends Controller
 
     public function index(Category $category)
     {
+        $password = null;
         $courses = Course::where('category_id', $category->id)->where('state_id', self::ACTIVE)
-        ->orderBy('id', 'DESC')->paginate(12);
+            ->orderBy('id', 'DESC')->paginate(12);
 
-        return view('categoryCourses.index', compact('category', 'courses'));
+        return view('categoryCourses.index', compact('category', 'courses', 'password'));
+    }
+
+    public function unlock(Request $request, Category $category)
+    {
+        $password = null;
+        if ($request->password == $category->password) {
+            $password = 1;
+        } else {
+            return redirect()->back();
+        }
+
+        return redirect()->route('categoryCourses.unlocked', $category->id);
+    }
+
+    public function unlocked(Request $request, Category $category)
+    {
+        $courses = Course::where('category_id', $category->id)->where('state_id', self::ACTIVE)
+            ->orderBy('id', 'DESC')->paginate(12);
+        $password = 1;
+
+        return view('categoryCourses.index', compact('category', 'courses', 'password'));
     }
 }

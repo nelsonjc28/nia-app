@@ -25,22 +25,20 @@
         </div>
     </section>
 
-
-    <section class="pb-0 py-sm-5">
-        <div class="container">
-            <!-- Title and select START -->
-            <div class="row g-3 align-items-center mb-4">
-                <!-- Content -->
-                {{--  <div class="col-md-4">
+    <div class="container">
+        <!-- Title and select START -->
+        <div class="row g-3 align-items-center mb-4">
+            <!-- Content -->
+            {{--  <div class="col-md-4">
                     <h4 class="mb-0">Showing 1-7 of 32 result</h4>
                 </div> --}}
 
-                <!-- Select option -->
-                <div class="col-md-8">
-                    <div class="row g-3 align-items-center justify-content-md-end me-auto">
+            <!-- Select option -->
+            <div class="col-md-8">
+                <div class="row g-3 align-items-center justify-content-md-end me-auto">
 
-                        <!-- List and Grid icon -->
-                        {{-- <div class="col-sm-4 col-xl-6 text-md-end d-none d-md-block">
+                    <!-- List and Grid icon -->
+                    {{-- <div class="col-sm-4 col-xl-6 text-md-end d-none d-md-block">
                             <ul class="list-inline mb-0">
                                 <!-- Grid icon -->
                                 <li class="list-inline-item"><a href="course-grid.html"
@@ -53,8 +51,8 @@
                             </ul>
                         </div> --}}
 
-                        <!-- Short by filter -->
-                        {{--  <form class="col-md-4 border rounded p-1 input-borderless">
+                    <!-- Short by filter -->
+                    {{--  <form class="col-md-4 border rounded p-1 input-borderless">
                             <select class="form-select js-choice z-index-9" aria-label=".form-select-sm">
                                 <option value="">Sort by</option>
                                 <option>Free</option>
@@ -64,27 +62,42 @@
                             </select>
                         </form> --}}
 
-                        <!-- Advanced filter responsive toggler START -->
-                        <div class="col-4 text-md-end">
-                            <button class="btn btn-primary mb-0 d-xl-none" type="button" data-bs-toggle="offcanvas"
-                                data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
-                                <i class="fas fa-sliders-h me-1"></i> Show filter
-                            </button>
-                        </div>
-                        <!-- Advanced filter responsive toggler END -->
-
+                    <!-- Advanced filter responsive toggler START -->
+                    <div class="col-4 text-md-end">
+                        <button class="btn btn-primary mb-0 d-xl-none" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
+                            <i class="fas fa-sliders-h me-1"></i> Show filter
+                        </button>
                     </div>
+                    <!-- Advanced filter responsive toggler END -->
+
                 </div>
             </div>
-            <!-- Title and select END -->
+        </div>
 
+        <!-- Title and select END -->
+        @if ($category->password && $password == null)
+            <form action="{{ route('categoryCourses.unlock', $category->id) }}" method="post">
+                @csrf
+                <h3 class="fs-3">Esta categoria es privada, por favor ingresar clave para poder visualizar su
+                    contenido </h3>
+                <div class="mb-3">
+                    <label for="exampleInputPassword1" class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" id="exampleInputPassword1">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </form>
+        @else
             <div class="row">
                 <!-- Main content START -->
+
                 <div class="col-xl-9 col-xxl-8">
 
                     <!-- Course list START -->
                     <div class="row g-4">
                         <!-- Card list START -->
+
                         @foreach ($courses as $course)
                             <div class="col-12">
                                 <div class="card shadow overflow-hidden p-2">
@@ -161,6 +174,8 @@
                     </div>
                     <!-- Pagination END -->
                 </div>
+
+
                 <!-- Main content END -->
 
                 <!-- Right sidebar START -->
@@ -183,7 +198,8 @@
                                         <!-- Price item -->
                                         @foreach ($category->subcategories as $sub)
                                             <li class="list-inline-item">
-                                                <a href="{{route('subcategoryCourses',$sub->id)}}" class="btn btn-light btn-primary-soft-check"
+                                                <a href="{{ route('subcategoryCourses', $sub->id) }}"
+                                                    class="btn btn-light btn-primary-soft-check"
                                                     for="option1">{{ $sub->name }}</a>
                                             </li>
                                         @endforeach
@@ -200,6 +216,8 @@
                 <!-- Right sidebar END -->
 
             </div><!-- Row END -->
-        </div>
+        @endif
+    </div>
+
     </section>
 @endsection
