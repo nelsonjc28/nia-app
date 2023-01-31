@@ -127,7 +127,7 @@
                                 alt="avatar">
                         </a>
 
-                        <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
+                        <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3" id="profileMenu"
                             aria-labelledby="profileDropdown">
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                 @csrf

@@ -10,17 +10,15 @@
 @section('script')
     <script src="{{ mix('/js/app.js') }}"></script>
 
-    <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
-        crossorigin="anonymous"></script>
 
     <script>
         $(document).ready(function() {
 
             $('.avatar-img').on('click', function(e) {
-                if ($('.dropdown-menu').hasClass("show")) {
-                    $('.dropdown-menu').removeClass("show");
+                if ($('#profileMenu').hasClass("show")) {
+                    $('#profileMenu').removeClass("show");
                 } else {
-                    $('.dropdown-menu').addClass("show");
+                    $('#profileMenu').addClass("show");
                 }
             })
 
