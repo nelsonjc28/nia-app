@@ -77,8 +77,15 @@ class EnlistController extends Controller
 
     public function show($id)
     {
-        $enlist_lessons = EnlistLesson::with('lesson', 'enlist', 'statusLesson')->where('enlist_id', $id)->get();
-        // dd($enlist_lessons);
+        $enlist_lessons_all = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get();
+        
+        $enlist_lessons = [];
+        foreach ($enlist_lessons_all as $key => $value) {
+            if ($value->activityNotification->isNotEmpty()) {
+                $enlist_lessons[] = $value;
+            }
+        }
+        
         return view('admin.enlist.show', compact('enlist_lessons'));
 
       

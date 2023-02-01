@@ -35,6 +35,10 @@ class EnlistLesson extends Model
     {
         return $this->hasMany(ActivityAnswer::class);
     }
+    public function activityNotification()
+    {
+        return $this->hasMany(ActivityNotification::class);
+    }
 
     public function activityImage()
     {
