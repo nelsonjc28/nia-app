@@ -91,6 +91,8 @@ export default {
         return this.result = { color: "text-danger", title: "Sin realizar" };
       }else if (value == 3){
         return this.result = { color: "text-warning", title: "En revisión" };
+      }else if (value == 4){
+        return this.result = { color: "text-danger", title: "Rechazada" };
       }else {
         return this.result = { color: "text-success", title: "Aprobada" };
       }

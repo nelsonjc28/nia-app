@@ -7,7 +7,7 @@
 
 @section('content')
     <!-- =======================
-                                                                                        Page intro START -->
+                                                                                                    Page intro START -->
     <section class="bg-light py-0 py-sm-5">
         <div class="container">
             <div class="row py-5">
@@ -35,10 +35,10 @@
         </div>
     </section>
     <!-- =======================
-                                                                                        Page intro END -->
+                                                                                                    Page intro END -->
 
     <!-- =======================
-                                                                                        Page content START -->
+                                                                                                    Page content START -->
     <section class="pb-0 py-lg-5">
         <div class="container">
             <div class="row">
@@ -103,7 +103,7 @@
                                     aria-labelledby="course-pills-tab-1">
                                     <!-- Course detail START -->
                                     <h5 class="mb-3">Descripcion del Curso</h5>
-                                    <p class="mb-3">{!! $course->detail !!}</p>
+                                    <p class="mb-3">{{ $course->detail }}</p>
 
                                     <h5 class="mt-4">Requisitos</h5>
                                     <p class="mb-0">{{ $course->requirements }} </p>
@@ -1699,8 +1699,8 @@
                             <!-- Video START -->
                             <div class="card shadow p-2 mb-4 z-index-9">
                                 <div class="overflow-hidden rounded-3">
-                                    <img src="{{ $course->image? asset('courses/coverImg/'.$course->image->image): asset('images/courses/4by3/01.jpg')  }}" class="card-img"
-                                        alt="course image">
+                                    <img src="{{ $course->image ? asset('courses/coverImg/' . $course->image->image) : asset('images/courses/4by3/01.jpg') }}"
+                                        class="card-img" alt="course image">
                                     <!-- Overlay -->
                                     <div class="bg-overlay bg-dark opacity-6"></div>
                                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
@@ -1803,10 +1803,10 @@
         </div>
     </section>
     <!-- =======================
-                                                                                        Page content END -->
+                                                                                                    Page content END -->
 
     <!-- =======================
-                                                                                        Listed courses START -->
+                                                                                                    Listed courses START -->
     {{-- <section class="pt-0">
         <div class="container">
             <!-- Title -->
@@ -2061,5 +2061,5 @@
         </div>
     </section> --}}
     <!-- =======================
-                                                                                        Listed courses END -->
+                                                                                                    Listed courses END -->
 @endsection

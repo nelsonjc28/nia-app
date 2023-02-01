@@ -5,7 +5,7 @@
         </div>
         <div class="d-flex justify-content-center">
             <button class="btn btn-primary mt-3" @click="saveTest()"
-                :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 3 ? false : true">Guardar</button>
+                :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Guardar</button>
 
         </div>
     </div>

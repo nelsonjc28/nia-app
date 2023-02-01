@@ -1114,9 +1114,16 @@ Footer END -->
                                 '/profile/' + item[2][1].image : window.location.origin +
                                 '/images/user.jpg';
 
-                                let message = item[2][2] == 3? item[1].mensaje:'Respondio una actividad'
+                            let url = item[2][2] == 2 ? window.location.origin +
+                                '/course/content/' + item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id : window
+                                .location.origin +
+                                '/enlists-lesson/evaluar/' + item[0].enlist_lesson_id;
+
+                            let message = item[2][2] == 2 ? item[1].mensaje :
+                                'Respondio una actividad'
                             $('#notificationContent').append(
-                                '<li><a href="#" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +
+                                '<li><a href="' + url +
+                                '" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +
                                 '<div class="avatar avatar-md"><img class="avatar-img rounded-circle" src=' +
                                 image +
                                 ' alt="avatar">' +
@@ -1127,17 +1134,11 @@ Footer END -->
 
                         });
 
-                        toastr.success(
-                            'El registro se a completado exitosamente.',
-                            'Exito!');
+
                     },
                     error: function(errors) {
 
-                        $.each(errors.responseJSON.errors, function(i, item) {
-                            toastr.error(
-                                item[0],
-                                'Error!')
-                        });
+
                     }
                 })
             }

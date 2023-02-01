@@ -16,14 +16,23 @@ class NotificationController extends Controller
 
                 $comment = Comment::where('activity_id', $notification->enlistLesson->lesson->activity->id)
                     ->where('user_id', Auth::user()->id)->orderBy('created_at', 'DESC')->first();
+                $user = '';
+                if (Auth::user()->role_id == 3) {
+                    $user = [
+                        $notification->enlistLesson->enlist->course->user,
+                        $notification->enlistLesson->enlist->course->user->image,
+                        $notification->enlistLesson->enlist->course->user->role_id,
+                    ];
+                } else {
+                    $user = [
+                        $notification->enlistLesson->enlist->user,
+                        $notification->enlistLesson->enlist->user->image,
+                        $notification->enlistLesson->enlist->user->role_id,
+                    ];
+                }
 
-                $instructor = [
-                    $notification->enlistLesson->enlist->course->user,
-                    $notification->enlistLesson->enlist->course->user->image,
-                    $notification->enlistLesson->enlist->course->role_id,
-                ];
 
-                return [$notification, $comment, $instructor];
+                return [$notification, $comment, $user];
             });
         /* $statesQuery = State::query();
         if ($request->term) {

@@ -53,6 +53,10 @@ class ActivityAnswerController extends Controller
         $request->validate([
             'response' => 'required',
         ]);
+
+        $user_id = $enlistLesson->enlist->course->user_id;
+
+
         $activity = ActivityAnswer::create([
             'enlist_lesson_id' => $enlistLesson->id,
             'response' => json_encode($request->response),
@@ -63,12 +67,12 @@ class ActivityAnswerController extends Controller
 
         ActivityNotification::create([
             'enlist_lesson_id' => $enlistLesson->id,
-            'course_id' => $enlistLesson->enlist->course->user_id,
+            'user_id' => $user_id,
         ]);
-        try {
+        /*  try {
             Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
         } catch (\Exception $e) {
-        }
+        } */
 
         return response()->json($enlistLesson);
     }
@@ -82,6 +86,8 @@ class ActivityAnswerController extends Controller
 
         if ($request->hasFile('file')) {
             $file = $request->file('file');
+
+            $user_id = $enlistLesson->enlist->course->user_id;
 
             $destinationPath = 'courses/student_file/';
             $fileName = $this->saveStorege($file, $destinationPath);
@@ -118,13 +124,13 @@ class ActivityAnswerController extends Controller
 
         ActivityNotification::create([
             'enlist_lesson_id' => $enlistLesson->id,
-            'course_id' => $enlistLesson->enlist->course->user_id,
+            'user_id' => $user_id,
         ]);
 
-        try {
+        /* try {
             Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
         } catch (\Exception $e) {
-        }
+        } */
 
         return response()->json($enlistLesson);
     }
@@ -134,6 +140,8 @@ class ActivityAnswerController extends Controller
         $request->validate([
             'response' => 'required',
         ]);
+
+        $user_id = $enlistLesson->enlist->course->user_id;
 
         foreach ($request->response['response'] as $key => $response) {
             $activityResponseCount = ActivityResponse::where('enlist_lesson_id', $enlistLesson->id)
@@ -175,13 +183,13 @@ class ActivityAnswerController extends Controller
 
         ActivityNotification::create([
             'enlist_lesson_id' => $enlistLesson->id,
-            'course_id' => $enlistLesson->enlist->course->user_id,
+            'user_id' => $user_id,
         ]);
 
-        try {
+        /*  try {
             Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
         } catch (\Exception $e) {
-        }
+        } */
         return response()->json($enlistLesson);
         /* $this->notification($courclass, $activityAnswer); */
     }

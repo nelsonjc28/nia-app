@@ -36,15 +36,20 @@ class CurrentLessonController extends Controller
         $this->middleware('auth');
     } */
 
-    public function data(Enlist $enlist)
+    public function data(Enlist $enlist, $enlist_lesson_id = null)
     {
-        $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
-            ->where('status_lesson_id', self::SIN_REALIZAR)->first();
-
-        if ($enlistLesson == null) {
+        if ($enlist_lesson_id != null) {
+            $enlistLesson = EnlistLesson::where('id', $enlist_lesson_id)->first();
+        } else {
             $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
-                ->where('status_lesson_id', self::APROBADO)->orderBy('updated_at', 'DESC')->first();
+                ->where('status_lesson_id', self::SIN_REALIZAR)->first();
+
+            if ($enlistLesson == null) {
+                $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
+                    ->where('status_lesson_id', self::APROBADO)->orderBy('updated_at', 'DESC')->first();
+            }
         }
+
 
         $lesson = $this->getDataLesson($enlistLesson->lesson);
 

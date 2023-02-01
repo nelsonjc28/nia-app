@@ -273,32 +273,35 @@
                     }
                     $('#notificationContent').empty();
                     $.each(data, function(i, item) {
-                        let image = item[2][1] ? window.location.origin +
-                            '/profile/' + item[2][1].image : window.location.origin +
-                            '/images/user.jpg';
-                        $('#notificationContent').append(
-                            '<li><a href="#" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +
-                            '<div class="avatar avatar-md"><img class="avatar-img rounded-circle" src=' +
-                            image +
-                            ' alt="avatar">' +
-                            '</div></div><div><h6 class="mb-1">' + item[2][0]
-                            .full_name + '</h6><p class="small text-body m-0">' +
-                            item[1].mensaje +
-                            '</p><u class="small">Ver detalle</u></div></a></li>');
+                            let image = item[2][1] ? window.location.origin +
+                                '/profile/' + item[2][1].image : window.location.origin +
+                                '/images/user.jpg';
 
-                    });
+                            let url = item[2][2] == 2 ? window.location.origin +
+                                '/course/content/' + item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id : window
+                                .location.origin +
+                                '/enlists-lesson/evaluar/' + item[2].enlist_lesson_id;
 
-                    toastr.success(
-                        'El registro se a completado exitosamente.',
-                        'Exito!');
+                            let message = item[2][2] == 2 ? item[1].mensaje :
+                                'Respondio una actividad'
+                            $('#notificationContent').append(
+                                '<li><a href="' + url +
+                                '" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +
+                                '<div class="avatar avatar-md"><img class="avatar-img rounded-circle" src=' +
+                                image +
+                                ' alt="avatar">' +
+                                '</div></div><div><h6 class="mb-1">' + item[2][0]
+                                .full_name + '</h6><p class="small text-body m-0">' +
+                                message +
+                                '</p><u class="small">Ver detalle</u></div></a></li>');
+
+                        });
+
+                    
                 },
                 error: function(errors) {
 
-                    $.each(errors.responseJSON.errors, function(i, item) {
-                        toastr.error(
-                            item[0],
-                            'Error!')
-                    });
+                    
                 }
             })
         }

@@ -28,6 +28,7 @@ const store = new Vuex.Store({
         menuLessons: [],
         progress: 0,
         chapter_id: '',
+        enlist_lesson_id: document.getElementById("enlist_lesson_id").value,
         enlist_id: document.getElementById("enlist_id").value,
 
     },
@@ -100,7 +101,7 @@ const store = new Vuex.Store({
                 })
         },
         getCurrentLessons(context) {
-            axios.get(`${window.location.origin}/api/get/lesson/${this.state.enlist_id}`)
+            axios.get(`${window.location.origin}/api/get/lesson/${this.state.enlist_id}/${this.state.enlist_lesson_id}`)
                 .then(function (response) {
                     context.commit('setCurrentLesson', response.data)
                     let lesson_type_id = response.data.lesson.lesson_type_id;

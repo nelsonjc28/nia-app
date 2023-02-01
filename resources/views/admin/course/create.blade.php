@@ -35,7 +35,8 @@
                 <div class="card-body">
                     <!-- Step content START -->
                     <div class="bs-stepper-content">
-                        <form method="POST" action="{{ route('course.store') }}" enctype="multipart/form-data" id="courseForm">
+                        <form method="POST" action="{{ route('course.store') }}" enctype="multipart/form-data"
+                            id="courseForm">
                             <textarea name="detail" style="display:none" id="detailCourse"></textarea>
                             @csrf
                             <!-- Step 1 content START -->
@@ -163,47 +164,12 @@
                                     <div class="col-12">
                                         <label class="form-label">Detalle</label>
                                         <!-- Editor toolbar -->
-                                        <div class="bg-light border border-bottom-0 rounded-top py-3" id="quilltoolbar">
-                                            <span class="ql-formats">
-                                                <select class="ql-size"></select>
-                                            </span>
-                                            <span class="ql-formats">
-                                                <button class="ql-bold"></button>
-                                                <button class="ql-italic"></button>
-                                                <button class="ql-underline"></button>
-                                                <button class="ql-strike"></button>
-                                            </span>
-                                            <span class="ql-formats">
-                                                <select class="ql-color"></select>
-                                                <select class="ql-background"></select>
-                                            </span>
-                                            <span class="ql-formats">
-                                                <button class="ql-code-block"></button>
-                                            </span>
-                                            <span class="ql-formats">
-                                                <button class="ql-list" value="ordered"></button>
-                                                <button class="ql-list" value="bullet"></button>
-                                                <button class="ql-indent" value="-1"></button>
-                                                <button class="ql-indent" value="+1"></button>
-                                            </span>
-                                            <span class="ql-formats">
-                                                <button class="ql-link"></button>
-                                                <button class="ql-image"></button>
-                                            </span>
-                                            <span class="ql-formats">
-                                                <button class="ql-clean"></button>
-                                            </span>
-                                        </div>
-
-                                        <!-- Main toolbar -->
-                                        <div class="bg-body border rounded-bottom h-400px overflow-hidden"
-                                            id="quilleditor">
-
-                                        </div>
-
+                                        <textarea class="form-control" name="detail" id="detail" rows="5" placeholder="Descripcion Corta"
+                                            required></textarea>
                                         <!-- Step 1 button -->
                                         <div class="d-flex justify-content-end mt-3">
-                                            <button type="submit" class="btn btn-primary next-btn mb-0">Guardar</button>
+                                            <button type="submit" class="btn btn-primary next-btn mb-0"
+                                                >Guardar</button>
                                         </div>
                                     </div>
                                     <!-- Basic information START -->
@@ -218,66 +184,29 @@
         </div>
     </section>
     <!-- =======================
-                                                                                                                                                                                                                                    Steps END -->
+                                                                                                                                                                                                                                                        Steps END -->
 @endsection
 
 @section('script')
     <script>
         // START: 21 Quill Editor
-        let quill = new Quill('#quilleditor', {
+        /* let quill = new Quill('#quilleditor', {
             modules: {
                 toolbar: '#quilltoolbar'
             },
             theme: 'snow'
-        });
+        }); */
         let subcategory_id = document.querySelector('#subcategory_id');
         let choices = new Choices(subcategory_id);
 
-
-        /*  var stepperFormEl = document.querySelector('#stepper');
-
-                                // START: 22 Stepper
-                                let stepper = function() {
-                                    var stp = e.select('#stepper');
-                                    if (e.isVariableDefined(stp)) {
-                                        var nxtBtn = document.querySelectorAll('.next-btn');
-                                        var prvBtn = document.querySelectorAll('.prev-btn');
-
-                                        var stepper = new Stepper(stepperFormEl, {
-                                            linear: false,
-                                            animation: true
-                                        });
-
-                                        nxtBtn.forEach(function(button) {
-                                            button.addEventListener("click", () => {
-                                                stepper.next()
-                                            })
-                                        });
-
-                                        /* 'state_id',
-                                        'category_id',
-                                        'subcategory_id',
-                                        'user_id',
-                                        'language_id',
-                                        'title',
-                                        'short_detail',
-                                        'requirements',
-                                        'detail', *
-                                        prvBtn.forEach(function(button) {
-                                            button.addEventListener("click", () => {
-                                                stepper.previous()
-                                            })
-                                        });
-                                    }
-                                }
-                                // END: Stepper
-
-                         */
-
         $(document).ready(function() {
+            let saveCourse = function() {
+                $('#detail').val(quill.getText());
+                $('#courseForm').submit();
+            }
 
 
-           
+
 
             $('#category_id').on('change', function() {
                 let category_id = $(this).val();

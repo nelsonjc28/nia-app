@@ -20,7 +20,7 @@
                 <i class="bi bi-check-circle-fill"></i>
               </span>
               <p class="text-break mb-0 nameLesson" v-if="typeof item[0].name === 'object'">
-                {{ item[0].name.es }} asdasdasdasd
+                {{ item[0].name.es }} 
               </p>
               <span v-else>{{ item[0].name }}</span>
             </div>

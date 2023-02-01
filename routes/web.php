@@ -142,7 +142,7 @@ Route::get('/download/activityfile/{id}', [EnlistAdminController::class, 'downlo
 
 
 //courseContent
-Route::get('/course/content/{enlist}', [CourseContentController::class, 'index'])->name('courseContent');
+Route::get('/course/content/{enlist}/{enlist_lesson_id?}', [CourseContentController::class, 'index'])->name('courseContent');
 
 
 //chapter

@@ -13,8 +13,8 @@ class CourseContentController extends Controller
         $this->middleware('auth');
     }
 
-    public function index(Enlist $enlist)
+    public function index(Enlist $enlist, $enlist_lesson_id = null)
     {
-        return view('student.courseContent.index',compact('enlist'));
+        return view('student.courseContent.index',compact('enlist','enlist_lesson_id'));
     }
 }

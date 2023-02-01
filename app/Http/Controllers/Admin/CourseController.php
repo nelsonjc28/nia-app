@@ -92,7 +92,7 @@ class CourseController extends Controller
 
         $course = Course::create([
             'title' => $request->title,
-            'detail' => json_encode($request->detail),
+            'detail' => $request->detail,
             'state_id' => $request->state_id,
             'category_id' => $request->category_id,
             'subcategory_id' => $request->subcategory_id,
@@ -169,9 +169,10 @@ class CourseController extends Controller
             'requirements' => 'required|string',
         ]);
 
+
         $course->update([
             'title' => $request->title,
-            'detail' => json_encode($request->detail),
+            'detail' => $request->detail,
             'state_id' => $request->state_id,
             'category_id' => $request->category_id,
             'subcategory_id' => $request->subcategory_id,
