@@ -280,7 +280,7 @@
                             let url = item[2][2] == 2 ? window.location.origin +
                                 '/course/content/' + item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id : window
                                 .location.origin +
-                                '/enlists-lesson/evaluar/' + item[2].enlist_lesson_id;
+                                '/enlists-lesson/evaluar/' + item[0].enlist_lesson_id;
 
                             let message = item[2][2] == 2 ? item[1].mensaje :
                                 'Respondio una actividad'
