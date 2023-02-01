@@ -45,8 +45,18 @@ Auth::routes();
 //home
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
+
+Route::group(['middleware' => ['AdminsOnly']], function(){
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    //instructor
+    Route::get('/instructor', [InstructorController::class, 'index'])->name('instructor');
+    Route::get('/instructor/data/{query?}', [InstructorController::class, 'data'])->name('instructor.data');
+    Route::post('/instructor/store', [InstructorController::class, 'store'])->name('instructor.store');
+    Route::get('/instructor/show/{user}', [InstructorController::class, 'show'])->name('instructor.show');
+    Route::post('/instructor/update/{user}', [InstructorController::class, 'update'])->name('instructor.update');
+    Route::DELETE('/instructor/destroy/{user}', [InstructorController::class, 'delete'])->name('instructor.delete');
+});
 //dashboard
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 Route::get('/dashboard/student', [DashboardStudentController::class, 'index'])->name('dashboard.student');
 
 //state
@@ -56,13 +66,6 @@ Route::get('/state', [StateController::class, 'getStates'])->name('getState');
 Route::get('/gender', [GenderController::class, 'getGenders'])->name('getGender');
 
 
-//instructor
-Route::get('/instructor', [InstructorController::class, 'index'])->name('instructor');
-Route::get('/instructor/data/{query?}', [InstructorController::class, 'data'])->name('instructor.data');
-Route::post('/instructor/store', [InstructorController::class, 'store'])->name('instructor.store');
-Route::get('/instructor/show/{user}', [InstructorController::class, 'show'])->name('instructor.show');
-Route::post('/instructor/update/{user}', [InstructorController::class, 'update'])->name('instructor.update');
-Route::DELETE('/instructor/destroy/{user}', [InstructorController::class, 'delete'])->name('instructor.delete');
 
 //student
 Route::get('/student', [StudentController::class, 'index'])->name('student');

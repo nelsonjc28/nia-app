@@ -21,6 +21,6 @@ class AdminsOnly
         if (Auth::user()->role_id == self::ADMIN) {
             return $next($request);
         }
-        return redirect()->back();
+        return redirect()->back()->with('message', 'Unauthorized');
     }
 }
