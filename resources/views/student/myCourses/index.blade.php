@@ -103,7 +103,7 @@
                                             </div>
                                             <!-- Title -->
                                             <h5 class="card-title fw-normal"><a
-                                                    href="#">{{ $enlist->course->title }}</a>
+                                                    href="{{ route('courseContent', $enlist->id) }}">{{ $enlist->course->title }}</a>
                                             </h5>
                                             <p class="mb-2 text-truncate-2">{{ $enlist->course->sub_short_detail }}</p>
                                             <!-- Rating star -->

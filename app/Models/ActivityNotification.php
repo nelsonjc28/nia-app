@@ -11,7 +11,8 @@ class ActivityNotification extends Model
 
     protected $fillable = [
         'enlist_lesson_id',
-        'user_id'
+        'user_id',
+        'read',
     ];
 
     public function enlistLesson()

@@ -66,6 +66,12 @@ class CourseController extends Controller
         return response()->view('admin.course.index', compact('coursesActive', 'totalCourses', 'courses', 'search'));
     }
 
+
+    public function coursesAll()
+    {
+        return Course::select(['id', 'state_id', 'title'])->where('state_id', self::ACTIVE)->get();
+    }
+
     public function create()
     {
         $users = User::select(['id', 'name', 'last_name', 'role_id'])->where('role_id', self::INSTRUCTOR)->get();
