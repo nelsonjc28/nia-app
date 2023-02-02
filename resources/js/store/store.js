@@ -82,7 +82,11 @@ const store = new Vuex.Store({
         },
         setIsLoading(state, booleanVal) {
             state.isLoading = booleanVal;
+        },
+        setEnlistLessonId(state) {
+            state.enlist_lesson_id = null;
         }
+
     },
     actions: {
         definedEnlistId(context, enlist_id) {
@@ -101,7 +105,14 @@ const store = new Vuex.Store({
                 })
         },
         getCurrentLessons(context) {
-            axios.get(`${window.location.origin}/api/get/lesson/${this.state.enlist_id}/${this.state.enlist_lesson_id}`)
+            let url = '';
+            if (this.state.enlist_lesson_id != null) {
+                url = `${window.location.origin}/api/get/lesson/${this.state.enlist_id}/${this.state.enlist_lesson_id}`
+                context.commit('setEnlistLessonId')
+            } else {
+                url = `${window.location.origin}/api/get/lesson/${this.state.enlist_id}`
+            }
+            axios.get(url)
                 .then(function (response) {
                     context.commit('setCurrentLesson', response.data)
                     let lesson_type_id = response.data.lesson.lesson_type_id;

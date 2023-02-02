@@ -11,7 +11,7 @@ class NotificationController extends Controller
 {
     public function getNotification()
     {
-        $notifications = ActivityNotification::where('user_id', Auth::user()->id)
+        $notifications = ActivityNotification::where('user_id', Auth::user()->id)->where('read', 0)
             ->get()->map(function (ActivityNotification $notification) {
 
                 $comment = Comment::where('activity_id', $notification->enlistLesson->lesson->activity->id)
@@ -43,5 +43,30 @@ class NotificationController extends Controller
         }); */
 
         return response()->json($notifications);
+    }
+
+    public function markAsRead(ActivityNotification $activityNotification)
+    {
+        $activityNotification->read = true;
+        $activityNotification->save();
+
+        if (Auth::user()->role_id == 3) {
+            /* item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id */
+            return redirect()->route('courseContent', [
+                'enlist' => $activityNotification->enlistLesson->enlist_id,
+                'enlist_lesson_id' => $activityNotification->enlist_lesson_id,
+            ]);
+        } else {
+            return redirect()->route('enlist_lesson.evaluar', $activityNotification->enlist_lesson_id);
+        }
+    }
+
+    public function delete()
+    {
+        $activityNotification = ActivityNotification::where('user_id', Auth::user()->id)->get();
+        $activityNotification->each(function (ActivityNotification $notification) {
+            $notification->delete();
+        });
+        return response()->json($activityNotification);
     }
 }

@@ -10,6 +10,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="author" content="Webestica.com">
     <meta name="description" content="Eduport- LMS, Education and Course Theme">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}">
@@ -109,7 +111,7 @@
                                             <h6 class="m-0">Notificasiones <span
                                                     class="badge bg-danger bg-opacity-10 text-danger ms-2"
                                                     id="TotalNotification"></span></h6>
-                                            <a class="small" href="#">Borrar todo</a>
+                                            <a class="small" onclick="deleteNotifications()">Borrar todo</a>
                                         </div>
                                         <div class="card-body p-0">
                                             <ul class="list-group list-unstyled list-group-flush"
@@ -1092,6 +1094,10 @@ Footer END -->
     <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
         crossorigin="anonymous"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+
+
+
     <script>
         $(document).ready(function() {
 
@@ -1107,6 +1113,9 @@ Footer END -->
     <span class="notif-badge animation-blink"></span>
     `);
                             $('#TotalNotification').html(data.length + ' nuevas')
+                        } else {
+                            $('#notification animation-blink').remove();
+                            $('#TotalNotification').empty()
                         }
                         $('#notificationContent').empty();
                         $.each(data, function(i, item) {
@@ -1114,10 +1123,12 @@ Footer END -->
                                 '/profile/' + item[2][1].image : window.location.origin +
                                 '/images/user.jpg';
 
-                            let url = item[2][2] == 2 ? window.location.origin +
-                                '/course/content/' + item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id : window
-                                .location.origin +
-                                '/enlists-lesson/evaluar/' + item[0].enlist_lesson_id;
+                            let url = window.location.origin + '/notification/mark/as/read/' +
+                                item[0].id;
+                            /* item[2][2] == 2 ? window.location.origin +
+                                                            '/course/content/' + item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id : window
+                                                            .location.origin +
+                                                            '/enlists-lesson/evaluar/' + item[0].enlist_lesson_id; */
 
                             let message = item[2][2] == 2 ? item[1].mensaje :
                                 'Respondio una actividad'
@@ -1141,6 +1152,45 @@ Footer END -->
 
                     }
                 })
+            }
+
+            deleteNotifications = function() {
+
+                Swal.fire({
+                    title: 'Esta seguro que desea eliminar?',
+                    text: "No podra revertir esta accion!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Si, borrar!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        let url = window.location.origin + "/notification/destroy";
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url,
+                            type: 'delete',
+                            success: function(data) {
+
+                                $('#content #categoryTable tbody #category_' + data.id)
+                                    .remove();
+
+                                Swal.fire(
+                                    'Borrado!',
+                                    'El registro a sido eliminado exitosamente.',
+                                    'success'
+                                )
+                                getNotification();
+
+                            }
+                        })
+                    }
+                })
+
             }
 
             getNotification();

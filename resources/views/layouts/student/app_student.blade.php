@@ -40,150 +40,151 @@
     <header class="navbar-light navbar-sticky">
         <!-- Logo Nav START -->
         <nav class="navbar navbar-expand-xl shadow border-bottom border-light px-3 px-md-5">
-                <!-- Logo START -->
-                <a class="navbar-brand" href="{{ route('home') }}">
-                    <img class="light-mode-item navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}"
-                        alt="logo">
-                    <img class="dark-mode-item navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}"
-                        alt="logo">
-                </a>
-                <!-- Logo END -->
+            <!-- Logo START -->
+            <a class="navbar-brand" href="{{ route('home') }}">
+                <img class="light-mode-item navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}"
+                    alt="logo">
+                <img class="dark-mode-item navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}"
+                    alt="logo">
+            </a>
+            <!-- Logo END -->
 
-                <!-- Responsive navbar toggler -->
-                <button class="navbar-toggler ms-auto d-none" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-animation">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </button>
+            <!-- Responsive navbar toggler -->
+            <button class="navbar-toggler ms-auto d-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-animation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
 
-                <!-- Main navbar START -->
-                <div class="navbar-collapse w-100 collapse" id="navbarCollapse">
+            <!-- Main navbar START -->
+            <div class="navbar-collapse w-100 collapse" id="navbarCollapse">
 
-                    <!-- Nav Main menu END -->
+                <!-- Nav Main menu END -->
 
-                    <!-- Nav Search START -->
+                <!-- Nav Search START -->
 
-                    <!-- Nav Search END -->
+                <!-- Nav Search END -->
+            </div>
+            <!-- Main navbar END -->
+
+            <!-- Profile START -->
+            @guest
+                <div class="nav-item col-md-1">
+                    <a class="nav-link" href="{{ route('login') }}">Iniciar sesion</a>
                 </div>
-                <!-- Main navbar END -->
 
-                <!-- Profile START -->
-                @guest
-                    <div class="nav-item col-md-1">
-                        <a class="nav-link" href="{{ route('login') }}">Iniciar sesion</a>
-                    </div>
+                <div class="nav-item col-md-1  ms-3">
+                    <a class="nav-link" href="{{ route('register') }}">Registrate</a>
+                </div>
+            @else
+                <div class="nav-item mx-2 dropdown ms-auto" id="notification">
+                    <!-- Notification button -->
+                    <a class="btn btn-notification-custom px-1 mb-0" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false" data-bs-auto-close="outside">
+                        <i class="fas fa-bell fa-lg text-primary"></i>
+                    </a>
+                    <!-- Notification dote -->
+                    {{-- <span class="notif-badge animation-blink"></span> --}}
 
-                    <div class="nav-item col-md-1  ms-3">
-                        <a class="nav-link" href="{{ route('register') }}">Registrate</a>
-                    </div>
-                @else
-                    <div class="nav-item mx-2 dropdown ms-auto" id="notification">
-                        <!-- Notification button -->
-                        <a class="btn btn-notification-custom px-1 mb-0" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false" data-bs-auto-close="outside">
-                            <i class="fas fa-bell fa-lg text-primary"></i>
-                        </a>
-                        <!-- Notification dote -->
-                        {{-- <span class="notif-badge animation-blink"></span> --}}
+                    <!-- Notification dropdown menu START -->
+                    <div class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0"
+                        id="notificationList">
+                        <div class="card bg-transparent">
+                            <div
+                                class="card-header bg-transparent border-bottom py-4 d-flex justify-content-between align-items-center">
+                                <h6 class="m-0">Notificasiones <span
+                                        class="badge bg-danger bg-opacity-10 text-danger ms-2"
+                                        id="TotalNotification"></span></h6>
+                                <a class="small" onclick="deleteNotifications()">Borrar todo</a>
+                            </div>
+                            <div class="card-body p-0">
+                                <ul class="list-group list-unstyled list-group-flush" id="notificationContent">
+                                    <!-- Notif item -->
 
-                        <!-- Notification dropdown menu START -->
-                        <div class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0"
-                            id="notificationList">
-                            <div class="card bg-transparent">
-                                <div
-                                    class="card-header bg-transparent border-bottom py-4 d-flex justify-content-between align-items-center">
-                                    <h6 class="m-0">Notificasiones <span
-                                            class="badge bg-danger bg-opacity-10 text-danger ms-2" id="TotalNotification"></span></h6>
-                                    <a class="small" href="#">Borrar todo</a>
-                                </div>
-                                <div class="card-body p-0">
-                                    <ul class="list-group list-unstyled list-group-flush" id="notificationContent">
-                                        <!-- Notif item -->
-
-                                    </ul>
-                                </div>
-                                <!-- Button -->
-                                {{-- <div class="card-footer bg-transparent border-0 py-3 text-center position-relative">
+                                </ul>
+                            </div>
+                            <!-- Button -->
+                            {{-- <div class="card-footer bg-transparent border-0 py-3 text-center position-relative">
                                     <a href="#" class="stretched-link">See all incoming activity</a>
                                 </div> --}}
-                            </div>
                         </div>
-                        <!-- Notification dropdown menu END -->
                     </div>
-                    <div class="nav-item col-auto me-3 d-flex">
-                        <a class="nav-link no-wrap" href="{{ route('myCourses') }}">Mis cursos</a>
-                    </div>
+                    <!-- Notification dropdown menu END -->
+                </div>
+                <div class="nav-item col-auto me-3 d-flex">
+                    <a class="nav-link no-wrap" href="{{ route('myCourses') }}">Mis cursos</a>
+                </div>
 
-                    <div class="dropdown ms-1 ms-lg-0">
-                        <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
-                            data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            <img class="avatar-img rounded-circle"
-                                src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.png') }}"
-                                alt="avatar">
-                        </a>
+                <div class="dropdown ms-1 ms-lg-0">
+                    <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
+                        data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <img class="avatar-img rounded-circle"
+                            src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.png') }}"
+                            alt="avatar">
+                    </a>
 
-                        <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3" id="profileMenu"
-                            aria-labelledby="profileDropdown">
-                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                @csrf
-                            </form>
-                            <!-- Profile info -->
-                            <li class="px-3 mb-3">
-                                <div class="d-flex align-items-center">
-                                    <!-- Avatar -->
-                                    <div class="avatar me-3">
-                                        <img class="avatar-img rounded-circle shadow"
-                                            src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
-                                            alt="avatar">
-                                    </div>
-                                    <div>
-                                        <a class="h6" href="#">{{ Auth::user()->full_name }}</a>
-                                        <p class="small m-0">{{ Auth::user()->email }}</p>
-                                    </div>
+                    <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3" id="profileMenu"
+                        aria-labelledby="profileDropdown">
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                            @csrf
+                        </form>
+                        <!-- Profile info -->
+                        <li class="px-3 mb-3">
+                            <div class="d-flex align-items-center">
+                                <!-- Avatar -->
+                                <div class="avatar me-3">
+                                    <img class="avatar-img rounded-circle shadow"
+                                        src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                                        alt="avatar">
                                 </div>
-                            </li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <!-- Links -->
-                            <li> <a class="dropdown-item"
-                                    href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 ? route('dashboard') : route('dashboard.student') }}"><i
-                                        class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
-                            <li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-person fa-fw me-2"></i>Edit
-                                    Profile</a></li>
-                            {{-- <li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account
+                                <div>
+                                    <a class="h6" href="#">{{ Auth::user()->full_name }}</a>
+                                    <p class="small m-0">{{ Auth::user()->email }}</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <!-- Links -->
+                        <li> <a class="dropdown-item"
+                                href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 ? route('dashboard') : route('dashboard.student') }}"><i
+                                    class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
+                        <li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person fa-fw me-2"></i>Edit
+                                Profile</a></li>
+                        {{-- <li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account
                                     Settings</a></li> --}}
-                            {{-- <li><a class="dropdown-item" href="#"><i
+                        {{-- <li><a class="dropdown-item" href="#"><i
                                         class="bi bi-info-circle fa-fw me-2"></i>Help</a></li> --}}
-                            <li><a class="dropdown-item bg-danger-soft-hover" href="{{ route('logout') }}"
-                                    onclick="event.preventDefault();
+                        <li><a class="dropdown-item bg-danger-soft-hover" href="{{ route('logout') }}"
+                                onclick="event.preventDefault();
                                           document.getElementById('logout-form').submit();"><i
-                                        class="bi bi-power fa-fw me-2"></i>Cerrar sesion</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <!-- Dark mode switch START -->
-                            <li>
-                                <div class="modeswitch-wrap" id="darkModeSwitch">
-                                    <div class="modeswitch-item">
-                                        <div class="modeswitch-icon"></div>
-                                    </div>
-                                    <span>Dark mode</span>
+                                    class="bi bi-power fa-fw me-2"></i>Cerrar sesion</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <!-- Dark mode switch START -->
+                        <li>
+                            <div class="modeswitch-wrap" id="darkModeSwitch">
+                                <div class="modeswitch-item">
+                                    <div class="modeswitch-icon"></div>
                                 </div>
-                            </li>
-                            <!-- Dark mode switch END -->
-                        </ul>
-                    </div>
-                @endguest
+                                <span>Dark mode</span>
+                            </div>
+                        </li>
+                        <!-- Dark mode switch END -->
+                    </ul>
+                </div>
+            @endguest
 
 
-                <!-- Profile START -->
+            <!-- Profile START -->
 
         </nav>
         <!-- Logo Nav END -->
@@ -269,41 +270,85 @@
                         $('#notification').append(`
     <span class="notif-badge animation-blink"></span>
     `);
-    $('#TotalNotification').html(data.length+' nuevas')
+                        $('#TotalNotification').html(data.length + ' nuevas')
+                    } else {
+                        $('#notification animation-blink').remove();
+                        $('#TotalNotification').empty()
                     }
                     $('#notificationContent').empty();
                     $.each(data, function(i, item) {
-                            let image = item[2][1] ? window.location.origin +
-                                '/profile/' + item[2][1].image : window.location.origin +
-                                '/images/user.jpg';
+                        let image = item[2][1] ? window.location.origin +
+                            '/profile/' + item[2][1].image : window.location.origin +
+                            '/images/user.jpg';
 
-                            let url = item[2][2] == 2 ? window.location.origin +
-                                '/course/content/' + item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id : window
-                                .location.origin +
-                                '/enlists-lesson/evaluar/' + item[0].enlist_lesson_id;
+                        let url = window.location.origin + '/notification/mark/as/read/' +
+                            item[0].id;
+                        /* item[2][2] == 2 ? window.location.origin +
+                                                        '/course/content/' + item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id : window
+                                                        .location.origin +
+                                                        '/enlists-lesson/evaluar/' + item[0].enlist_lesson_id; */
 
-                            let message = item[2][2] == 2 ? item[1].mensaje :
-                                'Respondio una actividad'
-                            $('#notificationContent').append(
-                                '<li><a href="' + url +
-                                '" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +
-                                '<div class="avatar avatar-md"><img class="avatar-img rounded-circle" src=' +
-                                image +
-                                ' alt="avatar">' +
-                                '</div></div><div><h6 class="mb-1">' + item[2][0]
-                                .full_name + '</h6><p class="small text-body m-0">' +
-                                message +
-                                '</p><u class="small">Ver detalle</u></div></a></li>');
+                        let message = item[2][2] == 2 ? item[1].mensaje :
+                            'Respondio una actividad'
+                        $('#notificationContent').append(
+                            '<li><a href="' + url +
+                            '" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +
+                            '<div class="avatar avatar-md"><img class="avatar-img rounded-circle" src=' +
+                            image +
+                            ' alt="avatar">' +
+                            '</div></div><div><h6 class="mb-1">' + item[2][0]
+                            .full_name + '</h6><p class="small text-body m-0">' +
+                            message +
+                            '</p><u class="small">Ver detalle</u></div></a></li>');
 
-                        });
+                    });
 
-                    
+
                 },
                 error: function(errors) {
 
-                    
+
                 }
             })
+        }
+
+        deleteNotifications = function() {
+
+            Swal.fire({
+                title: 'Esta seguro que desea eliminar?',
+                text: "No podra revertir esta accion!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                cancelButtonText: 'Cancelar',
+                confirmButtonText: 'Si, borrar!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    let url = window.location.origin + "/notification/destroy";
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url,
+                        type: 'delete',
+                        success: function(data) {
+
+                            $('#content #categoryTable tbody #category_' + data.id)
+                                .remove();
+
+                            Swal.fire(
+                                'Borrado!',
+                                'El registro a sido eliminado exitosamente.',
+                                'success'
+                            )
+                            getNotification();
+
+                        }
+                    })
+                }
+            })
+
         }
 
         getNotification();
