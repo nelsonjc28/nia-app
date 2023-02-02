@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\SubcategoryController;
 use App\Http\Controllers\SubcategoryCoursesController;
 use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\CoursePositionController;
 use App\Http\Controllers\Admin\ChapterController;
 use App\Http\Controllers\Admin\LessonController;
@@ -46,7 +47,7 @@ Auth::routes();
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 
-Route::group(['middleware' => ['AdminsOnly']], function(){
+Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     //instructor
     Route::get('/instructor', [InstructorController::class, 'index'])->name('instructor');
@@ -117,10 +118,26 @@ Route::get('/course', [CourseController::class, 'index'])->name('course');
 Route::get('/course/create', [CourseController::class, 'create'])->name('course.create');
 Route::post('/course/store', [CourseController::class, 'store'])->name('course.store');
 Route::get('/course/edit/{course}', [CourseController::class, 'edit'])->name('course.edit');
+Route::get('/courses/all', [CourseController::class, 'coursesAll'])->name('course.all');
 Route::get('/course/show/{course}', [CourseController::class, 'show'])->name('course.show');
 Route::post('/course/update/{course}', [CourseController::class, 'update'])->name('course.update');
 Route::get('/course/copy/{course}', [CourseController::class, 'copy'])->name('course.copy');
 Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->name('course.delete');
+
+
+
+//resourse
+Route::get('/resource', [ResourceController::class, 'index'])->name('resource');
+Route::get('/resource/create', [ResourceController::class, 'create'])->name('resource.create');
+Route::post('/resource/store', [ResourceController::class, 'store'])->name('resource.store');
+Route::get('/resource/edit/{course}', [ResourceController::class, 'edit'])->name('resource.edit');
+Route::get('/resource/show/{course}', [ResourceController::class, 'show'])->name('resource.show');
+Route::get('/resource/users/all', [ResourceController::class, 'usersAll'])->name('resource.usersAll');
+Route::post('/resource/update/{course}', [ResourceController::class, 'update'])->name('resource.update');
+Route::get('/resourse/copy/{course}', [ResourceController::class, 'copy'])->name('resource.copy');
+Route::DELETE('/resource/destroy/{course}', [ResourceController::class, 'delete'])->name('resource.delete');
+
+
 
 //course detail
 Route::get('/course/detail/{course}', [CourseDetailController::class, 'index'])->name('coursedetail');
@@ -203,3 +220,5 @@ Route::get('/certificate/download/{enlist}', [CertificateController::class, 'pdf
 
 //notifications
 Route::get('/notification/get', [NotificationController::class, 'getNotification'])->middleware('auth');
+Route::get('/notification/mark/as/read/{activityNotification}', [NotificationController::class, 'markAsRead'])->middleware('auth');
+Route::DELETE('/notification/destroy', [NotificationController::class, 'delete'])->middleware('auth');

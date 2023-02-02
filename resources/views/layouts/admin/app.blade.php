@@ -134,17 +134,40 @@
                             <ul class="navbar-nav flex-row align-items-center">
 
                                 <!-- Notification dropdown START -->
-                                <li class="nav-item ms-2 ms-md-3 dropdown">
+                                <li class="nav-item ms-2 ms-md-3 dropdown" id="notification">
                                     <!-- Notification button -->
                                     <a class="btn btn-light btn-round mb-0" href="#" role="button"
                                         data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
                                         <i class="bi bi-bell fa-fw"></i>
                                     </a>
                                     <!-- Notification dote -->
-                                    <span class="notif-badge animation-blink"></span>
+
 
                                     <!-- Notification dropdown menu START -->
-                                    <div
+                                    <div class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0"
+                                        id="notificationList">
+                                        <div class="card bg-transparent">
+                                            <div
+                                                class="card-header bg-transparent border-bottom py-4 d-flex justify-content-between align-items-center">
+                                                <h6 class="m-0">Notificasiones <span
+                                                        class="badge bg-danger bg-opacity-10 text-danger ms-2"
+                                                        id="TotalNotification"></span></h6>
+                                                <a class="small" onclick="deleteNotifications()">Borrar todo</a>
+                                            </div>
+                                            <div class="card-body p-0">
+                                                <ul class="list-group list-unstyled list-group-flush"
+                                                    id="notificationContent">
+                                                    <!-- Notif item -->
+
+                                                </ul>
+                                            </div>
+                                            <!-- Button -->
+                                            {{-- <div class="card-footer bg-transparent border-0 py-3 text-center position-relative">
+                                    <a href="#" class="stretched-link">See all incoming activity</a>
+                                </div> --}}
+                                        </div>
+                                    </div>
+                                    {{--  <div
                                         class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0">
                                         <div class="card bg-transparent">
                                             <div
@@ -243,9 +266,10 @@
                                                 <a href="#" class="stretched-link">See all incoming activity</a>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                     <!-- Notification dropdown menu END -->
                                 </li>
+
                                 <!-- Notification dropdown END -->
 
                                 <!-- Profile dropdown START -->
@@ -397,7 +421,104 @@
 
     @yield('script')
 
+    <script>
+        $(document).ready(function() {
 
+            function getNotification() {
+                $.get({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: window.location.origin + "/notification/get",
+                    success: function(data) {
+                        if (data.length > 0) {
+                            $('#notification').append(`
+    <span class="notif-badge animation-blink"></span>
+    `);
+                            $('#TotalNotification').html(data.length + ' nuevas')
+                        } else {
+                            $('#notification animation-blink').remove();
+                            $('#TotalNotification').empty()
+                        }
+                        $('#notificationContent').empty();
+                        $.each(data, function(i, item) {
+                            let image = item[2][1] ? window.location.origin +
+                                '/profile/' + item[2][1].image : window.location.origin +
+                                '/images/user.jpg';
+
+                            let url = window.location.origin + '/notification/mark/as/read/' +
+                                item[0].id;
+                            /* item[2][2] == 2 ? window.location.origin +
+                                                            '/course/content/' + item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id : window
+                                                            .location.origin +
+                                                            '/enlists-lesson/evaluar/' + item[0].enlist_lesson_id; */
+
+                            let message = item[2][2] == 2 ? item[1].mensaje :
+                                'Respondio una actividad'
+                            $('#notificationContent').append(
+                                '<li><a href="' + url +
+                                '" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +
+                                '<div class="avatar avatar-md"><img class="avatar-img rounded-circle" src=' +
+                                image +
+                                ' alt="avatar">' +
+                                '</div></div><div><h6 class="mb-1">' + item[2][0]
+                                .full_name + '</h6><p class="small text-body m-0">' +
+                                message +
+                                '</p><u class="small">Ver detalle</u></div></a></li>');
+
+                        });
+
+
+                    },
+                    error: function(errors) {
+
+
+                    }
+                })
+            }
+
+            deleteNotifications = function() {
+
+                Swal.fire({
+                    title: 'Esta seguro que desea eliminar?',
+                    text: "No podra revertir esta accion!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Si, borrar!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        let url = window.location.origin + "/notification/destroy";
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url,
+                            type: 'delete',
+                            success: function(data) {
+
+                                $('#content #categoryTable tbody #category_' + data.id)
+                                    .remove();
+
+                                Swal.fire(
+                                    'Borrado!',
+                                    'El registro a sido eliminado exitosamente.',
+                                    'success'
+                                )
+                                getNotification();
+
+                            }
+                        })
+                    }
+                })
+
+            }
+
+            getNotification();
+        })
+    </script>
 </body>
 
 </html>
