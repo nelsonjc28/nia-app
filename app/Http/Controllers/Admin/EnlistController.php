@@ -13,6 +13,7 @@ use App\Models\Activity;
 use App\Models\StatusLesson;
 use App\Models\Comment;
 use App\Models\ActivityAnswer;
+use App\Models\ActivityResponse;
 use App\Models\ActivityNotification;
 use App\Models\Image;
 use App\Models\Compressed;
@@ -94,28 +95,44 @@ class EnlistController extends Controller
 
     public function evaluarEnlistLesson($id)
     {
-        $enlist_lessons = EnlistLesson::with('lesson', 'enlist', 'statusLesson')->where('id', $id)->first();
-        $user = User::where('id', $enlist_lessons->enlist->user_id)->first();
-        $chapter = Chapter::where('id', $enlist_lessons->lesson->chapter_id)->first();
-        $activity = Activity::where('lesson_id', $enlist_lessons->lesson_id)->first();
-        $statusLesson = StatusLesson::all();
-        if ($activity != null) {
-            if ($activity->activity_type_id == '1') {
-                $answer = ActivityAnswer::where('enlist_lesson_id', $enlist_lessons->id)->get();
-                $comments = Comment::where('activity_id', $activity->id)->where('user_id', $user->id)->get()->toArray();
+        $data['enlist_lessons'] = EnlistLesson::with('lesson', 'enlist', 'statusLesson')->where('id', $id)->first();
+        $data['user'] = User::where('id', $data['enlist_lessons']->enlist->user_id)->first();
+        $data['chapter'] = Chapter::where('id', $data['enlist_lessons']->lesson->chapter_id)->first();
+        $data['activity'] = Activity::where('lesson_id', $data['enlist_lessons']->lesson_id)->first();
+        $data['statusLesson'] = StatusLesson::all();
+        if ($data['activity'] != null) {
+            if ($data['activity']->activity_type_id == '1') {
+                $data['answer'] = ActivityAnswer::where('enlist_lesson_id', $data['enlist_lessons']->id)->get();
+                $data['comments'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->get()->toArray();
+                
             }
-            if ($activity->activity_type_id == '2') {
-                $answer = 'seleccion';
-                $comments = [];
-                $responses = Questions::where('activity_id', $activity->id)->first();
-            }
-            if ($activity->activity_type_id == '3') {
-                $answer = 'file';
-                $comments = [];
+            if ($data['activity']->activity_type_id == '2') {
+                $data['answer'] = 'seleccion';
+                $data['questions'] = Questions::where('activity_id', $data['activity']->id)->get();
+                $data['responses'] = [];
+                $data['correct_responses'] = [];
+                foreach ($data['questions'] as $question ) {
+                    $data['responses'][] = ActivityResponse::where('enlist_lesson_id', $data['enlist_lessons']->id)->where('response_id', $question->id)->first();
+                    if ($question->response_type_id == '1' ) {
+                        $data['correct_responses'][] = $question->option_a;
+                    }
+                    if ($question->response_type_id == '2' ) {
+                        $data['correct_responses'][] = $question->option_b;
+                    }
+                    if ($question->response_type_id == '3' ) {
+                        $data['correct_responses'][] = $question->option_c;
+                    }
+                    if ($question->response_type_id == '4' ) {
+                        $data['correct_responses'][] = $question->option_d;
+                    }
+                }
 
             }
-            // dd($responses);
-            return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer', 'comments', 'responses'));
+            if ($data['activity']->activity_type_id == '3') {
+                $data['answer'] = 'file';
+            }
+            // dd($data['questions'], $data['responses'], $data['correct_response']);
+            return view('admin.enlist.evaluarlesson', $data);
         }else {
             return redirect('/enlists');
         }
