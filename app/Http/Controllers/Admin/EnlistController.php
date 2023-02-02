@@ -17,6 +17,7 @@ use App\Models\ActivityNotification;
 use App\Models\Image;
 use App\Models\Compressed;
 use App\Models\Pdf;
+use App\Models\Response as Questions;
 use Response;
 
 class EnlistController extends Controller
@@ -85,7 +86,7 @@ class EnlistController extends Controller
                 $enlist_lessons[] = $value;
             }
         }
-        
+        // dd($enlist_lessons_all);
         return view('admin.enlist.show', compact('enlist_lessons'));
 
       
@@ -106,13 +107,15 @@ class EnlistController extends Controller
             if ($activity->activity_type_id == '2') {
                 $answer = 'seleccion';
                 $comments = [];
+                $responses = Questions::where('activity_id', $activity->id)->first();
             }
             if ($activity->activity_type_id == '3') {
                 $answer = 'file';
                 $comments = [];
 
             }
-            return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer', 'comments'));
+            // dd($responses);
+            return view('admin.enlist.evaluarlesson', compact('enlist_lessons', 'user', 'chapter', 'activity', 'statusLesson', 'answer', 'comments', 'responses'));
         }else {
             return redirect('/enlists');
         }

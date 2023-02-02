@@ -145,6 +145,12 @@
                         </div>
                     </div>
                 @endif
+                @if ($answer == 'seleccion')
+                <div class="col-12">
+                    <label class="form-label"><h5>Selección Multiple</h5></label>
+                    
+                </div>
+                @endif
             </div>
         </form>
     </section>

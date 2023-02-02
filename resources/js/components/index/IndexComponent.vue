@@ -76,7 +76,7 @@ import buttonsComponent from "../buttons/ButtonsComponent";
 import videoComponent from "../video/VideoComponent";
 import pdfComponent from "../pdf/PdfComponent";
 import compressedComponent from "../compressed/CompressedComponent";
-import imageComponent from "../image/ImageComponent";
+import imageComponent from "../image/imageComponent";
 import spinnerComponent from "../spinner/SpinnerComponent";
 export default {
   components: {
