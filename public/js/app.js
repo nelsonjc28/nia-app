@@ -8826,6 +8826,9 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
     },
     setIsLoading: function setIsLoading(state, booleanVal) {
       state.isLoading = booleanVal;
+    },
+    setEnlistLessonId: function setEnlistLessonId(state) {
+      state.enlist_lesson_id = null;
     }
   },
   actions: {
@@ -8843,7 +8846,14 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       });
     },
     getCurrentLessons: function getCurrentLessons(context) {
-      axios.get("".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id, "/").concat(this.state.enlist_lesson_id)).then(function (response) {
+      var url = '';
+      if (this.state.enlist_lesson_id != null) {
+        url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id, "/").concat(this.state.enlist_lesson_id);
+        context.commit('setEnlistLessonId');
+      } else {
+        url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id);
+      }
+      axios.get(url).then(function (response) {
         context.commit('setCurrentLesson', response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
         var booleanVal = false;
