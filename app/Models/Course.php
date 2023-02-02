@@ -4,15 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Translatable\HasTranslations;
 
 class Course extends Model
 {
     use HasFactory;
-
-    use HasTranslations;
-
-    public $translatable = ['title', 'short_detail',  'detail',  'requirements'];
 
 
     protected $fillable = [
@@ -29,12 +24,7 @@ class Course extends Model
         'includes_certificate'
     ];
 
-    protected $casts = [
-        'detail' => 'json',
-        'title' => 'json',
-        'short_detail' => 'json',
-        'requirements' => 'json',
-    ];
+    
 
     protected $appends = [
         'sub_short_detail',
