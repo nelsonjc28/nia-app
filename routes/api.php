@@ -23,8 +23,11 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
  */
 
- Route::group(['middleware' => ['ApiAdmin']], function(){
-     Route::get('/menu/data/{enlist}', [MenuController::class, 'data'])->middleware('auth:web');
+ /* Route::group(['middleware' => ['ApiAdmin']], function(){
+    
+ }); */
+
+ Route::get('/menu/data/{enlist}', [MenuController::class, 'data'])->middleware('auth:web');
      Route::get('/menu/client/progress/{enlist}', [MenuController::class, 'getClientProgress'])->middleware('auth:web');
      Route::get('/get/lesson/{enlist}/{enlist_lesson_id?}', [CurrentLessonController::class, 'data'])->middleware('auth');
      Route::get('/get/previous/lesson/{enlist}/{position}', [CurrentLessonController::class, 'previousLesson'])->middleware('auth');
@@ -45,7 +48,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
      /* certificate */
      Route::get('/get/certificate/{enlist}', [CertificateController::class, 'getCertificate'])->middleware('auth:web');
- });
-
-
 
