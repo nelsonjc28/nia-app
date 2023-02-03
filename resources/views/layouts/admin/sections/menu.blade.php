@@ -35,6 +35,7 @@
                             <a class="nav-link" href="{{ route('subcategory') }}">Subcategorias</a>
                         </li>
                         <li class="nav-item"> <a class="nav-link" href="{{ route('course') }}">Cursos</a></li>
+                        <li class="nav-item"> <a class="nav-link" href="{{ route('certificate.index') }}">Consultar Certificados</a></li>
                         <li class="nav-item"> <a class="nav-link" href="{{ route('resource') }}">Recursos</a></li>
                         {{--   <li class="nav-item"> <a class="nav-link" href="admin-course-detail.html">Course
                                 Detail</a></li> --}}
