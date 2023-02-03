@@ -62,7 +62,7 @@
                     fw-normal
                     w-100px w-sm-200px w-md-200px
                   ">
-                  <span>{{lesson.lesson_title}} Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
+                  <span>{{lesson.lesson_title}} </span>
                 </a>
                 <ul class="nav nav-divider small mb-0">
                   <li class="nav-item">

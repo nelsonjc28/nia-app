@@ -32,12 +32,12 @@ class MenuController extends Controller
     {
 
         $menu = Chapter::where('course_id', $enlist->course_id)->orderBy('position', 'ASC')
-            ->get()->map(function (Chapter $chapter) use($enlist) {
+            ->get()->map(function (Chapter $chapter) use ($enlist) {
 
                 $lessons = Lesson::join('enlist_lessons', 'lessons.id', '=', 'enlist_lessons.lesson_id')
                     ->select([
                         'lessons.id as id',
-                        DB::raw("JSON_UNQUOTE (json_extract(lessons.title,'$.es')) as lesson_title"),
+                        'lessons.title as lesson_title',
                         'lessons.position as lesson_position',
                         'enlist_lessons.id as enlist_lessons_id',
                         'enlist_lessons.status_lesson_id',

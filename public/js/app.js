@@ -8347,7 +8347,7 @@ var render = function render() {
         attrs: {
           href: "#"
         }
-      }, [_c("span", [_vm._v(_vm._s(lesson.lesson_title) + " Lorem ipsum dolor sit amet consectetur adipisicing elit.")])]), _vm._v(" "), _c("ul", {
+      }, [_c("span", [_vm._v(_vm._s(lesson.lesson_title) + " ")])]), _vm._v(" "), _c("ul", {
         staticClass: "nav nav-divider small mb-0"
       }, [_c("li", {
         staticClass: "nav-item"
