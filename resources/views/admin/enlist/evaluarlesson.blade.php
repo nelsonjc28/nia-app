@@ -69,7 +69,7 @@
                                         </div>
                                         <div class="col-12">
                                             <label class="form-label">Observación:</label>
-                                            <textarea class="form-control" name="observacion" id="observacion" type="text"></textarea>
+                                            <textarea class="form-control" name="observacion" id="observacion" type="text">@if ($answer == 'seleccion' || $answer == 'file')@if ($comment != null){{ $comment['mensaje'] }}@endif @endif</textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -126,12 +126,7 @@
                                 @endif
                                 <p><br></p>
                             @endforeach
-                        </div>
-                        
-                        <!-- Step 1 button -->
-                        <div class="d-flex justify-content-end mt-3">
-                            <button type="submit" class="btn btn-primary next-btn mb-0">Actualizar</button>
-                        </div>
+                        </div>                        
                     </div>
                 @endif
                 @if ($answer == 'file')    
@@ -139,10 +134,6 @@
                         <label class="form-label"><h5>Descargar Archivos</h5></label>
                         <br>
                         <a href="{{ route('download.activityfile', [$enlist_lessons->id])  }}" class="btn btn-success-soft next-btn mb-0"><i class="fas fa-download"></i></a>
-                        
-                        <div class="d-flex justify-content-end mt-3">
-                            <button type="submit" class="btn btn-primary next-btn mb-0">Actualizar</button>
-                        </div>
                     </div>
                 @endif
                 @if ($answer == 'seleccion')
@@ -228,6 +219,9 @@
                       </table>
                 </div>
                 @endif
+            </div>
+            <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn btn-primary next-btn mb-0">Actualizar</button>
             </div>
         </form>
     </section>

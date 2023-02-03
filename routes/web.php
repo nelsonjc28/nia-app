@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\CoursePositionController;
 use App\Http\Controllers\Admin\ChapterController;
 use App\Http\Controllers\Admin\LessonController;
+use App\Http\Controllers\Admin\CertificateController as CertificateAdminController;
 use App\Http\Controllers\Admin\EnlistController as EnlistAdminController;
 use App\Http\Controllers\Admin\ActivityTypeController;
 use App\Http\Controllers\Admin\SelectMultipleController;
@@ -150,6 +151,8 @@ Route::post('/course/position/store', [CoursePositionController::class, 'store']
 
 //Enlist
 Route::post('/course/enlist/{course?}', [EnlistController::class, 'store'])->name('enlist.store');
+
+//EnlistAdmin
 Route::get('/enlists/data/{query?}', [EnlistAdminController::class, 'data'])->name('enlist.data');
 Route::get('/enlists', [EnlistAdminController::class, 'index'])->name('enlist');
 Route::DELETE('/enlists/destroy/{id}', [EnlistAdminController::class, 'delete'])->name('enlist.delete');
@@ -158,6 +161,8 @@ Route::DELETE('/enlists-lesson/destroy/{id}', [EnlistAdminController::class, 'de
 Route::get('/enlists-lesson/evaluar/{id}', [EnlistAdminController::class, 'evaluarEnlistLesson'])->name('enlist_lesson.evaluar');
 Route::post('/save/evaluar/{id}', [EnlistAdminController::class, 'saveEvaluar'])->name('save.evaluar');
 Route::get('/download/activityfile/{id}', [EnlistAdminController::class, 'downloadActivityFile'])->name('download.activityfile');
+//CertificateAdmin
+Route::get('/certificates', [CertificateAdminController::class, 'index'])->name('certificate.index');
 
 
 

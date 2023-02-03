@@ -104,11 +104,11 @@ class EnlistController extends Controller
             if ($data['activity']->activity_type_id == '1') {
                 $data['answer'] = ActivityAnswer::where('enlist_lesson_id', $data['enlist_lessons']->id)->get();
                 $data['comments'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->get()->toArray();
-                
             }
             if ($data['activity']->activity_type_id == '2') {
                 $data['answer'] = 'seleccion';
                 $data['questions'] = Questions::where('activity_id', $data['activity']->id)->get();
+                $data['comment'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->orderBy('created_at', 'desc')->first();
                 $data['responses'] = [];
                 $data['correct_responses'] = [];
                 foreach ($data['questions'] as $question ) {
@@ -126,12 +126,12 @@ class EnlistController extends Controller
                         $data['correct_responses'][] = $question->option_d;
                     }
                 }
-
             }
             if ($data['activity']->activity_type_id == '3') {
                 $data['answer'] = 'file';
+                $data['comment'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->orderBy('created_at', 'desc')->first();
+
             }
-            // dd($data['questions'], $data['responses'], $data['correct_response']);
             return view('admin.enlist.evaluarlesson', $data);
         }else {
             return redirect('/enlists');
