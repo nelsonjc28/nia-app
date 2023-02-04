@@ -20,14 +20,14 @@
             <div class="row g-3 align-items-center justify-content-between">
                 <!-- Search bar -->
                 <div class="col-md-8">
-                    <form class="rounded position-relative" method="get" action="{{ route('course') }}">
+                    {{-- <form class="rounded position-relative" method="get" action="{{ route('course') }}">
                         <input class="form-control bg-body" name="search" type="search" placeholder="Search"
                             aria-label="Search" value="">
                         <button
                             class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
                             type="submit">
                             <i class="fas fa-search fs-6 "></i>
-                        </button>
+                        </button> --}}
                     </form>
                 </div>
             </div>

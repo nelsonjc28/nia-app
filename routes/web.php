@@ -163,6 +163,8 @@ Route::post('/save/evaluar/{id}', [EnlistAdminController::class, 'saveEvaluar'])
 Route::get('/download/activityfile/{id}', [EnlistAdminController::class, 'downloadActivityFile'])->name('download.activityfile');
 //CertificateAdmin
 Route::get('/certificates', [CertificateAdminController::class, 'index'])->name('certificate.index');
+Route::DELETE('/certificates/destroy/{id}', [CertificateAdminController::class, 'destroy'])->name('certificate.delete');
+Route::get('/certificate/download/{enlist}/{user}', [CertificateAdminController::class, 'show'])->name('certificate.show');
 
 
 

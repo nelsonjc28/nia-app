@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Certificate;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 
 use Illuminate\Http\Request;
@@ -16,9 +17,9 @@ class CertificateController extends Controller
      */
     public function index()
     {
-        $certificates = Certificate::all();
-
-        dd('En proceso');
+        $certificates = Certificate::with('user', 'course')->get();
+        // dd($certificates);
+        return view('admin.certificate.index', compact('certificates'));
     }
 
     /**
@@ -48,9 +49,22 @@ class CertificateController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($enlist_id, $user_id)
     {
-        //
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+        $certificate = Certificate::where('user_id', $user_id)->where('enlist_id', $enlist_id)->first();
+        
+        $course = $certificate->course;
+        // dd($certificate->user->full_name);
+        $title = $course->title;
+        $nameUser = $certificate->user->full_name;
+        $date_certificate = date('d-m-Y', strtotime($certificate->created_at));
+        $image = public_path('default/firma-coordinador.png');
+        date_default_timezone_set("Europe/Madrid");
+        setlocale(LC_TIME, "spanish");
+        return  Pdf::loadView('admin.certificate.download', compact('title', 'nameUser', 'date_certificate', 'certificate', 'image'))
+            ->stream('certificate.pdf');
     }
 
     /**
@@ -84,6 +98,9 @@ class CertificateController extends Controller
      */
     public function destroy($id)
     {
-        //
+        // dd($id);
+        $certificate = Certificate::where('id', $id)->first();
+        $certificate->delete();
+        return redirect()->back()->with('success', 'Certificate deleted succesfully');
     }
 }
