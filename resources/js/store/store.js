@@ -51,6 +51,9 @@ const store = new Vuex.Store({
             state.currentLesson.lesson.lesson_type_id = lesson_type_id;
             state.chapter_id = currentLesson.lesson.lessonContent.chapter_id;
             state.currentLesson.lesson.urlFile = null;
+
+            console .log(currentLesson.lesson.lessonResource.url);
+
             if (lesson_type_id == 4) {
                 state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/pdf/${currentLesson.lesson.lessonResource.url}`;
             } else if (lesson_type_id == 3) {
@@ -63,6 +66,7 @@ const store = new Vuex.Store({
                 state.currentLesson.lesson.urlFile = null;
 
             }
+            console.log(state.currentLesson.lesson.urlFile)
         },
         setIsDisabledButtonNext(state, booleanVal) {
             //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
