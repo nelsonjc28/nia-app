@@ -50,7 +50,7 @@ const store = new Vuex.Store({
             let lesson_type_id = currentLesson.lesson.lesson_type_id;
             state.currentLesson.lesson.lesson_type_id = lesson_type_id;
             state.chapter_id = currentLesson.lesson.lessonContent.chapter_id;
-
+            state.currentLesson.lesson.urlFile = null;
             if (lesson_type_id == 4) {
                 state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/pdf/${currentLesson.lesson.lessonResource.url}`;
             } else if (lesson_type_id == 3) {
