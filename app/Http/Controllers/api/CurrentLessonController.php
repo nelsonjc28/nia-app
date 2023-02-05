@@ -41,7 +41,7 @@ class CurrentLessonController extends Controller
         if ($enlist_lesson_id != null) {
             $enlistLesson = EnlistLesson::where('id', $enlist_lesson_id)->first();
         } else {
-            $enlistLesson = EnlistLesson::join('lesson', 'enlist_lessons.lesson_id', '=', 'lessons.id')
+            $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
                 ->where('enlist_lessons.enlist_id', $enlist->id)
                 ->where('enlist_lessons.status_lesson_id', self::SIN_REALIZAR)
                 ->select([
