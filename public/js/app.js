@@ -8222,7 +8222,17 @@ var render = function render() {
     }
   }, [_vm._v("\n              " + _vm._s(_vm.progress) + "%\n            ")])])])]), _vm._v(" "), _c("div", {}, [_c("menu-component")], 1)]), _vm._v(" "), _c("div", {
     staticClass: "col-12 col-md-9 order-1 order-md-2 min-h-responsive"
-  }, [_vm.isLoading ? [_c("spinner-component")] : [_vm.currentLesson.lesson.lesson_type_id == 1 ? [_c("video-component")] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 2 ? [_c("image-component")] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 3 ? [_c("compressed-component")] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 4 ? [_c("pdf-component")] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 5 ? [_c("activity-component")] : _vm.currentLesson.lesson.lesson_type_id == 6 ? [_c("read-component")] : _vm._e()], _vm._v(" "), _c("buttons-component")], 2)])]);
+  }, [_vm.isLoading ? [_c("spinner-component")] : [_vm.currentLesson.lesson.lesson_type_id == 1 ? [_c("video-component", {
+    key: _vm.currentLesson.lesson.lessonResource.id
+  })] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 2 ? [_c("image-component", {
+    key: _vm.currentLesson.lesson.lessonResource.id
+  })] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 3 ? [_c("compressed-component")] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 4 ? [_c("pdf-component", {
+    key: _vm.currentLesson.lesson.lessonResource.id
+  })] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 5 ? [_c("activity-component", {
+    key: _vm.currentLesson.lesson.lessonResource.id
+  })] : _vm.currentLesson.lesson.lesson_type_id == 6 ? [_c("read-component", {
+    key: _vm.currentLesson.lesson.lessonResource.id
+  })] : _vm._e()], _vm._v(" "), _c("buttons-component")], 2)])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -8588,6 +8598,7 @@ var render = function render() {
   }, [_vm._v("\n    " + _vm._s(_vm.currentLesson.lesson.lessonContent.title) + "\n  ")]), _vm._v(" "), _c("br"), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _c("div", {
     staticClass: "container-iframe d-flex justify-content-center"
   }, [_vm.currentLesson.lesson.lessonResource.type == "video" ? _c("video", {
+    key: _vm.currentLesson.lesson.lessonResource.url,
     staticClass: "embed-responsive-item responsive-iframe",
     attrs: {
       width: "750px",
@@ -8595,7 +8606,6 @@ var render = function render() {
       controls: ""
     }
   }, [_c("source", {
-    key: _vm.currentLesson.lesson.lessonResource.url,
     attrs: {
       src: _vm.currentLesson.lesson.urlFile,
       type: "video/mp4"

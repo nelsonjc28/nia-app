@@ -20,6 +20,7 @@
           width="750px"
           height="300px"
           controls
+          :key="currentLesson.lesson.lessonResource.url"
           v-if="currentLesson.lesson.lessonResource.type == 'video'"
         >
           <source :src="currentLesson.lesson.urlFile" type="video/mp4" />
