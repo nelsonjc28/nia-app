@@ -27,6 +27,7 @@
         </video>
         <iframe
           :src="currentLesson.lesson.lessonResource.url"
+          :key="currentLesson.lesson.lessonResource.url"
           class="embed-responsive-item responsive-iframe"
           controls
           v-else

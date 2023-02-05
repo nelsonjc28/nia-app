@@ -56,7 +56,7 @@
           </template>
 
           <template v-else-if="currentLesson.lesson.lesson_type_id == 6">
-            <read-component :key="currentLesson.lesson.lessonResource.id"></read-component>
+            <read-component :key="currentLesson.lesson.id"></read-component>
           </template>
         </template>
 
