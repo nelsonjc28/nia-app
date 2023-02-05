@@ -8595,6 +8595,7 @@ var render = function render() {
       controls: ""
     }
   }, [_c("source", {
+    key: _vm.currentLesson.lesson.lessonResource.url,
     attrs: {
       src: _vm.currentLesson.lesson.urlFile,
       type: "video/mp4"
@@ -8796,8 +8797,6 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       var lesson_type_id = currentLesson.lesson.lesson_type_id;
       state.currentLesson.lesson.lesson_type_id = lesson_type_id;
       state.chapter_id = currentLesson.lesson.lessonContent.chapter_id;
-      state.currentLesson.lesson.urlFile = null;
-      console.log(currentLesson.lesson.lessonResource.url);
       if (lesson_type_id == 4) {
         state.currentLesson.lesson.urlFile = "".concat(window.location.origin, "/courses/lessons/pdf/").concat(currentLesson.lesson.lessonResource.url);
       } else if (lesson_type_id == 3) {
@@ -8809,7 +8808,6 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       } else {
         state.currentLesson.lesson.urlFile = null;
       }
-      console.log(state.currentLesson.lesson.urlFile);
     },
     setIsDisabledButtonNext: function setIsDisabledButtonNext(state, booleanVal) {
       //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
