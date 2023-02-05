@@ -22,7 +22,7 @@
           controls
           v-if="currentLesson.lesson.lessonResource.type == 'video'"
         >
-          <source :src="currentLesson.lesson.urlFile" :key="currentLesson.lesson.lessonResource.url" type="video/mp4" />
+          <source :src="currentLesson.lesson.urlFile" type="video/mp4" />
         </video>
         <iframe
           :src="currentLesson.lesson.lessonResource.url"
