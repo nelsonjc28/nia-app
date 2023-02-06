@@ -396,6 +396,7 @@ class LessonController extends Controller
     public function isWithinRange(Lesson $lesson, Request $request, $lastClass, $firstClass)
     {
         if (($firstClass->position <= intval($request->position)) && ($lastClass->position >= intval($request->position))) {
+            //verificar si esta en el rango del capitulo
 
             if ($lesson->position <= intval($request->position)) {
                 $lessonBetween = $this->getBetween($lesson, $request->position);
@@ -408,7 +409,9 @@ class LessonController extends Controller
 
                 $this->addOneFromClasses($lessonBetween);
             }
+            //menor que el rango
         } else if ($firstClass->position > intval($request->position)) {
+
             $findLessonInPosition = Lesson::join('chapters', 'lessons.chapter_id', '=', 'chapters.id')
                 ->select([
                     'lessons.id as id',
@@ -425,7 +428,6 @@ class LessonController extends Controller
 
             $this->addOneFromClasses($lessonBetween);
             //pasamos la leccion al capitulo al que pertenece la nueva posicion
-
             $this->changeChapter($lesson, $findLessonInPosition->chapter_id);
         } else if ($lastClass->position < intval($request->position)) {
 
@@ -474,7 +476,11 @@ class LessonController extends Controller
             $newPosition = $lastlesson->position + 1;
 
             //optenemos todas las lecciones entre la posisicoon anterior del la clase y la ultima del capitulo
-            $lessonsBetween = $this->getBetween($lesson, $lastlesson->position);
+            $chapterIds = $this->chapterIds($lesson->chapter->course_id);
+            $lessonsBetween = Lesson::whereIn('chapter_id', $chapterIds)
+                ->whereBetween('position', [$position, $lesson->position])
+                ->whereNotIn('id', [$lesson->id])->get();
+
             //corregimos las posiciones
             $this->addOneFromClasses($lessonsBetween);
         } else {
@@ -482,9 +488,18 @@ class LessonController extends Controller
             $chapter = Chapter::where('position', '<', $position)
                 ->where('course_id', $lesson->chapter->course_id)
                 ->orderBy('position', 'DESC')->first();
-            $lastLessonOfPreviousChapter = $this->lastClassOfChapter($chapter->id);
-            $newPosition = $lastLessonOfPreviousChapter->position + 1;
-            $lessonsBetween = $this->getBetween($lesson, $lastLessonOfPreviousChapter->position);
+            if ($chapter != null) {
+                $lastLessonOfPreviousChapter = $this->lastClassOfChapter($chapter->id);
+                $newPosition = $lastLessonOfPreviousChapter->position + 1;
+            } else {
+                $newPosition = 1;
+            }
+            $chapterIds = $this->chapterIds($lesson->chapter->course_id);
+
+            $lessonsBetween = Lesson::whereIn('chapter_id', $chapterIds)
+                ->whereBetween('position', [$newPosition, $lesson->position])
+                ->whereNotIn('id', [$lesson->id])->get();
+
             $this->addOneFromClasses($lessonsBetween);
         }
 
