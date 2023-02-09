@@ -5512,6 +5512,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               response_id: response_id,
               val: val
             };
+            _this.hit[i] = response.data[i][2].quantity;
+            _this.attempts[i] = response.data[i][1].quantity;
           }
           /*  = response.data.forEach(($item) => {
               console.log($item);

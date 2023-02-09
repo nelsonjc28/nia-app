@@ -160,6 +160,8 @@ export default {
                             let response_id = response.data[i].response_id;
                             let val = response.data[i].selected_option;
                             this.response[i] = { response_id, val };
+                            this.hit[i] = response.data[i][2].quantity;
+                            this.attempts[i] = response.data[i][1].quantity;
                         }
                         /*  = response.data.forEach(($item) => {
                             console.log($item);

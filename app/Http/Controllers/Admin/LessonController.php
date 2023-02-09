@@ -669,16 +669,17 @@ class LessonController extends Controller
 
     public function updateSelectMultiple(Activity $activity, Request $request)
     {
-
-        $response = $activity->response;
-        if ($response) {
-            $response->question = $request->question;
-            $response->response_type_id = $request->response_type_id;
-            $response->option_a = $request->option_a;
-            $response->option_b = $request->option_b;
-            $response->option_c = $request->option_c;
-            $response->option_d = $request->option_d;
-            $response->save();
+        $responses = $activity->response;
+        if ($responses) {
+            foreach ($responses as $response) {
+                $response->question = $request->question;
+                $response->response_type_id = $request->response_type_id;
+                $response->option_a = $request->option_a;
+                $response->option_b = $request->option_b;
+                $response->option_c = $request->option_c;
+                $response->option_d = $request->option_d;
+                $response->save();
+            }
         } else {
             $this->createSelectMultiple($activity, $request);
         }

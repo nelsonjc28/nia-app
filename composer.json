@@ -16,6 +16,7 @@
         "laravel/ui": "^3.4",
         "laravolt/avatar": "*",
         "phpoffice/phpspreadsheet": "^1.27",
+        "simplesoftwareio/simple-qrcode": "^4.2",
         "spatie/laravel-translatable": "^4.6"
     },
     "require-dev": {

@@ -1966,17 +1966,18 @@
                             editGetTypes(activity_type_id)
                             if (activity_type_id == 2) {
                                 $('#edit_Lesson .edit_selectMultipleDiv').show();
+                                console.log(data[2][1]);
                                 $('#edit_Lesson #edit_question').attr('required', true);
-                                $('#edit_Lesson #edit_question').val(data[2][1].question);
+                                $('#edit_Lesson #edit_question').val(data[2][1][0].question);
                                 $('#edit_Lesson #edit_option_a').attr('required', true);
-                                $('#edit_Lesson #edit_option_a').val(data[2][1].option_a);
+                                $('#edit_Lesson #edit_option_a').val(data[2][1][0].option_a);
                                 $('#edit_Lesson #edit_option_b').attr('required', true);
-                                $('#edit_Lesson #edit_option_b').val(data[2][1].option_b);
+                                $('#edit_Lesson #edit_option_b').val(data[2][1][0].option_b);
                                 $('#edit_Lesson #edit_option_c').attr('required', true);
-                                $('#edit_Lesson #edit_option_c').val(data[2][1].option_c);
+                                $('#edit_Lesson #edit_option_c').val(data[2][1][0].option_c);
                                 $('#edit_Lesson #edit_option_d').attr('required', true);
-                                $('#edit_Lesson #edit_option_d').val(data[2][1].option_d);
-                                let respoonse_type_id = data[2][1].response_type_id;
+                                $('#edit_Lesson #edit_option_d').val(data[2][1][0].option_d);
+                                let respoonse_type_id = data[2][1][0].response_type_id;
 
                                 edit_choicesResponse_type_id.setChoiceByValue(respoonse_type_id
                                     .toString());

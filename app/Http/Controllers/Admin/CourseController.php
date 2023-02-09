@@ -63,7 +63,7 @@ class CourseController extends Controller
         $courses = $courses->select(['id', 'user_id', 'title', 'created_at', 'state_id'])
             ->groupBy('id')->paginate(12);
 
-            /* dd($courses); */
+        /* dd($courses); */
 
         return response()->view('admin.course.index', compact('coursesActive', 'totalCourses', 'courses', 'search'));
     }
@@ -207,7 +207,7 @@ class CourseController extends Controller
             'language_id' => $course->language_id,
             'title' => $course->title . ' - copia',
             'short_detail' => $course->short_detail,
-            'requirements' => $course->requeriments,
+            'requirements' => $course->requirements,
             'detail' => $course->detail,
             'includes_certificate' => $course->includes_certificate
         ]);

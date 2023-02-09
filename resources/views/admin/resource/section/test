@@ -1,0 +1,4821 @@
+$usersArr=  [
+  [
+    
+    "fname" => "Admin",
+    "lname" => "BackOffice",
+    "mobile" => "555 444 333",
+    "email" => "admin@admin.com",
+    "gender_id" => 1,
+    "state_id" => 1,
+    "role_id" => 1,
+    "password" => bcrypt(123456)
+  ],
+  [
+    "fname" => "Jaquelin",
+    "lname" => "Kalach",
+    "mobile" => "5529223320",
+    "email" => "admin@niaschool.com",
+    "state_id" => 1,
+    "gender_id" => 2,
+    "role_id" => 1,
+    "password" => bcrypt(123456)
+  ],
+  [
+    "fname" => "Jaquelin",
+    "lname" => "Kalach",
+    "mobile" => "5520223320",
+    "email" => "jaquekalach@niaschool.com",
+    "gender_id" => 1,
+    "status_id" => 1,
+    "role_id" => 2,
+    "password" => bcrypt(123456)
+  ],
+  [
+    "fname" => "Jaquelin",
+    "lname" => "Kalach",
+    "mobile" => "0",
+    "email" => "jaquekalach@gmail.com",
+    "gender_id" => 2,
+    "status_id" => 1,
+    "role_id" => 3,
+    "password" => bcrypt('123456')
+
+  ],
+  [
+    "fname" => "Info",
+    "lname" => "Nia School",
+    "mobile" => "5555555555",
+    "email" => "info@niaschool.com",
+    "gender_id" => 1,
+    "state_id" => 1,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+
+  ],
+  [
+    "fname" => "Deborah",
+    "lname" => "Zaga",
+    "email" => "deborahzaga@gmail.com",
+    "state_id" => 3,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+
+  ],
+   [
+    "fname" => "Ana Rosella",
+    "lname" => "Valenzuela Gomez",
+    "mobile" => "6531159579",
+    "email" => "anarosella.valenzuela@gmail.com",
+    "state_id" => 1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+
+  ],
+  [
+     "fname" => "Rebecca",
+    "lname" => "Michan",
+    "email" => "rmichan88@hotmail.com",
+    "state_id" => 1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+
+  ],
+  [
+    "fname" => "Cecilia",
+    "lname" => "Rivero",
+    "email" => "cecilia.rivero.creixell@hotmail.com",
+    "state_id" => 1,
+    
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+
+  ],
+  [
+    "fname" => "Mónica",
+    "lname" => "Azpiazu",
+    "email" => "m_azpiazu@hotmail.com",
+    "state_id" => 1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+   [
+    "fname" => "Elisa",
+    "lname" => "Punsky",
+    "email" => "elisa.punsky@gmail.com",
+    "state_id" =>1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+   [
+    "fname" => "Marianne",
+    "lname" => "Cedeño",
+    "email" => "hmcr1912@gmail.com",
+    "state_id" =>1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+   [
+    "fname" => "Patricia",
+    "lname" => "Villar",
+    "email" => "patriciavillar67@gmail.com",
+    "state_id" =>1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+  [
+    "fname" => "Jaqueline",
+    "lname" => "Mejia Espinosa",
+    "mobile" => "55555555",
+    "email" => "jackie0680@gmail.com",
+    "state_id" =>1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+  [
+    "fname" => "Leticia",
+    "lname" => "Aguilar",
+    "email" => "aguilar_1410@hotmail.com",
+    "state_id" =>1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+  [
+    "fname" => "Mariana",
+    "lname" => "Tenorio",
+    "email" => "mariana21410@gmail.com",
+    "state_id" =>1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+  [
+    "fname" => "Ines",
+    "lname" => "Almeida",
+    "email" => "ines.almeida1234@gmail.com",
+    "state_id" =>1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+ [
+    "fname" => "Cynthia",
+    "lname" => "Sasson",
+    "email" => "cynthiasassont@gmail.com"
+    "state_id" =>1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+  [
+    "fname" => "Bárbara",
+    "lname" => "Vázquez Martínez",
+    "email" => "barbaravazmar@gmail.com",
+    "state_id" =>1,
+    "gender_id" => 2,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ],
+   [
+    "fname" => "Dan",
+    "lname" => "Haua",
+    "email" => "Dannhaua@outlook.com",
+    "state_id" =>1,
+    "gender_id" => 1,
+    "role_id" => 3,
+    "password" => bcrypt(123456)
+  ]
+  20 => array:39 [▼
+    "id" => 34
+    "fname" => "Brenda"
+    "lname" => "Stern"
+    "mobile" => "0"
+    "email" => "brenda.stern16@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-04-05 04:51:11"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-04-05 04:49:40"
+    "updated_at" => "2021-06-11 09:48:17"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  21 => array:39 [▼
+    "id" => 35
+    "fname" => "Linda"
+    "lname" => "Guakil Kleiman"
+   
+    
+    "mobile" => "0"
+    "email" => "lindaguakil@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-04-06 05:10:48"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-04-06 05:10:05"
+    "updated_at" => "2021-10-07 14:36:27"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  22 => array:39 [▼
+    "id" => 36
+    "fname" => "Michelle"
+    "lname" => "Stolkin"
+   
+    
+    "mobile" => "0"
+    "email" => "stolkinm@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-04-16 18:35:15"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-04-16 18:34:57"
+    "updated_at" => "2021-06-11 09:48:46"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  23 => array:39 [▼
+    "id" => 37
+    "fname" => "Irene"
+    "lname" => "Romero"
+   
+    
+    "mobile" => "0"
+    "email" => "ire_ne.beat@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-04-17 06:04:15"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-04-17 05:46:37"
+    "updated_at" => "2021-06-11 09:48:59"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  24 => array:39 [▼
+    "id" => 38
+    "fname" => "Ivonne"
+    "lname" => "Jardon"
+   
+    
+    "mobile" => "0"
+    "email" => "ivonnejardon97@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-04-26 03:26:29"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-04-26 03:25:08"
+    "updated_at" => "2021-06-11 15:54:13"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  25 => array:39 [▼
+    "id" => 39
+    "fname" => "Aviva"
+    "lname" => "Paz"
+   
+    
+    "mobile" => "0"
+    "email" => "avivashaka@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-04-27 05:50:10"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-04-27 05:49:44"
+    "updated_at" => "2021-06-11 09:49:58"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  26 => array:39 [▼
+    "id" => 40
+    "fname" => "Fabiola"
+    "lname" => "Cifrián"
+   
+    
+    "mobile" => "0"
+    "email" => "fabiolacifrian@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 0
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-05-05 20:58:29"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-04-27 05:56:18"
+    "updated_at" => "2022-01-30 11:12:17"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  27 => array:39 [▼
+    "id" => 42
+    "fname" => "Elsa"
+    "lname" => "Ladrón de Guevara"
+    "dob" => "1977-04-15"
+    
+    "mobile" => "5538530540"
+    "email" => "elsa@elsagus.com"
+    "address" => """
+      valle de malaga 13
+      lomas de las palmas
+      huixquilucan
+      """
+    "married_status" => null
+    "city_id" => 0
+    "state_id" => 2437
+    "country_id" => 142
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 0
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-05-05 23:24:17"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-04-28 23:56:25"
+    "updated_at" => "2022-01-30 11:12:04"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  28 => array:39 [▼
+    "id" => 43
+    "fname" => "Andrea"
+    "lname" => "Lara"
+   
+    
+    "mobile" => "0"
+    "email" => "andrea.orozco@789.mx"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-05-12 00:38:18"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-05-12 00:36:42"
+    "updated_at" => "2021-06-11 09:50:53"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  29 => array:39 [▼
+    "id" => 44
+    "fname" => "Quineretd"
+    "lname" => "Martínez"
+   
+    
+    "mobile" => "0"
+    "email" => "Martinezquineretd@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => "o"
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-05-18 23:27:33"
+    "updated_at" => "2021-06-11 09:51:16"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  30 => array:39 [▼
+    "id" => 45
+    "fname" => "nelson"
+    "lname" => "castillo"
+   
+    
+    "mobile" => "0"
+    "email" => "nelson.castillo@789.mx"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 1,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-05-25 00:45:45"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-05-25 00:45:45"
+    "updated_at" => "2022-07-06 17:35:27"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  31 => array:39 [▼
+    "id" => 46
+    "fname" => "Brenda"
+    "lname" => "Stern"
+   
+    
+    "mobile" => "0"
+    "email" => "brenda@charles.com.mx"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-05-25 01:02:44"
+    "updated_at" => "2021-06-11 09:51:54"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  32 => array:39 [▼
+    "id" => 47
+    "fname" => "liat"
+    "lname" => "sheinberg"
+   
+    
+    "mobile" => "0"
+    "email" => "liatsheinberg@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => "o"
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-05-27 02:48:29"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-05-27 02:43:15"
+    "updated_at" => "2021-06-11 09:52:10"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  33 => array:39 [▼
+    "id" => 48
+    "fname" => "Silvia"
+    "lname" => "Zabicky"
+   
+    
+    "mobile" => "0"
+    "email" => "silviazabicky@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-06-07 06:16:45"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-06-07 06:14:45"
+    "updated_at" => "2021-06-11 09:52:25"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  34 => array:39 [▼
+    "id" => 49
+    "fname" => "Patricia"
+    "lname" => "Maass"
+   
+    
+    "mobile" => "0"
+    "email" => "patriciamaass@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-06-07 21:16:41"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-06-07 21:15:34"
+    "updated_at" => "2021-06-11 09:52:34"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  35 => array:39 [▼
+    "id" => 50
+    "fname" => "Sandra"
+    "lname" => "Carbajal Gomez"
+   
+    
+    
+    "email" => "sacago25@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-06-15 21:56:00"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-06-15 13:20:26"
+    "updated_at" => "2021-06-15 21:56:00"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  36 => array:39 [▼
+    "id" => 51
+    "fname" => "Darly"
+    "lname" => "Perez"
+   
+    
+    
+    "email" => "darlyperez2005@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-06-30 19:50:12"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-06-30 19:26:57"
+    "updated_at" => "2021-06-30 19:50:12"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  37 => array:39 [▼
+    "id" => 52
+    "fname" => "Camila"
+    "lname" => "Cervantes"
+   
+    
+    
+    "email" => "camcervantes@icloud.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-07-05 14:34:38"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-07-05 14:34:15"
+    "updated_at" => "2021-07-05 14:34:38"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  38 => array:39 [▼
+    "id" => 53
+    "fname" => "Ana Karen"
+    "lname" => "Tapía Lòpez"
+   
+    
+    
+    "email" => "karen.tapia160790@gmial.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-09-20 17:36:06"
+    "updated_at" => "2021-09-20 17:36:06"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  39 => array:39 [▼
+    "id" => 54
+    "fname" => "Karen"
+    "lname" => "Tapía"
+   
+    
+    
+    "email" => "karen.tapi160790@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-09-20 19:25:13"
+    "updated_at" => "2021-09-20 19:25:13"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  40 => array:39 [▼
+    "id" => 55
+    "fname" => "Ana karen"
+    "lname" => "Tapía lopez"
+   
+    
+    
+    "email" => "karen.tapia160790@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-06-05 19:42:53"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-09-21 21:18:48"
+    "updated_at" => "2022-06-22 11:26:27"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  41 => array:39 [▼
+    "id" => 56
+    "fname" => "C"
+    "lname" => "V"
+   
+    
+    
+    "email" => "cris080@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-09-22 14:37:39"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-09-22 14:35:25"
+    "updated_at" => "2022-06-30 13:03:19"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  42 => array:39 [▼
+    "id" => 57
+    "fname" => "Lorna"
+    "lname" => "Quevedo"
+   
+    
+    
+    "email" => "lorna_quevedo@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-10-04 12:16:21"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-10-04 12:15:19"
+    "updated_at" => "2021-10-04 12:16:21"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  43 => array:39 [▼
+    "id" => 58
+    "fname" => "Clara"
+    "lname" => "Shueke"
+   
+    
+    
+    "email" => "CLARSHUEK@HOTMAIL.COM"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-10-04 14:06:31"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-10-04 14:05:58"
+    "updated_at" => "2021-10-04 14:06:31"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  44 => array:39 [▼
+    "id" => 59
+    "fname" => "Beatriz"
+    "lname" => "Guzmán Cortes"
+   
+    
+    
+    "email" => "betyguco@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-03-06 14:29:24"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-10-04 14:50:21"
+    "updated_at" => "2022-03-06 14:29:24"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  45 => array:39 [▼
+    "id" => 60
+    "fname" => "FERNANDO"
+    "lname" => "HERNANDEZ"
+   
+    
+    
+    "email" => "fernando.hernandez@tigears.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-10-07 11:12:47"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-10-07 11:12:33"
+    "updated_at" => "2021-10-07 11:12:47"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  46 => array:39 [▼
+    "id" => 61
+    "fname" => "karen"
+    "lname" => "tapia"
+   
+    
+    
+    "email" => "karen.tapia160790@gmai.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-10-07 21:04:02"
+    "updated_at" => "2021-10-07 21:04:02"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  47 => array:39 [▼
+    "id" => 62
+    "fname" => "Ana Karen"
+    "lname" => "Tapìa Lòpez"
+   
+    
+    
+    "email" => "karen.tapia160790@gmail.comm"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-10-19 18:31:55"
+    "updated_at" => "2021-10-19 18:31:55"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  48 => array:39 [▼
+    "id" => 63
+    "fname" => "vicky"
+    "lname" => "smeke"
+   
+    
+    
+    "email" => "vicky.smeke@789.mx"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-11-03 11:38:32"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-11-03 11:37:47"
+    "updated_at" => "2021-11-03 11:40:31"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  49 => array:39 [▼
+    "id" => 64
+    "fname" => "Janet Arely"
+    "lname" => "Serrano"
+   
+    
+    
+    "email" => "are.06e@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-11-11 22:03:51"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-11-11 22:03:26"
+    "updated_at" => "2021-11-11 22:03:51"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  50 => array:39 [▼
+    "id" => 65
+    "fname" => "Miranda"
+    "lname" => "Cervantes"
+   
+    
+    "mobile" => "5555555555"
+    "email" => "mirandacerflo@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 0
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-11-18 12:14:48"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-11-18 12:13:58"
+    "updated_at" => "2022-07-26 18:20:20"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  51 => array:39 [▼
+    "id" => 66
+    "fname" => "Karen"
+    "lname" => "Jafif"
+   
+    
+    "mobile" => "admin@admin.com"
+    "email" => "karenjafif@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-12-02 23:06:46"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-02 23:06:15"
+    "updated_at" => "2021-12-13 12:32:35"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  52 => array:39 [▼
+    "id" => 67
+    "fname" => "Jerusalem"
+    "lname" => "Del Bosque Rodriguez"
+   
+    
+    "mobile" => "admin@admin.com"
+    "email" => "jerudbr@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-12-03 18:17:01"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-03 18:16:11"
+    "updated_at" => "2021-12-06 14:23:36"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  53 => array:39 [▼
+    "id" => 68
+    "fname" => "Gabriela"
+    "lname" => "Herrera"
+   
+    
+    
+    "email" => "gabrielahespinosa@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-12-20 14:05:26"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-20 14:04:03"
+    "updated_at" => "2021-12-20 14:05:26"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  54 => array:39 [▼
+    "id" => 69
+    "fname" => "nelson"
+    "lname" => "castillo"
+   
+    
+    "mobile" => "12346578"
+    "email" => "nelsonjcastillos96@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 1,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-24 11:42:41"
+    "updated_at" => "2021-12-24 11:50:17"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  55 => array:39 [▼
+    "id" => 70
+    "fname" => "Linda INSTRUCTOR"
+    "lname" => "Guakil"
+   
+    
+    "mobile" => "5530096126"
+    "email" => "guakillinda@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role" => "instructor"
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-26 10:30:46"
+    "updated_at" => "2022-06-14 10:32:28"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  56 => array:39 [▼
+    "id" => 71
+    "fname" => "Cris ADMIN"
+    "lname" => "Villalba"
+   
+    
+    "mobile" => "55555555"
+    "email" => "ululato@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role" => "admin"
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-26 10:32:20"
+    "updated_at" => "2022-01-05 21:22:07"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  57 => array:39 [▼
+    "id" => 72
+    "fname" => "Maru"
+    "lname" => "Zamora"
+   
+    
+    
+    "email" => "met8@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-09 23:14:41"
+    "updated_at" => "2022-01-09 23:14:41"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  58 => array:39 [▼
+    "id" => 73
+    "fname" => "Cris INSTRUCTOR"
+    "lname" => "Villalba"
+   
+    
+    "mobile" => "0"
+    "email" => "chiocciare@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role" => "instructor"
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-10 11:57:51"
+    "updated_at" => "2022-04-28 13:25:33"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  59 => array:39 [▼
+    "id" => 74
+    "fname" => "jimena"
+    "lname" => "rivera"
+   
+    
+    
+    "email" => "riverajimena056@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-01-10 16:39:37"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-10 16:37:31"
+    "updated_at" => "2022-01-10 16:39:37"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  60 => array:39 [▼
+    "id" => 75
+    "fname" => "Guadalupe"
+    "lname" => "Reyes"
+   
+    
+    "mobile" => "55555555"
+    "email" => "gpereyesv@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-10 20:47:48"
+    "updated_at" => "2022-08-10 08:30:35"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  61 => array:39 [▼
+    "id" => 76
+    "fname" => "Paloma"
+    "lname" => "Gómez Puente"
+   
+    
+    
+    "email" => "gomezpuentepalomam@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-01-17 18:21:13"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-17 18:20:52"
+    "updated_at" => "2022-01-17 18:21:13"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  62 => array:39 [▼
+    "id" => 77
+    "fname" => "MARINA ISABEL"
+    "lname" => "HUERTA SANCHEZ"
+   
+    
+    
+    "email" => "mihuertas@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-01-18 11:50:54"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-18 11:50:09"
+    "updated_at" => "2022-01-26 17:25:56"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  63 => array:39 [▼
+    "id" => 78
+    "fname" => "Ana Karen"
+    "lname" => "Vazquez"
+   
+    
+    
+    "email" => "ana964126@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-18 17:44:04"
+    "updated_at" => "2022-01-18 17:44:04"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+
+   0 => array:39 [▼
+    "id" => 64
+    "fname" => "Janet Arely"
+    "lname" => "Serrano"
+   
+    
+    
+    "email" => "are.06e@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-11-11 22:03:51"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-11-11 22:03:26"
+    "updated_at" => "2021-11-11 22:03:51"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  1 => array:39 [▼
+    "id" => 65
+    "fname" => "Miranda"
+    "lname" => "Cervantes"
+   
+    
+    "mobile" => "5555555555"
+    "email" => "mirandacerflo@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 0
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-11-18 12:14:48"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-11-18 12:13:58"
+    "updated_at" => "2022-07-26 18:20:20"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  2 => array:39 [▼
+    "id" => 66
+    "fname" => "Karen"
+    "lname" => "Jafif"
+   
+    
+    "mobile" => "admin@admin.com"
+    "email" => "karenjafif@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-12-02 23:06:46"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-02 23:06:15"
+    "updated_at" => "2021-12-13 12:32:35"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  3 => array:39 [▼
+    "id" => 67
+    "fname" => "Jerusalem"
+    "lname" => "Del Bosque Rodriguez"
+   
+    
+    "mobile" => "admin@admin.com"
+    "email" => "jerudbr@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-12-03 18:17:01"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-03 18:16:11"
+    "updated_at" => "2021-12-06 14:23:36"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  4 => array:39 [▼
+    "id" => 68
+    "fname" => "Gabriela"
+    "lname" => "Herrera"
+   
+    
+    
+    "email" => "gabrielahespinosa@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2021-12-20 14:05:26"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-20 14:04:03"
+    "updated_at" => "2021-12-20 14:05:26"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  5 => array:39 [▼
+    "id" => 69
+    "fname" => "nelson"
+    "lname" => "castillo"
+   
+    
+    "mobile" => "12346578"
+    "email" => "nelsonjcastillos96@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 1,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-24 11:42:41"
+    "updated_at" => "2021-12-24 11:50:17"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  6 => array:39 [▼
+    "id" => 70
+    "fname" => "Linda INSTRUCTOR"
+    "lname" => "Guakil"
+   
+    
+    "mobile" => "5530096126"
+    "email" => "guakillinda@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role" => "instructor"
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-26 10:30:46"
+    "updated_at" => "2022-06-14 10:32:28"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  7 => array:39 [▼
+    "id" => 71
+    "fname" => "Cris ADMIN"
+    "lname" => "Villalba"
+   
+    
+    "mobile" => "55555555"
+    "email" => "ululato@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role" => "admin"
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2021-12-26 10:32:20"
+    "updated_at" => "2022-01-05 21:22:07"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  8 => array:39 [▼
+    "id" => 72
+    "fname" => "Maru"
+    "lname" => "Zamora"
+   
+    
+    
+    "email" => "met8@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-09 23:14:41"
+    "updated_at" => "2022-01-09 23:14:41"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  9 => array:39 [▼
+    "id" => 73
+    "fname" => "Cris INSTRUCTOR"
+    "lname" => "Villalba"
+   
+    
+    "mobile" => "0"
+    "email" => "chiocciare@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role" => "instructor"
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-10 11:57:51"
+    "updated_at" => "2022-04-28 13:25:33"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  10 => array:39 [▼
+    "id" => 74
+    "fname" => "jimena"
+    "lname" => "rivera"
+   
+    
+    
+    "email" => "riverajimena056@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-01-10 16:39:37"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-10 16:37:31"
+    "updated_at" => "2022-01-10 16:39:37"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  11 => array:39 [▼
+    "id" => 75
+    "fname" => "Guadalupe"
+    "lname" => "Reyes"
+   
+    
+    "mobile" => "55555555"
+    "email" => "gpereyesv@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender_id" => 2
+    "pin_code" => null
+    "status" => 1
+    "verified" => 1
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-10 20:47:48"
+    "updated_at" => "2022-08-10 08:30:35"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  12 => array:39 [▼
+    "id" => 76
+    "fname" => "Paloma"
+    "lname" => "Gómez Puente"
+   
+    
+    
+    "email" => "gomezpuentepalomam@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-01-17 18:21:13"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-17 18:20:52"
+    "updated_at" => "2022-01-17 18:21:13"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  13 => array:39 [▼
+    "id" => 77
+    "fname" => "MARINA ISABEL"
+    "lname" => "HUERTA SANCHEZ"
+   
+    
+    
+    "email" => "mihuertas@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-01-18 11:50:54"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-18 11:50:09"
+    "updated_at" => "2022-01-26 17:25:56"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  14 => array:39 [▼
+    "id" => 78
+    "fname" => "Ana Karen"
+    "lname" => "Vazquez"
+   
+    
+    
+    "email" => "ana964126@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-18 17:44:04"
+    "updated_at" => "2022-01-18 17:44:04"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  15 => array:39 [▼
+    "id" => 79
+    "fname" => "Maira"
+    "lname" => "De la peña Pérez"
+   
+    
+    
+    "email" => "mairadep@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-01-27 20:47:29"
+    "updated_at" => "2022-01-27 20:47:29"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  16 => array:39 [▼
+    "id" => 80
+    "fname" => "Karla"
+    "lname" => "Segura"
+   
+    
+    
+    "email" => "kaseta2001@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-06-29 20:31:13"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-02-02 19:05:14"
+    "updated_at" => "2022-06-29 20:31:13"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  17 => array:39 [▼
+    "id" => 81
+    "fname" => "Reina"
+    "lname" => "Brzezinski"
+   
+    
+    
+    "email" => "reinab2323@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-02-03 19:15:00"
+    "updated_at" => "2022-06-19 18:45:48"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  18 => array:39 [▼
+    "id" => 82
+    "fname" => "Norma"
+    "lname" => "Martínez"
+   
+    
+    
+    "email" => "normams2803@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-02-04 17:37:21"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-02-04 17:36:15"
+    "updated_at" => "2022-02-04 17:37:21"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  19 => array:39 [▼
+    "id" => 83
+    "fname" => "Rosy"
+    "lname" => "Mizrahi"
+   
+    
+    
+    "email" => "mizrosy77@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-02-12 12:32:50"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-02-12 12:31:05"
+    "updated_at" => "2022-02-18 20:26:45"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  20 => array:39 [▼
+    "id" => 84
+    "fname" => "Fernanda"
+    "lname" => "Amaya herrera"
+   
+    
+    
+    "email" => "lor8628herrera@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-02-16 20:00:47"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-02-16 19:59:56"
+    "updated_at" => "2022-02-16 20:00:47"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  21 => array:39 [▼
+    "id" => 85
+    "fname" => "MAYTE"
+    "lname" => "YSASI"
+   
+    
+    
+    "email" => "mayteysasimtz@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-02-17 09:50:38"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-02-17 09:48:12"
+    "updated_at" => "2022-02-17 09:50:38"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  22 => array:39 [▼
+    "id" => 86
+    "fname" => "Patricia"
+    "lname" => "Garcia Ruiz"
+   
+    
+    
+    "email" => "patygarciar2@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-02-20 15:18:52"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-02-20 15:17:37"
+    "updated_at" => "2022-02-21 16:28:32"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  23 => array:39 [▼
+    "id" => 87
+    "fname" => "Michelle"
+    "lname" => "Vinay"
+   
+    
+    "mobile" => "admin@admin.com"
+    "email" => "michellevinay@mac.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-03-02 20:59:30"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-03-02 20:57:10"
+    "updated_at" => "2022-10-11 15:16:27"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  24 => array:39 [▼
+    "id" => 88
+    "fname" => "Leticia"
+    "lname" => "Jaimes Zagal"
+   
+    
+    
+    "email" => "ljaimeslety22@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-03-19 14:03:03"
+    "updated_at" => "2022-03-19 14:03:03"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  25 => array:39 [▼
+    "id" => 89
+    "fname" => "Leticia"
+    "lname" => "Jaimes"
+   
+    
+    
+    "email" => "ljaimeslety222@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-03-19 14:47:31"
+    "updated_at" => "2022-03-19 14:47:31"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  26 => array:39 [▼
+    "id" => 90
+    "fname" => "Angeles"
+    "lname" => "San Juan"
+   
+    
+    
+    "email" => "ansanjuanm@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-03-28 22:01:24"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-03-28 21:36:29"
+    "updated_at" => "2022-03-28 22:01:24"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  27 => array:39 [▼
+    "id" => 91
+    "fname" => "Marlene"
+    "lname" => "Reyeros"
+   
+    
+    
+    "email" => "marlen2015_@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-03-30 14:36:16"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-03-30 14:29:41"
+    "updated_at" => "2022-03-30 14:36:16"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  28 => array:39 [▼
+    "id" => 92
+    "fname" => "Julieta"
+    "lname" => "Lima"
+   
+    
+    
+    "email" => "cjulietalimap@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-04-04 11:18:18"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-03-31 13:08:04"
+    "updated_at" => "2022-04-04 11:18:18"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  29 => array:39 [▼
+    "id" => 93
+    "fname" => "Mayela Fernanda"
+    "lname" => "García Contreras"
+   
+    
+    
+    "email" => "mfgc2291@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-04-04 18:12:28"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-04-04 18:11:49"
+    "updated_at" => "2022-04-04 18:12:28"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  30 => array:39 [▼
+    "id" => 94
+    "fname" => "Adriana"
+    "lname" => "Orta Solano"
+   
+    
+    
+    "email" => "adrivale_0523@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-04-04 23:35:33"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-04-04 23:34:47"
+    "updated_at" => "2022-04-04 23:35:33"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  31 => array:39 [▼
+    "id" => 95
+    "fname" => "Victoria"
+    "lname" => "Dana"
+   
+    
+    
+    "email" => "danaavicky@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-04-25 12:35:55"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-04-05 17:55:54"
+    "updated_at" => "2022-04-25 12:35:55"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  32 => array:39 [▼
+    "id" => 96
+    "fname" => "Andrea"
+    "lname" => "Viveros"
+   
+    
+    
+    "email" => "viverosan@asf.edu.mx"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-05-02 12:53:48"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-02 12:52:00"
+    "updated_at" => "2022-05-02 12:53:48"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  33 => array:39 [▼
+    "id" => 97
+    "fname" => "Lia"
+    "lname" => "Berman"
+   
+    
+    
+    "email" => "liliaberman@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-05-03 20:03:32"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-03 20:03:05"
+    "updated_at" => "2022-05-03 20:03:32"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  34 => array:39 [▼
+    "id" => 98
+    "fname" => "Miriam"
+    "lname" => "Askenazi"
+   
+    
+    
+    "email" => "miriamaskenazi05@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-05-16 23:02:08"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-16 16:09:20"
+    "updated_at" => "2022-05-16 23:02:08"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  35 => array:39 [▼
+    "id" => 99
+    "fname" => "Maribel"
+    "lname" => "Gómez de León"
+   
+    
+    
+    "email" => "maribelgl10@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-17 14:49:36"
+    "updated_at" => "2022-05-17 14:49:36"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  36 => array:39 [▼
+    "id" => 100
+    "fname" => "Patricia"
+    "lname" => "Monroy"
+   
+    
+    
+    "email" => "patymonroy500@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-05-19 21:29:55"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-19 21:26:51"
+    "updated_at" => "2022-05-19 21:29:55"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  37 => array:39 [▼
+    "id" => 101
+    "fname" => "Denisse"
+    "lname" => "Yakin"
+   
+    
+    
+    "email" => "denisseyakin@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-05-20 16:23:29"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-20 16:07:20"
+    "updated_at" => "2022-05-20 16:23:29"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  38 => array:39 [▼
+    "id" => 102
+    "fname" => "Isabel"
+    "lname" => "Velasco"
+   
+    
+    "mobile" => "0"
+    "email" => "isabel.vt12@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-05-24 21:50:29"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-24 21:50:07"
+    "updated_at" => "2022-10-18 19:09:00"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  39 => array:39 [▼
+    "id" => 103
+    "fname" => "Mariana"
+    "lname" => "Arteaga Hernandez"
+   
+    
+    
+    "email" => "mariana.art@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-05-27 19:56:06"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-27 19:53:55"
+    "updated_at" => "2022-05-27 19:56:06"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  40 => array:39 [▼
+    "id" => 104
+    "fname" => "DOLORES PATRICIA"
+    "lname" => "GONZALEZ CASAS"
+   
+    
+    
+    "email" => "PATRICIAGLEZCASA@GMAIL.COM"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-30 21:13:41"
+    "updated_at" => "2022-05-30 21:13:41"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  41 => array:39 [▼
+    "id" => 105
+    "fname" => "Michelle"
+    "lname" => "Sitton Frid"
+   
+    
+    
+    "email" => "msitton13@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-05-31 09:49:02"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-05-31 09:48:45"
+    "updated_at" => "2022-05-31 09:49:02"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  42 => array:39 [▼
+    "id" => 106
+    "fname" => "anayeli"
+    "lname" => "ramirez cuevas"
+   
+    
+    
+    "email" => "ramirezcuevasanayeli90@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-06-08 15:25:28"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-06-04 22:16:57"
+    "updated_at" => "2022-07-04 22:02:01"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  43 => array:39 [▼
+    "id" => 107
+    "fname" => "MARCELA"
+    "lname" => "ALEJANDRI"
+   
+    
+    
+    "email" => "alejandrimarcela22@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-06-10 17:44:42"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-06-10 17:43:13"
+    "updated_at" => "2022-06-10 17:44:42"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  44 => array:39 [▼
+    "id" => 108
+    "fname" => "DOLORES PATRICIA"
+    "lname" => "GONZALEZ CASAS"
+   
+    
+    
+    "email" => "patriciaglezcasas@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-06-10 18:08:29"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-06-10 18:06:13"
+    "updated_at" => "2022-06-30 15:19:16"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  45 => array:39 [▼
+    "id" => 109
+    "fname" => "Danna"
+    "lname" => "Aguilar"
+   
+    
+    
+    "email" => "bluewolf626@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-06-14 11:15:22"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-06-14 10:24:20"
+    "updated_at" => "2022-06-14 11:15:22"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  46 => array:39 [▼
+    "id" => 110
+    "fname" => "Lorena"
+    "lname" => "Lian Salman"
+   
+    
+    
+    "email" => "lianlorena73@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-06-15 15:28:01"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-06-15 14:53:06"
+    "updated_at" => "2022-06-15 15:28:01"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  47 => array:39 [▼
+    "id" => 111
+    "fname" => "Lizette"
+    "lname" => "Lombrozo Mechulan"
+   
+    
+    
+    "email" => "lizettelome@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-06-19 22:12:11"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-06-19 22:10:57"
+    "updated_at" => "2022-06-19 22:12:11"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  48 => array:39 [▼
+    "id" => 112
+    "fname" => "Paulina"
+    "lname" => "Martinez"
+   
+    
+    
+    "email" => "paulinamartinez852@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-06-20 20:26:00"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-06-20 20:25:06"
+    "updated_at" => "2022-06-20 20:26:00"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  49 => array:39 [▼
+    "id" => 113
+    "fname" => "karen"
+    "lname" => "tapia lopez"
+   
+    
+    
+    "email" => "karen.tapia160790@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-06-22 10:39:48"
+    "updated_at" => "2022-06-22 10:39:48"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  50 => array:39 [▼
+    "id" => 114
+    "fname" => "Mariana"
+    "lname" => "Rico"
+   
+    
+    
+    "email" => "mariana.ricod@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-07-01 12:51:58"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-07-01 12:51:38"
+    "updated_at" => "2022-07-01 12:51:58"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  51 => array:39 [▼
+    "id" => 115
+    "fname" => "Teresa"
+    "lname" => "Sitton"
+   
+    
+    
+    "email" => "teresittonch@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-07-31 18:23:47"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-07-31 18:22:33"
+    "updated_at" => "2022-07-31 18:23:47"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  52 => array:39 [▼
+    "id" => 116
+    "fname" => "Regina"
+    "lname" => "Godoy"
+   
+    
+    
+    "email" => "regodoyd@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-07-31 19:53:27"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-07-31 19:52:28"
+    "updated_at" => "2022-07-31 19:53:27"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  53 => array:39 [▼
+    "id" => 117
+    "fname" => "Lucia"
+    "lname" => "Fuentevilla"
+   
+    
+    
+    "email" => "lufuentevilla@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-08-02 14:42:58"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-08-02 14:42:36"
+    "updated_at" => "2022-08-02 14:42:58"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  54 => array:39 [▼
+    "id" => 118
+    "fname" => "Daniela"
+    "lname" => "Viveros"
+   
+    
+    
+    "email" => "danvivti@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-08-05 16:13:40"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-08-05 16:12:33"
+    "updated_at" => "2022-08-05 16:13:40"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  55 => array:39 [▼
+    "id" => 119
+    "fname" => "Bea"
+    "lname" => "Fink"
+   
+    
+    
+    "email" => "alpan@prodigy.net.mx"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-08-09 13:58:48"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-08-09 13:57:26"
+    "updated_at" => "2022-08-09 13:58:48"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  56 => array:39 [▼
+    "id" => 120
+    "fname" => "Katherine Katiusca"
+    "lname" => "Jiménez farias"
+   
+    
+    
+    "email" => "katherinekatiuscajimene5308@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-08-10 18:52:19"
+    "updated_at" => "2022-08-10 18:52:19"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  57 => array:39 [▼
+    "id" => 121
+    "fname" => "Ana Gabriela"
+    "lname" => "Montes"
+   
+    
+    
+    "email" => "agkitty77@hotmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => null
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-08-14 20:00:53"
+    "updated_at" => "2022-08-14 20:00:53"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  58 => array:39 [▼
+    "id" => 122
+    "fname" => "SONIA"
+    "lname" => "RODRIGUEZ"
+   
+    
+    
+    "email" => "soonia.rm@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-08-19 11:18:30"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-08-19 11:16:36"
+    "updated_at" => "2022-08-19 11:18:30"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  59 => array:39 [▼
+    "id" => 123
+    "fname" => "MARTHA"
+    "lname" => "ARMENGOL"
+   
+    
+    
+    "email" => "marthaarmengol89@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-09-02 23:44:45"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-09-02 23:42:21"
+    "updated_at" => "2022-09-02 23:44:45"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  60 => array:39 [▼
+    "id" => 124
+    "fname" => "Beatriz"
+    "lname" => "Morfin"
+   
+    
+    
+    "email" => "beatrizmorfiny@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-09-04 19:20:20"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-09-04 19:19:30"
+    "updated_at" => "2022-09-04 19:20:20"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  61 => array:39 [▼
+    "id" => 125
+    "fname" => "Lucy"
+    "lname" => "Kalach"
+   
+    
+    
+    "email" => "lucykalach@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-09-09 11:05:13"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-09-09 11:04:45"
+    "updated_at" => "2022-09-09 11:05:13"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  62 => array:39 [▼
+    "id" => 126
+    "fname" => "Mónica"
+    "lname" => "De Teresa"
+   
+    
+    
+    "email" => "deteresamonica@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-09-22 18:25:35"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-09-22 18:24:41"
+    "updated_at" => "2022-09-22 18:25:35"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+  63 => array:39 [▼
+    "id" => 127
+    "fname" => "Luciana"
+    "lname" => "Garcia de Jalon"
+   
+    
+    
+    "email" => "lucygarciadejalon1@gmail.com"
+    "address" => null
+    "married_status" => null
+    "city_id" => null
+    "state_id" =>1,
+    
+    "gender" => 3,
+    "pin_code" => null
+    "status" => 1
+    "verified" => 0
+    "user_img" => null
+    "role_id" => 3,
+    "email_verified_at" => "2022-09-27 11:28:44"
+    "detail" => null
+    "braintree_id" => 0
+    "fb_url" => null
+    "twitter_url" => null
+    "youtube_url" => null
+    "linkedin_url" => null
+    "prefer_pay_method" => null
+    "paypal_email" => null
+    "paytm_mobile" => null
+    "bank_acc_name" => null
+    "bank_acc_no" => null
+    "ifsc_code" => null
+    "bank_name" => null
+    "facebook_id" => null
+    "google_id" => null
+    "created_at" => "2022-09-27 11:27:39"
+    "updated_at" => "2022-09-27 11:28:44"
+    "zoom_email" => null
+    "jwt_token" => null
+    "gitlab_id" => null
+  ]
+
+  0 => array:39 [▼
+  "id" => 128
+  "fname" => "Ariadna Leticia"
+  "lname" => "Mondragón Pérez"
+ 
+  
+  
+  "email" => "arimonnd31@gmail.com"
+  
+  "state_id" =>1,
+  
+  "gender" => 3,
+  
+  "role_id" => 3,
+  "email_verified_at" => "2022-10-06 18:53:00"
+  "detail" => null
+  "braintree_id" => 0
+  "fb_url" => null
+  "twitter_url" => null
+  "youtube_url" => null
+  "linkedin_url" => null
+  "prefer_pay_method" => null
+  "paypal_email" => null
+  "paytm_mobile" => null
+  "bank_acc_name" => null
+  "bank_acc_no" => null
+  "ifsc_code" => null
+  "bank_name" => null
+  "facebook_id" => null
+  "google_id" => null
+  "created_at" => "2022-09-29 09:51:59"
+  "updated_at" => "2022-10-06 18:53:00"
+  "zoom_email" => null
+  "jwt_token" => null
+  "gitlab_id" => null
+],
+ 
+  "fname" => "Patricia",
+  "lname" => "Carvantes",
+  "email" => "pacasepon@gmail.com",
+  "state_id" =>1,
+  "gender" => 3,
+  "role_id" => 3,
+ 
+  "fb_url" => null
+  "twitter_url" => null
+  "youtube_url" => null
+  "linkedin_url" => null
+  "prefer_pay_method" => null
+  "paypal_email" => null
+  "paytm_mobile" => null
+  "bank_acc_name" => null
+  "bank_acc_no" => null
+  "ifsc_code" => null
+  "bank_name" => null
+  "facebook_id" => null
+  "google_id" => null
+  "created_at" => "2022-10-08 21:09:35"
+  "updated_at" => "2022-10-08 21:12:31"
+  "zoom_email" => null
+  "jwt_token" => null
+  "gitlab_id" => null
+]
+2 => array:39 [▼
+  "id" => 130
+  "fname" => "Cristina Elisa"
+  "lname" => "Avila Vallejo"
+  "dob" => "1984-07-24"
+  
+  "mobile" => "5523524745"
+  "email" => "cris_eli84@hotmail.com"
+  "address" => """
+    1er andador lt 16 mz 2
+    Granjas Palo Alto
+    """
+  "married_status" => null
+  "city_id" => 0
+  "state_id" => 2435
+  "country_id" => 142
+  "gender_id" => 2
+  
+  "role_id" => 3,
+  "password" => bcrypt(123456)
+]
+3 => array:39 [▼
+  "id" => 131
+  "fname" => "yenely"
+  "lname" => "diaz"
+ 
+  
+  
+  "email" => "lopezyene13@outlook.com"
+  
+  "state_id" =>1,
+  
+  "gender" => 3,
+  
+  "role_id" => 3,
+  "email_verified_at" => null
+  "detail" => null
+  "braintree_id" => 0
+  "fb_url" => null
+  "twitter_url" => null
+  "youtube_url" => null
+  "linkedin_url" => null
+  "prefer_pay_method" => null
+  "paypal_email" => null
+  "paytm_mobile" => null
+  "bank_acc_name" => null
+  "bank_acc_no" => null
+  "ifsc_code" => null
+  "bank_name" => null
+  "facebook_id" => null
+  "google_id" => null
+  "created_at" => "2022-10-11 21:14:11"
+  "updated_at" => "2022-10-11 21:14:11"
+  "zoom_email" => null
+  "jwt_token" => null
+  "gitlab_id" => null
+]
+4 => array:39 [▼
+  "id" => 132
+  "fname" => "Felicitas"
+  "lname" => "Hernandez Jimenez"
+ 
+  
+  
+  "email" => "fellyhdz5@gmail.com"
+  
+  "state_id" =>1,
+  
+  "gender" => 3,
+  
+  "role_id" => 3,
+  "email_verified_at" => null
+  "detail" => null
+  "braintree_id" => 0
+  "fb_url" => null
+  "twitter_url" => null
+  "youtube_url" => null
+  "linkedin_url" => null
+  "prefer_pay_method" => null
+  "paypal_email" => null
+  "paytm_mobile" => null
+  "bank_acc_name" => null
+  "bank_acc_no" => null
+  "ifsc_code" => null
+  "bank_name" => null
+  "facebook_id" => null
+  "google_id" => null
+  "created_at" => "2022-10-17 12:49:09"
+  "updated_at" => "2022-10-17 12:49:09"
+  "zoom_email" => null
+  "jwt_token" => null
+  "gitlab_id" => null
+]
+5 => array:39 [▼
+  "id" => 133
+  "fname" => "Viviana"
+  "lname" => "Sacal Gimbel"
+ 
+  
+  
+  "email" => "vivianasacal@gmail.com"
+  
+  "state_id" =>1,
+  
+  "gender" => 3,
+  
+  "role_id" => 3,
+  "email_verified_at" => null
+  "detail" => null
+  "braintree_id" => 0
+  "fb_url" => null
+  "twitter_url" => null
+  "youtube_url" => null
+  "linkedin_url" => null
+  "prefer_pay_method" => null
+  "paypal_email" => null
+  "paytm_mobile" => null
+  "bank_acc_name" => null
+  "bank_acc_no" => null
+  "ifsc_code" => null
+  "bank_name" => null
+  "facebook_id" => null
+  "google_id" => null
+  "created_at" => "2022-10-18 19:12:04"
+  "updated_at" => "2022-10-18 19:12:04"
+  "zoom_email" => null
+  "jwt_token" => null
+  "gitlab_id" => null
+]
+]
