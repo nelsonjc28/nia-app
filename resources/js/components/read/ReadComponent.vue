@@ -66,7 +66,7 @@
             <p>Gracias por haber culminado nuentro curso.
             </p>
           </div>
-          <p>{{ currentLesson.enlist.status_lesson_id }}</p>
+          
           <div v-if="currentLesson.enlist.status_lesson_id == 2">
             <final-survey-component></final-survey-component>
 

@@ -8500,7 +8500,7 @@ var render = function render() {
     staticClass: "fas fa-check-circle"
   }), _vm._v(" Aprobada\n      ")]) : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lessonContent.title == "El curso ha finalizado" ? _c("div", {
     staticClass: "mr-2"
-  }, [_vm._m(1), _vm._v(" "), _c("p", [_vm._v(_vm._s(_vm.currentLesson.enlist.status_lesson_id))]), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 2 ? _c("div", [_c("final-survey-component")], 1) : _c("div", [_vm.certificate == 1 ? _c("div") : _vm._e(), _vm._v(" "), _c("certificate-component")], 1)]) : _c("div", {
+  }, [_vm._m(1), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 2 ? _c("div", [_c("final-survey-component")], 1) : _c("div", [_vm.certificate == 1 ? _c("div") : _vm._e(), _vm._v(" "), _c("certificate-component")], 1)]) : _c("div", {
     staticClass: "mr-2"
   }, [_c("div", {
     staticClass: "mr-2",
