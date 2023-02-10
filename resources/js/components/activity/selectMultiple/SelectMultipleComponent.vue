@@ -153,11 +153,10 @@ export default {
             if (status_lesson_id == 2) {
                 this.$store.commit('setIsDisabledButtonNext', true);
             } else {
-                console.log('se ejecuto')
                 axios.get(`${window.location.origin}/api/lesson/get/response/multiple/${enlist_id}`)
                     .then((response) => {
                         for (let i in response.data) {
-                            let response_id = response.data[i].response_id;
+                            let response_id = response.data[i][0].response_id;
                             let val = response.data[i].selected_option;
                             this.response[i] = { response_id, val };
                             this.hit[i] = response.data[i][2].quantity;

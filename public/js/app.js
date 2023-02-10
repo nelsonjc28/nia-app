@@ -5503,10 +5503,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       if (status_lesson_id == 2) {
         this.$store.commit('setIsDisabledButtonNext', true);
       } else {
-        console.log('se ejecuto');
         axios.get("".concat(window.location.origin, "/api/lesson/get/response/multiple/").concat(enlist_id)).then(function (response) {
           for (var i in response.data) {
-            var response_id = response.data[i].response_id;
+            var response_id = response.data[i][0].response_id;
             var val = response.data[i].selected_option;
             _this.response[i] = {
               response_id: response_id,
