@@ -157,7 +157,7 @@ export default {
                     .then((response) => {
                         for (let i in response.data) {
                             let response_id = response.data[i][0].response_id;
-                            let val = response.data[i].selected_option;
+                            let val = response.data[i][0].selected_option;
                             this.response[i] = { response_id, val };
                             this.hit[i] = response.data[i][2].quantity;
                             this.attempts[i] = response.data[i][1].quantity;
