@@ -8,6 +8,7 @@ use App\Models\Course;
 use App\Models\Chapter;
 use App\Models\Enlist;
 use App\Models\Lesson;
+use App\Models\Certificate;
 use App\Models\EnlistLesson;
 use Illuminate\Http\Request;
 
@@ -26,9 +27,10 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::User();
-        $enlists = Enlist::where('user_id', $user->id)->get();
+        $data['certificates'] = Certificate::where('user_id', $user->id)->get();
+        $data['enlists'] = Enlist::where('user_id', $user->id)->get();
         $data['courses'] = []; 
-        foreach ($enlists as $key => $enlist) {
+        foreach ($data['enlists'] as $key => $enlist) {
         $data['courses'][$key] = Course::where('id', $enlist->course_id)->first();
         }
         $data['chapters'] = [];
@@ -48,10 +50,20 @@ class DashboardController extends Controller
             $data['lessons_by_enlist'][] = array_sum($total_lesson);
         }
         $data['completed_lessons'] = [];
-        foreach ($enlists as $enlist) {
+        $data['total_completed_lessons'] = [];
+        foreach ($data['enlists'] as $enlist) {
             $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get();
+            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
         }
-        // dd($data['completed_lessons']);
+        $data['completed_courses'] = [];
+        foreach ($data['enlists'] as $key => $enlist) {
+            if (count($data['completed_lessons'][$key]) == $data['lessons_by_enlist'][$key] ) {
+                $data['completed_courses'][] = 1;
+            } else {
+                $data['completed_courses'][] = 0;
+            }
+        }
+        // dd($data['completed_courses']);
         return view('student.dashboard.index', $data);
 
     }

@@ -39,18 +39,18 @@
                                             <span class="text-body fw-light">points</span>
                                         </li>
                                         <li class="list-inline-item me-3 mb-1 mb-sm-0">
-                                            <span class="h6">7</span>
+                                            <span class="h6">{{ array_sum($completed_courses) }}</span>
                                             <span class="text-body fw-light">Completed courses</span>
                                         </li>
                                         <li class="list-inline-item me-3 mb-1 mb-sm-0">
-                                            <span class="h6">52</span>
+                                            <span class="h6">{{ array_sum($total_completed_lessons) }}</span>
                                             <span class="text-body fw-light">Completed lessons</span>
                                         </li>
                                     </ul>
                                 </div>
                                 <!-- Button -->
                                 <div class="mt-2 mt-sm-0">
-                                    <a href="student-course-list.html" class="btn btn-outline-primary mb-0">View my
+                                    <a href="{{ route('myCourses') }}" class="btn btn-outline-primary mb-0">View my
                                         courses</a>
                                 </div>
                             </div>
@@ -158,9 +158,9 @@
                                 <div class="ms-4">
                                     <div class="d-flex">
                                         <h5 class="purecounter mb-0 fw-bold" data-purecounter-start="0"
-                                            data-purecounter-end="52" data-purecounter-delay="200">0</h5>
+                                            data-purecounter-end="{{ array_sum($total_completed_lessons) }}" data-purecounter-delay="200">{{ array_sum($total_completed_lessons) }}</h5>
                                     </div>
-                                    <p class="mb-0 h6 fw-light">Complete lessons</p>
+                                    <p class="mb-0 h6 fw-light">Completed lessons</p>
                                 </div>
                             </div>
                         </div>
@@ -172,7 +172,7 @@
                                 <div class="ms-4">
                                     <div class="d-flex">
                                         <h5 class="purecounter mb-0 fw-bold" data-purecounter-start="0"
-                                            data-purecounter-end="8" data-purecounter-delay="300">0</h5>
+                                            data-purecounter-end="{{ count($certificates) }}" data-purecounter-delay="300">{{ count($certificates) }}</h5>
                                     </div>
                                     <p class="mb-0 h6 fw-light">Achieved Certificates</p>
                                 </div>
@@ -254,13 +254,16 @@
                                                         <h6><a href="#">{{ $course->title }}</a></h6>
                                                         <!-- Info -->
                                                         <div class="overflow-hidden">
-                                                            <h6 class="mb-0 text-end">85%</h6>
+                                                            @php
+                                                                $percentege = number_format((count($completed_lessons[$key]) / $lessons_by_enlist[$key]) * 100, 2);
+                                                            @endphp
+                                                            <h6 class="mb-0 text-end">{{ $percentege . '%'}}</h6>
                                                             <div class="progress progress-sm bg-primary bg-opacity-10">
                                                                 <div class="progress-bar bg-primary aos"
                                                                     role="progressbar" data-aos="slide-right"
                                                                     data-aos-delay="200" data-aos-duration="1000"
-                                                                    data-aos-easing="ease-in-out" style="width: 85%"
-                                                                    aria-valuenow="85" aria-valuemin="0"
+                                                                    data-aos-easing="ease-in-out" style="width: {{ $percentege . '%' }}"
+                                                                    aria-valuenow="{{ $percentege }}" aria-valuemin="0"
                                                                     aria-valuemax="100">
                                                                 </div>
                                                             </div>
@@ -273,9 +276,9 @@
                                             <td>
                                                 @if ($lessons_by_enlist[$key] == count($completed_lessons[$key]))
                                                     <button class="btn btn-sm btn-success me-1 mb-1 mb-x;-0 disabled"><i class="bi bi-check me-1"></i>Complete</button>
-                                                    <a href="#" class="btn btn-sm btn-light me-1"><i class="bi bi-arrow-repeat me-1"></i>Restart</a>
+                                                    {{-- <a href="#" class="btn btn-sm btn-light me-1"><i class="bi bi-arrow-repeat me-1"></i>Restart</a> --}}
                                                 @else    
-                                                    <a href="#" class="btn btn-sm btn-primary-soft me-1 mb-1 mb-md-0"><i
+                                                    <a href="/course/content/{{ $enlists[$key]->id }}" class="btn btn-sm btn-primary-soft me-1 mb-1 mb-md-0"><i
                                                     class="bi bi-play-circle me-1"></i>Continue</a>
                                                 @endif
                                             </td>
