@@ -54,6 +54,11 @@ class CourseController extends Controller
         $coursesActive = Course::select(['id', 'state_id'])->where('state_id', self::ACTIVE)->count();
         $totalCourses = Course::select(['id'])->count();
         $courses = Course::query();
+
+        if (Auth::user()->role_id != 1) {
+            $courses = $courses->where('user_id', Auth::user()->id);
+        }
+
         $search = '';
         if ($request->search) {
             $search = $request->search;
@@ -171,7 +176,6 @@ class CourseController extends Controller
             'state_id' => 'required|integer',
             'category_id' => 'required|integer',
             'subcategory_id' => 'required|integer',
-            'user_id' => 'required|integer',
             'language_id' => 'required|integer',
             'short_detail' => 'required|string',
             'requirements' => 'required|string',
@@ -184,7 +188,7 @@ class CourseController extends Controller
             'state_id' => $request->state_id,
             'category_id' => $request->category_id,
             'subcategory_id' => $request->subcategory_id,
-            'user_id' => $request->user_id,
+            'user_id' => $request->user_id ? $request->user_id : $course->user_id,
             'language_id' => $request->language_id,
             'short_detail' => $request->short_detail,
             'requirements' => $request->requirements,

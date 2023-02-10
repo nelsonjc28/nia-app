@@ -113,21 +113,23 @@
                                     </div>
 
                                     <!-- Course isntructor -->
-                                    <div class="col-md-6">
-                                        <label class="form-label">Instructor</label>
-                                        <select name="user_id" id="user_id"
-                                            class="form-select js-choice border-0 z-index-9 bg-transparent"
-                                            aria-label=".form-select-sm" data-search-enabled="true" required>
-                                            <option>Seleccione</option>
-                                            @foreach ($users as $user)
-                                                <option value="{{ $user->id }}"
-                                                    {{ $course->user_id == $user->id ? 'selected' : '' }}>
-                                                    {{ $user->name . ' ' . $user->last_name }}
-                                                </option>
-                                            @endforeach
+                                    @if (Auth::user()->role_id == 1)
+                                        <div class="col-md-6">
+                                            <label class="form-label">Instructor</label>
+                                            <select name="user_id" id="user_id"
+                                                class="form-select js-choice border-0 z-index-9 bg-transparent"
+                                                aria-label=".form-select-sm" data-search-enabled="true" required>
+                                                <option>Seleccione</option>
+                                                @foreach ($users as $user)
+                                                    <option value="{{ $user->id }}"
+                                                        {{ $course->user_id == $user->id ? 'selected' : '' }}>
+                                                        {{ $user->name . ' ' . $user->last_name }}
+                                                    </option>
+                                                @endforeach
 
-                                        </select>
-                                    </div>
+                                            </select>
+                                        </div>
+                                    @endif
 
                                     <!-- Course state -->
                                     <div class="col-md-6">

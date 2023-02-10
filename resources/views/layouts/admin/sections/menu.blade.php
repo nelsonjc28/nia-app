@@ -28,44 +28,58 @@
                     </a>
                     <!-- Submenu -->
                     <ul class="nav collapse flex-column" id="collapsepage" data-bs-parent="#navbar-sidebar">
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('category') }}">Categorias</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('subcategory') }}">Subcategorias</a>
-                        </li>
+                        @if (Auth::user()->role_id == 1)
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('category') }}">Categorias</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('subcategory') }}">Subcategorias</a>
+                            </li>
+                        @endif
                         <li class="nav-item"> <a class="nav-link" href="{{ route('course') }}">Cursos</a></li>
-                        <li class="nav-item"> <a class="nav-link" href="{{ route('certificate.index') }}">Consultar Certificados</a></li>
-                        <li class="nav-item"> <a class="nav-link" href="{{ route('resource') }}">Recursos</a></li>
-                        {{--   <li class="nav-item"> <a class="nav-link" href="admin-course-detail.html">Course
+                        @if (Auth::user()->role_id == 1)
+                            <li class="nav-item"> <a class="nav-link" href="{{ route('certificate.index') }}">Consultar
+                                    Certificados</a></li>
+                            <li class="nav-item"> <a class="nav-link" href="{{ route('resource') }}">Recursos</a></li>
+                            {{--   <li class="nav-item"> <a class="nav-link" href="admin-course-detail.html">Course
                                 Detail</a></li> --}}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('language') }}">Lenguajes de cursos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('coursePosition') }}">Posiciones de cursos</a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('language') }}">Lenguajes de cursos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('coursePosition') }}">Posiciones de cursos</a>
+                            </li>
+                        @endif
                     </ul>
                 </li>
+                @if (Auth::user()->role_id == 1)
+                    <!-- Menu item 3 -->
+                    <li class="nav-item"> <a
+                            class="nav-link {{ url()->current() == route('student') ? 'active' : '' }}"
+                            href="{{ route('student') }}"><i
+                                class="fas fa-user-graduate fa-fw me-2"></i>Estudiantes</a>
+                    </li>
 
-                <!-- Menu item 3 -->
-                <li class="nav-item"> <a class="nav-link {{ url()->current() == route('student') ? 'active' : '' }}"
-                        href="{{ route('student') }}"><i class="fas fa-user-graduate fa-fw me-2"></i>Estudiantes</a>
-                </li>
-
-                <!-- Menu item 4 -->
-                <li class="nav-item"> <a class="nav-link {{ url()->current() == route('instructor') ? 'active' : '' }}"
-                        href="{{ route('instructor') }}"> <i class="fas fa-user-tie fa-fw me-2"></i>Instructores</a>
-                </li>
+                    <!-- Menu item 4 -->
+                    <li class="nav-item"> <a
+                            class="nav-link {{ url()->current() == route('instructor') ? 'active' : '' }}"
+                            href="{{ route('instructor') }}"> <i
+                                class="fas fa-user-tie fa-fw me-2"></i>Instructores</a>
+                    </li>
+                @endif
 
                 <li class="nav-item"> <a class="nav-link {{ url()->current() == route('enlist') ? 'active' : '' }}"
-                        href="{{ route('enlist') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Enlists</a>
+                        href="{{ route('enlist') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Clientes Subscritos en
+                        cursos</a>
                 </li>
-                <li class="nav-item"> <a
-                        class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
-                        href="{{ route('finalSurvey.index') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Encuesta Final del
-                        curso</a>
-                </li>
+                @if (Auth::user()->role_id == 1)
+                    <li class="nav-item"> <a
+                            class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
+                            href="{{ route('finalSurvey.index') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Encuesta
+                            Final del
+                            curso</a>
+                    </li>
+                @endif
                 {{-- <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#collapseinstructors" role="button"
                         aria-expanded="false" aria-controls="collapseinstructors">

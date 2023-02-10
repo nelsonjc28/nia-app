@@ -7,7 +7,9 @@
     <div class="row mb-3">
         <div class="col-12 d-sm-flex justify-content-between align-items-center">
             <h1 class="h3 mb-2 mb-sm-0">Cursos</h1>
-            <a href="{{ route('course.create') }}" class="btn btn-sm btn-primary mb-0">Crear Curso</a>
+            @if (Auth::user()->role_id == 1)
+                <a href="{{ route('course.create') }}" class="btn btn-sm btn-primary mb-0">Crear Curso</a>
+            @endif
         </div>
     </div>
 
