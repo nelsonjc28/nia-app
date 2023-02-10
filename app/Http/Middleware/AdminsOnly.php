@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 class AdminsOnly
 {
     protected const ADMIN = 1;
+    protected const INSTRUCTOR = 2;
     /**
      * Handle an incoming request.
      *
@@ -18,7 +19,7 @@ class AdminsOnly
      */
     public function handle(Request $request, Closure $next)
     {
-        if (Auth::user()->role_id == self::ADMIN) {
+        if (Auth::user()->role_id == self::ADMIN || Auth::user()->role_id == self::INSTRUCTOR) {
             return $next($request);
         }
         return redirect()->back()->with('message', 'Unauthorized');
