@@ -604,7 +604,8 @@
             </form>
         </div>
     </div>
-    <div class="modal fade" id="edit_Lesson" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal modal-lg fade" id="edit_Lesson" tabindex="-1" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog">
             <form id="edit_LessonForm">
                 <input type="hidden" id="lesson_id">
@@ -789,7 +790,32 @@
                                 </div>
 
                                 <div class="edit_selectMultipleDiv row">
-                                    <div class="col-6 mb-3">
+                                    <div class="col-md-12 d-flex justify-content-end">
+                                        <button type="button" class="btn btn-primary" data-toggle="tooltip"
+                                            data-placement="top" title="Agregar pregunta"
+                                            onclick="showResponseModal()"><i class="bi bi-plus"></i></button>
+                                    </div>
+
+                                    <div class="col-md-12 table-responsive">
+                                        <table id="tResponses"
+                                            class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Pregunta</th>
+                                                    <th scope="col">Respuesta</th>
+                                                    <th scope="col">Op A</th>
+                                                    <th scope="col">Op B</th>
+                                                    <th scope="col">Op C</th>
+                                                    <th scope="col">Op D</th>
+                                                    <th scope="col">Acciones</th>
+                                                </tr>
+
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+
+                                    {{-- <div class="col-6 mb-3">
                                         <div class="form-group mb-2">
                                             <label class="form-label">Pregunta</label>
                                             <textarea class="form-control" name="question" id="edit_question" cols="10" rows="5"></textarea>
@@ -822,7 +848,7 @@
                                             <label class="form-label">Opcion D</label>
                                             <input name="option_d" class="form-control" id="edit_option_d">
                                         </div>
-                                    </div>
+                                    </div> --}}
                                 </div>
 
                             </div>
@@ -835,13 +861,73 @@
                                 </div>
 
                             </div>
-                            <div class="col-md-12 mb-3">
+                            <div class="col-md-12 mb-3 mt-3">
                                 <label for="state_id" class="form-label">Instrucciones *</label>
                                 <textarea class="form-control" name="instructions" id="edit_instructionLesson" cols="10" rows="3"
                                     required></textarea>
                             </div>
                         </div>
                     </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal modal-lg fade" id="response" tabindex="-1" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="responseForm">
+                <input type="hidden" name="response_id" id="response_id">
+                <input type="hidden" name="activity_id" id="activity_id">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Preguntas</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <!-- nombre -->
+                            <div class="col-6 mb-3">
+                                <div class="form-group mb-2">
+                                    <label class="form-label">Pregunta</label>
+                                    <textarea class="form-control" name="question" id="response_question" cols="10" rows="5"></textarea>
+                                </div>
+                                <div class="form-group mb-2">
+                                    <label class="form-label">Respuesta</label>
+                                    <select name="response_type_id" class="form-control" id="response_response_type_id">
+                                        <option>Seleccione</option>
+                                        @foreach ($responseTypes as $type)
+                                            <option value="{{ $type->id }}">{{ $type->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="form-group mb-2">
+                                    <label class="form-label">Opcion A</label>
+                                    <input name="option_a" class="form-control" id="response_option_a">
+                                </div>
+                                <div class="form-group mb-2">
+                                    <label class="form-label">Opcion B</label>
+                                    <input name="option_b" class="form-control" id="response_option_b">
+                                </div>
+                                <div class="form-group mb-2">
+                                    <label class="form-label">Opcion C</label>
+                                    <input name="option_c" class="form-control" id="response_option_c">
+                                </div>
+                                <div class="form-group mb-2">
+                                    <label class="form-label">Opcion D</label>
+                                    <input name="option_d" class="form-control" id="response_option_d">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>
@@ -902,7 +988,7 @@
         let edit_activityTypeLessons_id = document.querySelector('#edit_Lesson #edit_activity_type_id');
         let edit_choicesActivityTypeLesson = new Choices(edit_activityTypeLessons_id);
 
-        let edit_response_type_id = document.querySelector('#edit_Lesson #edit_response_type_id');
+        let edit_response_type_id = document.querySelector('#response #response_response_type_id');
         let edit_choicesResponse_type_id = new Choices(edit_response_type_id);
 
         let getSubcategories = function() {
@@ -1793,17 +1879,8 @@
                             });
                         }
                     })
-
                 }
-
-
-
-
             });
-
-
-
-
 
 
             //funciones para edsitar lecciones
@@ -1964,38 +2041,52 @@
                             $('#edit_Lesson #edit_instructionLesson').attr('required', true);
                             $('#edit_Lesson #edit_instructionLesson').val('');
 
+                            $('#response #activity_id').val(data[2][0].id);
+
                             activity_type_id = data[2][0].activity_type_id;
                             editGetTypes(activity_type_id)
                             if (activity_type_id == 2) {
                                 $('#edit_Lesson .edit_selectMultipleDiv').show();
                                 console.log(data[2][1]);
-                                $('#edit_Lesson #edit_question').attr('required', true);
-                                $('#edit_Lesson #edit_question').val(data[2][1][0].question);
-                                $('#edit_Lesson #edit_option_a').attr('required', true);
-                                $('#edit_Lesson #edit_option_a').val(data[2][1][0].option_a);
-                                $('#edit_Lesson #edit_option_b').attr('required', true);
-                                $('#edit_Lesson #edit_option_b').val(data[2][1][0].option_b);
-                                $('#edit_Lesson #edit_option_c').attr('required', true);
-                                $('#edit_Lesson #edit_option_c').val(data[2][1][0].option_c);
-                                $('#edit_Lesson #edit_option_d').attr('required', true);
-                                $('#edit_Lesson #edit_option_d').val(data[2][1][0].option_d);
-                                let respoonse_type_id = data[2][1][0].response_type_id;
+                                $('#tResponses tbody').empty();
+                                $.each(data[2][1], function(i, item) {
+                                    let name = '';
+                                    if (item.response_type_id == 1) {
+                                        name = 'A';
+                                    } else if (item.response_type_id == 2) {
+                                        name = 'B';
+                                    } else if (item.response_type_id == 3) {
+                                        name = 'C';
+                                    } else if (item.response_type_id == 4) {
+                                        name = 'D';
+                                    }
 
-                                edit_choicesResponse_type_id.setChoiceByValue(respoonse_type_id
-                                    .toString());
+                                    $('#tResponses tbody').append(`
+                                    <tr>
+                                                <td>${item.question}</td>
+                                                <td>${name}</td>
+                                                <td>${item.option_a}</td>
+                                                <td>${item.option_b}</td>
+                                                <td>${item.option_c}</td>
+                                                <td>${item.option_d}</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
+                                data-bs-placement="top" title="Editar" onclick="editResponse(${ item.id })">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                            <button type="button" class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
+                                data-bs-placement="top" title="Borrar" onclick="deleteResponse(${ item.id })">
+                                <i class="bi bi-trash"></i>
+                            </button></td>
+                                    </tr>
 
-                            } else {
-                                $('#edit_Lesson .edit_selectMultipleDiv').hide();
-                                $('#edit_Lesson #edit_question').prop('required', false);
-                                $('#edit_Lesson #edit_question').val('');
-                                $('#edit_Lesson #edit_option_a').prop('required', false);
-                                $('#edit_Lesson #edit_option_a').val('');
-                                $('#edit_Lesson #edit_option_b').prop('required', false);
-                                $('#edit_Lesson #edit_option_b').val('');
-                                $('#edit_Lesson #edit_option_c').prop('required', false);
-                                $('#edit_Lesson #edit_option_c').val('');
-                                $('#edit_Lesson #edit_option_d').prop('required', false);
-                                $('#edit_Lesson #edit_option_d').val('');
+                                    `);
+
+                                })
+
+
+
+
                             }
 
                         } else if (data[0].lesson_type_id == 6) {
@@ -2014,6 +2105,135 @@
                     }
                 })
             };
+
+            //response
+
+            editResponse = function(id) {
+                $.get({
+                    url: window.location.origin + "/lesson/response/show/" + id,
+                    success: function(data) {
+                        let modal = $('#response').modal('show');
+
+                        $('#response #response_id').val(data.id);
+
+                        $('#response #response_question').val(data.question);
+                        $('#response #response_option_a').val(data.option_a);
+                        $('#response #response_option_b').val(data.option_b);
+                        $('#response #response_option_c').val(data.option_c);
+                        $('#response #response_option_d').val(data.option_d);
+
+                        let respoonse_type_id = data.response_type_id;
+                        edit_choicesResponse_type_id.setChoiceByValue(respoonse_type_id
+                            .toString());
+                    }
+                })
+            };
+
+            showResponseModal = function() {
+                $('#response').modal('show');
+
+            };
+
+            $('#response').on('hidden.bs.modal', function() {
+
+                $('#response #response_id').val('');
+
+                $('#response #response_question').val('');
+                $('#response #response_option_a').val('');
+                $('#response #response_option_b').val('');
+                $('#response #response_option_c').val('');
+                $('#response #response_option_d').val('');
+
+            });
+
+            $('#response #responseForm').on('submit', function(e) {
+                e.preventDefault();
+
+                let data = $(this).serialize();
+                let id = $('#response #response_id').val();
+                let activityIsVisible = $('#createLesson #activityDiv').is(":visible");
+                $('#response #response_option_c').val('')
+                if ($('#response #response_response_type_id').val() == '') {
+                    e.preventDefault();
+                    toastr.error(
+                        'Debe llenar todos los campos.',
+                        'error!');
+                } else {
+
+                    $('#response').modal('hide');
+                    let url = id != '' && id != null ? window.location.origin + "/lesson/response/update/" +
+                        id : window.location.origin + "/lesson/response/store"
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: url,
+                        type: 'POST',
+                        data: data,
+                        success: function(data) {
+                            $('#edit_Lesson').modal('hide');
+                            editLesson(data);
+                            toastr.success(
+                                'El registro se a completado exitosamente.',
+                                'Exito!');
+                        },
+                        error: function(errors) {
+
+                            $.each(errors.responseJSON.errors, function(i, item) {
+                                toastr.error(
+                                    item[0],
+                                    'Error!')
+                            });
+                        }
+                    })
+                }
+            });
+
+            deleteResponse = function(id) {
+                $('#edit_Lesson').modal('hide');
+                Swal.fire({
+                    title: 'Esta seguro que desea eliminar?',
+                    text: "No podra revertir esta accion!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Si, borrar!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        let url = window.location.origin + "/lesson/response/destroy/" + id;
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
+                                    'content')
+                            },
+                            url,
+                            type: 'delete',
+                            data: {
+                                'id': id
+                            },
+                            success: function(data) {
+
+                                editLesson(data);
+                                Swal.fire(
+                                    'Borrado!',
+                                    'El registro a sido eliminado exitosamente.',
+                                    'success'
+                                )
+
+                                toastr.success(
+                                    'El registro a sido eliminado exitosamente.',
+                                    'Exito!')
+                            }
+                        })
+                    }
+                })
+
+            }
+
+
 
             $('#edit_Lesson').on('hidden.bs.modal', function() {
                 $('#edit_Lesson #edit_titleLesson').val('');

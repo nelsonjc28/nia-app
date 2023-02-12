@@ -16,6 +16,7 @@ use App\Models\Compressed;
 use App\Models\Response;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Action;
 
 class LessonController extends Controller
 {
@@ -81,6 +82,22 @@ class LessonController extends Controller
             $lesson,
             $lesson->state,
         ]);
+    }
+
+    public function storeResponse(Request $request)
+    {
+        $request->validate([
+            'activity_id' => 'required|integer',
+            'response_type_id' => 'required|integer',
+            'question' => 'required|string:250',
+            'option_a' => 'required|string:250',
+            'option_b' => 'required|string:250',
+            'option_c' => 'required|string:250',
+            'option_d' => 'required|string:250',
+        ]);
+        $activity = Activity::where('id', $request->activity_id)->first();
+        $this->createSelectMultiple($activity, $request);
+        return response()->json($activity->lesson_id);
     }
 
     public function finalClass(Course $course)
@@ -301,6 +318,11 @@ class LessonController extends Controller
         ]);
     }
 
+    public function showResponse(Response $response)
+    {
+        return response()->json($response);
+    }
+
     public function update(Request $request, Lesson $lesson)
     {
 
@@ -334,6 +356,24 @@ class LessonController extends Controller
         } catch (customException $e) {
             return response()->json(['error' => $e->errorMessage(), 404]);
         }
+    }
+
+    public function updateResponse(Request $request, Response $response)
+    {
+
+        $request->validate([
+            'response_id' => 'required|integer',
+            'activity_id' => 'required|integer',
+            'response_type_id' => 'required|integer',
+            'question' => 'required|string:250',
+            'option_a' => 'required|string:250',
+            'option_b' => 'required|string:250',
+            'option_c' => 'required|string:250',
+            'option_d' => 'required|string:250',
+        ]);
+        $activity = Activity::where('id', $request->activity_id)->first();
+        $this->updateSelectMultiple($response, $request);
+        return response()->json($activity->lesson_id);
     }
 
     public function calcNewPosition(Lesson $lesson, Request $request)
@@ -661,28 +701,17 @@ class LessonController extends Controller
         $activity->description = $request->activity_description;
         $activity->activity_type_id = $request->activity_type_id;
         $activity->save();
-
-        if ($activity->activity_type_id == 2) {
-            $this->updateSelectMultiple($activity, $request);
-        }
     }
 
-    public function updateSelectMultiple(Activity $activity, Request $request)
+    public function updateSelectMultiple(Response $response, Request $request)
     {
-        $responses = $activity->response;
-        if ($responses) {
-            foreach ($responses as $response) {
-                $response->question = $request->question;
-                $response->response_type_id = $request->response_type_id;
-                $response->option_a = $request->option_a;
-                $response->option_b = $request->option_b;
-                $response->option_c = $request->option_c;
-                $response->option_d = $request->option_d;
-                $response->save();
-            }
-        } else {
-            $this->createSelectMultiple($activity, $request);
-        }
+        $response->question = $request->question;
+        $response->response_type_id = $request->response_type_id;
+        $response->option_a = $request->option_a;
+        $response->option_b = $request->option_b;
+        $response->option_c = $request->option_c;
+        $response->option_d = $request->option_d;
+        $response->save();
     }
     public function updateImage(Lesson $lesson, Request $request)
     {
@@ -763,5 +792,14 @@ class LessonController extends Controller
         $lesson->delete();
 
         return response()->json($lesson);
+    }
+
+    public function deleteResponse(Response $response)
+    {
+        $response->delete();
+
+        $activity = Activity::where('id', $response->activity_id)->first();
+
+        return response()->json($activity->lesson_id);
     }
 }

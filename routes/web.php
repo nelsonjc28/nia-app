@@ -185,11 +185,15 @@ Route::DELETE('/chapter/destroy/{chapter}', [ChapterController::class, 'delete']
 //lesson
 Route::get('/lesson/data/{course_id}/{query?}', [LessonController::class, 'data'])->name('lesson.data');
 Route::post('/lesson/store', [LessonController::class, 'store'])->name('lesson.store');
+Route::post('/lesson/response/store', [LessonController::class, 'storeResponse'])->name('lesson.storeResponse');
 Route::get('/lesson/edit/{lesson}', [LessonController::class, 'edit'])->name('lesson.edit');
 Route::get('/lesson/show/{lesson}', [LessonController::class, 'show'])->name('lesson.show');
+Route::get('/lesson/response/show/{response}', [LessonController::class, 'showResponse'])->name('lesson.showResponse');
 Route::post('/lesson/final/class/{course}', [LessonController::class, 'finalClass'])->name('lesson.finalClass');
 Route::post('/lesson/update/{lesson}', [LessonController::class, 'update'])->name('lesson.update');
+Route::post('/lesson/response/update/{response}', [LessonController::class, 'updateResponse'])->name('lesson.updateResponse');
 Route::DELETE('/lesson/destroy/{lesson}', [LessonController::class, 'delete'])->name('lesson.delete');
+Route::DELETE('/lesson/response/destroy/{response}', [LessonController::class, 'deleteResponse'])->name('lesson.deleteResponse');
 
 //chapter
 Route::get('/activity/type/get/types', [ActivityTypeController::class, 'getTypes'])->name('chapter.getTypes');
