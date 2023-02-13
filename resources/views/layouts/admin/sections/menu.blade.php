@@ -70,14 +70,14 @@
 
                 <li class="nav-item"> <a class="nav-link {{ url()->current() == route('enlist') ? 'active' : '' }}"
                         href="{{ route('enlist') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Clientes Subscritos en
-                        cursos</a>
+                        cursos </a>
                 </li>
                 @if (Auth::user()->role_id == 1)
                     <li class="nav-item"> <a
                             class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
                             href="{{ route('finalSurvey.index') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Encuesta
                             Final del
-                            curso</a>
+                            curso </a>
                     </li>
                 @endif
                 {{-- <li class="nav-item">

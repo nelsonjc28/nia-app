@@ -1005,7 +1005,6 @@
                         disabled: false
                     }];
                     $.each(data, function(i, item) {
-
                         options.push({
                             value: item.id,
                             label: item.name,
@@ -1366,16 +1365,13 @@
                     url: window.location.origin + "/chapter/get/chapters/" + course_id,
                     success: function(data) {
                         let options = [];
-                        console.log(data)
 
                         $.each(data, function(i, item) {
                             let name = '';
                             if (typeof item.name === 'object') {
                                 name = item.name.es;
-                                console.log(item.name)
 
                             } else {
-                                console.log(item.name)
                                 name = item.name;
                             }
 
@@ -1426,7 +1422,6 @@
                             selected: true,
                             disabled: false
                         });
-                        console.log(options);
                         choicesActivityTypeLesson.clearChoices();
                         choicesActivityTypeLesson.setChoices(options);
                     },
@@ -2047,7 +2042,6 @@
                             editGetTypes(activity_type_id)
                             if (activity_type_id == 2) {
                                 $('#edit_Lesson .edit_selectMultipleDiv').show();
-                                console.log(data[2][1]);
                                 $('#tResponses tbody').empty();
                                 $.each(data[2][1], function(i, item) {
                                     let name = '';

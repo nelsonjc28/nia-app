@@ -20,6 +20,7 @@ use App\Models\Compressed;
 use App\Models\Pdf;
 use App\Models\Response as Questions;
 use Response;
+use Illuminate\Support\Facades\Auth;
 
 class EnlistController extends Controller
 {
@@ -31,7 +32,7 @@ class EnlistController extends Controller
 
     public function data($query = null)
     {
-        
+
         $categories = Enlist::query()/* where('role_id', self::INSTRUCTOR) */;
         if ($query) {
             $categories = $categories->where('name', 'LIKE', '%' . $query . '%');
@@ -67,20 +68,38 @@ class EnlistController extends Controller
 
     public function index()
     {
-        
-        $enlists = Enlist::with('state', 'user')->get();
-        $courses = []; 
-        foreach ($enlists as $key => $enlist) {
-        $courses[$key] = Course::where('id', $enlist->course_id)->first();
+        if (Auth::user()->role_id == 1) {
+            $enlists = Enlist::with('state', 'user')->get();
+            $courses = [];
+            foreach ($enlists as $key => $enlist) {
+                $courses[$key] = Course::where('id', $enlist->course_id)->first();
+            }
+        } else {
+            $enlists = Enlist::join('courses', 'enlists.course_id', '=', 'courses.id')
+                ->select([
+                    'enlists.id',
+                    'enlists.state_id',
+                    'enlists.course_id',
+                    'enlists.user_id',
+                    'courses.user_id as course_user_id',
+                ])
+                ->where('courses.user_id', Auth::user()->id)
+                ->with('state', 'user')->get();
+
+            $courses = [];
+            foreach ($enlists as $key => $enlist) {
+                $courses[$key] = Course::where('id', $enlist->course_id)->first();
+            }
         }
-        // dd($enlists);
+
+         
         return view('admin.enlist.index', compact('enlists', 'courses'));
     }
 
     public function show($id)
     {
         $enlist_lessons_all = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get();
-        
+
         $enlist_lessons = [];
         foreach ($enlist_lessons_all as $key => $value) {
             if ($value->activityNotification->isNotEmpty()) {
@@ -89,8 +108,6 @@ class EnlistController extends Controller
         }
         // dd($enlist_lessons_all);
         return view('admin.enlist.show', compact('enlist_lessons'));
-
-      
     }
 
     public function evaluarEnlistLesson($id)
@@ -111,18 +128,18 @@ class EnlistController extends Controller
                 $data['comment'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->orderBy('created_at', 'desc')->first();
                 $data['responses'] = [];
                 $data['correct_responses'] = [];
-                foreach ($data['questions'] as $question ) {
+                foreach ($data['questions'] as $question) {
                     $data['responses'][] = ActivityResponse::where('enlist_lesson_id', $data['enlist_lessons']->id)->where('response_id', $question->id)->first();
-                    if ($question->response_type_id == '1' ) {
+                    if ($question->response_type_id == '1') {
                         $data['correct_responses'][] = $question->option_a;
                     }
-                    if ($question->response_type_id == '2' ) {
+                    if ($question->response_type_id == '2') {
                         $data['correct_responses'][] = $question->option_b;
                     }
-                    if ($question->response_type_id == '3' ) {
+                    if ($question->response_type_id == '3') {
                         $data['correct_responses'][] = $question->option_c;
                     }
-                    if ($question->response_type_id == '4' ) {
+                    if ($question->response_type_id == '4') {
                         $data['correct_responses'][] = $question->option_d;
                     }
                 }
@@ -130,13 +147,11 @@ class EnlistController extends Controller
             if ($data['activity']->activity_type_id == '3') {
                 $data['answer'] = 'file';
                 $data['comment'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->orderBy('created_at', 'desc')->first();
-
             }
             return view('admin.enlist.evaluarlesson', $data);
-        }else {
+        } else {
             return redirect('/enlists');
         }
-      
     }
 
     public function saveEvaluar(Request $request, $id)
@@ -162,7 +177,6 @@ class EnlistController extends Controller
                 'enlist_lesson_id' => $request->enlist_lesson_id,
                 'user_id' => $request->user_id
             ]);
-            
         }
         return redirect('/enlists-lesson/evaluar/' . $request->enlist_lesson_id)->withMessage('Evaluación realizada');
     }
@@ -174,35 +188,31 @@ class EnlistController extends Controller
             $filepath = public_path('courses/student_file/' . $file->image);
         }
         if ($file == null) {
-            $file = Compressed::where('compressedable_type', 'App\Models\EnlistLesson')->where('compressedable_id', $id)->first();    
+            $file = Compressed::where('compressedable_type', 'App\Models\EnlistLesson')->where('compressedable_id', $id)->first();
             if ($file != null) {
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
         }
         if ($file == null) {
-            $file = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)->first();  
+            $file = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)->first();
             if ($file != null) {
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
         }
-        return Response::download($filepath); 
-
+        return Response::download($filepath);
     }
 
     public function delete($id)
-    {  
+    {
         $enlist = Enlist::where('id', $id)->first();
         $enlist->delete();
         return redirect()->back()->with('success', 'Enlist deleted succesfully');
-        
     }
 
     public function deleteLesson($id)
-    {  
+    {
         $enlist_lesson = EnlistLesson::where('id', $id)->first();
         $enlist_lesson->delete();
         return redirect()->back()->with('success', 'Enlist Lesson deleted succesfully');
-        
     }
-
 }
