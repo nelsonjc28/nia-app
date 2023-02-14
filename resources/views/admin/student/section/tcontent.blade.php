@@ -117,7 +117,7 @@
                 <tr>
                     <th scope="col" class="border-0 rounded-start">Nombre</th>
                     <th scope="col" class="border-0">Se unio en</th>
-                    <th scope="col" class="border-0">Progreso</th>
+                    {{-- <th scope="col" class="border-0">Progreso</th> --}}
                     <th scope="col" class="border-0">Cursos</th>
                     <th scope="col" class="border-0 rounded-end">Acciones</th>
                 </tr>
@@ -125,7 +125,7 @@
 
             <!-- Table body START -->
             <tbody>
-                @foreach ($students as $student)
+                @foreach ($students as $key => $student)
                     <tr id="student_{{ $student->id }}">
                         <!-- Table data -->
                         <td>
@@ -143,7 +143,7 @@
                             </div>
                         </td>
                         <td>29 Aug 2021</td>
-                        <td class="text-center text-sm-start">
+                        {{-- <td class="text-center text-sm-start">
                             <div class="overflow-hidden">
                                 <h6 class="mb-0">85%</h6>
                                 <div class="progress progress-sm bg-primary bg-opacity-10">
@@ -154,9 +154,9 @@
                                     </div>
                                 </div>
                             </div>
-                        </td>
+                        </td> --}}
                         <!-- Table data -->
-                        <td>15</td>
+                        <td><a href="{{ route('enlist', [$student->id]) }}">{{ $student->total_enlists }}</a></td>
 
                         <!-- Table data -->
                         <td>

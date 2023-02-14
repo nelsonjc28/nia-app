@@ -14,6 +14,8 @@ use App\Models\StatusLesson;
 use App\Models\Comment;
 use App\Models\ActivityAnswer;
 use App\Models\ActivityResponse;
+use App\Models\Certificate;
+use App\Models\Lesson;
 use App\Models\ActivityNotification;
 use App\Models\Image;
 use App\Models\Compressed;
@@ -24,6 +26,8 @@ use Illuminate\Support\Facades\Auth;
 
 class EnlistController extends Controller
 {
+    protected const STUDENT = 3;
+
     public function __construct()
     {
         $this->middleware('auth');
@@ -66,34 +70,47 @@ class EnlistController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-    public function index()
-    {
-        if (Auth::user()->role_id == 1) {
-            $enlists = Enlist::with('state', 'user')->get();
-            $courses = [];
-            foreach ($enlists as $key => $enlist) {
-                $courses[$key] = Course::where('id', $enlist->course_id)->first();
-            }
-        } else {
-            $enlists = Enlist::join('courses', 'enlists.course_id', '=', 'courses.id')
-                ->select([
-                    'enlists.id',
-                    'enlists.state_id',
-                    'enlists.course_id',
-                    'enlists.user_id',
-                    'courses.user_id as course_user_id',
-                ])
-                ->where('courses.user_id', Auth::user()->id)
-                ->with('state', 'user')->get();
-
-            $courses = [];
-            foreach ($enlists as $key => $enlist) {
-                $courses[$key] = Course::where('id', $enlist->course_id)->first();
+    public function index($id)
+    {   
+        $data['certificates'] = Certificate::where('user_id', $id)->get();
+        $data['enlists'] = Enlist::where('user_id', $id)->get();        
+        $data['courses'] = []; 
+        foreach ($data['enlists'] as $key => $enlist) {
+        $data['courses'][$key] = Course::where('id', $enlist->course_id)->first();
+        }
+        $data['chapters'] = [];
+        foreach ($data['courses'] as $key => $course) {
+            $data['chapters'][] = Chapter::where('course_id', $course['id'])->get();
+        }
+        $data['lessons'] = [];
+        $data['total_lessons'] = [];
+        foreach ($data['chapters'] as $key => $courses) {
+            foreach ($courses as $key2 => $chapter) {
+                $data['lessons'][$key][$key2] = Lesson::where('chapter_id', $chapter['id'])->get();
+                $data['total_lessons'][$key][$key2] = count(Lesson::where('chapter_id', $chapter['id'])->get());
             }
         }
-
+        $data['lessons_by_enlist'] = [];
+        foreach ($data['total_lessons'] as $total_lesson) {
+            $data['lessons_by_enlist'][] = array_sum($total_lesson);
+        }
+        $data['completed_lessons'] = [];
+        $data['total_completed_lessons'] = [];
+        foreach ($data['enlists'] as $enlist) {
+            $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get();
+            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
+        }
+        $data['completed_courses'] = [];
+        foreach ($data['enlists'] as $key => $enlist) {
+            if (count($data['completed_lessons'][$key]) == $data['lessons_by_enlist'][$key] ) {
+                $data['completed_courses'][] = 1;
+            } else {
+                $data['completed_courses'][] = 0;
+            }
+        }
+        // dd('hola');
          
-        return view('admin.enlist.index', compact('enlists', 'courses'));
+        return view('admin.enlist.index', $data);
     }
 
     public function show($id)

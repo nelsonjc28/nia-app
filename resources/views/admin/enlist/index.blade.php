@@ -46,6 +46,7 @@
                         <tr>
                             <th scope="col" class="border-0 rounded-start">Estudiante</th>
                             <th scope="col" class="border-0">Curso</th>
+                            <th scope="col" class="border-0">Progreso</th>
                             <th scope="col" class="border-0">Status</th>
                             <th scope="col" class="border-0 rounded-end">Acciones</th>
                         </tr>
@@ -79,6 +80,23 @@
                                         <!-- Info -->
                                         <div class="ms-2">
                                             <h6 class="mb-0 fw-light">{{ $courses[$key]->title }}</h6>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="overflow-hidden">
+                                        @php
+                                            $percentege = number_format((count($completed_lessons[$key]) / $lessons_by_enlist[$key]) * 100, 2);
+                                        @endphp
+                                        <h6 class="mb-0 text-end">{{ $percentege . '%'}}</h6>
+                                        <div class="progress progress-sm bg-primary bg-opacity-10">
+                                            <div class="progress-bar bg-primary aos"
+                                                role="progressbar" data-aos="slide-right"
+                                                data-aos-delay="200" data-aos-duration="1000"
+                                                data-aos-easing="ease-in-out" style="width: {{ $percentege . '%' }}"
+                                                aria-valuenow="{{ $percentege }}" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                            </div>
                                         </div>
                                     </div>
                                 </td>

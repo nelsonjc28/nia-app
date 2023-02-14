@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\User;
+use App\Models\Enlist;
+use App\Models\Course;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Img;
@@ -24,8 +26,11 @@ class StudentController extends Controller
             $students = $students->where('name', 'LIKE', '%' . $query . '%')
                 ->orWhere('last_name', 'LIKE', '%' . $query . '%');
         }
-
         $students = $students->groupBy('id')->paginate(12);
+        foreach ($students as $key => $student) {
+            $student->total_enlists = count(Enlist::where('user_id', $student->id)->get());;
+            
+        }
         return response()->json([
             view('admin.student.section.tcontent', compact('students'))->render(),
             view('admin.student.section.pagination', compact('students'))->render(),
