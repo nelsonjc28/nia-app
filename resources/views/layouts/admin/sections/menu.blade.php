@@ -68,10 +68,10 @@
                     </li>
                 @endif
 
-                <li class="nav-item"> <a class="nav-link {{ url()->current() == route('enlist') ? 'active' : '' }}"
+                {{-- <li class="nav-item"> <a class="nav-link {{ url()->current() == route('enlist') ? 'active' : '' }}"
                         href="{{ route('enlist') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Clientes Subscritos en
                         cursos </a>
-                </li>
+                </li> --}}
                 @if (Auth::user()->role_id == 1)
                     <li class="nav-item"> <a
                             class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"

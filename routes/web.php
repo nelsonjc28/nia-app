@@ -156,7 +156,7 @@ Route::post('/course/enlist/{course?}', [EnlistController::class, 'store'])->nam
 
 //EnlistAdmin
 Route::get('/enlists/data/{query?}', [EnlistAdminController::class, 'data'])->name('enlist.data');
-Route::get('/enlists', [EnlistAdminController::class, 'index'])->name('enlist');
+Route::get('/enlists/{id}', [EnlistAdminController::class, 'index'])->name('enlist');
 Route::DELETE('/enlists/destroy/{id}', [EnlistAdminController::class, 'delete'])->name('enlist.delete');
 Route::get('/enlists/show/{id}', [EnlistAdminController::class, 'show'])->name('enlist.show');
 Route::DELETE('/enlists-lesson/destroy/{id}', [EnlistAdminController::class, 'deleteLesson'])->name('enlist_lesson.delete');

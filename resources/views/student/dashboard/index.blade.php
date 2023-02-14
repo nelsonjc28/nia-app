@@ -35,10 +35,6 @@
                                     <h1 class="my-1 fs-4">{{ Auth::user()->full_name }}</h1>
                                     <ul class="list-inline mb-0">
                                         <li class="list-inline-item me-3 mb-1 mb-sm-0">
-                                            <span class="h6">255</span>
-                                            <span class="text-body fw-light">points</span>
-                                        </li>
-                                        <li class="list-inline-item me-3 mb-1 mb-sm-0">
                                             <span class="h6">{{ array_sum($completed_courses) }}</span>
                                             <span class="text-body fw-light">Completed courses</span>
                                         </li>
@@ -192,12 +188,11 @@
                         <div class="card-body">
 
                             <!-- Search and select START -->
-                            <div class="row g-3 align-items-center justify-content-between mb-4">
+                            {{-- <div class="row g-3 align-items-center justify-content-between mb-4">
                                 <!-- Content -->
                                 <div class="col-md-8">
                                     <form class="rounded position-relative">
-                                        <input class="form-control pe-5 bg-transparent" type="search"
-                                            placeholder="Search" aria-label="Search">
+                                        <input type="text" id="myInputTextField" class="form-control" placeholder="Search Anything here">
                                         <button
                                             class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
                                             type="submit">
@@ -220,12 +215,12 @@
                                         </select>
                                     </form>
                                 </div>
-                            </div>
+                            </div> --}}
                             <!-- Search and select END -->
 
                             <!-- Course list table START -->
                             <div class="table-responsive border-0">
-                                <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+                                <table class="table table-dark-gray align-middle p-2 mb-0 table-hover" id="myTable">
                                     <!-- Table head -->
                                     <thead>
                                         <tr>
@@ -244,11 +239,6 @@
                                             <!-- Table data -->
                                             <td>
                                                 <div class="d-flex align-items-center">
-                                                    <!-- Image -->
-                                                    <div class="w-100px">
-                                                        <img src="assets/images/courses/4by3/08.jpg" class="rounded"
-                                                            alt="">
-                                                    </div>
                                                     <div class="mb-0 ms-2">
                                                         <!-- Title -->
                                                         <h6><a href="#">{{ $course->title }}</a></h6>
@@ -291,7 +281,7 @@
                             <!-- Course list table END -->
 
                             <!-- Pagination START -->
-                            <div class="d-sm-flex justify-content-sm-between align-items-sm-center mt-4 mt-sm-3">
+                            {{-- <div class="d-sm-flex justify-content-sm-between align-items-sm-center mt-4 mt-sm-3">
                                 <!-- Content -->
                                 <p class="mb-0 text-center text-sm-start">Showing 1 to 8 of 20 entries</p>
                                 <!-- Pagination -->
@@ -307,7 +297,7 @@
                                                     class="fas fa-angle-right"></i></a></li>
                                     </ul>
                                 </nav>
-                            </div>
+                            </div> --}}
                             <!-- Pagination END -->
                         </div>
                         <!-- Card body START -->
@@ -319,4 +309,26 @@
     </section>
     <!-- =======================
                 Page content END -->
+@endsection
+
+@section('script')
+<script>
+    $(document).ready( function () {
+    $('#myTable').DataTable({
+        "paging": true,
+        "scrollY": false,
+        "lengthChange": false,
+        "lengthMenu": [10],
+        "searching": true,
+        "ordering": false,
+        "info": true,
+        "autoWidth": true,
+        "responsive": true,
+        "orderCellsTop": false,
+        "fixedHeader": false,
+        
+    });
+   
+    });
+</script>
 @endsection
