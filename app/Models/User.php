@@ -72,16 +72,14 @@ class User extends Authenticatable
     {
         return $this->morphOne(Image::class, 'imageable');
     }
-<<<<<<< HEAD
-    
+
     public function resources()
     {
         return $this->belongsToMany(Resource::class);
-=======
-
+    }
+    
     public function enlists()
     {
         return $this->hasMany(Enlist::class, 'user_id');
->>>>>>> 147a5109f3bd34f4cc43d50e0a81da3b7fa4e14d
     }
 }
