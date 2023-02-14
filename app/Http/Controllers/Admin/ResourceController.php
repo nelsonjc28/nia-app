@@ -1,24 +1,35 @@
 <?php
 
 namespace App\Http\Controllers\admin;
+
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Models\Course;
+use App\Models\Image;
+use App\Models\Resource;
 use Illuminate\Http\Request;
+use Img;
 
 class ResourceController extends Controller
 {
+    protected const ACTIVE = 1;
+
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     public function data($query = null)
     {
-        $categories = Category::query()/* where('role_id', self::INSTRUCTOR) */;
+        $resources = Resource::query()/* where('role_id', self::INSTRUCTOR) */;
         if ($query) {
-            $categories = $categories->where('name', 'LIKE', '%' . $query . '%');
+            $resources = $resources->where('name', 'LIKE', '%' . $query . '%');
         }
 
-        $categories = $categories->groupBy('id')->paginate(12);
-        // return response()->json($categories);
-
+        $resources = $resources->groupBy('id')->paginate(12);
         return response()->json([
-            view('admin.category.section.tcontent', compact('categories'))->render(),
-            view('admin.category.section.pagination', compact('categories'))->render(),
+            view('admin.resource.section.tcontent', compact('resources'))->render(),
+            view('admin.resource.section.pagination', compact('resources'))->render(),
         ]);
     }
 
@@ -57,36 +68,92 @@ class ResourceController extends Controller
 
         $request->validate([
             'name' => 'required|string:250',
-            'icon' => 'required|string|max:250',
+            'user_id' => 'required',
+            'course_id' => 'required',
             'state_id' => 'required|integer',
         ]);
 
-        $category = Category::create([
+        $resource = Resource::create([
             'name' => $request->name,
-            'icon' => $request->icon,
             'state_id' => $request->state_id,
-            'password' => $request->password,
         ]);
 
+        $resource->users()->sync($request->user_id);
+        $resource->courses()->sync($request->course_id);
+
+        $this->saveImg($request, $resource);
+
         return response()->json([
-            $category,
-            $category->state,
+            $resource,
+            $resource->users(),
+            $resource->courses()
         ]);
     }
 
+
+    public function saveImg(Request $request, Resource $resource)
+    {
+
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $fileName = time() . '.' . $image->getClientOriginalExtension();
+            $destinationPath = public_path('courses/coverImg/');
+            $thumbnailImage = Img::make($image);
+            $thumbnailImage->save($destinationPath . $fileName);
+            $thumbnailImage->resize(400, 400);
+            $thumbnailImage->save();
+            $className = get_class($resource);
+            $haveImg = Image::where('imageable_id', $resource->id)->where('imageable_type', $className)->count();
+
+            if ($haveImg != 0) {
+                $img = Image::where('imageable_id', $resource->id)->where('imageable_type', $className)->first();
+
+                unlink(public_path('courses/coverImg/' . $img->image));
+                $img->delete();
+            }
+
+            $imgUser = Image::create([
+                'image' => $fileName,
+                'imageable_id' => $resource->id,
+                'imageable_type' => Resource::class,
+                'type' => 'image',
+            ]);
+
+            return $imgUser;
+        }
+    }
     /**
      * Display the specified resource.
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Category $category)
+    public function show(Resource $resource)
     {
         return response()->json([
-            $category,
-            $category->state,
+            $resource,
+            $resource->state,
+            $resource->users,
+            $resource->courses,
         ]);
     }
+
+    public function showQr(Resource $resource)
+    {
+        return view('admin.resource.showQr', compact('resource'));
+    }
+
+    public function usersAll()
+    {
+        return response()->json(User::where('state_id', self::ACTIVE)->get());
+    }
+
+
+    public function coursesAll()
+    {
+        return response()->json(Course::where('state_id', self::ACTIVE)->get());
+    }
+
 
     /**
      * Update the specified resource in storage.
@@ -95,28 +162,31 @@ class ResourceController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Category $category)
+    public function update(Request $request, Resource $resource)
     {
 
         $request->validate([
             'name' => 'required|string:250',
-            'icon' => 'required|string|max:250',
+            'user_id' => 'required',
+            'course_id' => 'required',
             'state_id' => 'required|integer',
         ]);
-        //se extrae el anterior icono para enviarlo al front y eliminar la clase
-        $oldIcon = $category->icon;
 
-        $category->update([
+        $resource->update([
             'name' => $request->name,
-            'icon' => $request->icon,
             'state_id' => $request->state_id,
-            'password' => $request->password ? $request->password : $category->password,
         ]);
 
+        $resource->users()->sync($request->user_id);
+        $resource->courses()->sync($request->course_id);
+
+        $this->saveImg($request, $resource);
+
         return response()->json([
-            $category,
-            $category->state,
-            $oldIcon,
+            $resource,
+            $resource->state,
+            $resource->users,
+            $resource->courses,
         ]);
     }
 
@@ -126,10 +196,10 @@ class ResourceController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function delete(Category $category)
+    public function delete(Resource $resource)
     {
-        $category->delete();
+        $resource->delete();
 
-        return response()->json($category);
+        return response()->json($resource);
     }
 }

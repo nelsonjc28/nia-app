@@ -24,7 +24,7 @@ class Course extends Model
         'includes_certificate'
     ];
 
-    
+
 
     protected $appends = [
         'sub_short_detail',
@@ -77,5 +77,10 @@ class Course extends Model
     public function image()
     {
         return $this->morphOne(Image::class, 'imageable');
+    }
+
+    public function resources()
+    {
+        return $this->belongsToMany(Resource::class);
     }
 }

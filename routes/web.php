@@ -129,14 +129,16 @@ Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->
 
 //resourse
 Route::get('/resource', [ResourceController::class, 'index'])->name('resource');
+Route::get('/resource/data/{query?}', [ResourceController::class, 'data'])->name('resource.data');
 Route::get('/resource/create', [ResourceController::class, 'create'])->name('resource.create');
 Route::post('/resource/store', [ResourceController::class, 'store'])->name('resource.store');
 Route::get('/resource/edit/{course}', [ResourceController::class, 'edit'])->name('resource.edit');
-Route::get('/resource/show/{course}', [ResourceController::class, 'show'])->name('resource.show');
+Route::get('/resource/show/{resource}', [ResourceController::class, 'show'])->name('resource.show');
 Route::get('/resource/users/all', [ResourceController::class, 'usersAll'])->name('resource.usersAll');
-Route::post('/resource/update/{course}', [ResourceController::class, 'update'])->name('resource.update');
-Route::get('/resourse/copy/{course}', [ResourceController::class, 'copy'])->name('resource.copy');
-Route::DELETE('/resource/destroy/{course}', [ResourceController::class, 'delete'])->name('resource.delete');
+Route::get('/resource/courses/all', [ResourceController::class, 'coursesAll'])->name('resource.coursesAll');
+Route::post('/resource/update/{resource}', [ResourceController::class, 'update'])->name('resource.update');
+Route::get('/resourse/show/qr/{resource}', [ResourceController::class, 'showQr'])->name('resource.showQr');
+Route::DELETE('/resource/destroy/{resource}', [ResourceController::class, 'delete'])->name('resource.delete');
 
 
 
@@ -211,6 +213,10 @@ Route::DELETE('/select/multiple/destroy/{lesson}', [SelectMultipleController::cl
 
 //myCourses
 Route::get('/my/courses', [CourseController::class, 'myCourses'])->name('myCourses');
+
+//myRsources
+Route::get('/my/resources', [CourseController::class, 'myResources'])->name('myResources');
+
 
 //download
 Route::get('/download/compressed/{file}', [DownloadFileController::class, 'compressed'])->name('download.compressed');

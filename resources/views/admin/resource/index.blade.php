@@ -75,18 +75,7 @@
                                 <input type="text" name="name" class="form-control" placeholder="Nombre"
                                     id="name" required>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Usuarios</label>
-                                <select id="lenguage_id" name="language_id"
-                                    class="form-select js-choice border-0 z-index-9 bg-transparent"
-                                    aria-label=".form-select-sm" data-remove-item-button="true" required>
-                                    <option>Seleccione</option>
-                                    {{-- @foreach ($languages as $language)
-                                        <option value="{{ $language->id }}">{{ $language->name }}
-                                        </option>
-                                    @endforeach --}}
-                                </select>
-                            </div>
+
                             <div class="col-md-6 mb-3">
                                 <label for="state_id" class="form-label">Estatus *</label>
                                 <select name="state_id" class="form-control" id="state_id" required>
@@ -94,11 +83,24 @@
                             </div>
 
                             <div class="col-md-6">
+                                <label class="form-label">Usuarios</label>
+                                <select id="user_id" name="user_id[]"
+                                    class="form-select border-0 z-index-9 bg-transparent" aria-label=".form-select-sm"
+                                    data-remove-item-button="true" multiple>
+                                    {{-- @foreach ($languages as $language)
+                                        <option value="{{ $language->id }}">{{ $language->name }}
+                                        </option>
+                                    @endforeach --}}
+                                </select>
+                            </div>
+
+
+                            <div class="col-md-6">
                                 <label class="form-label">Cursos</label>
-                                <select id="lenguage_id" name="language_id"
-                                    class="form-select js-choice border-0 z-index-9 bg-transparent"
-                                    aria-label=".form-select-sm" data-remove-item-button="true" required>
-                                    <option>Seleccione</option>
+                                <select id="course_id" name="course_id[]"
+                                    class="form-select border-0 z-index-9 bg-transparent" aria-label=".form-select-sm"
+                                    data-remove-item-button="true" multiple>
+
                                     {{-- @foreach ($languages as $language)
                                         <option value="{{ $language->id }}">{{ $language->name }}
                                         </option>
@@ -109,15 +111,11 @@
                                 <label class="form-label">Imagen</label>
                                 <span>
                                     <input class="form-control" type="file" name="image" id="image"
-                                        accept="image/gif, image/jpeg, image/png" required />
+                                        accept="image/gif, image/jpeg, image/png" />
                                 </span>
                                 </label>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="password" class="form-label">Clave </label>
-                                <input type="text" name="password" class="form-control" placeholder="*********"
-                                    id="password">
-                            </div>
+
 
                         </div>
                     </div>
@@ -130,43 +128,65 @@
         </div>
     </div>
 
-    <div class="modal fade" id="editCategory" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="editResource" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
-            <form id="editCategoryForm">
-                <input type="hidden" name="id" id="category_id">
+            <form id="editResourceForm">
+                <input type="hidden" id="resource_id">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampleModalLabel">Editar categoria</h1>
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">editar Recurso</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="row">
                             <!-- nombre -->
                             <div class="col-md-6 mb-3">
-                                <label for="edit_name" class="form-label">Nombre *</label>
+                                <label for="name" class="form-label">Nombre *</label>
                                 <input type="text" name="name" class="form-control" placeholder="Nombre"
                                     id="edit_name" required>
                             </div>
+
                             <div class="col-md-6 mb-3">
-                                <label for="icon">Icono</label>
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <button type="button" class="input-group-text h-100 selected-icon"
-                                            id="selected-icon" data-icon="bi bi-alarm" role="iconpicker"></button>
-                                    </div>
-                                    <input name="icon" id="edit_icon" type="text" class="form-control" required>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="edit_password" class="form-label">Clave </label>
-                                <input type="text" name="password" class="form-control" placeholder="*********"
-                                    id="edit_password">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="edit_state_id" class="form-label">Estatus *</label>
+                                <label for="state_id" class="form-label">Estatus *</label>
                                 <select name="state_id" class="form-control" id="edit_state_id" required>
                                 </select>
                             </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Usuarios</label>
+                                <select id="edit_user_id" name="user_id[]"
+                                    class="form-select border-0 z-index-9 bg-transparent" aria-label=".form-select-sm"
+                                    data-remove-item-button="true" multiple>
+                                    {{-- @foreach ($languages as $language)
+                                        <option value="{{ $language->id }}">{{ $language->name }}
+                                        </option>
+                                    @endforeach --}}
+                                </select>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Cursos</label>
+                                <select id="edit_course_id" name="course_id[]"
+                                    class="form-select border-0 z-index-9 bg-transparent" aria-label=".form-select-sm"
+                                    data-remove-item-button="true" multiple>
+
+                                    {{-- @foreach ($languages as $language)
+                                        <option value="{{ $language->id }}">{{ $language->name }}
+                                        </option>
+                                    @endforeach --}}
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label">Imagen</label>
+                                <span>
+                                    <input class="form-control" type="file" name="image" id="image"
+                                        accept="image/gif, image/jpeg, image/png" />
+                                </span>
+                                </label>
+                            </div>
+
+
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -178,20 +198,194 @@
         </div>
     </div>
 
+
+
     <!-- Card END -->
 @endsection
 
 @section('script')
     <script>
-         let subcategory_id = document.querySelector('#subcategory_id');
-        let choices = new Choices(subcategory_id);
+        let user_id = document.querySelector('#user_id');
+        let userChoices = new Choices(user_id, {
+            removeItemButton: true,
+        });
+
+        let course_id = document.querySelector('#course_id');
+        let courseChoices = new Choices(course_id, {
+            removeItemButton: true,
+        });
+
+        let edit_user_id = document.querySelector('#edit_user_id');
+        let edit_userChoices = new Choices(edit_user_id, {
+            removeItemButton: true,
+        });
+
+        let edit_course_id = document.querySelector('#edit_course_id');
+        let edit_courseChoices = new Choices(edit_course_id, {
+            removeItemButton: true,
+        });
+
+        let getUsers = function() {
+            $.get({
+                url: window.location.origin + "/resource/users/all",
+                success: function(data) {
+
+                    let options = [{
+                        value: '',
+                        label: 'Seleccione',
+
+                        disabled: false
+                    }];
+                    $.each(data, function(i, item) {
+                        options.push({
+                            value: item.id,
+                            label: item.full_name,
+                            disabled: false
+                        });
+
+                    });
+                    userChoices.clearStore();
+                    userChoices.setChoices(options);
+
+
+                },
+                error: function(errors) {
+
+                    $.each(errors.responseJSON.errors, function(i, item) {
+                        toastr.error(
+                            item[0],
+                            'Error!')
+                    });
+                }
+            })
+        }
+
+        let getCourses = function() {
+            $.get({
+                url: window.location.origin + "/resource/courses/all",
+                success: function(data) {
+
+                    let options = [{
+                        value: '',
+                        label: 'Seleccione',
+
+                        disabled: false
+                    }];
+                    $.each(data, function(i, item) {
+                        options.push({
+                            value: item.id,
+                            label: item.title,
+                            disabled: false
+                        });
+
+                    });
+                    courseChoices.setChoices(options);
+
+
+                },
+                error: function(errors) {
+
+                    $.each(errors.responseJSON.errors, function(i, item) {
+                        toastr.error(
+                            item[0],
+                            'Error!')
+                    });
+                }
+            })
+        }
+
+        let getUsersEdit = function(arrResourceUsers) {
+            $.get({
+                url: window.location.origin + "/resource/users/all",
+                success: function(data) {
+
+                    let options = [{
+                        value: '',
+                        label: 'Seleccione',
+
+                        disabled: false
+                    }];
+                    $.each(data, function(i, item) {
+                        let isSelected = false;
+                        if (typeof arrResourceUsers.find(user => user.id == item
+                                .id) !=
+                            'undefined') {
+                            isSelected = true;
+                        }
+                        options.push({
+                            value: item.id,
+                            label: item.full_name,
+                            selected: isSelected,
+                            disabled: false
+                        });
+
+                    });
+                    edit_userChoices.setChoices(options);
+
+
+                },
+                error: function(errors) {
+
+                    $.each(errors.responseJSON.errors, function(i, item) {
+                        toastr.error(
+                            item[0],
+                            'Error!')
+                    });
+                }
+            })
+        }
+
+        let getCoursesEdit = function(arrResourceCourses) {
+            $.get({
+                url: window.location.origin + "/resource/courses/all",
+                success: function(data) {
+
+                    let options = [{
+                        value: '',
+                        label: 'Seleccione',
+
+                        disabled: false
+                    }];
+                    $.each(data, function(i, item) {
+                        let isSelected = false;
+                        /* console.log(arrResourceCourses.find(course => course.id == item.id) !=
+                            'undefined'); */
+
+                        if (typeof arrResourceCourses.find(course => course.id == item
+                                .id) !=
+                            'undefined') {
+                            isSelected = true;
+                        }
+                        options.push({
+                            value: item.id,
+                            label: item.title,
+                            selected: isSelected,
+                            disabled: false
+                        });
+
+                    });
+                    edit_courseChoices.setChoices(options);
+
+
+                },
+                error: function(errors) {
+
+                    $.each(errors.responseJSON.errors, function(i, item) {
+                        toastr.error(
+                            item[0],
+                            'Error!')
+                    });
+                }
+            })
+        }
 
         $(document).ready(function() {
+
 
             function getContent() {
                 let query = $('#search').val();
                 $.get({
-                    url: window.location.origin + "/category/data/" + query,
+                    url: window.location.origin + "/resource/data/" + query,
                     success: function(data) {
                         $('#content').empty();
                         $('#pagination').empty();
@@ -265,14 +459,36 @@
                 }
             });
 
-
+            $("#edit_state_id").select2({
+                placeholder: 'Seleccione',
+                width: '100%',
+                dropdownParent: $("#editResource"),
+                edit_state_id: true,
+                ajax: {
+                    url: window.location.origin + "/state",
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            term: params.term
+                        }
+                    },
+                    processResults: function(data, page) {
+                        return {
+                            results: data
+                        };
+                    },
+                }
+            });
 
             $('#createResource').on('shown.bs.modal', function() {
                 $('#createResource #name').val('');
-                $('#createResource #icon').val('');
-                $('#createResource #password').val('');
+                $('#createResource #user_id').val('');
+                $('#createResource #course_id').val('');
+                $('#createResource #image').val('');
                 $('#createResource #state_id').val('').trigger("change");
-                $.get({
+                getUsers();
+                getCourses();
+                /* $.get({
                     url: window.location.origin + "/chapter/show/" + id,
                     success: function(data) {
                         let modal = $('#editChapter').modal('show');
@@ -290,70 +506,68 @@
                         modal.find('#edit_position').val(data[0].position);
                         choicesEditState.setChoiceByValue(state_id.toString());
                     }
-                })
+                }) */
+            });
+
+            $('#createResource').on('hide.bs.modal', function() {
+                courseChoices.clearStore();
+                userChoices.clearStore();
+
+            });
+
+            $('#editResource').on('hide.bs.modal', function() {
+                edit_courseChoices.clearStore();
+                edit_userChoices.clearStore();
+
             });
 
             $('#createResource #createResourceForm').on('submit', function(e) {
                 e.preventDefault();
-                let data = $(this).serialize();
+                let form = $(this)[0];
+                let data = new FormData(form);
+                if ($('#createResource #user_id').val() == '' || $(
+                        '#createResource #course_id').val() == '') {
+                    e.preventDefault();
+                    toastr.error(
+                        'Debe llenar todos los campos.',
+                        'error!');
+                } else {
+                    $('#createResource').modal('hide');
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: window.location.origin + "/resource/store",
+                        type: 'POST',
+                        data: data,
+                        enctype: 'multipart/form-data',
+                        processData: false,
+                        contentType: false,
+                        success: function(data) {
 
-                $('#createResource').modal('hide');
+                            getContent();
 
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url: window.location.origin + "/category/store",
-                    type: 'POST',
-                    data: data,
-                    success: function(data) {
+                            toastr.success(
+                                'El registro se a completado exitosamente.',
+                                'Exito!');
+                        },
+                        error: function(errors) {
 
-                        $('#content #categoryTable').append(`<tr id="category_${ data[0].id }">
-                        <!-- Table data -->
-                        <td>
-                            <h6 class="mb-0"><a href="#"
-                                    class="nameCategory">${ data[0].name }</a></h6>
-                        </td>
+                            $.each(errors.responseJSON.errors, function(i, item) {
+                                toastr.error(
+                                    item[0],
+                                    'Error!')
+                            });
+                        }
+                    })
 
-                        <!-- Table data -->
-                        <td><i class="iconCategory ${ data[0].icon }"></i></td>
-
-                        <!-- Table data -->
-                        <td class="stateCategory">${ data[1].name }</td>
-
-                        <!-- Table data -->
-                        <td>
-                            <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Editar" onclick="editCategory(${ data[0].id })">
-                                <i class="bi bi-pencil-square"></i>
-                            </button>
-                            <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Delete" onclick="deleteCategory(${ data[0].id })">
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </td>
-                    </tr>`);
-
-
-                        toastr.success(
-                            'El registro se a completado exitosamente.',
-                            'Exito!');
-                    },
-                    error: function(errors) {
-
-                        $.each(errors.responseJSON.errors, function(i, item) {
-                            toastr.error(
-                                item[0],
-                                'Error!')
-                        });
-                    }
-                })
+                }
 
             });
 
             /* editando instructores */
 
-            $("#edit_state_id").select2({
+            /* $("#edit_state_id").select2({
                 placeholder: 'Seleccione',
                 width: '100%',
                 dropdownParent: $("#editCategory"),
@@ -372,7 +586,7 @@
                         };
                     },
                 }
-            });
+            }); */
 
             $('#editCategory').on('hide.bs.modal', function() {
                 $('#editCategory #category_id').val('');
@@ -381,18 +595,17 @@
                 $('#editCategory #edit_state_id').val('').trigger("change");
             });
 
-            editCategory = function(id) {
+            editResource = function(id) {
                 $.get({
-                    url: window.location.origin + "/category/show/" + id,
+                    url: window.location.origin + "/resource/show/" + id,
                     success: function(data) {
-                        let modal = $('#editCategory').modal('show');
+                        console.log(data);
+                        getUsersEdit(data[2]);
+                        getCoursesEdit(data[3]);
+                        let modal = $('#editResource').modal('show');
 
-                        modal.find('#category_id').val(data[0].id);
+                        modal.find('#resource_id').val(data[0].id);
                         modal.find('#edit_name').val(data[0].name);
-                        modal.find('#edit_icon').val(data[0].icon);
-                        modal.find('#edit_password').val(data[0].password);
-                        edit_iconpicker.set('')
-                        edit_iconpicker.set(data[0].icon) // Reset with a value
                         modal.find('#edit_state_id').append('<option value="' + data[1].id + '">' +
                             data[1].name + '</option>').trigger('change');
 
@@ -402,32 +615,25 @@
             };
 
 
-            $('#editCategory #editCategoryForm').on('submit', function(e) {
+            $('#editResource #editResourceForm').on('submit', function(e) {
                 e.preventDefault();
-                let data = $(this).serialize();
-                let id = $('#editCategory #category_id').val();
-                $('#editCategory').modal('hide');
+                let form = $(this)[0];
+                let data = new FormData(form);
+                let id = $('#editResource #resource_id').val();
+                $('#editResource').modal('hide');
 
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: window.location.origin + "/category/update/" + id,
+                    url: window.location.origin + "/resource/update/" + id,
                     type: 'POST',
                     data: data,
+                    enctype: 'multipart/form-data',
+                    processData: false,
+                    contentType: false,
                     success: function(data) {
-                        let row = $('#content #categoryTable > tbody').find('#category_' +
-                            data[0].id);
-
-                        let name = row.find('.nameCategory');
-                        let icon = row.find('.iconCategory');
-                        let state = row.find('.stateCategory');
-
-                        name.text(data[0].name)
-                        icon.removeClass(data[2])
-                        icon.addClass(data[0].icon)
-                        state.text(data[1].name)
-
+                        getContent();
                         toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!');
@@ -444,7 +650,7 @@
 
             });
 
-            deleteCategory = function(id) {
+            deleteResource = function(id) {
 
                 Swal.fire({
                     title: 'Esta seguro que desea eliminar?',
@@ -457,7 +663,7 @@
                     confirmButtonText: 'Si, borrar!'
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        let url = window.location.origin + "/category/destroy/" + id;
+                        let url = window.location.origin + "/resource/destroy/" + id;
                         $.ajax({
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -469,7 +675,7 @@
                             },
                             success: function(data) {
 
-                                $('#content #categoryTable tbody #category_' + data.id)
+                                $('#content #resourceTable tbody #resource_' + data.id)
                                     .remove();
 
                                 Swal.fire(
