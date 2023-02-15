@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\CategoryCoursesController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Student\DashboardController as DashboardStudentController;
+use App\Http\Controllers\Student\ProfileController as ProfileStudentController;
 use App\Http\Controllers\Admin\InstructorController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\GenderController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\Admin\EnlistController as EnlistAdminController;
 use App\Http\Controllers\Admin\ActivityTypeController;
 use App\Http\Controllers\Admin\SelectMultipleController;
 use App\Http\Controllers\Admin\FinalSurveyController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\CourseDetailController;
 use App\Http\Controllers\Student\EnlistController;
 use App\Http\Controllers\Student\CourseContentController;
@@ -61,6 +63,9 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
 //dashboard
 Route::get('/dashboard/student', [DashboardStudentController::class, 'index'])->name('dashboard.student');
 
+//ProfileStudent
+Route::get('/edit-student-profile/{id}', [ProfileStudentController::class, 'edit'])->name('student.profile');
+
 //state
 Route::get('/state', [StateController::class, 'getStates'])->name('getState');
 
@@ -76,6 +81,8 @@ Route::post('/student/store', [StudentController::class, 'store'])->name('studen
 Route::get('/student/show/{user}', [StudentController::class, 'show'])->name('student.show');
 Route::post('/student/update/{user}', [StudentController::class, 'update'])->name('student.update');
 Route::DELETE('/student/destroy/{user}', [StudentController::class, 'delete'])->name('student.delete');
+
+
 
 //category
 Route::get('/category', [CategoryController::class, 'index'])->name('category');
@@ -168,6 +175,8 @@ Route::get('/certificates', [CertificateAdminController::class, 'index'])->name(
 Route::DELETE('/certificates/destroy/{id}', [CertificateAdminController::class, 'destroy'])->name('certificate.delete');
 Route::get('/certificate/download/{enlist}/{user}', [CertificateAdminController::class, 'show'])->name('certificate.show');
 
+//ProfileAdmin
+Route::get('/edit-profile/{id}', [ProfileController::class, 'edit'])->name('edit.profile');
 
 
 //courseContent

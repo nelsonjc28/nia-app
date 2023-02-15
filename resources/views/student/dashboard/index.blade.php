@@ -107,8 +107,8 @@
                                             class="bi bi-credit-card-2-front fa-fw me-2"></i>Payment info</a>
                                     <a class="list-group-item" href="student-bookmark.html"><i
                                             class="bi bi-cart-check fa-fw me-2"></i>Wishlist</a>
-                                    <a class="list-group-item" href="instructor-edit-profile.html"><i
-                                            class="bi bi-pencil-square fa-fw me-2"></i>Editar Perfil</a>
+                                    <a class="list-group-item {{ url()->current() == route('student.profile', [Auth::user()->id]) ? 'active' : '' }}" href="{{route('student.profile', [Auth::user()->id])}}"><i
+                                        class="bi bi-pencil-square fa-fw me-2"></i>Editar Perfil</a>
                                     <a class="list-group-item" href="instructor-setting.html"><i
                                             class="bi bi-gear fa-fw me-2"></i>Configuracion</a>
                                     <a class="list-group-item" href="instructor-delete-account.html"><i
