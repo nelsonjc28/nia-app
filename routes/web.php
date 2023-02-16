@@ -65,6 +65,7 @@ Route::get('/dashboard/student', [DashboardStudentController::class, 'index'])->
 
 //ProfileStudent
 Route::get('/edit-student-profile/{id}', [ProfileStudentController::class, 'edit'])->name('student.profile');
+Route::post('/update-student-profile/{id}', [ProfileStudentController::class, 'update'])->name('student.profileupdate');
 
 //state
 Route::get('/state', [StateController::class, 'getStates'])->name('getState');

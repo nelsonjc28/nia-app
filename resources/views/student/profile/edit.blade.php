@@ -8,55 +8,66 @@
 @section('content')
     <!-- =======================
                 Page Banner START -->
-    <section class="pt-0">
-        <div class="container-fluid px-0">
-            <div class="card bg-blue h-100px h-md-200px rounded-0"
-                style="background:url({{ asset('images/pattern/04.png') }}) no-repeat center center; background-size:cover;">
-            </div>
-        </div>
-        <div class="container mt-n4">
-            <div class="row">
-                <div class="col-12">
-                    <div class="card bg-transparent card-body p-0">
-                        <div class="row d-flex justify-content-between">
-                            <!-- Avatar -->
-                            <div class="col-auto mt-4 mt-md-0">
-                                <div class="avatar avatar-xxl mt-n3">
-                                    <img class="avatar-img rounded-circle border border-white border-3 shadow" src="assets/images/avatar/01.jpg" alt="">
+                <section class="pt-0">
+                    <div class="container-fluid px-0">
+                        <div class="card bg-blue h-100px h-md-200px rounded-0"
+                            style="background:url({{ asset('images/pattern/04.png') }}) no-repeat center center; background-size:cover;">
+                        </div>
+                    </div>
+                    <div class="container mt-n4">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card bg-transparent card-body pb-0 px-0 mt-2 mt-sm-0">
+                                    <div class="row d-sm-flex justify-sm-content-between mt-2 mt-md-0">
+                                        <!-- Avatar -->
+                                        <div class="col-auto">
+                                            <div class="avatar avatar-xxl position-relative mt-n3">
+                                                <img class="avatar-img rounded-circle border border-white border-3 shadow"
+                                                    src="{{ $user->image ? asset('profile/' . $user->image->image) : asset('images/user.jpg') }}"
+                                                    alt="">
+                                                <span
+                                                    class="badge text-bg-success rounded-pill position-absolute top-50 start-100 translate-middle mt-4 mt-md-5 ms-n3 px-md-3">Pro</span>
+                                            </div>
+                                        </div>
+                                        <!-- Profile info -->
+                                        <div class="col d-sm-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h1 class="my-1 fs-4">{{ $user->full_name }}</h1>
+                                                <ul class="list-inline mb-0">
+                                                    <li class="list-inline-item me-3 mb-1 mb-sm-0">
+                                                        <span class="h6">{{ array_sum($completed_courses) }}</span>
+                                                        <span class="text-body fw-light">Completed courses</span>
+                                                    </li>
+                                                    <li class="list-inline-item me-3 mb-1 mb-sm-0">
+                                                        <span class="h6">{{ array_sum($total_completed_lessons) }}</span>
+                                                        <span class="text-body fw-light">Completed lessons</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <!-- Button -->
+                                            <div class="mt-2 mt-sm-0">
+                                                <a href="{{ route('myCourses') }}" class="btn btn-outline-primary mb-0">View my
+                                                    courses</a>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                            <!-- Profile info -->
-                            <div class="col d-md-flex justify-content-between align-items-center mt-4">
-                                <div>
-                                    <h1 class="my-1 fs-4">Lori Stevens <i class="bi bi-patch-check-fill text-info small"></i></h1>
-                                    <ul class="list-inline mb-0">
-                                        <li class="list-inline-item h6 fw-light me-3 mb-1 mb-sm-0"><i class="fas fa-star text-warning me-2"></i>4.5/5.0</li>
-                                        <li class="list-inline-item h6 fw-light me-3 mb-1 mb-sm-0"><i class="fas fa-user-graduate text-orange me-2"></i>12k Enrolled Students</li>
-                                        <li class="list-inline-item h6 fw-light me-3 mb-1 mb-sm-0"><i class="fas fa-book text-purple me-2"></i>25 Courses</li>
-                                    </ul>
+            
+                                <!-- Advanced filter responsive toggler START -->
+                                <!-- Divider -->
+                                <hr class="d-xl-none">
+                                <div class="col-12 col-xl-3 d-flex justify-content-between align-items-center">
+                                    <a class="h6 mb-0 fw-bold d-xl-none" href="#">Menu</a>
+                                    <button class="btn btn-primary d-xl-none" type="button" data-bs-toggle="offcanvas"
+                                        data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
+                                        <i class="fas fa-sliders-h"></i>
+                                    </button>
                                 </div>
-                                <!-- Button -->
-                                <div class="d-flex align-items-center mt-2 mt-md-0">
-                                    <a href="instructor-create-course.html" class="btn btn-success mb-0">Create a course</a>
-                                </div>
+                                <!-- Advanced filter responsive toggler END -->
                             </div>
                         </div>
                     </div>
-                    <!-- Advanced filter responsive toggler START -->
-                    <!-- Divider -->
-                    <hr class="d-xl-none">
-                    <div class="col-12 col-xl-3 d-flex justify-content-between align-items-center">
-                        <a class="h6 mb-0 fw-bold d-xl-none" href="#">Menu</a>
-                        <button class="btn btn-primary d-xl-none" type="button" data-bs-toggle="offcanvas"
-                            data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
-                            <i class="fas fa-sliders-h"></i>
-                        </button>
-                    </div>
-                    <!-- Advanced filter responsive toggler END -->
-                </div>
-            </div>
-        </div>
-    </section>
+                </section>
     <!-- =======================
                 Page Banner END -->
 
@@ -127,8 +138,8 @@
                         <!-- Card body START -->
                         <div class="card-body">
                             <!-- Form -->
-                            <form class="row g-4">
-    
+                            <form class="row g-4" action="{{ route('student.profileupdate', [$user->id]) }}"   method="post"  enctype="multipart/form-data">
+                                 @csrf
                                 <!-- Profile picture -->
                                 <div class="col-12 justify-content-center align-items-center">
                                     <label class="form-label">Profile picture</label>
@@ -138,69 +149,38 @@
                                             <span class="avatar avatar-xl">
                                                 <img id="uploadfile-1-preview" class="avatar-img rounded-circle border border-white border-3 shadow" src="assets/images/avatar/07.jpg" alt="">
                                             </span>
-                                            <!-- Remove btn -->
-                                            <button type="button" class="uploadremove"><i class="bi bi-x text-white"></i></button>
                                         </label>
                                         <!-- Upload button -->
                                         <label class="btn btn-primary-soft mb-0" for="uploadfile-1">Change</label>
-                                        <input id="uploadfile-1" class="form-control d-none" type="file">
+                                        <input id="uploadfile-1" class="form-control d-none" type="file" name="img_profile">
                                     </div>
                                 </div>
     
                                 <!-- Full name -->
-                                <div class="col-12">
-                                    <label class="form-label">Full name</label>
-                                    <div class="input-group">
-                                        <input type="text" class="form-control" value="Lori" placeholder="First name">
-                                        <input type="text" class="form-control" value="Stevens" placeholder="Last name">
-                                    </div>
-                                </div>
-    
-                                <!-- Username -->
                                 <div class="col-md-6">
-                                    <label class="form-label">Username</label>
+                                    <label class="form-label">Name</label>
                                     <div class="input-group">
-                                        <span class="input-group-text">Eduport.com</span>
-                                        <input type="text" class="form-control" value="loristev">
+                                        <input type="text" class="form-control" value="{{ $user->name }}" placeholder="First name" name="name">
                                     </div>
                                 </div>
-    
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" value="{{ $user->last_name }}" placeholder="Last name" name="last_name">
+                                </div>
                                 <!-- Email id -->
                                 <div class="col-md-6">
-                                    <label class="form-label">Email id</label>
-                                    <input class="form-control" type="email" value="example@gmail.com"  placeholder="Email">
+                                    <label class="form-label">Email</label>
+                                    <input class="form-control" type="email" value="{{ $user->email }}"  placeholder="Email" name="email">
                                 </div>
     
                                 <!-- Phone number -->
                                 <div class="col-md-6">
                                     <label class="form-label">Phone number</label>
-                                    <input type="text" class="form-control" value="1234567890" placeholder="Phone number">
+                                    <input type="text" class="form-control" value="{{ $user->cell_phone }}" placeholder="Phone number" name="phone_number">
                                 </div>
-    
-                                <!-- Location -->
-                                <div class="col-md-6">
-                                    <label class="form-label">Location</label>
-                                    <input class="form-control" type="text" value="California">
-                                </div>
-                                
-                                <!-- About me -->
-                                <div class="col-12">
-                                    <label class="form-label">About me</label>
-                                    <textarea class="form-control" rows="3">I’ve found a way to get paid for my favorite hobby, and do so while following my dream of traveling the world.</textarea>
-                                    <div class="form-text">Brief description for your profile.</div> 
-                                </div>
-    
-                                <!-- Education -->
-                                <div class="col-12">
-                                    <label class="form-label">Education</label>
-                                    <input class="form-control mb-2" type="text" value="Bachelor in Computer Graphics">
-                                    <input class="form-control mb-2" type="text" value="Masters in Computer Graphics">
-                                    <button class="btn btn-sm btn-light mb-0"><i class="bi bi-plus me-1"></i>Add more</button>
-                                </div>
-    
                                 <!-- Save button -->
                                 <div class="d-sm-flex justify-content-end">
-                                    <button type="button" class="btn btn-primary mb-0">Save changes</button>
+                                    <button type="submit" class="btn btn-primary mb-0">Save changes</button>
                                 </div>
                             </form>
                         </div>
