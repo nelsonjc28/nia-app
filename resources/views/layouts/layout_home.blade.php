@@ -108,7 +108,7 @@
                                     <div class="card bg-transparent">
                                         <div
                                             class="card-header bg-transparent border-bottom py-4 d-flex justify-content-between align-items-center">
-                                            <h6 class="m-0">Notificasiones <span
+                                            <h6 class="m-0">Notificaciones <span
                                                     class="badge bg-danger bg-opacity-10 text-danger ms-2"
                                                     id="TotalNotification"></span></h6>
                                             <a class="small" onclick="deleteNotifications()">Borrar todo</a>
@@ -130,8 +130,11 @@
                             </div>
                             @if (Auth::user()->role_id == 3)
                                 <li class="nav-item">
+                                    <a class="nav-link no-wrap" href="{{ route('myResources') }}">Mis recursos</a>
+                                </li>
+                                <li class="nav-item">
                                     <a class="nav-link" href="{{ route('myCourses') }}">Mis cursos</a>
-                                    </l1>
+                                </li>
                             @endif
                         @endif
                     </ul>

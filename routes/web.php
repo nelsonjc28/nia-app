@@ -26,6 +26,7 @@ use App\Http\Controllers\Admin\FinalSurveyController;
 use App\Http\Controllers\CourseDetailController;
 use App\Http\Controllers\Student\EnlistController;
 use App\Http\Controllers\Student\CourseContentController;
+use App\Http\Controllers\Student\ResourceController as ResourceFrontController;
 use App\Http\Controllers\DownloadFileController;
 use App\Http\Controllers\api\CertificateController;
 use App\Http\Controllers\NotificationController;
@@ -215,7 +216,8 @@ Route::DELETE('/select/multiple/destroy/{lesson}', [SelectMultipleController::cl
 Route::get('/my/courses', [CourseController::class, 'myCourses'])->name('myCourses');
 
 //myRsources
-Route::get('/my/resources', [CourseController::class, 'myResources'])->name('myResources');
+Route::get('/my/resources', [ResourceFrontController::class, 'myResources'])->name('myResources');
+Route::get('/my/resources/courses/{resource}', [ResourceFrontController::class, 'resourceCourses'])->name('resourceCourse');
 
 
 //download
