@@ -13,11 +13,12 @@
                     <!-- Title -->
                     <h1 class="mb-0 display-6 text-white">Nia School
                     </h1>
+                    <p class="text-white">Learning with purpose</p>
 
                     <div class="d-sm-flex align-items-center justify-content-center justify-content-lg-start">
                         <form class="position-relative">
-                            <input class="form-control pe-5" type="search" placeholder="Busca cursos"
-                                aria-label="Cursos Nia School">
+                            <input class="form-control pe-5" type="search" placeholder="Cursos Nia School"
+                                aria-label="Cursos Nia School" style="min-width: 300px">
                             <button
                                 class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
                                 type="submit">
