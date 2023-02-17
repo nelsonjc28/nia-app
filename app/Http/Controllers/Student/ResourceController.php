@@ -9,6 +9,13 @@ use Illuminate\Http\Request;
 
 class ResourceController extends Controller
 {
+    protected const ACTIVE = 1;
+
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     public function myResources()
     {
         $courseList = [];
@@ -26,7 +33,8 @@ class ResourceController extends Controller
     {
         $courseList = [];
         $categories = Category::select(['id','icon', 'name'])->get();
-        $res = auth()->user()->resources->where('id', $resource->id)->first();
+        $res = auth()->user()->resources->where('id', $resource->id)
+        ->where('state_id', self::ACTIVE)->first();
         if ($res) {
             $res->courses->each(function ($course) use (&$courseList) {
                 array_push($courseList, $course);
