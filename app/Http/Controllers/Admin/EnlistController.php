@@ -117,14 +117,18 @@ class EnlistController extends Controller
     {
         $enlist_lessons_all = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get();
 
-        $enlist_lessons = [];
+        $data['enlist_lessons'] = [];
         foreach ($enlist_lessons_all as $key => $value) {
             if ($value->activityNotification->isNotEmpty()) {
-                $enlist_lessons[] = $value;
+                $data['enlist_lessons'][] = $value;
             }
         }
-        // dd($enlist_lessons_all);
-        return view('admin.enlist.show', compact('enlist_lessons'));
+        if ($enlist_lessons_all) {
+            $data['user'] = User::where('id', $enlist_lessons_all[0]->enlist->user_id)->first();
+            $data['course'] = Course::where('id', $enlist_lessons_all[0]->enlist->course_id)->first();
+        }
+        // dd($data['course']);
+        return view('admin.enlist.show', $data);
     }
 
     public function evaluarEnlistLesson($id)

@@ -31,6 +31,8 @@ class StudentController extends Controller
             $student->total_enlists = count(Enlist::where('user_id', $student->id)->get());;
             
         }
+        // return response()->json($students);
+
         return response()->json([
             view('admin.student.section.tcontent', compact('students'))->render(),
             view('admin.student.section.pagination', compact('students'))->render(),

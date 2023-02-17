@@ -117,7 +117,7 @@
                 <tr>
                     <th scope="col" class="border-0 rounded-start">Nombre</th>
                     <th scope="col" class="border-0">Se unio en</th>
-                    {{-- <th scope="col" class="border-0">Progreso</th> --}}
+                    <th scope="col" class="border-0">Status</th>
                     <th scope="col" class="border-0">Cursos</th>
                     <th scope="col" class="border-0 rounded-end">Acciones</th>
                 </tr>
@@ -156,6 +156,13 @@
                             </div>
                         </td> --}}
                         <!-- Table data -->
+                        <td>
+                        @if ($student->state_id == '1')
+                            <span class="badge bg-warning bg-opacity-15 text-warning">Activo</span>
+                        @else
+                            <span class="badge bg-danger bg-opacity-15 text-danger">Inactivo</span> 
+                        @endif
+                        </td>
                         <td><a href="{{ route('enlist', [$student->id]) }}">{{ $student->total_enlists }}</a></td>
 
                         <!-- Table data -->
