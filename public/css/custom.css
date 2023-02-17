@@ -1,5 +1,6 @@
 .bg-img-banner {
-    background: linear-gradient(rgba(74,120,188,.5), rgba(74,120,180,.5)), url('../images/banner/banner.jpg');
+    /* background: linear-gradient(rgba(74,120,188,.4), rgba(74,120,180,.1)), url('../images/banner/banner.jpg'); */
+    background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.1)), url('../images/banner/banner.jpg');
     color: rgb(74, 120, 188);
     background-size: cover;
     background-position: 50% 50%;

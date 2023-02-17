@@ -51,7 +51,7 @@ class HomeController extends Controller
             ];
         });
 
-        $categories = Category::select(['id', 'name'])->get();
+        $categories = Category::select(['id','icon', 'name'])->get();
 
         return view('home', compact('courses', 'categories'));
     }

@@ -5,7 +5,7 @@
         </div>
         <div class="d-flex justify-content-center">
             <button class="btn btn-primary mt-3" @click="saveTest()"
-                :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Guardar</button>
+                >Guardar</button>
 
         </div>
     </div>
@@ -46,7 +46,7 @@ export default {
             if (status_lesson_id == 2) {
                 this.$store.commit('setIsDisabledButtonNext', true);
             } else {
-                axios.get(`${window.location.origin}/api/lesson/get/response/test/${enlist_id}`)
+                axios.get(`${window.location.origin}/api/resource/lesson/get/response/test/${enlist_id}`)
                     .then((response) => {
                         this.response = JSON.parse(response.data.response);
                         this.$store.commit('setIsDisabledButtonNext', false);

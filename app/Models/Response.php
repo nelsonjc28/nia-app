@@ -23,4 +23,9 @@ class Response extends Model
     {
         return $this->hasOne(ActivityResponse::class);
     }
+
+    public function activityResponseResource()
+    {
+        return $this->hasOne(ActivityResponseResource::class);
+    }
 }

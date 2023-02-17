@@ -17,8 +17,8 @@
       <button
         type="button"
         class="btn btn-success"
-        @click="nextLesson(currentLesson.lesson.lesson_type_id)"
-        :disabled="isDisabledButtonNext"
+        @click="nextLesson(currentLesson.lesson.lesson_type_id,currentLesson.lesson.lessonContent.position)"
+        
       >
         Siguiente
       </button>
@@ -38,7 +38,7 @@ export default {
       currentPosition = currentPosition - 1;
       this.$store.dispatch("getPreviousLesson", currentPosition);
     },
-    nextLesson(lesson_type_id) {
+    nextLesson(lesson_type_id, currentPosition) {
       if (
         lesson_type_id == 1 ||
         lesson_type_id == 2 ||
@@ -48,7 +48,8 @@ export default {
       ) {
         this.$store.dispatch("approvedLesson", this.$toastr);
       } else {
-        this.$store.dispatch("getCurrentLessons");
+        currentPosition = currentPosition + 1;
+        this.$store.dispatch("getCurrentLessons", currentPosition);
       }
     },
   },

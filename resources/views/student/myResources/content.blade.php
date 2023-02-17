@@ -89,8 +89,11 @@
                         <!-- Card list START -->
                         @if (count($courseList) != 0)
                             @foreach ($courseList as $course)
-                                <div class="col-sm-6 col-lg-6 col-xl-4">
-                                    <a href="{{ route('courseContent', $course->id) }}">
+                                <div class="col-sm-6 col-lg-6 col-xl-4" onclick="goToCourse({{ $course->id }})">
+                                    <form action="{{ route('enlistResource.store', $course->id) }}" method="post"
+                                        id="course_{{ $course->id }}">
+                                        @csrf
+
                                         <div class="card shadow h-100">
                                             <!-- Image -->
                                             <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
@@ -104,8 +107,8 @@
                                                     <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
                                                 </div>
                                                 <!-- Title -->
-                                                <h5 class="card-title fw-normal"><a
-                                                        href="{{ route('courseContent', $course->id) }}">{{ $course->title }}</a>
+                                                <h5 class="card-title fw-normal"><a href="#"
+                                                        onclick="goToCourse({{ $course->id }})">{{ $course->title }}</a>
                                                 </h5>
                                                 <p class="mb-2 text-truncate-2">{{ $course->sub_short_detail }}</p>
                                                 <!-- Rating star -->
@@ -125,7 +128,7 @@
                                             </div> --
                                         </div> --}}
                                         </div>
-                                    </a>
+                                    </form>
                                 </div>
                             @endforeach
                         @else
@@ -249,4 +252,12 @@
             </div><!-- Row END -->
         </div>
     </section>
+@endsection
+
+@section('script')
+    <script>
+        let goToCourse = function(id) {
+            $('#course_' + id).submit();
+        }
+    </script>
 @endsection

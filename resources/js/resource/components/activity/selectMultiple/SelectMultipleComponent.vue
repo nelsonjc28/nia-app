@@ -153,7 +153,7 @@ export default {
             if (status_lesson_id == 2) {
                 this.$store.commit('setIsDisabledButtonNext', true);
             } else {
-                axios.get(`${window.location.origin}/api/lesson/get/response/multiple/${enlist_id}`)
+                axios.get(`${window.location.origin}/api/resource/lesson/get/response/multiple/${enlist_id}`)
                     .then((response) => {
                         for (let i in response.data) {
                             let response_id = response.data[i][0].response_id;

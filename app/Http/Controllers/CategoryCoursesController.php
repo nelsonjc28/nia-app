@@ -19,10 +19,11 @@ class CategoryCoursesController extends Controller
     public function index(Category $category)
     {
         $password = null;
+        $categories = Category::select(['id','icon', 'name'])->get();
         $courses = Course::where('category_id', $category->id)->where('state_id', self::ACTIVE)
             ->orderBy('id', 'DESC')->paginate(12);
 
-        return view('categoryCourses.index', compact('category', 'courses', 'password'));
+        return view('categoryCourses.index', compact('category','categories', 'courses', 'password'));
     }
 
     public function unlock(Request $request, Category $category)
@@ -39,10 +40,11 @@ class CategoryCoursesController extends Controller
 
     public function unlocked(Request $request, Category $category)
     {
+        $categories = Category::select(['id','icon', 'name'])->get();
         $courses = Course::where('category_id', $category->id)->where('state_id', self::ACTIVE)
             ->orderBy('id', 'DESC')->paginate(12);
         $password = 1;
 
-        return view('categoryCourses.index', compact('category', 'courses', 'password'));
+        return view('categoryCourses.index', compact('category','categories', 'courses', 'password'));
     }
 }

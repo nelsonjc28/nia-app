@@ -60,7 +60,7 @@ class CurrentLessonController extends Controller
         }
 
 
-        $lesson = $this->getDataLesson($enlistLesson->lesson);
+        $lesson = $this->getDataLesson($enlistLesson->lesson, $enlistLesson);
 
         return response()->json([
             'enlist' => $enlistLesson,
@@ -78,7 +78,7 @@ class CurrentLessonController extends Controller
         $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
             ->where('lesson_id', $lessonPrevious->id)->first();
 
-        $lesson = $this->getDataLesson($enlistLesson->lesson);
+        $lesson = $this->getDataLesson($enlistLesson->lesson, $enlistLesson);
 
         return response()->json([
             'enlist' => $enlistLesson,
@@ -89,7 +89,7 @@ class CurrentLessonController extends Controller
 
     public function getLesson(EnlistLesson $enlistLesson)
     {
-        $lesson = $this->getDataLesson($enlistLesson->lesson);
+        $lesson = $this->getDataLesson($enlistLesson->lesson, $enlistLesson);
         return response()->json([
             'enlist' => $enlistLesson,
             'lesson' => $lesson
@@ -151,7 +151,7 @@ class CurrentLessonController extends Controller
         return response()->json($multiple);
     }
 
-    public function getDataLesson(Lesson $lesson)
+    public function getDataLesson(Lesson $lesson, EnlistLesson $enlistLesson)
     {
         $multiple = null;
         if ($lesson->lesson_type_id == self::VIDEO) {
@@ -165,11 +165,13 @@ class CurrentLessonController extends Controller
         } else if ($lesson->lesson_type_id == self::ACTIVITY) {
             $lessonResource = $lesson->activity;
             if ($lessonResource->activity_type_id == self::SELECCION_MULTIPLE) {
-                $multiple = $lessonResource->response->map(function (Response $response) {
+                $multiple = $lessonResource->response->map(function (Response $response) use ($enlistLesson) {
 
                     return [
                         'response' => $response,
-                        'responseActivity' => $response->activityResponse
+                        'responseActivity' => ActivityResponse::where('response_id', $response->id)
+                            ->where('enlist_Lesson_id', $enlistLesson->id)->first()
+
                     ];
                 });
             }

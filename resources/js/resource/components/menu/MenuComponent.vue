@@ -97,9 +97,9 @@ export default {
   methods: {
     ...mapMutations(["setMenuLessons"]),
     loadLesson(lesson) {
-      if (lesson.status_lesson_id != 2) {
+      /* if (lesson.status_lesson_id != 2) { */
         this.$store.dispatch("loadLesson", lesson.enlist_lessons_id);
-      }
+      /* } */
     },
 
     screen() {

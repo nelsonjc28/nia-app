@@ -52,13 +52,13 @@
       </div>
     </div>
     <template v-if="currentLesson.lesson.lessonResource.activity_type_id == 1">
-      <testComponent></testComponent>
+      <testComponent></testComponent :key="currentLesson.lesson.lessonResource.id">
     </template>
     <template v-if="currentLesson.lesson.lessonResource.activity_type_id == 2">
-      <select-multiple-component></select-multiple-component>
+      <select-multiple-component></select-multiple-component :key="currentLesson.lesson.lessonResource.id">
     </template>
     <template v-if="currentLesson.lesson.lessonResource.activity_type_id == 3">
-      <upload-file-component></upload-file-component>
+      <upload-file-component></upload-file-component :key="currentLesson.lesson.lessonResource.id">
     </template>
   </section>
 </template>
@@ -106,7 +106,7 @@ export default {
       if (status_lesson_id != 2) {
         axios
           .get(
-            `${window.location.origin}/api/lesson/get/observation/${enlist_id}`
+            `${window.location.origin}/api/resource/lesson/get/observation/${enlist_id}`
           )
           .then((response) => {
             this.observations = response.data.mensaje;

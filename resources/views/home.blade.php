@@ -13,11 +13,12 @@
                     <!-- Title -->
                     <h1 class="mb-0 display-6 text-white">Nia School
                     </h1>
+                    <p class="text-white">Learning with purpose</p>
 
                     <div class="d-sm-flex align-items-center justify-content-center justify-content-lg-start">
                         <form class="position-relative">
-                            <input class="form-control pe-5" type="search" placeholder="Busca cursos"
-                                aria-label="Cursos Nia School">
+                            <input class="form-control pe-5" type="search" placeholder="Cursos Nia School"
+                                aria-label="Cursos Nia School" style="min-width: 300px">
                             <button
                                 class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
                                 type="submit">
@@ -42,7 +43,7 @@
             </div>
 
             <!-- Tabs START -->
-            <ul class="nav nav-pills nav-pills-bg-soft justify-content-sm-center mb-4 px-3" id="course-pills-tab"
+            {{-- <ul class="nav nav-pills nav-pills-bg-soft justify-content-sm-center mb-4 px-3" id="course-pills-tab"
                 role="tablist">
                 <!-- Tab item -->
                 <li class="nav-item me-2 me-sm-5">
@@ -74,8 +75,8 @@
                     <button class="nav-link mb-2 mb-md-0" id="course-pills-tab-5" data-bs-toggle="pill"
                         data-bs-target="#course-pills-tabs-5" type="button" role="tab"
                         aria-controls="course-pills-tabs-5" aria-selected="false">Finance</button>
-                </li> --}}
-            </ul>
+                </li> --
+            </ul> --}}
             <!-- Tabs END -->
 
             <!-- Tabs content START -->

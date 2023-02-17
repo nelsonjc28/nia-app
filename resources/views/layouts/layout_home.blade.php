@@ -66,7 +66,7 @@
                         <div class="nav-item w-100">
                             <form class="position-relative">
                                 <input class="form-control pe-5 bg-transparent" type="search"
-                                    placeholder="Busca cursos" aria-label="Search">
+                                    placeholder="Cursos Nia School" aria-label="Search">
                                 <button
                                     class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
                                     type="submit">
@@ -80,19 +80,26 @@
                     <!-- Nav Main menu START -->
                     <ul class="navbar-nav navbar-nav-scroll ms-auto">
                         @guest
-                            @if (Route::has('login'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('login') }}">Iniciar sesion</a>
-                                </li>
-                            @endif
-
                             @if (Route::has('register'))
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('register') }}">Registrate</a>
                                 </li>
                             @endif
+                            @if (Route::has('login'))
+                                <li class="">
+                                    <a class="nav-link btn btn-sm text-white btn-primary"
+                                        href="{{ route('login') }}">Iniciar sesion</a>
+                                </li>
+                            @endif
                         @endguest
                         @if (Auth::check())
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('myResources') }}">Mis recursos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('myCourses') }}">Mis cursos</a>
+                            </li>
+
                             <div class="nav-item me-3 dropdown" id="notification">
                                 <!-- Notification button -->
                                 <a class="btn btn-light btn-round mb-0" href="#" role="button"
@@ -128,19 +135,13 @@
                                 </div>
                                 <!-- Notification dropdown menu END -->
                             </div>
-                            @if (Auth::user()->role_id == 3)
-                                <li class="nav-item">
-                                    <a class="nav-link no-wrap" href="{{ route('myResources') }}">Mis recursos</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('myCourses') }}">Mis cursos</a>
-                                </li>
-                            @endif
                         @endif
                     </ul>
                     <!-- Nav Main menu END -->
                 </div>
                 <!-- Main navbar END -->
+
+
 
                 <!-- Profile START -->
                 @if (Auth::check())
@@ -181,7 +182,8 @@
                                     href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 ? route('dashboard') : route('dashboard.student') }}"><i
                                         class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
                             <li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-person fa-fw me-2"></i>Edit
+                            <li><a class="dropdown-item" href="{{ route('student.profile', [Auth::user()->id]) }}"><i
+                                        class="bi bi-person fa-fw me-2"></i>Edit
                                     Profile</a></li>
                             {{-- <li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account
                                     Settings</a></li> --}}
@@ -211,6 +213,41 @@
 
                 <!-- Profile START -->
             </div>
+        </nav>
+        <nav aria-label="breadcrumb" class="border-top">
+            <ol class="breadcrumb mb-0 container">
+                @foreach ($categories as $category)
+                    <li class="breadcrumb-item active" aria-current="page">
+                        <a href="{{ route('categoryCourses', $category->id) }}">
+
+                            <i class="{{ $category->icon }} fs-6 pr-2"></i>
+                            {{ $category->name }}
+                        </a>
+
+                    </li>
+                @endforeach
+                {{-- <li class="breadcrumb-item active" aria-current="page">
+                    <a href="">
+                        <i class="fas fa-heart fs-6 pr-2"></i>
+                        Nia Home
+                    </a>
+
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a href="">
+                        <i class="fas fa-child pr-2"></i>
+                        Padres de familia
+                    </a>
+
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a href="">
+                        <i class="fas fa-adjust pr-2"></i>
+                        Nia School - cursos introductorios
+                    </a>
+
+                </li> --}}
+            </ol>
         </nav>
         <!-- Logo Nav END -->
     </header>
@@ -1100,7 +1137,7 @@ Footer END -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
 
-
+    @yield('script')
     <script>
         $(document).ready(function() {
 

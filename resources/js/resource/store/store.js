@@ -92,28 +92,28 @@ const store = new Vuex.Store({
             /*  context.commit('definedEnlistId', enlist_id) */
         },
         getMenuLessons(context) {
-            axios.get(`${window.location.origin}/api/menu/data/${this.state.enlist_id}`)
+            axios.get(`${window.location.origin}/api/menu/resource/data/${this.state.enlist_id}`)
                 .then(function (response) {
                     context.commit('setMenuLessons', response.data)
                 })
         },
         getClientProgress(context) {
-            axios.get(`${window.location.origin}/api/menu/client/progress/${this.state.enlist_id}`)
+            axios.get(`${window.location.origin}/api/menu/client/progress/resource/${this.state.enlist_id}`)
                 .then(function (response) {
                     context.commit('setClientProgress', response.data)
                 })
         },
-        getCurrentLessons(context) {
+        getCurrentLessons({ context, commit }, position) {
             let url = '';
-            if (this.state.enlist_lesson_id != null) {
-                url = `${window.location.origin}/api/get/lesson/${this.state.enlist_id}/${this.state.enlist_lesson_id}`
-                context.commit('setEnlistLessonId')
+            if (position) {
+                url = `${window.location.origin}/api/get/resource/lesson/${this.state.enlist_id}/${position}`
+                commit('setEnlistLessonId')
             } else {
-                url = `${window.location.origin}/api/get/lesson/${this.state.enlist_id}`
+                url = `${window.location.origin}/api/get/resource/lesson/${this.state.enlist_id}`
             }
             axios.get(url)
                 .then(function (response) {
-                    context.commit('setCurrentLesson', response.data)
+                    commit('setCurrentLesson', response.data)
                     let lesson_type_id = response.data.lesson.lesson_type_id;
 
                     let booleanVal = false;
@@ -121,19 +121,19 @@ const store = new Vuex.Store({
                         booleanVal = false;
                     }
 
-                    context.commit('setIsDisabledButtonNext', booleanVal)
+                    commit('setIsDisabledButtonNext', booleanVal)
                 })
         },
 
         getPreviousLesson({ context, commit }, position) {
-            axios.get(`${window.location.origin}/api/get/previous/lesson/${this.state.enlist_id}/${position}`)
+            axios.get(`${window.location.origin}/api/get/resource/previous/lesson/${this.state.enlist_id}/${position}`)
                 .then(function (response) {
                     commit('setCurrentLesson', response.data)
                 })
         },
 
         getLastLesson(context) {
-            axios.get(`${window.location.origin}/api/get/last/lesson/${this.state.enlist_id}`)
+            axios.get(`${window.location.origin}/api/get/resource/last/lesson/${this.state.enlist_id}`)
                 .then(function (response) {
                     context.commit('setLastLesson', response.data)
                 })
@@ -149,10 +149,10 @@ const store = new Vuex.Store({
         approvedLesson({ context, dispatch, commit }, toast) {
 
             this.commit('setIsLoading', true);
-
-            axios.post(`${window.location.origin}/api/activity/answer/approved/lesson/${this.state.currentLesson.enlist.id}`)
+            let position = this.state.position;
+            axios.post(`${window.location.origin}/api/resource/activity/answer/approved/lesson/${this.state.currentLesson.enlist.id}`)
                 .then(function (response) {
-                    dispatch('getCurrentLessons');
+                    dispatch('getCurrentLessons', position + 1);
                     dispatch('getClientProgress');
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);
@@ -163,7 +163,7 @@ const store = new Vuex.Store({
 
         saveTest({ context, dispatch, commit }, responseActivity) {
             this.commit('setIsLoading', true);
-            axios.post(`${window.location.origin}/api/activity/answer/save/test/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
+            axios.post(`${window.location.origin}/api/resource/activity/answer/save/test/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
                     responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
                     dispatch('getCurrentLessons');
@@ -175,7 +175,7 @@ const store = new Vuex.Store({
 
         saveMultiple({ context, dispatch, commit }, responseActivity) {
             this.commit('setIsLoading', true);
-            axios.post(`${window.location.origin}/api/activity/answer/save/multiple/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
+            axios.post(`${window.location.origin}/api/resource/activity/answer/save/multiple/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
                     responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
                     dispatch('getCurrentLessons');
@@ -186,7 +186,7 @@ const store = new Vuex.Store({
         },
         saveFinalSurvey({ context, dispatch, commit }, finalSurvey) {
             this.commit('setIsLoading', true);
-            axios.post(`${window.location.origin}/api/activity/answer/final/survey/${this.state.currentLesson.enlist.id}`, { response: finalSurvey.response })
+            axios.post(`${window.location.origin}/api/resource/activity/answer/final/survey/${this.state.currentLesson.enlist.id}`, { response: finalSurvey.response })
                 .then(function (response) {
                     finalSurvey.toast.i("Exito!", "Encuesta completada");
                     dispatch('getCurrentLessons');
@@ -197,7 +197,7 @@ const store = new Vuex.Store({
         },
         submitFile({ context, dispatch, commit }, fileData) {
             this.commit('setIsLoading', true);
-            axios.post(`${window.location.origin}/api/activity/answer/save/file/${this.state.currentLesson.enlist.id}`, fileData.file,
+            axios.post(`${window.location.origin}/api/resource/activity/answer/save/file/${this.state.currentLesson.enlist.id}`, fileData.file,
                 {
                     headers:
                     {
@@ -213,7 +213,7 @@ const store = new Vuex.Store({
                 });
         },
         loadLesson(context, enlist_lesson_id) {
-            axios.get(`${window.location.origin}/api/load/lesson/${enlist_lesson_id}`)
+            axios.get(`${window.location.origin}/api/load/resource/lesson/${enlist_lesson_id}`)
                 .then(function (response) {
                     context.commit('setCurrentLesson', response.data)
                 })

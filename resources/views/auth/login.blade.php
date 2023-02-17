@@ -7,6 +7,7 @@
 @section('content')
     <!-- Right -->
     <div class="col-12 col-lg-6 m-auto">
+        
         <div class="row my-5">
             <div class="col-sm-10 col-xl-8 m-auto">
                 <!-- Title -->
@@ -54,21 +55,23 @@
                         </div>
                     </div>
                     <!-- Check box -->
-                    <div class="mb-4 d-flex justify-content-between mb-4">
+                    <div class="mb-4 d-flex justify-content-center mb-4">
                         <div class="form-check">
                             <input type="checkbox" class="form-check-input" id="exampleCheck1">
                             <label class="form-check-label" for="exampleCheck1">Recuerdame</label>
-                        </div>
-                        <div class="text-primary-hover">
-                            <a href="forgot-password.html" class="text-secondary">
-                                <u>Se te olvidó tu contraseña?</u>
-                            </a>
                         </div>
                     </div>
                     <!-- Button -->
                     <div class="align-items-center mt-0">
                         <div class="d-grid">
-                            <button type="submit" class="btn btn-primary mb-0" type="button">Login</button>
+                            <button type="submit" class="btn btn-primary mb-0" type="button">Iniciar Sesión</button>
+                        </div>
+                    </div>
+                    <div class="mb-4 d-flex justify-content-center my-4">
+                        <div class="text-primary-hover">
+                            <a href="forgot-password.html" class="text-secondary">
+                                <u>Se te olvidó tu contraseña?</u>
+                            </a>
                         </div>
                     </div>
                 </form>
