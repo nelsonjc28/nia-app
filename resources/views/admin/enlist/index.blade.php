@@ -101,8 +101,12 @@
                                     </div>
                                 </td>
                                 <!-- Table data -->
-                                <td> <span
-                                        class="badge bg-warning bg-opacity-15 text-warning">{{ $enlist->state->name }}</span>
+                                <td> 
+                                @if ($enlist->state->name == 'Activo')
+                                    <span class="badge bg-warning bg-opacity-15 text-warning">{{ $enlist->state->name }}</span>
+                                @else
+                                    <span class="badge bg-danger bg-opacity-15 text-danger">{{ $enlist->state->name }}</span> 
+                                @endif
                                 </td>
                                 <!-- Table data -->
                                 <td>

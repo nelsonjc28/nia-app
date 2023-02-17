@@ -36,6 +36,9 @@
         <!-- Card header END -->
 
         <!-- Card body START -->
+        <div style="padding-left: 20px">
+            <h3>{{ $user->fullname . ' - ' . $course->title}}</h3>
+        </div>
         <div class="card-body">
             <!-- Course table START -->
             <div class="table-responsive border-0 rounded-3">
