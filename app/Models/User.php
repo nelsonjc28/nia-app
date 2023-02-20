@@ -22,6 +22,7 @@ class User extends Authenticatable
         'last_name',
         'role_id',
         'state_id',
+        'img_profile',
         'gender_id',
         'cell_phone',
         'email',

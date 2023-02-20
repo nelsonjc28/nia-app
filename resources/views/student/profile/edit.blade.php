@@ -23,7 +23,7 @@
                                         <div class="col-auto">
                                             <div class="avatar avatar-xxl position-relative mt-n3">
                                                 <img class="avatar-img rounded-circle border border-white border-3 shadow"
-                                                    src="{{ $user->image ? asset('profile/' . $user->image->image) : asset('images/user.jpg') }}"
+                                                    src="{{ $user->img_profile ? asset('profile/' . $user->img_profile) : asset('images/user.jpg') }}"
                                                     alt="">
                                                 <span
                                                     class="badge text-bg-success rounded-pill position-absolute top-50 start-100 translate-middle mt-4 mt-md-5 ms-n3 px-md-3">Pro</span>
@@ -147,7 +147,7 @@
                                         <label class="position-relative me-4" for="uploadfile-1" title="Replace this pic">
                                             <!-- Avatar place holder -->
                                             <span class="avatar avatar-xl">
-                                                <img id="uploadfile-1-preview" class="avatar-img rounded-circle border border-white border-3 shadow" src="assets/images/avatar/07.jpg" alt="">
+                                                <img id="uploadfile-1-preview" class="avatar-img rounded-circle border border-white border-3 shadow" src="{{ asset('profile/' . $user->img_profile) }}" alt="">
                                             </span>
                                         </label>
                                         <!-- Upload button -->
@@ -171,6 +171,10 @@
                                 <div class="col-md-6">
                                     <label class="form-label">Email</label>
                                     <input class="form-control" type="email" value="{{ $user->email }}"  placeholder="Email" name="email">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Change Password</label>
+                                    <input class="form-control" type="password" value="" name="password">
                                 </div>
     
                                 <!-- Phone number -->

@@ -183,7 +183,7 @@ Route::get('/certificate/download/{enlist}/{user}', [CertificateAdminController:
 
 //ProfileAdmin
 Route::get('/edit-profile/{id}', [ProfileController::class, 'edit'])->name('edit.profile');
-
+Route::post('/update-profile/{id}', [ProfileController::class, 'update'])->name('admin.profileupdate');
 
 //courseContent
 Route::get('/course/content/{enlist}/{enlist_lesson_id?}', [CourseContentController::class, 'index'])->name('courseContent');
