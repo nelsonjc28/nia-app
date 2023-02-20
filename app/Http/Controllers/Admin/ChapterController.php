@@ -105,7 +105,7 @@ class ChapterController extends Controller
     {
         if ($newPosition > $chapter->position) {
             $this->updateChaptersDown($newPosition, $chapter->position, $chapter->id, $chapter->course_id);
-            $previousChapter = $this->getChapter($chapter->course_id, $newPosition);
+            $previousChapter = $this->getChapter($chapter->course_id, $newPosition, $chapter->id);
             $newPositionClass = 0;
             if ($previousChapter) {
                 //ultima clase del capitulo previo para conmenzar desde su posicion mas 1
@@ -123,7 +123,7 @@ class ChapterController extends Controller
             $newPositionClass = $lastCLass->position;
             $this->updateclass($chapter->id, $newPositionClass);
         } else if ($newPosition < $chapter->position) {
-            $previousChapter = $this->getChapter($chapter->course_id, $newPosition);
+            $previousChapter = $this->getChapter($chapter->course_id, $newPosition, $chapter->id);
             $newPositionClass = 0;
             if ($previousChapter) {
                 //ultima clase del capitulo previo para conmenzar desde su posicion mas 1
@@ -155,9 +155,9 @@ class ChapterController extends Controller
             });
     }
 
-    public function getChapter($course_id, $position)
+    public function getChapter($course_id, $position, $notIn)
     {
-        return Chapter::where('course_id', $course_id)->where('position', '<', $position)
+        return Chapter::where('course_id', $course_id)->whereNotIn('id', [$notIn])->where('position', '<', $position)
             ->orderBy('position', 'DESC')->first();
     }
     public function getTotalClass($chapter_id)
@@ -169,6 +169,7 @@ class ChapterController extends Controller
     {
         return Lesson::where('chapter_id', $chapter_id)->orderBy('position', 'DESC')->first();
     }
+
     public function getfirstCLass($chapter_id)
     {
         return Lesson::where('chapter_id', $chapter_id)->orderBy('position', 'ASC')->first();
@@ -194,10 +195,11 @@ class ChapterController extends Controller
     public function updateCLassUp(Chapter $chapter, $startPosition, $endPosition, $totalCLass)
     {
         $chaptersIds = $this->getChapterIds($chapter->course_id);
-        Lesson::whereIn('chapter_id', $chaptersIds)->whereNotIn('chapter_id', [$chapter->id])->whereBetween('position', [$startPosition, $endPosition])->get()
+        Lesson::whereIn('chapter_id', $chaptersIds)->whereNotIn('chapter_id', [$chapter->id])
+            ->whereBetween('position', [$startPosition, $endPosition])->get()
             ->each(function (Lesson $lesson) use ($totalCLass) {
                 $lesson->position = $lesson->position + $totalCLass;
-                $lesson->save();
+                 $lesson->save();
             });
     }
 
@@ -205,7 +207,7 @@ class ChapterController extends Controller
     {
 
         $chaptersIds = $this->getChapterIds($chapter->course_id);
-        Lesson::whereIn('chapter_id', $chaptersIds)->whereNotIn('chapter_id', [$chapter->id])->whereBetween('position', [$startPosition, $endPosition])->get()
+        $lessons = Lesson::whereIn('chapter_id', $chaptersIds)->whereNotIn('chapter_id', [$chapter->id])->whereBetween('position', [$startPosition, $endPosition])->get()
             ->each(function (Lesson $lesson) use ($totalCLass) {
                 $lesson->position = $lesson->position - $totalCLass;
                 $lesson->save();
@@ -214,7 +216,7 @@ class ChapterController extends Controller
     public function delete(Chapter $chapter)
     {
         $this->reorderLesson($chapter);
-
+        $this->reorderChapter($chapter);
         $chapter->delete();
 
         return response()->json($chapter);
@@ -230,6 +232,16 @@ class ChapterController extends Controller
             $lesson->position = $lesson->position - $totalLessons;
             $lesson->save();
         });
+    }
+
+    public function reorderChapter(Chapter $chapter)
+    {
+        $chapters = Chapter::where('course_id', $chapter->course_id)
+            ->where('position', '>', $chapter->position)
+            ->get()->each(function (Chapter $chapter) {
+                $chapter->position = $chapter->position - 1;
+                $chapter->save();
+            });
     }
 
     public function chapterIds(Chapter $chapter)

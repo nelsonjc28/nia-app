@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\api\MenuController;
 use App\Http\Controllers\apiResource\MenuController as MenuResourceController;
+use App\Http\Controllers\apiStudentView\MenuController as StudentViewMenuController;
 use App\Http\Controllers\api\CurrentLessonController;
 use App\Http\Controllers\apiResource\CurrentLessonResourceController;
+use App\Http\Controllers\apiStudentView\CurrentLessonResourceController as StudenViewCurrentLessonController;
 use App\Http\Controllers\api\ActivityAnswerController;
 use App\Http\Controllers\apiResource\ActivityAnswerController as ResourceActivityAnswerController;
+use App\Http\Controllers\apiStudentView\ActivityAnswerController as StudentViewActivityAnswerController;
 use App\Http\Controllers\api\CertificateController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -76,3 +79,17 @@ Route::post('/resource/activity/answer/final/survey/{enlistLessonResource}', [Re
 
 /* certificate */
 Route::get('/get/certificate/{enlist}', [CertificateController::class, 'getCertificate'])->middleware('auth:web');
+
+
+//StudentView
+
+Route::get('/menu/student/view/data/{course}', [StudentViewMenuController::class, 'data'])->middleware('auth:web');
+Route::get('/menu/client/progress/student/view/{course}', [StudentViewMenuController::class, 'getClientProgress'])->middleware('auth:web');
+Route::get('/get/student/view/lesson/{course}/{position?}', [StudenViewCurrentLessonController::class, 'data'])->middleware('auth');
+Route::get('/get/student/view/previous/lesson/{course}/{position}', [StudenViewCurrentLessonController::class, 'previousLesson'])->middleware('auth');
+Route::get('/get/student/view/last/lesson/{course}', [StudenViewCurrentLessonController::class, 'lastLesson'])->middleware('auth');
+Route::get('/load/student/view/lesson/{lesson}', [StudenViewCurrentLessonController::class, 'getLesson'])->middleware('auth');
+Route::get('student/view/lesson/get/response/test/{lesson}', [StudenViewCurrentLessonController::class, 'getResponseTest'])->middleware('auth');
+Route::get('/student/view/lesson/get/response/multiple/{lesson}', [StudenViewCurrentLessonController::class, 'getResponseMultiple'])->middleware('auth');
+Route::get('/lesson/get/course/{enlist}', [StudenViewCurrentLessonController::class, 'getCourse'])->middleware('auth');
+Route::get('/resource/lesson/get/observation/{lesson}', [StudenViewCurrentLessonController::class, 'getObservation'])->middleware('auth');

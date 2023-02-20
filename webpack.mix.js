@@ -18,3 +18,6 @@ mix.js('resources/js/app.js', 'public/js')
 
 mix.js('resources/js/resource/app.js', 'public/js/resource')
     .vue();
+
+mix.js('resources/js/studentView/app.js', 'public/js/studentView')
+    .vue();

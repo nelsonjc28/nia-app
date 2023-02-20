@@ -101,7 +101,7 @@ class ActivityAnswerController extends Controller
                     'compressedable_id' => $enlistLesson->id,
                     'compressedable_type' => get_class($enlistLesson),
                 ]);
-            } else if ($extencion == 'jpeg' || $extencion == 'png') {
+            } else if ($extencion == 'jpg' || $extencion == 'jpeg' || $extencion == 'png') {
                 Image::create([
                     'type' => 'image',
                     'image' => $fileName,

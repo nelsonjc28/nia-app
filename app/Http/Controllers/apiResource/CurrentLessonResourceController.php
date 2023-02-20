@@ -94,7 +94,7 @@ class CurrentLessonResourceController extends Controller
 
     public function getLesson(EnlistLessonResource $enlistLessonResource)
     {
-        $lesson = $this->getDataLesson($enlistLessonResource->lesson, $enlistLesson);
+        $lesson = $this->getDataLesson($enlistLessonResource->lesson, $enlistLessonResource);
         return response()->json([
             'enlist' => $enlistLessonResource,
             'lesson' => $lesson
@@ -170,7 +170,7 @@ class CurrentLessonResourceController extends Controller
         } else if ($lesson->lesson_type_id == self::ACTIVITY) {
             $lessonResource = $lesson->activity;
             if ($lessonResource->activity_type_id == self::SELECCION_MULTIPLE) {
-                $multiple = $lessonResource->response->map(function (Response $response) use($enlistLessonResource) {
+                $multiple = $lessonResource->response->map(function (Response $response) use ($enlistLessonResource) {
 
                     return [
                         'response' => $response,

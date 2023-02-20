@@ -1,25 +1,14 @@
 <template>
   <div class="row container mx-0">
     <div class="col-6 px-0">
-      <button
-        type="button"
-        class="btn btn-sm btn-light"
-        v-if="position > 1"
-        @click="previousLesson(currentLesson.lesson.lessonContent.position)"
-      >
+      <button type="button" class="btn btn-sm btn-light" v-if="position > 1"
+        @click="previousLesson(currentLesson.lesson.lessonContent.position)">
         Anterior
       </button>
     </div>
-    <div
-      class="col-6 px-0 text-end"
-      v-if="currentLesson.lesson.lessonContent.position != last_position"
-    >
-      <button
-        type="button"
-        class="btn btn-success"
-        @click="nextLesson(currentLesson.lesson.lesson_type_id,currentLesson.lesson.lessonContent.position)"
-        
-      >
+    <div class="col-6 px-0 text-end" v-if="currentLesson.lesson.lessonContent.position != last_position">
+      <button type="button" class="btn btn-success"
+        @click="nextLesson(currentLesson.lesson.lesson_type_id, currentLesson.lesson.lessonContent.position)">
         Siguiente
       </button>
     </div>

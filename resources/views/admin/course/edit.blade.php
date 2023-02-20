@@ -263,6 +263,7 @@
                                 <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                                     data-bs-target="#createChapter">Crear</button>
                             </div>
+
                         </div>
                         <!-- Search and select END -->
                     </div>
@@ -297,10 +298,15 @@
                             </div>
 
                             <!-- Select option -->
-                            <div class="col-md-1">
-                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                    data-bs-target="#createLesson">Crear</button>
+                            <div class="col-md-2 d-flex justify-content-end">
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                        data-bs-target="#createLesson">Crear</button>
+                                    <a type="button" class="btn btn-success" title="Vista de estudiante" href="{{route('studentViewContent',$course->id)}}" target="_blank"><i
+                                            class="bi bi-eye-fill"></i></a>
+                                </div>
                             </div>
+
                         </div>
                         <!-- Search and select END -->
                     </div>

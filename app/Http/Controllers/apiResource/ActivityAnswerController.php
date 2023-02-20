@@ -66,7 +66,6 @@ class ActivityAnswerController extends Controller
             'file' => 'required',
         ]);
         $fileName = '';
-
         if ($request->hasFile('file')) {
             $file = $request->file('file');
             $user_id = $enlistLessonResource->enlistResource->course->user_id;
@@ -83,7 +82,7 @@ class ActivityAnswerController extends Controller
                     'compressedable_id' => $enlistLessonResource->id,
                     'compressedable_type' => get_class($enlistLessonResource),
                 ]);
-            } else if ($extencion == 'jpeg' || $extencion == 'png') {
+            } else if ($extencion == 'jpg' || $extencion == 'jpeg' || $extencion == 'png') {
                 Image::create([
                     'type' => 'image',
                     'image' => $fileName,

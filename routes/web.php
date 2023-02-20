@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\ActivityTypeController;
 use App\Http\Controllers\Admin\SelectMultipleController;
 use App\Http\Controllers\Admin\FinalSurveyController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\StudentViewController;
 use App\Http\Controllers\CourseDetailController;
 use App\Http\Controllers\Student\EnlistController;
 use App\Http\Controllers\Student\EnlistResourceController;
@@ -186,6 +187,9 @@ Route::get('/edit-profile/{id}', [ProfileController::class, 'edit'])->name('edit
 
 //courseContent
 Route::get('/course/content/{enlist}/{enlist_lesson_id?}', [CourseContentController::class, 'index'])->name('courseContent');
+
+//studentView
+Route::get('/student/view/content/{course}', [StudentViewController::class, 'index'])->name('studentViewContent');
 
 
 //resourceContent
