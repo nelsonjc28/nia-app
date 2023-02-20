@@ -15,6 +15,6 @@ class StudentViewController extends Controller
 
     public function index(Course $course)
     {
-        return view('admin.StudentView.index', compact('course'));
+        return view('admin.studentView.index', compact('course'));
     }
 }
