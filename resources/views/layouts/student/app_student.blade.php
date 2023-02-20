@@ -171,7 +171,7 @@
                                 href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 ? route('dashboard') : route('dashboard.student') }}"><i
                                     class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
                         <li>
-                        <li><a class="dropdown-item" href="{{ route('student.profile', [Auth::user()->id]) }}"><i class="bi bi-person fa-fw me-2"></i>Edit
+                        <li><a class="dropdown-item" href="{{ Auth::user()->role_id == '3' ? route('student.profile', [Auth::user()->id]) : route('edit.profile', [Auth::user()->id]) }}"><i class="bi bi-person fa-fw me-2"></i>Edit
                                 Profile</a></li>
                         {{-- <li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account
                                     Settings</a></li> --}}

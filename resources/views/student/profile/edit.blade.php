@@ -173,7 +173,7 @@
                                     <input class="form-control" type="email" value="{{ $user->email }}"  placeholder="Email" name="email">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Password</label>
+                                    <label class="form-label">Change Password</label>
                                     <input class="form-control" type="password" value="" name="password">
                                 </div>
     
