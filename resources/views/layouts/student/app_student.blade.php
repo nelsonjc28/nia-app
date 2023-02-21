@@ -190,7 +190,7 @@
                                 <div class="modeswitch-item">
                                     <div class="modeswitch-icon"></div>
                                 </div>
-                                <span>Dark mode</span>
+                                <span>Modo Oscuro</span>
                             </div>
                         </li>
                         <!-- Dark mode switch END -->
