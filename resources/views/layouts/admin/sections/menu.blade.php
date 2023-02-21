@@ -38,6 +38,7 @@
                         @endif
                         <li class="nav-item"> <a class="nav-link" href="{{ route('course') }}">Cursos</a></li>
                         @if (Auth::user()->role_id == 1)
+                            <li class="nav-item"> <a class="nav-link" href="{{ route('multiple.lessons') }}">Actualizar multiples clases</a></li>
                             <li class="nav-item"> <a class="nav-link" href="{{ route('certificate.index') }}">Consultar
                                     Certificados</a></li>
                             <li class="nav-item"> <a class="nav-link" href="{{ route('resource') }}">Recursos</a></li>
