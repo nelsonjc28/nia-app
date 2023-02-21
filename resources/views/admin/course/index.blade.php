@@ -16,7 +16,7 @@
     <!-- Course boxes START -->
     <div class="row g-4 mb-4">
         <!-- Course item -->
-        <div class="col-sm-6 col-lg-4">
+        <div class="col-sm-6 col-lg-6">
             <div class="text-center p-4 bg-primary bg-opacity-10 border border-primary rounded-3">
                 <h6>Cursos Totales</h6>
                 <h2 class="mb-0 fs-1 text-primary">{{ $totalCourses }}</h2>
@@ -24,20 +24,13 @@
         </div>
 
         <!-- Course item -->
-        <div class="col-sm-6 col-lg-4">
+        <div class="col-sm-6 col-lg-6">
             <div class="text-center p-4 bg-success bg-opacity-10 border border-success rounded-3">
                 <h6>Cursos Activos </h6>
                 <h2 class="mb-0 fs-1 text-success">{{ $coursesActive }}</h2>
             </div>
         </div>
 
-        <!-- Course item -->
-        <div class="col-sm-6 col-lg-4">
-            <div class="text-center p-4  bg-warning bg-opacity-15 border border-warning rounded-3">
-                <h6>Cursos Pendientes</h6>
-                <h2 class="mb-0 fs-1 text-warning">200</h2>
-            </div>
-        </div>
     </div>
     <!-- Course boxes END -->
 
@@ -91,8 +84,6 @@
                             <th scope="col" class="border-0 rounded-start">Nombre</th>
                             <th scope="col" class="border-0">Instructor</th>
                             <th scope="col" class="border-0">Fecha de Creacion</th>
-                            <th scope="col" class="border-0">Type</th>
-                            <th scope="col" class="border-0">Precio</th>
                             <th scope="col" class="border-0">Estatus</th>
                             <th scope="col" class="border-0 rounded-end">Acciones</th>
                         </tr>
@@ -109,7 +100,7 @@
                                     <div class="d-flex align-items-center position-relative">
                                         <!-- Image -->
                                         <div class="w-60px">
-                                            <img src="assets/images/courses/4by3/08.jpg" class="rounded" alt="">
+                                            <img src="{{ asset('courses/coverImg/'.$course->image->image) }}" class="rounded" alt="">
                                         </div>
                                         <!-- Title -->
 
@@ -124,7 +115,7 @@
                                     <div class="d-flex align-items-center mb-3">
                                         <!-- Avatar -->
                                         <div class="avatar avatar-xs flex-shrink-0">
-                                            <img class="avatar-img rounded-circle" src="assets/images/avatar/09.jpg"
+                                            <img class="avatar-img rounded-circle" src="{{ $course->user->image ? asset('profile/' . $course->user->image->image) : asset('images/user.jpg') }}"
                                                 alt="avatar">
                                         </div>
                                         <!-- Info -->
@@ -141,12 +132,6 @@
                                     \Carbon\Carbon::setlocale(config('app.locale'));
                                 @endphp
                                 <td>{{ \Carbon\Carbon::parse($course->created_at)->diffForHumans() }}</td>
-
-                                <!-- Table data -->
-                                <td> <span class="badge text-bg-primary">Beginner</span> </td>
-
-                                <!-- Table data -->
-                                <td>$350</td>
 
                                 <!-- Table data -->
                                 <td> <span

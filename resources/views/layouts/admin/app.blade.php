@@ -315,8 +315,8 @@
                                                     class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
                                         <li>
                                         <li><a class="dropdown-item" href="{{ route('edit.profile', [Auth::user()->id]) }}"><i
-                                                    class="bi bi-person fa-fw me-2"></i>Edit
-                                                Profile</a></li>
+                                                    class="bi bi-person fa-fw me-2"></i>Editar
+                                                Perfil</a></li>
                                         {{-- <li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account
                                                 Settings</a></li> --}}
                                         {{-- <li><a class="dropdown-item" href="#"><i
