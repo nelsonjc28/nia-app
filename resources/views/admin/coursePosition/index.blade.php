@@ -86,6 +86,7 @@
                     type: 'post',
                     data: courses_front.sortable('serialize'),
                     success: function(data) {
+                        $('#div_home .list').empty();
                         getData();
                         toastr.success(
                             'El listado se a actualizado exitosamente.',
