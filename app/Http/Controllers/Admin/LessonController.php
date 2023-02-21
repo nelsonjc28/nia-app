@@ -786,6 +786,16 @@ class LessonController extends Controller
                 $chapter->save();
             });
     }
+    public function multipleLessons() {
+        $data['courses'] = Course::all();
+        
+        return view('admin.lessons.multiple-lessons', $data);
+    }
+    public function editMultipleLesson($id) {
+        // dd($id);
+        
+        return view('admin.lessons.edit-multiple-lesson');
+    }
 
     public function delete(Lesson $lesson)
     {

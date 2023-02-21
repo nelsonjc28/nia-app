@@ -63,6 +63,10 @@ class Course extends Model
     {
         return $this->hasMany(Chapter::class);
     }
+    public function lessons()
+    {
+        return $this->hasManyThrough(Lesson::class, Chapter::class, 'course_id', 'chapter_id', 'id', 'id');
+    }
 
     public function category()
     {

@@ -50,7 +50,9 @@
         .select2-container--open {
             z-index: 8999999 !important;
         }
-
+        table.dataTable.no-footer {
+            border-bottom: none !important;
+        }
         
     </style>
 </head>
