@@ -1,9 +1,6 @@
 <template>
   <section class="container">
-    <h3
-      class="text-primary"
-      v-if="typeof currentLesson.lesson.lessonContent.title === 'object'"
-    >
+    <h3 class="text-primary" v-if="typeof currentLesson.lesson.lessonContent.title === 'object'">
       {{ currentLesson.lesson.lessonContent.title.es }}
     </h3>
 
@@ -31,7 +28,9 @@
           class="embed-responsive-item responsive-iframe"
         >
         </iframe> -->
-        <embed :src="currentLesson.lesson.urlFile" class="col-md-12 responsive-iframe" style="height: 500px" />
+        <embed v-if="currentLesson.lesson.lessonResource.type == 'url'" :src="currentLesson.lesson.urlFile + '#toolbar=0#zoom=100'"
+          class="col-md-12 responsive-iframe" style="height: 500px" />
+        <iframe v-else :src="currentLesson.lesson.urlFile+ '#zoom=100'" class="col-md-12 responsive-iframe" style="height: 500px"></iframe>
       </div>
     </div>
     <!-- <div class="container-sm" >
@@ -122,7 +121,8 @@ export default {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+  padding-top: 56.25%;
+  /* 16:9 Aspect Ratio */
 }
 
 .responsive-iframe {

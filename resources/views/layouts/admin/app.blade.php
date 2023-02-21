@@ -11,7 +11,7 @@
     <meta name="description" content="Eduport- LMS, Education and Course Theme">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon -->
-    <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}">
+    <link rel="shortcut icon" href="{{ asset('images/logo/favicon.png') }}">
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,11 +77,11 @@
 
                         <!-- Logo START -->
                         <div class="d-flex align-items-center d-xl-none">
-                            <a class="navbar-brand" href="index.html">
+                            <a class="navbar-brand" href="{{route('home')}}">
                                 <img class="light-mode-item navbar-brand-item h-30px"
-                                    src="{{ asset('images/logo-mobile.svg') }}" alt="">
+                                    src="{{ asset('images/logo/favicon.png') }}" alt="">
                                 <img class="dark-mode-item navbar-brand-item h-30px"
-                                    src="{{ asset('images/logo-mobile-light.svg') }}" alt="">
+                                    src="{{ asset('images/logo/favicon.png') }}" alt="">
                             </a>
                         </div>
                         <!-- Logo END -->

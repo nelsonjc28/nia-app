@@ -32,15 +32,39 @@ class EnlistController extends Controller
 
         $chapters_id = $this->getChapterIds($course);
 
-        Lesson::whereIn('chapter_id', $chapters_id)->get()->each(function (Lesson $lesson) use ($enlist) {
+        $this->enlistLessons($chapters_id, $enlist->id);
+
+
+        return redirect()->route('coursedetail', $course->id)->with('success', 'se ha enlistado exitosamente');
+    }
+
+    public function storeQr(Course $course)
+    {
+        $enlist = Enlist::where('user_id', Auth::user()->id)
+            ->where('course_id', $course->id)->first();
+        if ($enlist == null) {
+            $enlist = Enlist::create([
+                'state_id' => self::ACTIVE,
+                'course_id' => $course->id,
+                'user_id'  => Auth::user()->id,
+            ]);
+
+            $chapters_id = $this->getChapterIds($course);
+
+            $this->enlistLessons($chapters_id, $enlist->id);
+        }
+        return redirect()->route('courseContent', $enlist->id);
+    }
+
+    public function enlistLessons($chaptersId, $enlistId)
+    {
+        Lesson::whereIn('chapter_id', $chaptersId)->get()->each(function (Lesson $lesson) use ($enlistId) {
             EnlistLesson::create([
                 'status_lesson_id' => self::SINREALIZAR,
-                'enlist_id' => $enlist->id,
+                'enlist_id' => $enlistId,
                 'lesson_id' => $lesson->id,
             ]);
         });
-
-        return redirect()->route('coursedetail', $course->id)->with('success', 'se ha enlistado exitosamente');
     }
 
     public function getChapterIds(Course $course)

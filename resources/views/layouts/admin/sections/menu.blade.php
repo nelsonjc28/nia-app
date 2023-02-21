@@ -3,7 +3,7 @@
     <!-- Navbar brand for xl START -->
     <div class="d-flex align-items-center">
         <a class="navbar-brand" href="{{ route('home') }}">
-            <img class="navbar-brand-item" src="{{ asset('images/logo-light.svg') }}" alt="">
+            <img class="navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}" alt="">
         </a>
     </div>
     <!-- Navbar brand for xl END -->
@@ -27,28 +27,38 @@
                         <i class="bi bi-basket fa-fw me-2"></i>Cursos
                     </a>
                     <!-- Submenu -->
-                    <ul class="nav collapse flex-column" id="collapsepage" data-bs-parent="#navbar-sidebar">
+                    <ul class="nav collapse flex-column 
+                    {{
+                    url()->current() == route('category') ||
+                    url()->current() == route('subcategory') ||
+                    url()->current() == route('course') ||
+                    url()->current() == route('multiple.lessons') ||
+                    url()->current() == route('certificate.index') ||
+                    url()->current() == route('resource') ||
+                    url()->current() == route('language') ||
+                    url()->current() == route('coursePosition')
+                     ? 'show' : ''}}" id="collapsepage" data-bs-parent="#navbar-sidebar">
                         @if (Auth::user()->role_id == 1)
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('category') }}">Categorias</a>
+                                <a class="nav-link {{ url()->current() == route('category') ? 'active' : '' }}" href="{{ route('category') }}">Categorias</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('subcategory') }}">Subcategorias</a>
+                                <a class="nav-link {{ url()->current() == route('subcategory') ? 'active' : '' }}" href="{{ route('subcategory') }}">Subcategorias</a>
                             </li>
                         @endif
-                        <li class="nav-item"> <a class="nav-link" href="{{ route('course') }}">Cursos</a></li>
+                        <li class="nav-item"> <a class="nav-link {{ url()->current() == route('course') ? 'active' : '' }}" href="{{ route('course') }}">Cursos</a></li>
                         @if (Auth::user()->role_id == 1)
-                            <li class="nav-item"> <a class="nav-link" href="{{ route('multiple.lessons') }}">Actualizar multiples clases</a></li>
-                            <li class="nav-item"> <a class="nav-link" href="{{ route('certificate.index') }}">Consultar
+                            <li class="nav-item"> <a class="nav-link {{ url()->current() == route('multiple.lessons') ? 'active' : '' }}" href="{{ route('multiple.lessons') }}">Actualizar multiples clases</a></li>
+                            <li class="nav-item"> <a class="nav-link {{ url()->current() == route('certificate.index') ? 'active' : '' }}" href="{{ route('certificate.index') }}">Consultar
                                     Certificados</a></li>
-                            <li class="nav-item"> <a class="nav-link" href="{{ route('resource') }}">Recursos</a></li>
+                            <li class="nav-item"> <a class="nav-link {{ url()->current() == route('resource') ? 'active' : '' }}" href="{{ route('resource') }}">Recursos</a></li>
                             {{--   <li class="nav-item"> <a class="nav-link" href="admin-course-detail.html">Course
                                 Detail</a></li> --}}
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('language') }}">Lenguajes de cursos</a>
+                                <a class="nav-link {{ url()->current() == route('language') ? 'active' : '' }}" href="{{ route('language') }}">Lenguajes de cursos</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('coursePosition') }}">Posiciones de cursos</a>
+                                <a class="nav-link {{ url()->current() == route('coursePosition') ? 'active' : '' }}" href="{{ route('coursePosition') }}">Posiciones de cursos</a>
                             </li>
                         @endif
                     </ul>

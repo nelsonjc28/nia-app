@@ -7,7 +7,7 @@
 
 @section('content')
     <!-- =======================
-                                                                                                    Page intro START -->
+                                                                                                                Page intro START -->
     <section class="bg-light py-0 py-sm-5">
         <div class="container">
             <div class="row py-5">
@@ -35,10 +35,10 @@
         </div>
     </section>
     <!-- =======================
-                                                                                                    Page intro END -->
+                                                                                                                Page intro END -->
 
     <!-- =======================
-                                                                                                    Page content START -->
+                                                                                                                Page content START -->
     <section class="pb-0 py-lg-5">
         <div class="container">
             <div class="row">
@@ -1794,6 +1794,15 @@
                                 </ul>
                             </div>
                             <!-- Course info END -->
+                            <div class="card card-body shadow p-4 mb-4">
+                                <!-- Title -->
+                                <div class="row">
+                                    <div class="col-md-12 d-flex justify-content-center">
+                                        {!! QrCode::size(200)->generate(route('enlist.storeQr', $course->id)) !!}
+
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div><!-- Row End -->
                 </div>
@@ -1803,10 +1812,10 @@
         </div>
     </section>
     <!-- =======================
-                                                                                                    Page content END -->
+                                                                                                                Page content END -->
 
     <!-- =======================
-                                                                                                    Listed courses START -->
+                                                                                                                Listed courses START -->
     {{-- <section class="pt-0">
         <div class="container">
             <!-- Title -->
@@ -2061,5 +2070,5 @@
         </div>
     </section> --}}
     <!-- =======================
-                                                                                                    Listed courses END -->
+                                                                                                                Listed courses END -->
 @endsection

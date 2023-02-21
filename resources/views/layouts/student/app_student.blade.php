@@ -13,7 +13,7 @@
 
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}">
+    <link rel="shortcut icon" href="{{ asset('images/logo/favicon.png') }}">
 
 
     <!-- Google Font -->
@@ -230,7 +230,7 @@
             <!-- Widget -->
             <div class="col-md-4 mb-3 mb-md-0">
                 <div class="text-center text-white">
-                    Copyrights ©2021 <a href="#" class="text-reset btn-link">Eduport</a>. All rights
+                    Copyrights ©{{date('Y')}} <a href="#" class="text-reset btn-link">Nia School</a>. All rights
                     reserved.
                 </div>
             </div>

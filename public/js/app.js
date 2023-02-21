@@ -8435,13 +8435,21 @@ var render = function render() {
     staticClass: "fas fa-check-circle text-success"
   }), _vm._v(" Aprobada\n  ")]) : _vm._e(), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _c("div", {
     staticClass: "container-iframe"
-  }, [_c("embed", {
+  }, [_vm.currentLesson.lesson.lessonResource.type == "url" ? _c("embed", {
     staticClass: "col-md-12 responsive-iframe",
     staticStyle: {
       height: "500px"
     },
     attrs: {
-      src: _vm.currentLesson.lesson.urlFile
+      src: _vm.currentLesson.lesson.urlFile + "#toolbar=0#zoom=100"
+    }
+  }) : _c("iframe", {
+    staticClass: "col-md-12 responsive-iframe",
+    staticStyle: {
+      height: "500px"
+    },
+    attrs: {
+      src: _vm.currentLesson.lesson.urlFile + "#zoom=100"
     }
   })])])]);
 };
@@ -16542,7 +16550,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".bg-grey[data-v-2ef9e493] {\n  background-color: rgb(240, 240, 240);\n}\n.mx-15[data-v-2ef9e493] {\n  margin-left: 10%;\n  margin-right: 10%;\n}\n.list-item[data-v-2ef9e493] {\n  list-style-type: lower-alpha;\n}\n.container-iframe[data-v-2ef9e493] {\n  position: relative;\n  width: 100%;\n  overflow: hidden;\n  padding-top: 56.25%; /* 16:9 Aspect Ratio */\n}\n.responsive-iframe[data-v-2ef9e493] {\n  position: absolute;\n  top: 0;\n  left: 0;\n  bottom: 0;\n  right: 0;\n  width: 100%;\n  height: 100%;\n  max-height: 500px;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".bg-grey[data-v-2ef9e493] {\n  background-color: rgb(240, 240, 240);\n}\n.mx-15[data-v-2ef9e493] {\n  margin-left: 10%;\n  margin-right: 10%;\n}\n.list-item[data-v-2ef9e493] {\n  list-style-type: lower-alpha;\n}\n.container-iframe[data-v-2ef9e493] {\n  position: relative;\n  width: 100%;\n  overflow: hidden;\n  padding-top: 56.25%;\n  /* 16:9 Aspect Ratio */\n}\n.responsive-iframe[data-v-2ef9e493] {\n  position: absolute;\n  top: 0;\n  left: 0;\n  bottom: 0;\n  right: 0;\n  width: 100%;\n  height: 100%;\n  max-height: 500px;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 

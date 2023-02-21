@@ -14,7 +14,7 @@
 
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}">
+    <link rel="shortcut icon" href="{{ asset('images/logo/favicon.png') }}">
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -987,7 +987,7 @@ Footer START -->
                         <img class="light-mode-item h-40px" src="{{ asset('images/logo/logo-nia.png') }}"
                             alt="logo">
                     </a>
-                    <p class="my-3">Eduport education theme, built specifically for the education centers which is
+                    <p class="my-3">Nia School education theme, built specifically for the education centers which is
                         dedicated to teaching and involve learners.</p>
                     <!-- Social media icon -->
                     <ul class="list-inline mb-0 mt-3">

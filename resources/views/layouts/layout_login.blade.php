@@ -12,7 +12,7 @@
   <meta name="description" content="Eduport- LMS, Education and Course Theme">
 
   <!-- Favicon -->
-  <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}">
+  <link rel="shortcut icon" href="{{ asset('images/logo/favicon.png') }}">
 
   <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

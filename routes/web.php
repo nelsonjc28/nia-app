@@ -165,6 +165,7 @@ Route::post('/course/position/store', [CoursePositionController::class, 'store']
 
 //Enlist
 Route::post('/course/enlist/{course?}', [EnlistController::class, 'store'])->name('enlist.store');
+Route::get('/course/enlist/qr/{course?}', [EnlistController::class, 'storeQr'])->name('enlist.storeQr');
 Route::post('/resource/enlist/{course?}', [EnlistResourceController::class, 'store'])->name('enlistResource.store');
 
 //EnlistAdmin
