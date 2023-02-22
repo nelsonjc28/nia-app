@@ -219,8 +219,9 @@ Route::post('/lesson/update/{lesson}', [LessonController::class, 'update'])->nam
 Route::post('/lesson/response/update/{response}', [LessonController::class, 'updateResponse'])->name('lesson.updateResponse');
 Route::DELETE('/lesson/destroy/{lesson}', [LessonController::class, 'delete'])->name('lesson.delete');
 Route::DELETE('/lesson/response/destroy/{response}', [LessonController::class, 'deleteResponse'])->name('lesson.deleteResponse');
-Route::get('/update/multiple-lessons', [LessonController::class, 'multipleLessons'])->name('multiple.lessons');
-Route::get('/update/multiple-lesson/{id}', [LessonController::class, 'editMultipleLesson'])->name('editmultiple.lesson');
+Route::get('/multiple-lessons', [LessonController::class, 'multipleLessons'])->name('multiple.lessons');
+Route::get('/multiple-lesson/{id}', [LessonController::class, 'editMultipleLesson'])->name('editmultiple.lesson');
+Route::post('/update/multiple-lesson/{id}', [LessonController::class, 'updateMultiple'])->name('updatemultiple.lesson');
 
 //chapter
 Route::get('/activity/type/get/types', [ActivityTypeController::class, 'getTypes'])->name('chapter.getTypes');

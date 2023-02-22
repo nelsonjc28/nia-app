@@ -13,10 +13,14 @@ use App\Models\Activity;
 use App\Models\Chapter;
 use App\Models\Course;
 use App\Models\Compressed;
+use App\Models\State;
+use App\Models\LessonType;
 use App\Models\Response;
+use Illuminate\Support\Facades\File;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Action;
+use Session;
 
 class LessonController extends Controller
 {
@@ -792,10 +796,72 @@ class LessonController extends Controller
         return view('admin.lessons.multiple-lessons', $data);
     }
     public function editMultipleLesson($id) {
-        // dd($id);
         
-        return view('admin.lessons.edit-multiple-lesson');
+        $lesson = Lesson::where('id', $id)->first();
+        $states = State::all();
+        $lessonTypes = LessonType::all();
+        // dd($lesson->compressed);
+        return view('admin.lessons.edit-multiple-lesson', compact('lesson', 'states', 'lessonTypes'));
     }
+    public function updateMultiple(Request $request, $id)
+    {
+        // dd($request);
+        $lesson = Lesson::find($id);
+        // if ($lesson->lesson_type_id == '1') {
+        //     $videos = Video::where('')$lesson->video;
+        // }
+        $lessons = Lesson::where('title', $lesson->title)->where('lesson_type_id', $lesson->lesson_type_id)->get();
+        foreach ($lessons as $lesson) {
+            $lesson->update([
+                'state_id' => $request->state_id,
+                'title' => $request->title,
+                'instructions' => $request->instructions
+            ]);
+            if ($lesson->lesson_type_id == '4') {
+                $pdf = $lesson->pdf;
+                if ($request->updatePdf == 'url') {
+                    if ($pdf->type == 'pdf') {
+                        File::delete(public_path('courses/lessons/pdf/' . $pdf->url));
+                    }
+                    $pdf->update([
+                        'type' => $request->updatePdf,
+                        'url' => $request->pdf_url
+                    ]); 
+                }  
+                if ($request->updatePdf == 'pdf') {
+                    $destinationPath = 'courses/lessons/pdf/';
+                    if ($pdf->type == 'pdf') {
+                        File::delete(public_path($destinationPath . $pdf->url));
+                    }
+                    $fileName = $this->saveStorege($request->file('pdf'), $destinationPath);
+                    $pdf->update([
+                        'type' => $request->updatePdf,
+                        'url' => $fileName
+                    ]); 
+                }  
+            }
+            if ($lesson->lesson_type_id == '5') {
+                $activity = $lesson->activity;  
+                $activity->update([
+                    'title' => $request->activity_name,
+                    'description' => $request->activity_description
+                ]); 
+            }
+            if ($lesson->lesson_type_id == '6') {
+                $read = $lesson->read;  
+                $read->update([
+                    'content' => $request->content
+                ]); 
+            }
+        }
+
+        
+
+        Session::flash('success', 'Se ha actualizado correctamente!');
+        return redirect()->route('multiple.lessons');
+    }
+
+
 
     public function delete(Lesson $lesson)
     {
