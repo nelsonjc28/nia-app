@@ -853,9 +853,7 @@ class LessonController extends Controller
                     'content' => $request->content
                 ]); 
             }
-        }
-
-        
+        }   
 
         Session::flash('success', 'Se ha actualizado correctamente!');
         return redirect()->route('multiple.lessons');
