@@ -72,6 +72,7 @@ class CurrentLessonController extends Controller
     public function previousLesson(Enlist $enlist, $position)
     {
         $ids = $this->getChapters($enlist->course_id);
+
         $lessonPrevious = Lesson::whereIn('chapter_id', $ids)
             ->where('position', $position)->first();
 

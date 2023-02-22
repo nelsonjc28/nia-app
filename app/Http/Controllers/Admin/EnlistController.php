@@ -21,7 +21,10 @@ use App\Models\Image;
 use App\Models\Compressed;
 use App\Models\Pdf;
 use App\Models\Response as Questions;
+use App\Notifications\InstructorEvaluatedActivity;
 use Response;
+use App\Notifications\UserAnsweredActivity;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Auth;
 
 class EnlistController extends Controller
@@ -36,7 +39,6 @@ class EnlistController extends Controller
 
     public function data($query = null)
     {
-
         $categories = Enlist::query()/* where('role_id', self::INSTRUCTOR) */;
         if ($query) {
             $categories = $categories->where('name', 'LIKE', '%' . $query . '%');
@@ -71,12 +73,12 @@ class EnlistController extends Controller
      */
 
     public function index($id)
-    {   
+    {
         $data['certificates'] = Certificate::where('user_id', $id)->get();
-        $data['enlists'] = Enlist::where('user_id', $id)->get();        
-        $data['courses'] = []; 
+        $data['enlists'] = Enlist::where('user_id', $id)->get();
+        $data['courses'] = [];
         foreach ($data['enlists'] as $key => $enlist) {
-        $data['courses'][$key] = Course::where('id', $enlist->course_id)->first();
+            $data['courses'][$key] = Course::where('id', $enlist->course_id)->first();
         }
         $data['chapters'] = [];
         foreach ($data['courses'] as $key => $course) {
@@ -102,14 +104,14 @@ class EnlistController extends Controller
         }
         $data['completed_courses'] = [];
         foreach ($data['enlists'] as $key => $enlist) {
-            if (count($data['completed_lessons'][$key]) == $data['lessons_by_enlist'][$key] ) {
+            if (count($data['completed_lessons'][$key]) == $data['lessons_by_enlist'][$key]) {
                 $data['completed_courses'][] = 1;
             } else {
                 $data['completed_courses'][] = 0;
             }
         }
         // dd('hola');
-         
+
         return view('admin.enlist.index', $data);
     }
 
@@ -177,7 +179,6 @@ class EnlistController extends Controller
 
     public function saveEvaluar(Request $request, $id)
     {
-        // dd($request, $id);
         if ($request->observacion) {
             $activity = Activity::where('id', $id)->first();
             $comment = Comment::create([
@@ -199,6 +200,13 @@ class EnlistController extends Controller
                 'user_id' => $request->user_id
             ]);
         }
+
+        $enlistLesson = EnlistLesson::where('id', $request->enlist_lesson_id)->first();
+        try {
+            Notification::send($enlistLesson->enlist->user, new InstructorEvaluatedActivity());
+        } catch (\Exception $e) {
+        }
+
         return redirect('/enlists-lesson/evaluar/' . $request->enlist_lesson_id)->withMessage('Evaluación realizada');
     }
 
