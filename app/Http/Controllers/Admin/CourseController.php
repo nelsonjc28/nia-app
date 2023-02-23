@@ -64,9 +64,9 @@ class CourseController extends Controller
             $search = $request->search;
             $courses = $courses->where('title', 'LIKE', '%' . $search . '%');
         }
-
         $courses = $courses->select(['id', 'user_id', 'title', 'created_at', 'state_id'])
-            ->groupBy('id')->paginate(12);
+        ->groupBy('id')->paginate(12);
+        // dd($courses);
 
         /* dd($courses); */
 

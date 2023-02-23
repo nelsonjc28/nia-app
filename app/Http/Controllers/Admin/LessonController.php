@@ -790,9 +790,24 @@ class LessonController extends Controller
                 $chapter->save();
             });
     }
-    public function multipleLessons() {
+    public function multipleLessons(Request $request) {
         $data['courses'] = Course::all();
-        
+        $data['lessonsSearch'] = Lesson::query();
+        $data['coursesSearch'] = null;
+
+        $search = '';
+        if ($request->search) {
+            $search = $request->search;
+            $data['lessonsSearch'] = $data['lessonsSearch']->where('title', 'LIKE', '%' . $search . '%');
+            $data['coursesSearch'] = [];
+            $data['lessonsSearch'] = $data['lessonsSearch']->get();
+            foreach ($data['lessonsSearch'] as $key => $lessonSearch) {
+                $data['coursesSearch'][$key] = Course::where('id', $lessonSearch->chapter->course_id)->first();
+                
+            }
+        }
+        // dd($data);
+
         return view('admin.lessons.multiple-lessons', $data);
     }
     public function editMultipleLesson($id) {

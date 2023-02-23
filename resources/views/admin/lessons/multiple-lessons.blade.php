@@ -20,14 +20,14 @@
             <div class="row g-3 align-items-center justify-content-between">
                 <!-- Search bar -->
                 <div class="col-md-8">
-                    {{-- <form class="rounded position-relative" method="get" action="{{ route('course') }}">
+                    <form class="rounded position-relative" method="get" action="{{ route('multiple.lessons') }}">
                         <input class="form-control bg-body" name="search" type="search" placeholder="Search"
                             aria-label="Search" value="">
                         <button
                             class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
                             type="submit">
                             <i class="fas fa-search fs-6 "></i>
-                        </button> --}}
+                        </button>
                     </form>
                 </div>
             </div>
@@ -53,22 +53,39 @@
 
                     <!-- Table body START -->
                     <tbody>
-                        <!-- Table item -->
-                        @foreach ($courses as $key => $course)   
-                            @foreach ($course->lessons as $lesson)    
+                        @if ($coursesSearch !== null)
+                            @foreach ($lessonsSearch as $key => $lessonSearch)
                             <tr>
-                                <td>{{ $course->title }}</td>
-                                <td>{{ $lesson->title }}</td>
+                                <td>{{ $coursesSearch[$key]->title }}</td>
+                                <td>{{ $lessonSearch->title }}</td>
                                 <td>
-                                    <a href="{{ route('editmultiple.lesson', $lesson->id) }}"
+                                    <a href="{{ route('editmultiple.lesson', $lessonSearch->id) }}"
                                         class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
                                         data-bs-toggle="tooltip" data-bs-placement="top" title="Show">
                                         <i class="fas fa-eye"></i>
                                     </a>
                                 </td>
                             </tr>
-                            @endforeach 
-                        @endforeach
+                            @endforeach
+                        @else
+                            @foreach ($courses as $key => $course)   
+                                @foreach ($course->lessons as $lesson)    
+                                <tr>
+                                    <td>{{ $course->title }}</td>
+                                    <td>{{ $lesson->title }}</td>
+                                    <td>
+                                        <a href="{{ route('editmultiple.lesson', $lesson->id) }}"
+                                            class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                                            data-bs-toggle="tooltip" data-bs-placement="top" title="Show">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                @endforeach 
+                            @endforeach
+                        @endif
+
+                        
                     </tbody>
                     <!-- Table body END -->
                 </table>
