@@ -51,7 +51,6 @@ class ChapterController extends Controller
             'state_id' => $request->state_id,
             'course_id' => $request->course_id,
             'position' => $this->createPosition($request->course_id),
-
         ]);
 
         return response()->json([
@@ -87,7 +86,6 @@ class ChapterController extends Controller
             'state_id' => 'required|integer',
             'position' => 'required|integer',
         ]);
-
         $chapter->update([
             'name' => $request->name,
             'state_id' => $request->state_id,
@@ -128,16 +126,17 @@ class ChapterController extends Controller
             if ($previousChapter) {
                 //ultima clase del capitulo previo para conmenzar desde su posicion mas 1
                 $lastCLass = $this->getLastCLass($previousChapter->id);
-                $newPositionClass = $lastCLass->position + 1;
+                $newPositionClass = $lastCLass->position;
             }
             $lastClassOfThisChapter = $this->getLastCLass($chapter->id);
+
             //total de clases para saber cuanto se les deben restar
             $totalCLass = $this->getTotalCLass($chapter->id);
             $this->updateclassUp($chapter, $newPositionClass + 1, $lastClassOfThisChapter->position, $totalCLass);
             //vuelvo a hacer la consulta para partir de la ultima posicion actualizada
             if ($previousChapter) {
                 $lastCLass = $this->getLastCLass($previousChapter->id);
-                $newPosition = $lastCLass->position;
+                $newPositionClass = $lastCLass->position;
             }
             $this->updateclass($chapter->id, $newPositionClass);
             $this->updateChaptersUp($newPosition, $chapter->position, $chapter->id, $chapter->course_id);
@@ -185,7 +184,7 @@ class ChapterController extends Controller
     }
     public function updateCLass($chapter_id, $startPosition)
     {
-        Lesson::where('chapter_id', $chapter_id)->get()->each(function (Lesson $lesson) use (&$startPosition) {
+        Lesson::where('chapter_id', $chapter_id)->orderBy('position','ASC')->get()->each(function (Lesson $lesson) use (&$startPosition) {
             $startPosition = $startPosition + 1;
             $lesson->position = $startPosition;
             $lesson->save();
@@ -199,7 +198,7 @@ class ChapterController extends Controller
             ->whereBetween('position', [$startPosition, $endPosition])->get()
             ->each(function (Lesson $lesson) use ($totalCLass) {
                 $lesson->position = $lesson->position + $totalCLass;
-                 $lesson->save();
+                $lesson->save();
             });
     }
 
