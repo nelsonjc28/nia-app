@@ -50,9 +50,17 @@
                         <input type="radio" name="checkVideo" id="checkUrl" value="url" {{ $lesson->video->type == 'url' ? 'checked' : 'disabled' }}>
                         <label class="form-label">Url</label>
                         <div id="videoName">
-                            <label class="form-label">Image Name</label>
+                            <label class="form-label">Video Name</label>
                             <input class="form-control" type="text" name="video_name" id="video_name" value="{{ $lesson->video->url }}" disabled>
                         </div>
+                        <br>
+                        <div id="videoUpdate">
+                            <label class="form-label">Actualizar Video</label> 
+                        </div>
+                        <input type="radio" name="updateVideo" id="updateVideoFile" value="video">
+                        <label class="form-label">Video</label>
+                        <input type="radio" name="updateVideo" id="updateVideoUrl" value="url">
+                        <label class="form-label">Url</label>
                         <div id="inputVideo">
                             <label class="form-label">Video</label>
                             <span>
@@ -79,10 +87,18 @@
                             <label class="form-label">Image Name</label>
                             <input class="form-control" type="text" name="image_name" id="image_name" value="{{ $lesson->image->image }}" disabled>
                         </div>
+                        <br>
+                        <div id="imageUpdate">
+                            <label class="form-label">Actualizar Image</label> 
+                        </div>
+                        <input type="radio" name="updateImage" id="updateImageFile" value="image">
+                        <label class="form-label">Image</label>
+                        <input type="radio" name="updateImage" id="updateImageUrl" value="url">
+                        <label class="form-label">Url</label>
                         <div id="inputImage">
                             <label class="form-label">Imagen</label>
                             <span>
-                                <input class="form-control" type="file" name="Image" id="image" />
+                                <input class="form-control" type="file" name="image" id="image" />
                             </span>
                         </div>
                         <div id="inputImageUrl">
@@ -105,6 +121,14 @@
                             <label class="form-label">Zip Name</label>
                             <input class="form-control" type="text" name="zip_name" id="zip_name" value="{{ $lesson->compressed->url }}" disabled>
                         </div>
+                        <br>
+                        <div id="zipUpdate">
+                            <label class="form-label">Actualizar Zip</label> 
+                        </div>
+                        <input type="radio" name="updateZip" id="updateZipFile" value="Zip">
+                        <label class="form-label">Zip</label>
+                        <input type="radio" name="updateZip" id="updateZipUrl" value="url">
+                        <label class="form-label">Url</label>
                         <div id="inputZip">
                             <label class="form-label">Zip</label>
                             <span>
@@ -223,8 +247,41 @@
 
 @section('script')
     <script>
+        $('#inputVideo').hide();
+        $('#inputVideoUrl').hide();
+        $('#updateVideoFile').click(function() {
+            $('#inputVideo').show();
+            $('#inputVideoUrl').hide();
+        });
+        $('#updateVideoUrl').click(function() {
+            $('#inputVideo').hide();
+            $('#inputVideoUrl').show();
+        });
+
+        $('#inputImage').hide();
+        $('#inputImageUrl').hide();
+        $('#updateImageFile').click(function() {
+            $('#inputImage').show();
+            $('#inputImageUrl').hide();
+        });
+        $('#updateImageUrl').click(function() {
+            $('#inputImage').hide();
+            $('#inputImageUrl').show();
+        });
+
+        $('#inputZip').hide();
+        $('#inputZipUrl').hide();
+        $('#updateZipFile').click(function() {
+            $('#inputZip').show();
+            $('#inputZipUrl').hide();
+        });
+        $('#updateZipUrl').click(function() {
+            $('#inputZip').hide();
+            $('#inputZipUrl').show();
+        });
+
         $('#inputPdf').hide();
-            $('#inputPdfUrl').hide();
+        $('#inputPdfUrl').hide();
         $('#updatePdfFile').click(function() {
             $('#inputPdf').show();
             $('#inputPdfUrl').hide();

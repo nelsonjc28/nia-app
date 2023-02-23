@@ -817,6 +817,75 @@ class LessonController extends Controller
                 'title' => $request->title,
                 'instructions' => $request->instructions
             ]);
+            if ($lesson->lesson_type_id == '1') {
+                $video = $lesson->video;
+                if ($request->updateVideo == 'url') {
+                    if ($video->type == 'video') {
+                        File::delete(public_path('courses/lessons/video/' . $video->url));
+                    }
+                    $video->update([
+                        'type' => $request->updateVideo,
+                        'url' => $request->video_url
+                    ]); 
+                }  
+                if ($request->updateVideo == 'video') {
+                    $destinationPath = 'courses/lessons/video/';
+                    if ($video->type == 'video') {
+                        File::delete(public_path($destinationPath . $video->url));
+                    }
+                    $fileName = $this->saveStorege($request->file('video'), $destinationPath);
+                    $video->update([
+                        'type' => $request->updateVideo,
+                        'url' => $fileName
+                    ]); 
+                }  
+            }
+            if ($lesson->lesson_type_id == '2') {
+                $image = $lesson->image;
+                if ($request->updateImage == 'url') {
+                    if ($image->type == 'image') {
+                        File::delete(public_path('courses/lessons/image/' . $image->image));
+                    }
+                    $image->update([
+                        'type' => $request->updateImage,
+                        'image' => $request->image_url
+                    ]); 
+                }  
+                if ($request->updateImage == 'image') {
+                    $destinationPath = 'courses/lessons/image/';
+                    if ($image->type == 'image') {
+                        File::delete(public_path($destinationPath . $image->image));
+                    }
+                    $fileName = $this->saveStorege($request->file('image'), $destinationPath);
+                    $image->update([
+                        'type' => $request->updateImage,
+                        'image' => $fileName
+                    ]); 
+                }  
+            }
+            if ($lesson->lesson_type_id == '3') {
+                $zip = $lesson->compressed;
+                if ($request->updateZip == 'url') {
+                    if ($zip->type == 'Zip') {
+                        File::delete(public_path('courses/lessons/compressed/' . $zip->url));
+                    }
+                    $zip->update([
+                        'type' => $request->updateZip,
+                        'url' => $request->zip_url
+                    ]); 
+                }  
+                if ($request->updateZip == 'Zip') {
+                    $destinationPath = 'courses/lessons/compressed/';
+                    if ($zip->type == 'Zip') {
+                        File::delete(public_path($destinationPath . $zip->url));
+                    }
+                    $fileName = $this->saveStorege($request->file('zip'), $destinationPath);
+                    $zip->update([
+                        'type' => $request->updateZip,
+                        'url' => $fileName
+                    ]); 
+                }  
+            }
             if ($lesson->lesson_type_id == '4') {
                 $pdf = $lesson->pdf;
                 if ($request->updatePdf == 'url') {
