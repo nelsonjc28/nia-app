@@ -10,6 +10,7 @@ class ActivityAnswer extends Model
     use HasFactory;
 
     protected $fillable = [
+        'id',
         'enlist_lesson_id',
         'response',
     ];
