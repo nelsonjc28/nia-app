@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use App\Models\Enlist;
+use App\Models\EnlistLesson;
 
 class EnrollLessonsSedder extends Seeder
 {
@@ -13,7 +15,6 @@ class EnrollLessonsSedder extends Seeder
      */
     public function run()
     {
-
         $lessonsEnroll = [
            
             ['id' =>313,'course_id' =>14,'class_id' =>126,'user_id' =>6,'status_lesson' => 4],
@@ -32249,6 +32250,25 @@ class EnrollLessonsSedder extends Seeder
             ['id' =>69066,'course_id' =>88,'class_id' =>15049,'user_id' =>108,'status_lesson' => 4],
             ['id' =>69067,'course_id' =>88,'class_id' =>15050,'user_id' =>108,'status_lesson' => 0] 
         ];
-        
+
+        foreach($lessonsEnroll as $item){
+$findEnlist = Enlist::where('course_id', $item['course_id'])
+->where('user_id', $item['user_id'])->first();
+
+if($findEnlist != null){
+     try {
+        EnlistLesson::create([
+            'id' => $item['id'],
+            'status_lesson_id' => $item['status_lesson'],
+            'enlist_id' => $findEnlist->id,
+            'lesson_id' => $item['class_id'],
+        ]); 
+        } catch (\Exception $e) {
+            
+        }
+
+}
+        }
+
     }
 }

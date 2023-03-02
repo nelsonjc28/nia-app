@@ -12,6 +12,7 @@ class EnlistLesson extends Model
     use HasFactory;
 
     protected $fillable = [
+        'id',
         'status_lesson_id',
         'enlist_id',
         'lesson_id',
