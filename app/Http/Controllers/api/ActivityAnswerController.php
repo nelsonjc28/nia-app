@@ -9,6 +9,7 @@ use App\Models\EnlistLesson;
 use App\Models\ActivityAnswer;
 use App\Models\ActivityNotification;
 use App\Models\ActivityResponse;
+use App\Models\AnotherFile;
 use App\Models\Certificate;
 use App\Models\ExamAttempt;
 use App\Models\ExamHit;
@@ -115,6 +116,12 @@ class ActivityAnswerController extends Controller
                     'url' => $fileName,
                     'pdfable_id' => $enlistLesson->id,
                     'pdfable_type' => get_class($enlistLesson),
+                ]);
+            } else {
+                AnotherFile::create([
+                    'url' => $fileName,
+                    'another_fileable_id' => $enlistLesson->id,
+                    'another_fileable_type' => get_class($enlistLesson),
                 ]);
             }
         }

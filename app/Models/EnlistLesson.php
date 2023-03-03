@@ -45,4 +45,9 @@ class EnlistLesson extends Model
     {
         return $this->hasMany(Image::class);
     }
+
+    public function anotherFile()
+    {
+        return $this->morphOne(AnotherFile::class, 'anotherFileable');
+    }
 }
