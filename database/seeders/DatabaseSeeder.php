@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
-           /*  GenderSeeder::class,
+            /*  GenderSeeder::class,
             RoleSeeder::class,
             StateSeeder::class,
             UsersTableSeeder::class,
@@ -25,8 +25,10 @@ class DatabaseSeeder extends Seeder
             ResponseTypesTableSeeder::class,
             LanguagesSeeder::class, 
             StatusLessonTableSeeder::class,
-            EnrollLessonsSedder::class*/
-            ActivityAnswersSedder::class
+            EnrollLessonsSedder::class,
+            ActivityAnswersSedder::class,
+            FilesSeeder::class,*/
+            SelectMultipleSedder::class,
         ]);
     }
 }
