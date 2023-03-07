@@ -37,8 +37,7 @@ class FinalSurveyController extends Controller
             'users.name',
             'users.last_name',
             'courses.id as course_id',
-            'courses.title',
-            DB::raw("courses.title")
+            'courses.title'
         ])->get();
         return response()->json($finalSurveys);
     }
