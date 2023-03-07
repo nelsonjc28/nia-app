@@ -38,7 +38,7 @@ class FinalSurveyController extends Controller
             'users.last_name',
             'courses.id as course_id',
             'courses.title',
-            DB::raw("JSON_UNQUOTE (json_extract(courses.title,'$.es')) as title")
+            DB::raw("courses.title")
         ])->get();
         return response()->json($finalSurveys);
     }
