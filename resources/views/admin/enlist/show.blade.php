@@ -37,7 +37,10 @@
 
         <!-- Card body START -->
         <div style="padding-left: 20px">
+            
+            @if (!empty($enlist_lessons))
             <h3>{{ $user->fullname . ' - ' . $course->title}}</h3>
+            @endif
         </div>
         <div class="card-body">
             <!-- Course table START -->
