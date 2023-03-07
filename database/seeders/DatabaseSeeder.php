@@ -24,11 +24,11 @@ class DatabaseSeeder extends Seeder
             ActivityTypesTableSeeder::class,
             ResponseTypesTableSeeder::class,
             LanguagesSeeder::class, 
-            StatusLessonTableSeeder::class,
+            StatusLessonTableSeeder::class,*/
             EnrollLessonsSedder::class,
             ActivityAnswersSedder::class,
             FilesSeeder::class,
-            SelectMultipleSedder::class,*/
+            SelectMultipleSedder::class,
             ObservationSeeder::class,
         ]);
     }
