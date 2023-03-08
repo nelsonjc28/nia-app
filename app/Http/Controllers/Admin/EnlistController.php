@@ -122,9 +122,8 @@ class EnlistController extends Controller
         $data['enlist_lessons'] = [];
         foreach ($enlist_lessons_all as $key => $value) {
             $data['enlist_lessons'][] = $value;
-            
         }
-       
+
         if ($enlist_lessons_all->isNotEmpty()) {
             $data['user'] = User::where('id', $enlist_lessons_all[0]->enlist->user_id)->first();
             $data['course'] = Course::where('id', $enlist_lessons_all[0]->enlist->course_id)->first();
@@ -173,7 +172,7 @@ class EnlistController extends Controller
             }
             return view('admin.enlist.evaluarlesson', $data);
         } else {
-            return redirect('/enlists');
+            return redirect()->back();
         }
     }
 
