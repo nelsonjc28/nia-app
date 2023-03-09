@@ -38,7 +38,7 @@
         <!-- Card body START -->
         <div style="padding-left: 20px">
             
-            @if (!empty($enlist_lessons))
+            @if (!empty($enlist_lessons_all))
             <h3>{{ $user->fullname . ' - ' . $course->title}}</h3>
             @endif
         </div>
@@ -61,7 +61,7 @@
                     <tbody>
 
                         <!-- Table row -->
-                        @foreach ($enlist_lessons as $key => $lesson)
+                        @foreach ($enlist_all as $key => $lesson)
                             <tr>
                                 <!-- Table data -->
                                 <td>

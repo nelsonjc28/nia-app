@@ -117,16 +117,21 @@ class EnlistController extends Controller
 
     public function show($id)
     {
-        $enlist_lessons_all = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get();
+        $data['enlist_lessons_all'] = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get();
 
-        $data['enlist_lessons'] = [];
-        foreach ($enlist_lessons_all as $key => $value) {
-            $data['enlist_lessons'][] = $value;
+        $data['lessons'] = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get()->map(function($item){
+            return $item->lesson_id;
+        })->toArray();
+        
+        $data['lessonsOrder'] = Lesson::whereIn('id', $data['lessons'])->orderBy('position', 'asc')->get();
+        $data['enlist_all'] = [];
+        foreach ($data['lessonsOrder'] as $lessonOrder) {
+            $data['enlist_all'][] = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('lesson_id', $lessonOrder->id)->first();
         }
 
-        if ($enlist_lessons_all->isNotEmpty()) {
-            $data['user'] = User::where('id', $enlist_lessons_all[0]->enlist->user_id)->first();
-            $data['course'] = Course::where('id', $enlist_lessons_all[0]->enlist->course_id)->first();
+        if ($data['enlist_lessons_all']->isNotEmpty()) {
+            $data['user'] = User::where('id', $data['enlist_lessons_all'][0]->enlist->user_id)->first();
+            $data['course'] = Course::where('id', $data['enlist_lessons_all'][0]->enlist->course_id)->first();
         }
         // dd($data['course']);
         return view('admin.enlist.show', $data);
