@@ -5585,7 +5585,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.$store.commit('setIsDisabledButtonNext', true);
       } else {
         axios.get("".concat(window.location.origin, "/api/lesson/get/response/test/").concat(enlist_id)).then(function (response) {
-          _this.response = JSON.parse(response.data.response);
+          _this.response = response.data.response;
           _this.$store.commit('setIsDisabledButtonNext', false);
         });
       }

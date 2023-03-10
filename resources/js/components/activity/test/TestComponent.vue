@@ -9,7 +9,6 @@
 
         </div>
     </div>
-
 </template>
 
 <script>
@@ -48,7 +47,7 @@ export default {
             } else {
                 axios.get(`${window.location.origin}/api/lesson/get/response/test/${enlist_id}`)
                     .then((response) => {
-                        this.response = JSON.parse(response.data.response);
+                        this.response = response.data.response;
                         this.$store.commit('setIsDisabledButtonNext', false);
                     })
             }
