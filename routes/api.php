@@ -47,6 +47,7 @@ Route::get('/lesson/get/observation/{enlistLesson}', [CurrentLessonController::c
 Route::post('/activity/answer/approved/lesson/{enlistLesson}', [ActivityAnswerController::class, 'approvedlesson'])->middleware('auth');
 Route::post('/activity/answer/{enlistLesson}', [ActivityAnswerController::class, 'store'])->middleware('auth');
 Route::post('/activity/answer/save/test/{enlistLesson}', [ActivityAnswerController::class, 'saveTest'])->middleware('auth');
+Route::post('/activity/answer/send/{enlistLesson}', [ActivityAnswerController::class, 'send'])->middleware('auth');
 Route::post('/activity/answer/save/multiple/{enlistLesson}', [ActivityAnswerController::class, 'saveMultiple'])->middleware('auth');
 Route::post('/activity/answer/save/file/{enlistLesson}', [ActivityAnswerController::class, 'saveFile'])->middleware('auth');
 Route::post('/activity/answer/final/survey/{enlistLesson}', [ActivityAnswerController::class, 'saveFinalSurvey'])->middleware('auth');

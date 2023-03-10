@@ -55,14 +55,17 @@ class ActivityAnswerController extends Controller
             'response' => 'required',
         ]);
 
-        $user_id = $enlistLesson->enlist->course->user_id;
-
-
         $activity = ActivityAnswer::create([
             'enlist_lesson_id' => $enlistLesson->id,
             'response' => json_encode($request->response),
         ]);
 
+        return response()->json($enlistLesson);
+    }
+
+    public function send(EnlistLesson $enlistLesson)
+    {
+        $user_id = $enlistLesson->enlist->course->user_id;
         $enlistLesson->status_lesson_id = self::SIN_REVISAR;
         $enlistLesson->save();
 
@@ -74,7 +77,6 @@ class ActivityAnswerController extends Controller
             Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
         } catch (\Exception $e) {
         } */
-
         return response()->json($enlistLesson);
     }
 

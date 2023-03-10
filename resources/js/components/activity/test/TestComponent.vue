@@ -3,9 +3,16 @@
         <div class="col-md-12">
             <editor-component v-model="response" class="mt-3 col-md-12"></editor-component>
         </div>
-        <div class="d-flex justify-content-center">
-            <button class="btn btn-primary mt-3" @click="saveTest()"
-                :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Guardar</button>
+        <div class="d-flex justify-content-center row">
+            <div class="col-md-2 me-4">
+                <button class="btn btn-primary mt-3" @click="saveTest()"
+                    :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Guardar</button>
+
+            </div>
+            <div class="col-md-2"
+                v-if="isSavedResponse && (currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4)">
+                <button class="btn btn-secondary mt-3" @click="send()">Enviar</button>
+            </div>
 
         </div>
     </div>
@@ -24,7 +31,8 @@ export default {
     },
     data() {
         return {
-            response: ''
+            response: '',
+            isSavedResponse: false
         };
     },
     mounted() {
@@ -39,18 +47,23 @@ export default {
                 this.$toastr.e("Debe responder a la actividad");
             }
         },
+        send() {
+            this.$store.dispatch('send', {toast: this.$toastr });
+        },
         loadResponse() {
             let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
             let enlist_id = this.$store.state.currentLesson.enlist.id;
             if (status_lesson_id == 2) {
                 this.$store.commit('setIsDisabledButtonNext', true);
-            } else {
-                axios.get(`${window.location.origin}/api/lesson/get/response/test/${enlist_id}`)
-                    .then((response) => {
-                        this.response = response.data.response;
-                        this.$store.commit('setIsDisabledButtonNext', false);
-                    })
             }
+            axios.get(`${window.location.origin}/api/lesson/get/response/test/${enlist_id}`)
+                .then((response) => {
+                    this.response = response.data.response;
+                    this.isSavedResponse = this.response != '' ? true : false;
+                    if (status_lesson_id != 2) {
+                        this.$store.commit('setIsDisabledButtonNext', false);
+                    }
+                })
         }
     },
     computed: {

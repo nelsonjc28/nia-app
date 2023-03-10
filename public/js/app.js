@@ -5560,7 +5560,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   data: function data() {
     return {
-      response: ''
+      response: '',
+      isSavedResponse: false
     };
   },
   mounted: function mounted() {
@@ -5577,18 +5578,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.$toastr.e("Debe responder a la actividad");
       }
     },
+    send: function send() {
+      this.$store.dispatch('send', {
+        toast: this.$toastr
+      });
+    },
     loadResponse: function loadResponse() {
       var _this = this;
       var status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
       var enlist_id = this.$store.state.currentLesson.enlist.id;
       if (status_lesson_id == 2) {
         this.$store.commit('setIsDisabledButtonNext', true);
-      } else {
-        axios.get("".concat(window.location.origin, "/api/lesson/get/response/test/").concat(enlist_id)).then(function (response) {
-          _this.response = response.data.response;
-          _this.$store.commit('setIsDisabledButtonNext', false);
-        });
       }
+      axios.get("".concat(window.location.origin, "/api/lesson/get/response/test/").concat(enlist_id)).then(function (response) {
+        _this.response = response.data.response;
+        _this.isSavedResponse = _this.response != '' ? true : false;
+        if (status_lesson_id != 2) {
+          _this.$store.commit('setIsDisabledButtonNext', false);
+        }
+      });
     }
   }),
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapState)(["position", "currentLesson"]))
@@ -6426,7 +6434,9 @@ var render = function render() {
       expression: "response"
     }
   })], 1), _vm._v(" "), _c("div", {
-    staticClass: "d-flex justify-content-center"
+    staticClass: "d-flex justify-content-center row"
+  }, [_c("div", {
+    staticClass: "col-md-2 me-4"
   }, [_c("button", {
     staticClass: "btn btn-primary mt-3",
     attrs: {
@@ -6437,7 +6447,16 @@ var render = function render() {
         return _vm.saveTest();
       }
     }
-  }, [_vm._v("Guardar")])])]);
+  }, [_vm._v("Guardar")])]), _vm._v(" "), _vm.isSavedResponse && (_vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4) ? _c("div", {
+    staticClass: "col-md-2"
+  }, [_c("button", {
+    staticClass: "btn btn-secondary mt-3",
+    on: {
+      click: function click($event) {
+        return _vm.send();
+      }
+    }
+  }, [_vm._v("Enviar")])]) : _vm._e()])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -8922,16 +8941,28 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/test/").concat(this.state.currentLesson.enlist.id), {
         response: responseActivity.response
       }).then(function (response) {
+        responseActivity.toast.i("Exito!", "La clase se a guardado");
+        dispatch('getCurrentLessons');
+        dispatch('getMenuLessons');
+        commit('setIsLoading', false);
+      });
+    },
+    send: function send(_ref4, responseActivity) {
+      var context = _ref4.context,
+        dispatch = _ref4.dispatch,
+        commit = _ref4.commit;
+      this.commit('setIsLoading', true);
+      axios.post("".concat(window.location.origin, "/api/activity/answer/send/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
         responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
         dispatch('getCurrentLessons');
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
       });
     },
-    saveMultiple: function saveMultiple(_ref4, responseActivity) {
-      var context = _ref4.context,
-        dispatch = _ref4.dispatch,
-        commit = _ref4.commit;
+    saveMultiple: function saveMultiple(_ref5, responseActivity) {
+      var context = _ref5.context,
+        dispatch = _ref5.dispatch,
+        commit = _ref5.commit;
       this.commit('setIsLoading', true);
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/multiple/").concat(this.state.currentLesson.enlist.id), {
         response: responseActivity.response
@@ -8942,10 +8973,10 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit('setIsLoading', false);
       });
     },
-    saveFinalSurvey: function saveFinalSurvey(_ref5, finalSurvey) {
-      var context = _ref5.context,
-        dispatch = _ref5.dispatch,
-        commit = _ref5.commit;
+    saveFinalSurvey: function saveFinalSurvey(_ref6, finalSurvey) {
+      var context = _ref6.context,
+        dispatch = _ref6.dispatch,
+        commit = _ref6.commit;
       this.commit('setIsLoading', true);
       axios.post("".concat(window.location.origin, "/api/activity/answer/final/survey/").concat(this.state.currentLesson.enlist.id), {
         response: finalSurvey.response
@@ -8956,10 +8987,10 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit('setIsLoading', false);
       });
     },
-    submitFile: function submitFile(_ref6, fileData) {
-      var context = _ref6.context,
-        dispatch = _ref6.dispatch,
-        commit = _ref6.commit;
+    submitFile: function submitFile(_ref7, fileData) {
+      var context = _ref7.context,
+        dispatch = _ref7.dispatch,
+        commit = _ref7.commit;
       this.commit('setIsLoading', true);
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/file/").concat(this.state.currentLesson.enlist.id), fileData.file, {
         headers: {
