@@ -37,9 +37,11 @@
 
         <!-- Card body START -->
         <div style="padding-left: 20px">
-            
-            @if (!empty($enlist_lessons))
-            <h3>{{ $user->fullname . ' - ' . $course->title}}</h3>
+            @php
+                // dd($data);
+            @endphp
+            @if (array_key_exists('user', $data))
+            <h3>{{ $data['user']->fullname . ' - ' . $data['course']->title}}</h3>
             @endif
         </div>
         <div class="card-body">
@@ -61,7 +63,7 @@
                     <tbody>
 
                         <!-- Table row -->
-                        @foreach ($enlist_lessons as $key => $lesson)
+                        @foreach ($data['enlist_all'] as $key => $lesson)
                             <tr>
                                 <!-- Table data -->
                                 <td>
