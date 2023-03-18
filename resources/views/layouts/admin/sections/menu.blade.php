@@ -1,35 +1,35 @@
 <nav class="navbar sidebar navbar-expand-xl navbar-dark bg-dark">
 
-    <!-- Navbar brand for xl START -->
-    <div class="d-flex align-items-center">
-        <a class="navbar-brand" href="{{ route('home') }}">
-            <img class="navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}" alt="">
-        </a>
-    </div>
-    <!-- Navbar brand for xl END -->
+  <!-- Navbar brand for xl START -->
+  <div class="d-flex justify-content-center align-items-center">
+    <a class="navbar-brand" href="{{ route('home') }}">
+      <img class="navbar-brand-item" src="{{ asset('images/logo/logo-nia.png') }}" alt="">
+    </a>
+  </div>
+  <!-- Navbar brand for xl END -->
 
-    <div class="offcanvas offcanvas-start flex-row custom-scrollbar h-100" data-bs-backdrop="true" tabindex="-1"
-        id="offcanvasSidebar">
-        <div class="offcanvas-body sidebar-content d-flex flex-column bg-dark">
+  <div class="offcanvas offcanvas-start flex-row custom-scrollbar h-100" data-bs-backdrop="true" tabindex="-1"
+    id="offcanvasSidebar">
+    <div class="offcanvas-body sidebar-content d-flex flex-column bg-dark">
 
-            <!-- Sidebar menu START -->
-            <ul class="navbar-nav flex-column" id="navbar-sidebar">
+      <!-- Sidebar menu START -->
+      <ul class="navbar-nav flex-column" id="navbar-sidebar">
 
-                <!-- Menu item 1 -->
-                <li class="nav-item"><a href="{{ route('dashboard') }}"
-                        class="nav-link{{ url()->current() == route('dashboard') ? 'active' : '' }}"><i
-                            class="bi bi-house fa-fw me-2"></i>Dashboard</a></li>
+        <!-- Menu item 1 -->
+        <li class="nav-item"><a href="{{ route('dashboard') }}"
+            class="nav-link{{ url()->current() == route('dashboard') ? 'active' : '' }}"><i
+              class="bi bi-house fa-fw me-2"></i>Dashboard</a></li>
 
-                <!-- menu item 2 -->
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="collapse" href="#collapsepage" role="button"
-                        aria-expanded="false" aria-controls="collapsepage">
-                        <i class="bi bi-basket fa-fw me-2"></i>Cursos
-                    </a>
-                    <!-- Submenu -->
-                    <ul class="nav collapse flex-column 
-                    {{
-                    url()->current() == route('category') ||
+        <!-- menu item 2 -->
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="collapse" href="#collapsepage" role="button" aria-expanded="false"
+            aria-controls="collapsepage">
+            <i class="bi bi-basket fa-fw me-2"></i>Cursos
+          </a>
+          <!-- Submenu -->
+          <ul
+            class="nav collapse flex-column 
+                    {{ url()->current() == route('category') ||
                     url()->current() == route('subcategory') ||
                     url()->current() == route('course') ||
                     url()->current() == route('multiple.lessons') ||
@@ -37,61 +37,69 @@
                     url()->current() == route('resource') ||
                     url()->current() == route('language') ||
                     url()->current() == route('coursePosition')
-                     ? 'show' : ''}}" id="collapsepage" data-bs-parent="#navbar-sidebar">
-                        @if (Auth::user()->role_id == 1)
-                            <li class="nav-item">
-                                <a class="nav-link {{ url()->current() == route('category') ? 'active' : '' }}" href="{{ route('category') }}">Categorias</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {{ url()->current() == route('subcategory') ? 'active' : '' }}" href="{{ route('subcategory') }}">Subcategorias</a>
-                            </li>
-                        @endif
-                        <li class="nav-item"> <a class="nav-link {{ url()->current() == route('course') ? 'active' : '' }}" href="{{ route('course') }}">Cursos</a></li>
-                        @if (Auth::user()->role_id == 1)
-                            <li class="nav-item"> <a class="nav-link {{ url()->current() == route('multiple.lessons') ? 'active' : '' }}" href="{{ route('multiple.lessons') }}">Actualizar multiples clases</a></li>
-                            <li class="nav-item"> <a class="nav-link {{ url()->current() == route('certificate.index') ? 'active' : '' }}" href="{{ route('certificate.index') }}">Consultar
-                                    Certificados</a></li>
-                            <li class="nav-item"> <a class="nav-link {{ url()->current() == route('resource') ? 'active' : '' }}" href="{{ route('resource') }}">Recursos</a></li>
-                            {{--   <li class="nav-item"> <a class="nav-link" href="admin-course-detail.html">Course
+                        ? 'show'
+                        : '' }}"
+            id="collapsepage" data-bs-parent="#navbar-sidebar">
+            @if (Auth::user()->role_id == 1)
+              <li class="nav-item">
+                <a class="nav-link {{ url()->current() == route('category') ? 'active' : '' }}"
+                  href="{{ route('category') }}">Categorias</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {{ url()->current() == route('subcategory') ? 'active' : '' }}"
+                  href="{{ route('subcategory') }}">Subcategorias</a>
+              </li>
+            @endif
+            <li class="nav-item"> <a class="nav-link {{ url()->current() == route('course') ? 'active' : '' }}"
+                href="{{ route('course') }}">Cursos</a></li>
+            @if (Auth::user()->role_id == 1)
+              <li class="nav-item"> <a
+                  class="nav-link {{ url()->current() == route('multiple.lessons') ? 'active' : '' }}"
+                  href="{{ route('multiple.lessons') }}">Actualizar multiples clases</a></li>
+              <li class="nav-item"> <a
+                  class="nav-link {{ url()->current() == route('certificate.index') ? 'active' : '' }}"
+                  href="{{ route('certificate.index') }}">Consultar
+                  Certificados</a></li>
+              <li class="nav-item"> <a class="nav-link {{ url()->current() == route('resource') ? 'active' : '' }}"
+                  href="{{ route('resource') }}">Recursos</a></li>
+              {{--   <li class="nav-item"> <a class="nav-link" href="admin-course-detail.html">Course
                                 Detail</a></li> --}}
-                            <li class="nav-item">
-                                <a class="nav-link {{ url()->current() == route('language') ? 'active' : '' }}" href="{{ route('language') }}">Lenguajes de cursos</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {{ url()->current() == route('coursePosition') ? 'active' : '' }}" href="{{ route('coursePosition') }}">Posiciones de cursos</a>
-                            </li>
-                        @endif
-                    </ul>
-                </li>
-                @if (Auth::user()->role_id == 1)
-                    <!-- Menu item 3 -->
-                    <li class="nav-item"> <a
-                            class="nav-link {{ url()->current() == route('student') ? 'active' : '' }}"
-                            href="{{ route('student') }}"><i
-                                class="fas fa-user-graduate fa-fw me-2"></i>Estudiantes</a>
-                    </li>
+              <li class="nav-item">
+                <a class="nav-link {{ url()->current() == route('language') ? 'active' : '' }}"
+                  href="{{ route('language') }}">Lenguajes de cursos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {{ url()->current() == route('coursePosition') ? 'active' : '' }}"
+                  href="{{ route('coursePosition') }}">Posiciones de cursos</a>
+              </li>
+            @endif
+          </ul>
+        </li>
+        @if (Auth::user()->role_id == 1)
+          <!-- Menu item 3 -->
+          <li class="nav-item"> <a class="nav-link {{ url()->current() == route('student') ? 'active' : '' }}"
+              href="{{ route('student') }}"><i class="fas fa-user-graduate fa-fw me-2"></i>Estudiantes</a>
+          </li>
 
-                    <!-- Menu item 4 -->
-                    <li class="nav-item"> <a
-                            class="nav-link {{ url()->current() == route('instructor') ? 'active' : '' }}"
-                            href="{{ route('instructor') }}"> <i
-                                class="fas fa-user-tie fa-fw me-2"></i>Instructores</a>
-                    </li>
-                @endif
+          <!-- Menu item 4 -->
+          <li class="nav-item"> <a class="nav-link {{ url()->current() == route('instructor') ? 'active' : '' }}"
+              href="{{ route('instructor') }}"> <i class="fas fa-user-tie fa-fw me-2"></i>Instructores</a>
+          </li>
+        @endif
 
-                {{-- <li class="nav-item"> <a class="nav-link {{ url()->current() == route('enlist') ? 'active' : '' }}"
+        {{-- <li class="nav-item"> <a class="nav-link {{ url()->current() == route('enlist') ? 'active' : '' }}"
                         href="{{ route('enlist') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Clientes Subscritos en
                         cursos </a>
                 </li> --}}
-                @if (Auth::user()->role_id == 1)
-                    <li class="nav-item"> <a
-                            class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
-                            href="{{ route('finalSurvey.index') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Encuesta
-                            Final del
-                            curso </a>
-                    </li>
-                @endif
-                {{-- <li class="nav-item">
+        @if (Auth::user()->role_id == 1)
+          <li class="nav-item"> <a
+              class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
+              href="{{ route('finalSurvey.index') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Encuesta
+              Final del
+              curso </a>
+          </li>
+        @endif
+        {{-- <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#collapseinstructors" role="button"
                         aria-expanded="false" aria-controls="collapseinstructors">
                         <i class="fas fa-user-tie fa-fw me-2"></i>Instructors
@@ -111,8 +119,8 @@
                     </ul> 
                 </li> --}}
 
-                <!-- Menu item 5 -->
-                {{-- <li class="nav-item"> <a class="nav-link" href="admin-review.html"><i
+        <!-- Menu item 5 -->
+        {{-- <li class="nav-item"> <a class="nav-link" href="admin-review.html"><i
                             class="far fa-comment-dots fa-fw me-2"></i>Reviews</a></li>
 
                 <!-- Menu item 6 -->
@@ -151,26 +159,26 @@
                 <li class="nav-item"> <a class="nav-link" href="docs/changelog.html"><i
                             class="fas fa-sitemap fa-fw me-2"></i>Changelog</a></li>
                             --}}
-            </ul>
-            <!-- Sidebar menu end -->
+      </ul>
+      <!-- Sidebar menu end -->
 
-            <!-- Sidebar footer START -->
-            <div class="px-3 mt-auto pt-3">
-                <div class="d-flex align-items-center justify-content-between text-primary-hover">
-                    <a class="h5 mb-0 text-body" href="{{route('home')}}" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Home">
-                        <i class="bi bi-globe"></i>
-                    </a>
-                    <a class="h5 mb-0 text-body" href="sign-in.html" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Cerra sesion"
-                        onclick="event.preventDefault();
+      <!-- Sidebar footer START -->
+      <div class="px-3 mt-auto pt-3">
+        <div class="d-flex align-items-center justify-content-between text-primary-hover">
+          <a class="h5 mb-0 text-body" href="{{ route('home') }}" data-bs-toggle="tooltip" data-bs-placement="top"
+            title="Home">
+            <i class="bi bi-globe"></i>
+          </a>
+          <a class="h5 mb-0 text-body" href="sign-in.html" data-bs-toggle="tooltip" data-bs-placement="top"
+            title="Cerra sesion"
+            onclick="event.preventDefault();
                         document.getElementById('logout-form').submit();">
-                        <i class="bi bi-power"></i>
-                    </a>
-                </div>
-            </div>
-            <!-- Sidebar footer END -->
-
+            <i class="bi bi-power"></i>
+          </a>
         </div>
+      </div>
+      <!-- Sidebar footer END -->
+
     </div>
+  </div>
 </nav>
