@@ -79,7 +79,7 @@
                 <!-- Tabs content item START -->
                 <div class="tab-pane fade" id="course-tab">
                     <div class="bs-stepper-content">
-                        <form method="POST" action="{{ route('course.update', $course->id) }}" id="courseForm">
+                        <form method="POST" action="{{ route('course.update', $course->id) }}" id="courseForm" enctype="multipart/form-data">
                             <textarea name="detail" style="display:none" id="detailCourse"></textarea>
                             @csrf
                             <!-- Step 1 content START -->

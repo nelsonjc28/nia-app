@@ -68,10 +68,10 @@
 
                         <!-- Advanced filter responsive toggler START -->
                         <div class="col-4 text-md-end">
-                            <button class="btn btn-primary mb-0 d-xl-none" type="button" data-bs-toggle="offcanvas"
+                            {{-- <button class="btn btn-primary mb-0 d-xl-none" type="button" data-bs-toggle="offcanvas"
                                 data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
                                 <i class="fas fa-sliders-h me-1"></i> Show filter
-                            </button>
+                            </button> --}}
                         </div>
                         <!-- Advanced filter responsive toggler END -->
 
@@ -82,14 +82,14 @@
 
             <div class="row">
                 <!-- Main content START -->
-                <div class="col-xl-9 col-xxl-8">
+                <div class="col-xl-12 col-xxl-12">
 
                     <!-- Course list START -->
                     <div class="row g-4">
                         <!-- Card list START -->
                         @if (count($courseList) != 0)
                             @foreach ($courseList as $course)
-                                <div class="col-sm-6 col-lg-6 col-xl-4" onclick="goToCourse({{ $course->id }})">
+                                <div class="col-sm-6 col-lg-4 col-xl-3" onclick="goToCourse({{ $course->id }})">
                                     <form action="{{ route('enlistResource.store', $course->id) }}" method="post"
                                         id="course_{{ $course->id }}">
                                         @csrf
@@ -97,7 +97,7 @@
                                         <div class="card shadow h-100">
                                             <!-- Image -->
                                             <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
-                                                class="card-img-top" alt="course image" style="height: 160px">
+                                                class="img-card-courses" alt="course image" >
                                             <!-- Card body -->
                                             <div class="card-body pb-0">
                                                 <!-- Badge and favorite -->

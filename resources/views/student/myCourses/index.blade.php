@@ -66,10 +66,10 @@
 
                         <!-- Advanced filter responsive toggler START -->
                         <div class="col-4 text-md-end">
-                            <button class="btn btn-primary mb-0 d-xl-none" type="button" data-bs-toggle="offcanvas"
+                            {{-- <button class="btn btn-primary mb-0 d-xl-none" type="button" data-bs-toggle="offcanvas"
                                 data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
                                 <i class="fas fa-sliders-h me-1"></i> Show filter
-                            </button>
+                            </button> --}}
                         </div>
                         <!-- Advanced filter responsive toggler END -->
 
@@ -92,7 +92,7 @@
                                     <div class="card shadow h-100">
                                         <!-- Image -->
                                         <img src="{{ $enlist->course->image? asset('courses/coverImg/' . $enlist->course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
-                                            class="card-img-top" alt="course image" style="height: 160px">
+                                            class="img-card-courses" alt="course image" >
                                         <!-- Card body -->
                                         <div class="card-body pb-0">
                                             <!-- Badge and favorite -->
