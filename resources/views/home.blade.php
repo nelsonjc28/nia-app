@@ -95,7 +95,7 @@
                     <!-- Image -->
                     {{-- <img src="{{ asset('courses/coverImg/' . $course['image']) }}" class="card-img-top" alt="course image"
                       style="height: 160px"> --}}
-                    <img class="img-card-courses" src="{{ asset('courses/coverImg/3.jpg') }}" alt="">
+                    <img class="img-card-courses" src="{{ asset('courses/coverImg/' . $course['image']) }}" alt="">
                     <!-- Card body -->
                     <div class="card-body pb-0">
                       <!-- Badge and favorite -->
