@@ -93,10 +93,12 @@
                 <a class="box-ancla" href="{{ route('coursedetail', $course['id']) }}">
                   <div class="card shadow h-100">
                     <!-- Image -->
-                    {{-- <img src="{{ asset('courses/coverImg/' . $course['image']) }}" class="card-img-top" alt="course image"
-                      style="height: 160px"> --}}
-                    <img class="img-card-courses card-img-top" src="{{ asset('courses/coverImg/' . $course['image']) }}"
-                      alt="">
+                    {{-- <img src="{{ asset('images/about/0' . $loop->iteration . '.jpg') }}"
+                      class="img-card-courses card-img-top" alt="course image" style="height: 160px"> --}}
+                    <img src="{{ asset('courses/coverImg/' . $course['image']) }}" class="img-card-courses card-img-top"
+                      alt="course image" style="height: 160px">
+                    {{-- <img class="img-card-courses card-img-top" src="{{ asset('courses/coverImg/' . $course['image']) }}"
+                      alt=""> --}}
                     <!-- Card body -->
                     <div class="card-body pb-0">
                       <!-- Badge and favorite -->
