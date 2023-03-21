@@ -90,12 +90,13 @@
             <!-- Card item START -->
             @foreach ($courses as $course)
               <div class="col-sm-6 col-lg-4 col-xl-3">
-                <a href="{{ route('coursedetail', $course['id']) }}">
+                <a class="box-ancla" href="{{ route('coursedetail', $course['id']) }}">
                   <div class="card shadow h-100">
                     <!-- Image -->
                     {{-- <img src="{{ asset('courses/coverImg/' . $course['image']) }}" class="card-img-top" alt="course image"
                       style="height: 160px"> --}}
-                    <img class="img-card-courses" src="{{ asset('courses/coverImg/' . $course['image']) }}" alt="">
+                    <img class="img-card-courses card-img-top" src="{{ asset('courses/coverImg/' . $course['image']) }}"
+                      alt="">
                     <!-- Card body -->
                     <div class="card-body pb-0">
                       <!-- Badge and favorite -->
