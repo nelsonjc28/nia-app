@@ -17,10 +17,8 @@
 
 .img-card-courses {
     width: 100%;
-    height: 200px;
+    height: 340px;
     object-fit: cover;
-    min-height: 180px;
-    max-height: 180px;
 }
 
 /* @-webkit-keyframes wobble-hor-bottom {
