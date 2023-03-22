@@ -3058,12 +3058,12 @@
                             <h6 class="mb-0"><a href="#"
                                     class="stretched-link nameSubcategory">${ data[0].name }</a></h6>
                         </td>
+                        
+                        <!-- Table data -->
+                        <td class="categorySubcategory">${ data[2].name }</td>
 
                         <!-- Table data -->
                         <td><i class="iconSubcategory ${ data[0].icon }"></i></td>
-
-                        <!-- Table data -->
-                        <td class="categorySubcategory">${ data[2].name }</td>
 
                         <!-- Table data -->
                         <td class="stateSubcategory">${ data[1].name }</td>
