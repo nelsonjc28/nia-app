@@ -3055,8 +3055,7 @@
                         $('#content #subcategoryTable').append(`<tr id="subcategory_${ data[0].id }">
                         <!-- Table data -->
                         <td>
-                            <h6 class="mb-0"><a href="#"
-                                    class="stretched-link nameSubcategory">${ data[0].name }</a></h6>
+                            <h6 class="mb-0 nameSubcategory">${ data[0].name }</h6>
                         </td>
                         
                         <!-- Table data -->
