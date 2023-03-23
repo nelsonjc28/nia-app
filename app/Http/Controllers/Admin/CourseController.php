@@ -243,6 +243,8 @@ class CourseController extends Controller
             ]);
             $this->lessonsCopy($chapterCopy->id, $chapter->lesson);
         });
+        dd('stop');
+
     }
 
     public function lessonsCopy($id, $lessons)
@@ -260,10 +262,8 @@ class CourseController extends Controller
             /* $methodName = $this->typeLesson($lesson->lesson_type_id);
             $this->$methodName($lessonCopy->id, $lesson); */
         });
-        
-        dd('stop');
-
     }
+
     public function typeLesson($lessonType)
     {
         if ($lessonType == self::VIDEO) {
