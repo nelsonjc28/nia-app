@@ -260,6 +260,9 @@ class CourseController extends Controller
             /* $methodName = $this->typeLesson($lesson->lesson_type_id);
             $this->$methodName($lessonCopy->id, $lesson); */
         });
+        
+        dd('stop');
+
     }
     public function typeLesson($lessonType)
     {
