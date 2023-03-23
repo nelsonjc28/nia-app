@@ -256,6 +256,7 @@ class CourseController extends Controller
                 'title' => $lesson->title,
                 'instructions'  => $lesson->instructions,
             ]);
+            dump($lesson->read);
             $methodName = $this->typeLesson($lesson->lesson_type_id);
             $this->$methodName($lessonCopy->id, $lesson);
         });
