@@ -523,7 +523,7 @@ class LessonController extends Controller
             $chapterIds = $this->chapterIds($lesson->chapter->course_id);
             $lessonsBetween = Lesson::whereIn('chapter_id', $chapterIds)
                 ->whereBetween('position', [$position, $lesson->position])
-                ->whereNotIn('id', [$lesson->id])->get();
+                ->whereNotIn('id', [$lesson->id,$lastlesson->id])->get();
 
             //corregimos las posiciones
             $this->addOneFromClasses($lessonsBetween);
