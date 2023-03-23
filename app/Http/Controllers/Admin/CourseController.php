@@ -243,8 +243,6 @@ class CourseController extends Controller
             ]);
             $this->lessonsCopy($chapterCopy->id, $chapter->lesson);
         });
-        dd('stop');
-
     }
 
     public function lessonsCopy($id, $lessons)
@@ -258,9 +256,8 @@ class CourseController extends Controller
                 'title' => $lesson->title,
                 'instructions'  => $lesson->instructions,
             ]);
-            dump($lesson->read);
-            /* $methodName = $this->typeLesson($lesson->lesson_type_id);
-            $this->$methodName($lessonCopy->id, $lesson); */
+            $methodName = $this->typeLesson($lesson->lesson_type_id);
+            $this->$methodName($lessonCopy->id, $lesson);
         });
     }
 
@@ -322,11 +319,13 @@ class CourseController extends Controller
     public function createRead($id, Lesson $lesson)
     {
         $read = $lesson->read;
-        Read::create([
-            'content' => $read->content ? $read->content : '',
-            'readable_id' => $id,
-            'readable_type' => get_class($lesson),
-        ]);
+        if ($read) {
+            Read::create([
+                'content' => $read->content,
+                'readable_id' => $id,
+                'readable_type' => get_class($lesson),
+            ]);
+        }
     }
 
     public function createActivity($id, Lesson $lesson)
