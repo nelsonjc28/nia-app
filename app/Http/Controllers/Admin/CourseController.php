@@ -257,8 +257,8 @@ class CourseController extends Controller
                 'instructions'  => $lesson->instructions,
             ]);
             dump($lesson->read);
-            $methodName = $this->typeLesson($lesson->lesson_type_id);
-            $this->$methodName($lessonCopy->id, $lesson);
+            /* $methodName = $this->typeLesson($lesson->lesson_type_id);
+            $this->$methodName($lessonCopy->id, $lesson); */
         });
     }
     public function typeLesson($lessonType)
