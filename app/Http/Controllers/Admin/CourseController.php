@@ -65,7 +65,7 @@ class CourseController extends Controller
             $courses = $courses->where('title', 'LIKE', '%' . $search . '%');
         }
         $courses = $courses->select(['id', 'user_id', 'title', 'created_at', 'state_id'])
-        ->groupBy('id')->paginate(12);
+            ->groupBy('id')->paginate(12);
         // dd($courses);
 
         /* dd($courses); */
@@ -319,7 +319,7 @@ class CourseController extends Controller
     {
         $read = $lesson->read;
         Read::create([
-            'content' => $read->content,
+            'content' => $read->content ? $read->content : '',
             'readable_id' => $id,
             'readable_type' => get_class($lesson),
         ]);
@@ -381,9 +381,9 @@ class CourseController extends Controller
 
     public function myCourses()
     {
-        $categories = Category::select(['id','icon', 'name'])->get();
+        $categories = Category::select(['id', 'icon', 'name'])->get();
         $enlists = Enlist::where('user_id', Auth::user()->id)->get();
 
-        return response()->view('student.myCourses.index', compact('enlists','categories'));
+        return response()->view('student.myCourses.index', compact('enlists', 'categories'));
     }
 }
