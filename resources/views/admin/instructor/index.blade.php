@@ -366,7 +366,7 @@
                             '<h6 class="mb-0"><a href="#" class="stretched-link nameInstructor">' +
                             data[0].name + ' </a></h6>' +
                             '</div></div></td>' +
-                            '<td>15</td><td>5,354</td>' +
+                            '<td>0</td>' +
                             '<td><a href="#" class="btn btn-info-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip" data-bs-placement="top" title="Message"><i class="bi bi-envelope"></i></a>' +
                             '<a href="#" class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip" data-bs-placement="top" title="Editar" onclick="editInstructor(' +
                             data[0].id + ')"><i class="bi bi-pencil-square"></i> </a>' +
@@ -409,15 +409,7 @@
                     </div>
 
                     <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="d-flex align-items-center">
-                                <div class="icon-md bg-orange bg-opacity-10 text-orange rounded-circle flex-shrink-0">
-                                    <i class="fas fa-user-graduate fa-fw"></i>
-                                </div>
-                                <h6 class="mb-0 ms-2 fw-light">Total Students</h6>
-                            </div>
-                            <span class="mb-0 fw-bold">5,354</span>
-                        </div>
+                        
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="d-flex align-items-center">
                                 <div class="icon-md bg-purple bg-opacity-10 text-purple rounded-circle flex-shrink-0">
@@ -425,7 +417,7 @@
                                 </div>
                                 <h6 class="mb-0 ms-2 fw-light">Total Courses</h6>
                             </div>
-                            <span class="mb-0 fw-bold">15</span>
+                            <span class="mb-0 fw-bold">0</span>
                         </div>
                     </div>
                     <div class="card-footer bg-transparent border-top">

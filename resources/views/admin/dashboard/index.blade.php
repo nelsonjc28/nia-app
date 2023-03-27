@@ -22,7 +22,7 @@
                     <div>
                         <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="0"
                             data-purecounter-end="{{ $courses }}" data-purecounter-delay="200">0</h2>
-                        <span class="mb-0 h6 fw-light">Coursos</span>
+                        <span class="mb-0 h6 fw-light">Cursos</span>
                     </div>
                     <!-- Icon -->
                     <div class="icon-lg rounded-circle bg-warning text-white mb-0"><i class="fas fa-tv fa-fw"></i></div>
@@ -227,7 +227,7 @@
                                         <ul class="list-inline mb-0 small">
                                             <li class="list-inline-item fw-light me-2 mb-1 mb-sm-0"><i
                                                     class="fas fa-book text-purple me-1"></i>{{ $item['courses'] }}
-                                                Coursos
+                                                Cursos
                                             </li>
 
                                         </ul>

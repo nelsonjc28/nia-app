@@ -9,10 +9,12 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Img;
 use App\Models\Image;
+use Illuminate\Support\Facades\Auth;
 
 class StudentController extends Controller
 {
     protected const STUDENT = 3;
+    protected const INSTRUCTOR = 2;
     public function __construct()
     {
         $this->middleware('auth');
@@ -26,10 +28,14 @@ class StudentController extends Controller
             $students = $students->where('name', 'LIKE', '%' . $query . '%')
                 ->orWhere('last_name', 'LIKE', '%' . $query . '%');
         }
+
+        if (Auth::user()->role_id == self::INSTRUCTOR) {
+            $students = $students->whereIn('id', $this->getUserEnlist());
+        }
+
         $students = $students->groupBy('id')->paginate(12);
         foreach ($students as $key => $student) {
             $student->total_enlists = count(Enlist::where('user_id', $student->id)->get());;
-            
         }
         // return response()->json($students);
 
@@ -44,10 +50,20 @@ class StudentController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    
+
     public function index()
     {
         return response()->view('admin.student.index');
+    }
+
+    public function getCourses()
+    {
+        return Course::where('user_id', Auth::user()->id)->pluck('id');
+    }
+
+    public function getUserEnlist()
+    {
+        return Enlist::whereIn('course_id', $this->getCourses())->pluck('user_id');
     }
 
     /**
@@ -86,7 +102,7 @@ class StudentController extends Controller
             $student->state,
             $student->gender,
             $student->image,
-            
+
         ]);
     }
 

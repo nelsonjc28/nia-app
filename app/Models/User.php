@@ -78,6 +78,11 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Resource::class);
     }
+
+    public function courses()
+    {
+        return $this->hasMany(Course::class);
+    }
     
     public function enlists()
     {

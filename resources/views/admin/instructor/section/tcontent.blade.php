@@ -20,7 +20,6 @@
                             <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
                                 <h5 class="mb-0"><a href="#"
                                         class="nameInstructor">{{ $instructor->full_name }}</a></h5>
-                                <p class="mb-0 small">Web Designer</p>
                             </div>
                         </div>
 
@@ -36,24 +35,13 @@
                                 <li><button class="dropdown-item" onclick="editInstructor({{ $instructor->id }})"><i
                                             class="bi bi-pencil-square fa-fw me-2"></i>Editar</button></li>
                                 <li><button class="dropdown-item" onclick="deleteIntructor({{ $instructor->id }})"><i
-                                            class="bi bi-trash fa-fw me-2"></i>Remove</button>
+                                            class="bi bi-trash fa-fw me-2"></i>Remover</button>
                                 </li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="card-body">
-                        <!-- Total students -->
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="d-flex align-items-center">
-                                <div class="icon-md bg-orange bg-opacity-10 text-orange rounded-circle flex-shrink-0">
-                                    <i class="fas fa-user-graduate fa-fw"></i>
-                                </div>
-                                <h6 class="mb-0 ms-2 fw-light">Total estudiantes</h6>
-                            </div>
-                            <span class="mb-0 fw-bold">5,354</span>
-                        </div>
-
                         <!-- Total courses -->
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="d-flex align-items-center">
@@ -62,7 +50,7 @@
                                 </div>
                                 <h6 class="mb-0 ms-2 fw-light">Cursos Total</h6>
                             </div>
-                            <span class="mb-0 fw-bold">15</span>
+                            <span class="mb-0 fw-bold">{{$instructor->courses->count()}}</span>
                         </div>
                     </div>
 
@@ -110,7 +98,6 @@
                 <tr>
                     <th scope="col" class="border-0 rounded-start">Nombre</th>
                     <th scope="col" class="border-0">Cursos</th>
-                    <th scope="col" class="border-0">Total studiantes</th>
                     <th scope="col" class="border-0 rounded-end">Acciones</th>
                 </tr>
             </thead>
@@ -136,10 +123,7 @@
                         </td>
 
                         <!-- Table data -->
-                        <td>15</td>
-
-                        <!-- Table data -->
-                        <td>5,354</td>
+                        <td>{{ $instructor->courses->count() }}</td>
 
                         <!-- Table data -->
                         <td>
