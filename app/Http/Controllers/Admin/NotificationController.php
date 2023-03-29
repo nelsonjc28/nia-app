@@ -24,7 +24,7 @@ class NotificationController extends Controller
         $notificationsCount = 0;
 
         $notifications = ActivityNotification::join('enlist_lessons', function ($join) {
-            $join->on('Activity_notifications.enlist_lesson_id', '=', 'enlist_lessons.id');
+            $join->on('activity_notifications.enlist_lesson_id', '=', 'enlist_lessons.id');
         })->join('enlists', function ($join) {
             $join->on('enlist_lessons.enlist_id', '=', 'enlists.id');
         })->join('users', function ($join) use ($request) {
@@ -33,19 +33,19 @@ class NotificationController extends Controller
                 $join->where('users.email', 'LIKE', '%' . $request->email . '%');
             }
         })->select([
-            'Activity_notifications.id',
-            'Activity_notifications.read',
-            'Activity_notifications.enlist_lesson_id',
-            'Activity_notifications.user_id',
-            'Activity_notifications.created_at',
+            'activity_notifications.id',
+            'activity_notifications.read',
+            'activity_notifications.enlist_lesson_id',
+            'activity_notifications.user_id',
+            'activity_notifications.created_at',
             'users.email as email',
         ]);
 
         if (Auth::user()->role_id == self::INSTRUCTOR) {
-            $notifications = $notifications->where('Activity_notifications.user_id', Auth::user()->id);
+            $notifications = $notifications->where('activity_notifications.user_id', Auth::user()->id);
         }
 
-        $notifications = $notifications->groupBy('Activity_notifications.id')->get()->map(function ($notification) use (&$notificationsCount, $request) {
+        $notifications = $notifications->groupBy('activity_notifications.id')->get()->map(function ($notification) use (&$notificationsCount, $request) {
             $notificationsCount += 1;
             return [
                 'id' => $notification->id,
