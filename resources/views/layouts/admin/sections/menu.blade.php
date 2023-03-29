@@ -102,6 +102,11 @@
                             curso </a>
                     </li>
                 @endif
+
+                <li class="nav-item"> <a
+                        class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
+                        href="{{ route('notification') }}"><i class="fas fa-bell fa-fw me-2"></i>Notificaciones</a>
+                </li>
                 {{-- <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#collapseinstructors" role="button"
                         aria-expanded="false" aria-controls="collapseinstructors">

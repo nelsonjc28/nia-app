@@ -34,7 +34,9 @@ use App\Http\Controllers\Student\ResourceContentController;
 use App\Http\Controllers\Student\ResourceController as ResourceFrontController;
 use App\Http\Controllers\DownloadFileController;
 use App\Http\Controllers\api\CertificateController;
+use App\Http\Controllers\GenerateDataController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -254,10 +256,10 @@ Route::get('finalSurvey/data/{course_id?}', [FinalSurveyController::class, 'data
 Route::post('finalSurvey/generateExcel', [FinalSurveyController::class, 'generateExcel'])->name('finalSurvey.generateExcel');
 Route::post('finalSurvey/generate/multiple/choice/Excel', [FinalSurveyController::class, 'generateMultipleChoiceExcel'])->name('finalSurvey.generateMultipleChoiceExcel');
 
-Route::get('finalSurvey', [FinalSurveyController::class, 'index'])->name('finalSurvey.index');
-Route::get('finalSurvey/create/{enlist}', [FinalSurveyController::class, 'create'])->name('finalSurvey.create');
-Route::post('finalSurvey/store/{enlist}', [FinalSurveyController::class, 'store'])->name('finalSurvey.store');
-Route::get('finalSurvey/show/{enlist}', [FinalSurveyController::class, 'show'])->name('finalSurvey.show');
+Route::get('finalSurvey', [FinalSurveyController::class, 'index'])->name('finalSurvey.index')->middleware('auth');
+Route::get('finalSurvey/create/{enlist}', [FinalSurveyController::class, 'create'])->name('finalSurvey.create')->middleware('auth');
+Route::post('finalSurvey/store/{enlist}', [FinalSurveyController::class, 'store'])->name('finalSurvey.store')->middleware('auth');
+Route::get('finalSurvey/show/{enlist}', [FinalSurveyController::class, 'show'])->name('finalSurvey.show')->middleware('auth');
 
 //downloadCertificate
 Route::get('/certificate/download/{enlist}', [CertificateController::class, 'pdfDownload'])->middleware('auth');
@@ -266,3 +268,22 @@ Route::get('/certificate/download/{enlist}', [CertificateController::class, 'pdf
 Route::get('/notification/get', [NotificationController::class, 'getNotification'])->middleware('auth');
 Route::get('/notification/mark/as/read/{activityNotification}', [NotificationController::class, 'markAsRead'])->middleware('auth');
 Route::DELETE('/notification/destroy', [NotificationController::class, 'delete'])->middleware('auth');
+
+//AdminNotificationController
+Route::get('/notification', [AdminNotificationController::class, 'index'])->name('notification')->middleware('auth');
+Route::get('/notification/data', [AdminNotificationController::class, 'data'])->name('notification.data')->middleware('auth');
+Route::post('/notification/mark/ssrd', [AdminNotificationController::class, 'markAsRead'])->middleware('auth');
+Route::delete('/notification/delete/many', [AdminNotificationController::class, 'deleteMany'])->middleware('auth');
+/*
+
+
+notification/mark/ssrd
+ /notifications/getNotifications
+ Route::get('/notification/mark/as/read/{activityNotification}', [AdminNotificationController::class, 'markAsRead'])->middleware('auth');
+Route::DELETE('/notification/destroy', [AdminNotificationController::class, 'delete'])->middleware('auth');
+ */
+
+
+
+
+Route::get('/g/d', [GenerateDataController::class, 'index'])->middleware('auth');

@@ -88,4 +88,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Enlist::class, 'user_id');
     }
+    
+    public function notifications()
+    {
+        return $this->hasMany(ActivityNotification::class);
+    }
+
+
 }

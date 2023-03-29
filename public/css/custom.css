@@ -1,3 +1,4 @@
+
 .bg-img-banner {
     /* background: linear-gradient(rgba(74,120,188,.4), rgba(74,120,180,.1)), url('../images/banner/banner.jpg'); */
     background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1)),
@@ -51,6 +52,7 @@
     }
   } */
 @keyframes wobble-hor-bottom {
+
     0%,
     100% {
         -webkit-transform: translateX(1.1);
@@ -58,22 +60,27 @@
         -webkit-transform-origin: 50% 50%;
         transform-origin: 50% 50%;
     }
+
     15% {
         -webkit-transform: translateX(-4px) rotate(-6deg);
         transform: translateX(-4px) rotate(-6deg);
     }
+
     30% {
         -webkit-transform: translateX(4px) rotate(5deg);
         transform: translateX(4px) rotate(5deg);
     }
+
     45% {
         -webkit-transform: translateX(-5px) rotate(-3.6deg);
         transform: translateX(-5px) rotate(-3.6deg);
     }
+
     60% {
         -webkit-transform: translateX(5px) rotate(2.4deg);
         transform: translateX(5px) rotate(2.4deg);
     }
+
     75% {
         -webkit-transform: translateX(-4px) rotate(-1.2deg);
         transform: translateX(-4px) rotate(-1.2deg);
