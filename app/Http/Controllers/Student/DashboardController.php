@@ -28,6 +28,7 @@ class DashboardController extends Controller
     {
         $user = Auth::User();
         $data['certificates'] = Certificate::where('user_id', $user->id)->get();
+        // dd($data['certificates']);
         $data['enlists'] = Enlist::where('user_id', $user->id)->get();
         $data['courses'] = []; 
         foreach ($data['enlists'] as $key => $enlist) {

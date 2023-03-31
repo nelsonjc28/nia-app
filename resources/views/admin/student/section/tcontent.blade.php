@@ -158,7 +158,7 @@
                         <!-- Table data -->
                         <td>
                         @if ($student->state_id == '1')
-                            <span class="badge bg-warning bg-opacity-15 text-warning">Activo</span>
+                            <span class="badge bg-success bg-opacity-15 text-success">Activo</span>
                         @else
                             <span class="badge bg-danger bg-opacity-15 text-danger">Inactivo</span> 
                         @endif

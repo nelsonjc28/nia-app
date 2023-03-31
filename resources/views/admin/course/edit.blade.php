@@ -1579,6 +1579,7 @@
 
             $('#createLesson #lesson_type_id').on('change', function() {
                 let type = $(this).val();
+                console.log(type);
                 if (type == 1) {
                     $('#createLesson #videoDiv').show();
                     $('#createLesson #inputVideoUrl').show();
@@ -1603,6 +1604,9 @@
                     $('#createLesson #pdfDiv').hide();
                     $('#createLesson #pdfUrl').prop('required', false);
                     $('#createLesson #pdf').prop('required', false);
+
+                    //lecture hiiden
+                    $('#createLesson #readDiv').hide();
 
                     //activity
                     $('#createLesson #activityDiv').hide();
@@ -1633,6 +1637,9 @@
                     $('#createLesson #pdfDiv').hide();
                     $('#createLesson #pdfUrl').prop('required', false);
                     $('#createLesson #pdf').prop('required', false);
+
+                    //lecture hiiden
+                    $('#createLesson #readDiv').hide();
 
                     //activity
                     $('#createLesson #activityDiv').hide();
@@ -1665,6 +1672,9 @@
                     $('#createLesson #pdfUrl').prop('required', false);
                     $('#createLesson #pdf').prop('required', false);
 
+                    //lecture hiiden
+                    $('#createLesson #readDiv').hide();
+
                     //activity
                     $('#createLesson #activityDiv').hide();
                     $('#createLesson #activity_name').prop('required', false);
@@ -1690,6 +1700,15 @@
                     $('#createLesson #video_url').prop('required', false);
                     $('#createLesson #video').prop('required', false);
 
+                    //zip hiiden
+                    $('#createLesson #zipDiv').hide();
+                    $('#createLesson #zipUrl').prop('required', false);
+                    $('#createLesson #zip').prop('required', false);
+
+
+                    //lecture hiiden
+                    $('#createLesson #readDiv').hide();
+
                     //activity
                     $('#createLesson #activityDiv').hide();
                     $('#createLesson #activity_name').prop('required', false);
@@ -1712,10 +1731,23 @@
                     $('#createLesson #imageUrl').prop('required', false);
                     $('#createLesson #image').prop('required', false);
 
+                    //lecture hiiden
+                    $('#createLesson #readDiv').hide();
+
                     //video hidde
                     $('#createLesson #videoDiv').hide();
                     $('#createLesson #video_url').prop('required', false);
                     $('#createLesson #video').prop('required', false);
+
+                    //zip hiiden
+                    $('#createLesson #zipDiv').hide();
+                    $('#createLesson #zipUrl').prop('required', false);
+                    $('#createLesson #zip').prop('required', false);
+
+                    //pdf hiiden
+                    $('#createLesson #pdfDiv').hide();
+                    $('#createLesson #pdfUrl').prop('required', false);
+                    $('#createLesson #pdf').prop('required', false);
 
                 } else if (type == 6) {
                     $('#createLesson #readDiv').show();
@@ -1742,6 +1774,16 @@
                     $('#createLesson #activity_name').prop('required', false);
                     $('#createLesson #activity_description').prop('required', false);
                     $('#createLesson #instructionLesson').prop('required', false);
+
+                    //zip hiiden
+                    $('#createLesson #zipDiv').hide();
+                    $('#createLesson #zipUrl').prop('required', false);
+                    $('#createLesson #zip').prop('required', false);
+
+                    //pdf hiiden
+                    $('#createLesson #pdfDiv').hide();
+                    $('#createLesson #pdfUrl').prop('required', false);
+                    $('#createLesson #pdf').prop('required', false);
 
                 }
             })

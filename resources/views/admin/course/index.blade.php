@@ -134,8 +134,12 @@
                                 <td>{{ \Carbon\Carbon::parse($course->created_at)->diffForHumans() }}</td>
 
                                 <!-- Table data -->
-                                <td> <span
-                                        class="badge bg-warning bg-opacity-15 text-warning">{{ $course->state->name }}</span>
+                                <td> 
+                                    @if ($course->state->name == 'Activo')
+                                    <span class="badge bg-success bg-opacity-15 text-success">{{ $course->state->name }}</span> 
+                                    @else
+                                    <span class="badge bg-danger bg-opacity-15 text-danger">{{ $course->state->name }}</span>
+                                    @endif
                                 </td>
 
                                 <!-- Table data -->

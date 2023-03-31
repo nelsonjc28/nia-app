@@ -81,10 +81,12 @@ class LessonController extends Controller
         ]);
         //obtenemos el nombre de la funcion a ejecutar y la llamamos
         $methodName = $this->typeLesson($request->lesson_type_id);
+        
         $this->$methodName($lesson, $request);
         return response()->json([
             $lesson,
             $lesson->state,
+            $methodName
         ]);
     }
 
@@ -239,6 +241,7 @@ class LessonController extends Controller
             'activity_type_id' => $request->activity_type_id,
             'lesson_id' => $lesson->id,
         ]);
+    
         if ($activity->activity_type_id == 2) {
             $this->createSelectMultiple($activity, $request);
         }
