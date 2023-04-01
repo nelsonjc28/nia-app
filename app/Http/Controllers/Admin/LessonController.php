@@ -265,7 +265,8 @@ class LessonController extends Controller
     {
         $fileName = time() . '.' . $file->getClientOriginalExtension();
         $destinationPath = public_path($path);
-        $file->move($destinationPath, $fileName);
+        file_put_contents($destinationPath.'/'.$fileName, $file);
+        // $file->move($destinationPath, $fileName);
 
         return $fileName;
     }
@@ -906,6 +907,7 @@ class LessonController extends Controller
             }
             if ($lesson->lesson_type_id == '4') {
                 $pdf = $lesson->pdf;
+                // dd($pdf);
                 if ($request->updatePdf == 'url') {
                     if ($pdf->type == 'pdf') {
                         File::delete(public_path('courses/lessons/pdf/' . $pdf->url));
@@ -921,10 +923,12 @@ class LessonController extends Controller
                         File::delete(public_path($destinationPath . $pdf->url));
                     }
                     $fileName = $this->saveStorege($request->file('pdf'), $destinationPath);
+                    // dd($fileName);
                     $pdf->update([
                         'type' => $request->updatePdf,
                         'url' => $fileName
                     ]); 
+                    // dd($pdf);
                 }  
             }
             if ($lesson->lesson_type_id == '5') {
@@ -942,8 +946,7 @@ class LessonController extends Controller
             }
         }   
 
-        Session::flash('success', 'Se ha actualizado correctamente!');
-        return redirect()->route('multiple.lessons');
+        return redirect()->route('multiple.lessons')->withSuccess('Se ha actualizado correctamente!');;
     }
 
 

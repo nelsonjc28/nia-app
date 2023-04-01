@@ -13,7 +13,11 @@
 
     <!-- Card START -->
     <div class="card bg-transparent border">
-
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
         <!-- Card header START -->
         <div class="card-header bg-light border-bottom">
             <!-- Search and select START -->
@@ -99,6 +103,9 @@
 @endsection
 
 @section('script')
-    <script>
-    </script>
+<script>
+    setTimeout(function() {
+        $('.alert-success').fadeOut('fast');
+    }, 5000); // tiempo en milisegundos (10 segundos)
+</script>
 @endsection
