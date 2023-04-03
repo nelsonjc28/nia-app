@@ -44,7 +44,7 @@ class EnlistController extends Controller
             $categories = $categories->where('name', 'LIKE', '%' . $query . '%');
         }
 
-        $categories = $categories->groupBy('id')->paginate(12);
+        $categories = $categories->groupBy('id')->paginate(20);
         // return response()->json($categories);
 
         return response()->json([

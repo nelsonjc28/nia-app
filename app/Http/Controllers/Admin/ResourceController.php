@@ -26,7 +26,7 @@ class ResourceController extends Controller
             $resources = $resources->where('name', 'LIKE', '%' . $query . '%');
         }
 
-        $resources = $resources->groupBy('id')->paginate(12);
+        $resources = $resources->groupBy('id')->paginate(20);
         return response()->json([
             view('admin.resource.section.tcontent', compact('resources'))->render(),
             view('admin.resource.section.pagination', compact('resources'))->render(),

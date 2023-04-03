@@ -22,7 +22,7 @@ class SubcategoryController extends Controller
             $subcategories = $subcategories->where('name', 'LIKE', '%' . $query . '%');
         }
 
-        $subcategories = $subcategories->groupBy('id')->paginate(12);
+        $subcategories = $subcategories->groupBy('id')->paginate(20);
         return response()->json([
             view('admin.subcategory.section.tcontent', compact('subcategories'))->render(),
             view('admin.subcategory.section.pagination', compact('subcategories'))->render(),

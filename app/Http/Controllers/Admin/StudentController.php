@@ -33,7 +33,7 @@ class StudentController extends Controller
             $students = $students->whereIn('id', $this->getUserEnlist());
         }
 
-        $students = $students->groupBy('id')->paginate(12);
+        $students = $students->groupBy('id')->paginate(20);
         foreach ($students as $key => $student) {
             $student->total_enlists = count(Enlist::where('user_id', $student->id)->get());;
         }

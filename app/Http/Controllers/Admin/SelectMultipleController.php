@@ -22,7 +22,7 @@ class SelectMultipleController extends Controller
                 ->orWhere('position', 'LIKE', '%' . $query . '%');
         }
 
-        $lessons = $lessons->groupBy('id')->orderBy('position', 'ASC')->paginate(12);
+        $lessons = $lessons->groupBy('id')->orderBy('position', 'ASC')->paginate(20);
         return response()->json([
             view('admin.course.sectionLesson.tcontent', compact('lessons'))->render(),
             view('admin.course.sectionLesson.pagination', compact('lessons'))->render(),

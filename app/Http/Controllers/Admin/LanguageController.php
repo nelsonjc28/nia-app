@@ -21,7 +21,7 @@ class LanguageController extends Controller
             $languages = $languages->where('name', 'LIKE', '%' . $query . '%');
         }
 
-        $languages = $languages->groupBy('id')->paginate(12);
+        $languages = $languages->groupBy('id')->paginate(20);
         return response()->json([
             view('admin.language.section.tcontent', compact('languages'))->render(),
             view('admin.language.section.pagination', compact('languages'))->render(),

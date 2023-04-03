@@ -31,7 +31,7 @@ class ChapterController extends Controller
             $chapters = $chapters->where('name', 'LIKE', '%' . $query . '%');
         }
 
-        $chapters = $chapters->groupBy('id')->orderBy('position', 'ASC')->paginate(12);
+        $chapters = $chapters->groupBy('id')->orderBy('position', 'ASC')->paginate(20);
         return response()->json([
             view('admin.course.sectionChapter.tcontent', compact('chapters'))->render(),
             view('admin.course.sectionChapter.pagination', compact('chapters'))->render(),

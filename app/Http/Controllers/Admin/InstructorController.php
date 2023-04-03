@@ -26,7 +26,7 @@ class InstructorController extends Controller
                 ->orWhere('last_name', 'LIKE', '%' . $query . '%');
         }
 
-        $instructors = $instructors->groupBy('id')->paginate(12);
+        $instructors = $instructors->groupBy('id')->paginate(20);
         return response()->json([
             view('admin.instructor.section.tcontent', compact('instructors'))->render(),
             view('admin.instructor.section.pagination', compact('instructors'))->render(),
