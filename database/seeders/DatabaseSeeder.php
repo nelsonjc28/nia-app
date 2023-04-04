@@ -29,9 +29,10 @@ class DatabaseSeeder extends Seeder
             ActivityAnswersSedder::class,
             FilesSeeder::class,
             SelectMultipleSedder::class,
-            ObservationSeeder::class*/
+            ObservationSeeder::class
             ChangeStatusSeeder::class,
-            AddfinalLessonSeeder::class
+            AddfinalLessonSeeder::class*/
+            CertificateSeeder::class
         ]);
     }
 }
