@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Course;
 use App\Models\Subcategory;
 use Illuminate\Http\Request;
@@ -11,7 +12,8 @@ class SubcategoryCoursesController extends Controller
     public function index(Subcategory $subcategory)
     {
         $courses = Course::where('category_id', $subcategory->id)->orderBy('id', 'DESC')->paginate(20);
+        $categories = Category::all();
 
-        return view('subcategoryCourses.index', compact('subcategory', 'courses'));
+        return view('subcategoryCourses.index', compact('subcategory', 'courses', 'categories'));
     }
 }
