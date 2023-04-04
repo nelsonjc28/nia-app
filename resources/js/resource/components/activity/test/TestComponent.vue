@@ -4,12 +4,10 @@
             <editor-component v-model="response" class="mt-3 col-md-12"></editor-component>
         </div>
         <div class="d-flex justify-content-center">
-            <button class="btn btn-primary mt-3" @click="saveTest()"
-                >Guardar</button>
+            <button class="btn btn-primary mt-3" @click="saveTest()">Guardar</button>
 
         </div>
     </div>
-
 </template>
 
 <script>
@@ -48,7 +46,8 @@ export default {
             } else {
                 axios.get(`${window.location.origin}/api/resource/lesson/get/response/test/${enlist_id}`)
                     .then((response) => {
-                        this.response = JSON.parse(response.data.response);
+                        
+                        this.response = response.data.response_decode;
                         this.$store.commit('setIsDisabledButtonNext', false);
                     })
             }

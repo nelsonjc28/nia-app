@@ -162,7 +162,7 @@ const store = new Vuex.Store({
         },
 
         saveTest({ context, dispatch, commit }, responseActivity) {
-            this.commit('setIsLoading', true);
+             this.commit('setIsLoading', true);
             axios.post(`${window.location.origin}/api/activity/answer/save/test/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
                     responseActivity.toast.i("Exito!", "La clase se a guardado");
@@ -170,7 +170,7 @@ const store = new Vuex.Store({
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);
 
-                })
+                }) 
         },
 
         send({ context, dispatch, commit }, responseActivity) {

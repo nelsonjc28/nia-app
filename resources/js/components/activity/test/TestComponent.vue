@@ -48,7 +48,7 @@ export default {
             }
         },
         send() {
-            this.$store.dispatch('send', {toast: this.$toastr });
+            this.$store.dispatch('send', { toast: this.$toastr });
         },
         loadResponse() {
             let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
@@ -58,7 +58,8 @@ export default {
             }
             axios.get(`${window.location.origin}/api/lesson/get/response/test/${enlist_id}`)
                 .then((response) => {
-                    this.response = response.data.response;
+                    
+                    this.response = response.data.response_decode;
                     this.isSavedResponse = this.response != '' ? true : false;
                     if (status_lesson_id != 2) {
                         this.$store.commit('setIsDisabledButtonNext', false);
