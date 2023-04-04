@@ -1680,6 +1680,10 @@
                     $('#createLesson #activity_name').prop('required', false);
                     $('#createLesson #activity_description').prop('required', false);
                     $('#createLesson #instructionLesson').prop('required', false);
+
+                    //read 
+                    $('#createLesson #read_content').prop('required', false);
+                    $('#createLesson #read_content').val('');
                 } else if (type == 4) {
                     $('#createLesson #pdfDiv').show();
                     $('#createLesson #inputPdfUrl').show();
