@@ -31,7 +31,7 @@ class CoursePositionController extends Controller
 
         $categories = Category::get()->map(function (Category $category) use ($search, $coursesFrontId) {
 
-            $courses = Course::select(['id', 'title', 'category_id'])->where('category_id', $category->id)
+            $courses = Course::select(['id', 'title', 'category_id', 'state_id'])->where('category_id', $category->id)->where('state_id', '1')
                 ->whereNotIn('id', $coursesFrontId);
 
             if ($search != 'null') {
