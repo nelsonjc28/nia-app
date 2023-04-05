@@ -156,13 +156,16 @@ const store = new Vuex.Store({
                     dispatch('getClientProgress');
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);
-
-                    toast.s("Exito!", "clase aprobada");
+                    if (this.state.currentLesson.lesson.lessonContent.lesson_type_id != 4){
+                        toast.s("Exito!", "clase aprobada");
+                    }else{
+                        toast.s("Exito!", "clase realizada");
+                    }
                 })
         },
 
         saveTest({ context, dispatch, commit }, responseActivity) {
-             this.commit('setIsLoading', true);
+            this.commit('setIsLoading', true);
             axios.post(`${window.location.origin}/api/activity/answer/save/test/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
                     responseActivity.toast.i("Exito!", "La clase se a guardado");
@@ -170,7 +173,7 @@ const store = new Vuex.Store({
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);
 
-                }) 
+                })
         },
 
         send({ context, dispatch, commit }, responseActivity) {

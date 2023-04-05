@@ -8863,7 +8863,11 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         dispatch('getClientProgress');
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
-        toast.s("Exito!", "clase aprobada");
+        if (this.state.currentLesson.lesson.lessonContent.lesson_type_id != 4) {
+          toast.s("Exito!", "clase aprobada");
+        } else {
+          toast.s("Exito!", "clase realizada");
+        }
       });
     },
     saveTest: function saveTest(_ref3, responseActivity) {
