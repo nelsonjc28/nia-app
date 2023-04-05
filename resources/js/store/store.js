@@ -149,17 +149,19 @@ const store = new Vuex.Store({
         approvedLesson({ context, dispatch, commit }, toast) {
 
             this.commit('setIsLoading', true);
-
+            let lesson_type_id = this.state.currentLesson.lesson.lessonContent.lesson_type_id;
             axios.post(`${window.location.origin}/api/activity/answer/approved/lesson/${this.state.currentLesson.enlist.id}`)
                 .then(function (response) {
                     dispatch('getCurrentLessons');
                     dispatch('getClientProgress');
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);
-                    if (this.state.currentLesson.lesson.lessonContent.lesson_type_id != 4){
-                        toast.s("Exito!", "clase aprobada");
-                    }else{
-                        toast.s("Exito!", "clase realizada");
+
+                    console.log(lesson_type_id);
+                    if (lesson_type_id != 4) {
+                        toast.s("Exito!", "Clase aprobada");
+                    } else {
+                        toast.s("Exito!", "Realizado");
                     }
                 })
         },

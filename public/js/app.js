@@ -8858,15 +8858,17 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         dispatch = _ref2.dispatch,
         commit = _ref2.commit;
       this.commit('setIsLoading', true);
+      var lesson_type_id = this.state.currentLesson.lesson.lessonContent.lesson_type_id;
       axios.post("".concat(window.location.origin, "/api/activity/answer/approved/lesson/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
         dispatch('getCurrentLessons');
         dispatch('getClientProgress');
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
-        if (this.state.currentLesson.lesson.lessonContent.lesson_type_id != 4) {
-          toast.s("Exito!", "clase aprobada");
+        console.log(lesson_type_id);
+        if (lesson_type_id != 4) {
+          toast.s("Exito!", "Clase aprobada");
         } else {
-          toast.s("Exito!", "clase realizada");
+          toast.s("Exito!", "Realizado");
         }
       });
     },
