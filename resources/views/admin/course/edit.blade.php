@@ -514,20 +514,20 @@
                             <div id="pdfDiv">
                                 <div class="col-12 uploadPdf  mb-3">
                                     <input type="radio" name="checkPdf" id="checkPdf" value="Pdf">
-                                    <label class="form-label">Pdf</label>
+                                    <label class="form-label">Pdf restringido</label>
 
                                     <input type="radio" name="checkPdf" id="checkPdfUrl" value="url" checked>
-                                    <label class="form-label">Url</label>
+                                    <label class="form-label">Pdf sin restricción</label>
 
                                     <div id="inputPdf">
-                                        <label class="form-label">Pdf</label>
+                                        <label class="form-label">Pdf restringido</label>
                                         <span>
                                             <input class="form-control" type="file" name="pdf" id="pdf" />
                                         </span>
                                     </div>
                                     <div id="inputPdfUrl">
-                                        <label class="form-label">Pdf url</label>
-                                        <input class="form-control" type="text" name="pdf_url" id="pdf_url" />
+                                        <label class="form-label">Pdf sin restricción</label>
+                                        <input class="form-control" type="file" name="pdf_url" id="pdf_url" />
                                     </div>
                                 </div>
 
@@ -751,10 +751,10 @@
                             <div id="edit_pdfDiv">
                                 <div class="col-12 uploadPdf  mb-3">
                                     <input type="radio" name="checkPdf" id="edit_checkPdf" value="Pdf">
-                                    <label class="form-label">Pdf</label>
+                                    <label class="form-label">Pdf restringido</label>
 
                                     <input type="radio" name="checkPdf" id="edit_checkPdfUrl" value="url" checked>
-                                    <label class="form-label">Url</label>
+                                    <label class="form-label">Pdf sin restricción</label>
 
                                     <div id="edit_inputPdf">
                                         <div class="form-group">
@@ -762,7 +762,7 @@
                                             <input class="form-control" type="text" id="edit_pdf_name" readonly />
                                         </div>
                                         <div class="form-group">
-                                            <label class="form-label">Pdf</label>
+                                            <label class="form-label">Pdf restringido</label>
                                             <span>
                                                 <input class="form-control" type="file" name="pdf"
                                                     id="edit_pdf" />
@@ -770,8 +770,19 @@
                                         </div>
                                     </div>
                                     <div id="edit_inputPdfUrl">
-                                        <label class="form-label">Pdf url</label>
-                                        <input class="form-control" type="text" name="pdf_url" id="edit_pdf_url" />
+                                        <div class="form-group">
+                                            <label class="form-label">Archivo guardado</label>
+                                            <input class="form-control" type="text" id="edit_pdf_url" readonly />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Pdf sin restricción</label>
+                                            <span>
+                                                <input class="form-control" type="file" name="pdf_url"
+                                                    id="" />
+                                            </span>
+                                        </div>
+                                        {{-- <label class="form-label">Pdf url</label>
+                                        <input class="form-control" type="text" name="pdf_url" id="edit_pdf_url" /> --}}
                                     </div>
                                 </div>
 
@@ -1351,6 +1362,8 @@
                         $('.pagination-lesson').empty();
                         $('.table-lesson').append(data[0])
                         $('.pagination-lesson').append(data[1])
+                        
+
                     },
                     error: function(errors) {
 
@@ -2142,12 +2155,14 @@
                             $('#edit_Lesson #edit_read_content').val(data[5].content);
 
                         }
+
                         $('#edit_Lesson #edit_instructionLesson').val(data[0].instructions);
                         /*  let state_id = data[0].state_id;
                          modal.find('#chapter_id').val(data[0].id);
                          modal.find('#edit_name').val(data[0].name);
                          modal.find('#edit_position').val(data[0].position);
                          choicesEditState.setChoiceByValue(state_id.toString()); */
+                         
                     }
                 })
             };
@@ -2217,7 +2232,7 @@
                         type: 'POST',
                         data: data,
                         success: function(data) {
-                            $('#edit_Lesson').modal('hide');
+                            
                             editLesson(data);
                             toastr.success(
                                 'El registro se a completado exitosamente.',
@@ -2698,7 +2713,6 @@
                         'Debe llenar todos los campos.',
                         'error!');
                 } else {
-                    $('#edit_Lesson').modal('hide');
 
                     $.ajax({
                         headers: {
@@ -2716,6 +2730,7 @@
                             toastr.success(
                                 'El registro se a completado exitosamente.',
                                 'Exito!');
+                                
                         },
                         error: function(errors) {
                             if (typeof errors.responseJSON.errors != 'undefined') {
@@ -2730,6 +2745,7 @@
                             }
                         }
                     })
+
                 }
 
             });
@@ -2776,7 +2792,6 @@
                         })
                     }
                 })
-
             }
 
             createFinalClass = function() {
