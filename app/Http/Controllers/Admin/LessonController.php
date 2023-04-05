@@ -184,7 +184,11 @@ class LessonController extends Controller
     {
         $fileName = '';
         if ($request->checkPdf == 'url') {
-            $fileName = $request->pdf_url;
+            if ($request->hasFile('pdf_url')) {
+                $pdf = $request->file('pdf_url');
+                $destinationPath = 'courses/lessons/pdf/';
+                $fileName = $this->saveStorege($pdf, $destinationPath);
+            }
         } else {
 
             if ($request->hasFile('pdf')) {
@@ -649,7 +653,11 @@ class LessonController extends Controller
     {
         $fileName = '';
         if ($request->checkPdf == 'url') {
-            $fileName = $request->pdf_url;
+            if ($request->hasFile('pdf_url')) {
+                $pdf = $request->file('pdf_url');
+                $destinationPath = 'courses/lessons/pdf/';
+                $fileName = $this->saveStorege($pdf, $destinationPath);
+            }
         } else {
 
             if ($request->hasFile('pdf')) {
