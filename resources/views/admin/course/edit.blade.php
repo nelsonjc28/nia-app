@@ -2792,7 +2792,6 @@
                         })
                     }
                 })
-
             }
 
             createFinalClass = function() {
