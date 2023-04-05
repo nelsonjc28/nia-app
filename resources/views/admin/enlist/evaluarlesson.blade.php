@@ -55,11 +55,17 @@
                                         </div>
                                         <div class="col-12">
                                             <label class="form-label">Status:</label>
-                                            <select class="form-select js-choice border-0 z-index-9 bg-transparent" name="status" id="status">
+                                            <br>
+                                            {{-- <select class="form-select js-choice border-0 z-index-9 bg-transparent" name="status" id="status">
                                                 @foreach ($statusLesson as $status)
                                                     <option value="{{ $status->id }}" {{ $status->id == $enlist_lessons->statusLesson->id ? 'selected' : ''}}>{{ $status->name }}</option>
                                                 @endforeach
-                                            </select>
+                                            </select> --}}
+                                            <input type="radio" class="btn-check" name="status" id="success-outlined" autocomplete="off" value="1" {{ $enlist_lessons->statusLesson->id == '1' ? 'checked' : '' }}>
+                                            <label class="btn btn-outline-success" for="success-outlined">Aprobado</label>
+
+                                            <input type="radio" class="btn-check" name="status" id="danger-outlined" autocomplete="off" value="4" {{ $enlist_lessons->statusLesson->id == '4' ? 'checked' : '' }}>
+                                            <label class="btn btn-outline-danger" for="danger-outlined">Rechazado</label>
                                         </div>
                                         <div class="col-12">
                                             <input class="form-control" name="user_id" id="user_id" type="text" value="{{ $user->id }}" hidden>
@@ -67,7 +73,7 @@
                                         <div class="col-12">
                                             <input class="form-control" name="enlist_lesson_id" id="enlist_lesson_id" type="text" value="{{ $enlist_lessons->id }}" hidden>
                                         </div>
-                                        <div class="col-12">
+                                        <div class="col-12" style="margin-top: 0px;">
                                             <label class="form-label">Observación:</label>
                                             <textarea class="form-control" name="observacion" id="observacion" type="text">@if ($answer == 'seleccion' || $answer == 'file')@if ($comment != null){{ $comment['mensaje'] }}@endif @endif</textarea>
                                         </div>
@@ -77,6 +83,9 @@
                         </div>
                     </div>
                 </div>
+            </div>
+            <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn btn-primary next-btn mb-0">Actualizar</button>
             </div>
             <div class="row">
                 @if ($activity->activity_type_id == '1')    
@@ -220,9 +229,7 @@
                 </div>
                 @endif
             </div>
-            <div class="d-flex justify-content-end mt-3">
-                <button type="submit" class="btn btn-primary next-btn mb-0">Actualizar</button>
-            </div>
+            
         </form>
     </section>
 @endsection

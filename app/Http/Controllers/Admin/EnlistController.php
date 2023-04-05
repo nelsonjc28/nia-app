@@ -186,6 +186,7 @@ class EnlistController extends Controller
 
     public function saveEvaluar(Request $request, $id)
     {
+        // dd($request);
         if ($request->observacion) {
             $activity = Activity::where('id', $id)->first();
             $comment = Comment::create([
@@ -201,7 +202,7 @@ class EnlistController extends Controller
                 'status_lesson_id' => $request->status
             ]);
         }
-        if ($request->status || $request->observacion) {
+        if ($request->rechazado || $request->aprobado || $request->observacion) {
             $activity_notification = ActivityNotification::create([
                 'enlist_lesson_id' => $request->enlist_lesson_id,
                 'user_id' => $request->user_id
@@ -213,8 +214,9 @@ class EnlistController extends Controller
             Notification::send($enlistLesson->enlist->user, new InstructorEvaluatedActivity());
         } catch (\Exception $e) {
         }
+        // dd($enlistLesson->enlist);
 
-        return redirect('/enlists-lesson/evaluar/' . $request->enlist_lesson_id)->withMessage('Evaluación realizada');
+        return redirect('/enlists/show/' . $enlistLesson->enlist->id)->with('success', 'Actividad evaluada correctamente');
     }
 
     public function downloadActivityFile($id)

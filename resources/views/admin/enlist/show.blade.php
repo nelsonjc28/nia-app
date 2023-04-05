@@ -33,6 +33,11 @@
             </div>
             <!-- Search and select END -->
         </div>
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
         <!-- Card header END -->
 
         <!-- Card body START -->
@@ -44,6 +49,7 @@
             <h3>{{ $data['user']->fullname . ' - ' . $data['course']->title}}</h3>
             @endif
         </div>
+        
         <div class="card-body">
             <!-- Course table START -->
             <div class="table-responsive border-0 rounded-3">
@@ -91,13 +97,13 @@
                                         $color = 'success';
                                     }
                                     if ($lesson->statusLesson->id == '2') {
-                                        $color = 'danger';
+                                        $color = 'dark';
                                     }
                                     if ($lesson->statusLesson->id == '3') {
                                         $color = 'warning';
                                     }
                                     if ($lesson->statusLesson->id == '4') {
-                                        $color = 'dark';
+                                        $color = 'danger';
                                     }
                                     @endphp    
                                     <span class="badge bg-{{ $color }} bg-opacity-15 text-{{ $color }}">{{ $lesson->statusLesson->name }}</span>
@@ -162,8 +168,10 @@
 
             })
 
-
-
+            
+            setTimeout(function() {
+            $('.alert-success').fadeOut('fast');
+            }, 5000); 
         })
     </script>
 @endsection
