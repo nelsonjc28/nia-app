@@ -17,7 +17,8 @@
                             <ol class="breadcrumb breadcrumb-dark breadcrumb-dots mb-0">
                                 <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
                                 <li class="breadcrumb-item"><a
-                                        href="{{ route('categoryCourses',$subcategory->category->id) }}">{{ $subcategory->category->name }}</a></li>
+                                        href="{{ route('categoryCourses', $subcategory->category->id) }}">{{ $subcategory->category->name }}</a>
+                                </li>
                                 <li class="breadcrumb-item active" aria-current="page">Cursos</li>
                             </ol>
                         </nav>
@@ -93,7 +94,7 @@
                                     <div class="row g-0">
                                         <div class="col-md-5 overflow-hidden">
                                             <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
-                                                class="img-card-courses" alt="Card image" >
+                                                class="img-card-courses" alt="Card image">
                                             <!-- Ribbon -->
                                             <div class="card-img-overlay">
                                                 <div class="ribbon"><span>Free</span></div>
@@ -105,18 +106,34 @@
                                                 <div class="d-flex justify-content-between align-items-center mb-2">
 
                                                     <!-- Rating and wishlist -->
-                                                    <div>
-                                                        <span class="h6 fw-light me-3"><i
-                                                                class="fas fa-star text-warning me-1"></i>4.5</span>
-                                                        <a href="#" class="text-danger"><i
-                                                                class="fas fa-heart"></i></a>
-                                                    </div>
+                                                    @if (Auth::check())
+                                                        @php
+                                                            $whis = App\Models\Wishlist::where('course_id', $course->id)
+                                                                ->where('user_id', Auth::user()->id)
+                                                                ->count();
+                                                        @endphp
+                                                        {{--  <span class="h6 fw-light me-3"><i
+                                                        class="fas fa-star text-warning me-1"></i>4.5</span> --}}
+                                                        <form action="{{ route('wishlist.store') }}" method="post">
+                                                            <input name="course_id" type="hidden"
+                                                                value="{{ $course->id }}">
+                                                            @csrf
+                                                            <button type="submit"
+                                                                style="padding: 0; border: none; background: none;"><i
+                                                                    class="{{ $whis != 0 ? 'text-danger' : 'text-black-50' }}  fas fa-heart"></i></button>
+                                                        </form>
+                                                    @else
+                                                        <button type="button"
+                                                            style="padding: 0; border: none; background: none;"><i
+                                                                class="text-black-50' fas fa-heart"></i></button>
+                                                    @endif
                                                 </div>
 
                                                 <!-- Title -->
                                                 <h5 class="card-title"><a href="#">{{ $course->title }}</a>
                                                 </h5>
-                                                <p class="text-truncate-2 d-none d-lg-block">{{ $course->sub_short_detail }}
+                                                <p class="text-truncate-2 d-none d-lg-block">
+                                                    {{ $course->sub_short_detail }}
                                                 </p>
 
                                                 <!-- Info -->
@@ -184,10 +201,11 @@
                                     <ul class="list-inline mb-0">
                                         <!-- Price item -->
                                         {{-- @foreach ($subcategory->categories as $sub) --}}
-                                            <li class="list-inline-item">
-                                                <a href="{{route('categoryCourses',$subcategory->category->id)}}" class="btn btn-light btn-primary-soft-check"
-                                                    for="option1">{{ $subcategory->category->name }}</a>
-                                            </li>
+                                        <li class="list-inline-item">
+                                            <a href="{{ route('categoryCourses', $subcategory->category->id) }}"
+                                                class="btn btn-light btn-primary-soft-check"
+                                                for="option1">{{ $subcategory->category->name }}</a>
+                                        </li>
                                         {{-- @endforeach --}}
                                     </ul>
                                 </div>

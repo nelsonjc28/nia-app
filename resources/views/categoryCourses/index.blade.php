@@ -74,7 +74,12 @@
                 </div>
             </div>
         </div>
-
+        @if (session()->has('message'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <strong>Exito!</strong> {{ session()->get('message') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
         <!-- Title and select END -->
         @if ($category->password && $password == null)
             <form action="{{ route('categoryCourses.unlock', $category->id) }}" method="post">
@@ -104,7 +109,7 @@
                                     <div class="row g-0">
                                         <div class="col-md-5 overflow-hidden">
                                             <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
-                                                class="img-card-courses" alt="Card image" >
+                                                class="img-card-courses" alt="Card image">
                                             <!-- Ribbon -->
                                             <div class="card-img-overlay">
                                                 <div class="ribbon"><span>Free</span></div>
@@ -113,21 +118,39 @@
                                         <div class="col-md-7">
                                             <div class="card-body">
                                                 <!-- Badge and rating -->
-                                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <div class="d-flex justify-content-end mb-2">
 
                                                     <!-- Rating and wishlist -->
                                                     <div>
-                                                        <span class="h6 fw-light me-3"><i
-                                                                class="fas fa-star text-warning me-1"></i>4.5</span>
-                                                        <a href="#" class="text-danger"><i
-                                                                class="fas fa-heart"></i></a>
+                                                        @if (Auth::check())
+                                                            @php
+                                                                $whis = App\Models\Wishlist::where('course_id', $course->id)
+                                                                    ->where('user_id', Auth::user()->id)
+                                                                    ->count();
+                                                            @endphp
+                                                            {{--  <span class="h6 fw-light me-3"><i
+                                                                class="fas fa-star text-warning me-1"></i>4.5</span> --}}
+                                                            <form action="{{ route('wishlist.store') }}" method="post">
+                                                                <input name="course_id" type="hidden"
+                                                                    value="{{ $course->id }}">
+                                                                @csrf
+                                                                <button type="submit"
+                                                                    style="padding: 0; border: none; background: none;"><i
+                                                                        class="{{ $whis != 0 ? 'text-danger' : 'text-black-50' }}  fas fa-heart"></i></button>
+                                                            </form>
+                                                        @else
+                                                            <button type="button"
+                                                                style="padding: 0; border: none; background: none;"><i
+                                                                    class="text-black-50' fas fa-heart"></i></button>
+                                                        @endif
                                                     </div>
                                                 </div>
 
                                                 <!-- Title -->
                                                 <h5 class="card-title"><a href="#">{{ $course->title }}</a>
                                                 </h5>
-                                                <p class="text-truncate-2 d-none d-lg-block">{{ $course->sub_short_detail }}
+                                                <p class="text-truncate-2 d-none d-lg-block">
+                                                    {{ $course->sub_short_detail }}
                                                 </p>
 
                                                 <!-- Info -->

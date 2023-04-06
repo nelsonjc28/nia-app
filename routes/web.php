@@ -37,6 +37,7 @@ use App\Http\Controllers\api\CertificateController;
 use App\Http\Controllers\GenerateDataController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
+use App\Http\Controllers\WishlistController;
 
 /*
 |--------------------------------------------------------------------------
@@ -283,7 +284,9 @@ notification/mark/ssrd
 Route::DELETE('/notification/destroy', [AdminNotificationController::class, 'delete'])->middleware('auth');
  */
 
-
+//wishlist
+Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist')->middleware('auth');
+Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store')->middleware('auth');
 
 
 Route::get('/g/d', [GenerateDataController::class, 'index'])->middleware('auth');
