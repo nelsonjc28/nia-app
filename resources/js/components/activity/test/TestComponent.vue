@@ -58,9 +58,9 @@ export default {
             }
             axios.get(`${window.location.origin}/api/lesson/get/response/test/${enlist_id}`)
                 .then((response) => {
-                    
+
                     this.response = response.data.response_decode;
-                    this.isSavedResponse = this.response != '' ? true : false;
+                    this.isSavedResponse = this.response != '' ? (this.response != null ? true : false) : false;
                     if (status_lesson_id != 2) {
                         this.$store.commit('setIsDisabledButtonNext', false);
                     }

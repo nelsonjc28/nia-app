@@ -5592,7 +5592,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
       axios.get("".concat(window.location.origin, "/api/lesson/get/response/test/").concat(enlist_id)).then(function (response) {
         _this.response = response.data.response_decode;
-        _this.isSavedResponse = _this.response != '' ? true : false;
+        _this.isSavedResponse = _this.response != '' ? _this.response != null ? true : false : false;
         if (status_lesson_id != 2) {
           _this.$store.commit('setIsDisabledButtonNext', false);
         }
@@ -6051,9 +6051,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       response: ""
     };
   },
-  mounted: function mounted() {
-    this.loadResponse();
-  },
+  mounted: function mounted() {},
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapMutations)(["setCurrentLessons"])), {}, {
     saveTest: function saveTest() {
       if (this.response.length > 0) {
@@ -6063,19 +6061,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         });
       } else {
         this.$toastr.e("Debe responder a la actividad");
-      }
-    },
-    loadResponse: function loadResponse() {
-      var _this = this;
-      var status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
-      var enlist_id = this.$store.state.currentLesson.enlist.id;
-      if (status_lesson_id == 2) {
-        this.$store.commit("setIsDisabledButtonNext", true);
-      } else {
-        axios.get("".concat(window.location.origin, "/api/lesson/get/response/test/").concat(enlist_id)).then(function (response) {
-          _this.response = JSON.parse(response.data.response);
-          _this.$store.commit("setIsDisabledButtonNext", false);
-        });
       }
     }
   }),
@@ -6561,7 +6546,7 @@ var render = function render() {
         return _vm.nextLesson(_vm.currentLesson.lesson.lesson_type_id);
       }
     }
-  }, [_vm._v("\n      Siguiente\n    ")])]) : _vm._e()]);
+  }, [_vm.currentLesson.lesson.lessonContent.position + 1 == _vm.last_position ? _c("span", [_vm._v("Finalizar curso")]) : _c("span", [_vm._v("Siguiente")])])]) : _vm._e()]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -8744,7 +8729,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       user: null,
       urlDownload: null
     },
-    isDisabledNextButton: false,
+    isDisabledButtonNext: false,
     isLoading: false,
     position: null,
     last_position: null,
@@ -8785,6 +8770,9 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
       state.isDisabledButtonNext = booleanVal;
     },
+    setLessonStatus: function setLessonStatus(state, val) {
+      state.currentLesson.enlist.status_lesson_id = val;
+    },
     setLastLesson: function setLastLesson(state, val) {
       state.last_position = val;
     },
@@ -8819,6 +8807,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       });
     },
     getCurrentLessons: function getCurrentLessons(context) {
+      console.log('se ejecuto');
       var url = '';
       if (this.state.enlist_lesson_id != null) {
         url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id, "/").concat(this.state.enlist_lesson_id);
@@ -8829,7 +8818,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       axios.get(url).then(function (response) {
         context.commit('setCurrentLesson', response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
-        var booleanVal = false;
+        var booleanVal = true;
         if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 4 || lesson_type_id == 6) {
           booleanVal = false;
         }
@@ -8859,8 +8848,12 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit = _ref2.commit;
       this.commit('setIsLoading', true);
       var lesson_type_id = this.state.currentLesson.lesson.lessonContent.lesson_type_id;
+      var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
+      var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/approved/lesson/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
-        dispatch('getCurrentLessons');
+        if (currentPosition != last_position) {
+          dispatch('getCurrentLessons');
+        }
         dispatch('getClientProgress');
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
@@ -8891,9 +8884,16 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         dispatch = _ref4.dispatch,
         commit = _ref4.commit;
       this.commit('setIsLoading', true);
+      var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
+      var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/send/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
         responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
-        dispatch('getCurrentLessons');
+        if (currentPosition != last_position) {
+          console.log('se cumplio');
+          dispatch('getCurrentLessons');
+        } else {
+          commit('setLessonStatus', response.data.status_lesson_id);
+        }
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
       });
@@ -8903,11 +8903,17 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         dispatch = _ref5.dispatch,
         commit = _ref5.commit;
       this.commit('setIsLoading', true);
+      var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
+      var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/multiple/").concat(this.state.currentLesson.enlist.id), {
         response: responseActivity.response
       }).then(function (response) {
         responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
-        dispatch('getCurrentLessons');
+        if (currentPosition != last_position) {
+          dispatch('getCurrentLessons');
+        } else {
+          commit('setLessonStatus', response.data.status_lesson_id);
+        }
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
       });
@@ -8931,6 +8937,8 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         dispatch = _ref7.dispatch,
         commit = _ref7.commit;
       this.commit('setIsLoading', true);
+      var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
+      var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/file/").concat(this.state.currentLesson.enlist.id), fileData.file, {
         headers: {
           'Content-Type': 'multipart/form-data',
@@ -8938,7 +8946,11 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         }
       }).then(function (response) {
         fileData.toast.i("Exito!", "La clase se encuentra en revision");
-        dispatch('getCurrentLessons');
+        if (currentPosition != last_position) {
+          dispatch('getCurrentLessons');
+        } else {
+          commit('setLessonStatus', response.data.status_lesson_id);
+        }
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
       });
@@ -8947,10 +8959,6 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       axios.get("".concat(window.location.origin, "/api/load/lesson/").concat(enlist_lesson_id)).then(function (response) {
         context.commit('setCurrentLesson', response.data);
       });
-    },
-    IsDisabledButtonNext: function IsDisabledButtonNext(state, booleanVal) {
-      //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
-      state.isDisabledButtonNext = booleanVal;
     }
   }
 });

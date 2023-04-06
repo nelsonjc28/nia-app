@@ -20,7 +20,8 @@
         @click="nextLesson(currentLesson.lesson.lesson_type_id)"
         :disabled="isDisabledButtonNext"
       >
-        Siguiente
+       <span v-if="currentLesson.lesson.lessonContent.position + 1 == last_position">Finalizar curso</span>
+       <span v-else>Siguiente</span>
       </button>
     </div>
   </div>

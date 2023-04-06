@@ -66,7 +66,6 @@ export default {
     };
   },
   mounted() {
-    this.loadResponse();
   },
   methods: {
     ...mapMutations(["setCurrentLessons"]),
@@ -78,23 +77,6 @@ export default {
         });
       } else {
         this.$toastr.e("Debe responder a la actividad");
-      }
-    },
-    loadResponse() {
-      let status_lesson_id =
-        this.$store.state.currentLesson.enlist.status_lesson_id;
-      let enlist_id = this.$store.state.currentLesson.enlist.id;
-      if (status_lesson_id == 2) {
-        this.$store.commit("setIsDisabledButtonNext", true);
-      } else {
-        axios
-          .get(
-            `${window.location.origin}/api/lesson/get/response/test/${enlist_id}`
-          )
-          .then((response) => {
-            this.response = JSON.parse(response.data.response);
-            this.$store.commit("setIsDisabledButtonNext", false);
-          });
       }
     },
   },
