@@ -41,6 +41,7 @@ class MenuController extends Controller
                         'lessons.id as id',
                         'lessons.title as lesson_title',
                         'lessons.position as lesson_position',
+                        'enlist_lessons.enlist_id',
                         'enlist_lessons.id as enlist_lessons_id',
                         'enlist_lessons.status_lesson_id',
                     ])->where('lessons.chapter_id', $chapter->id)
