@@ -36,7 +36,7 @@
     <div>
       <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
     </div>
-    <div class="bg-grey py-3">
+    <div class="py-3">
       <div class="mx-15">
         <h5>Descripción de la actividad</h5>
         <div class="mr-2">

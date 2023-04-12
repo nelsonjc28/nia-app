@@ -6185,7 +6185,7 @@ var render = function render() {
     staticClass: "fas fa-times-circle",
     "class": _vm.result.color
   }) : _vm._e(), _vm._v("\n    " + _vm._s(_vm.result.title) + "\n  ")]), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))])]), _vm._v(" "), _c("div", {
-    staticClass: "bg-grey py-3"
+    staticClass: "py-3"
   }, [_c("div", {
     staticClass: "mx-15"
   }, [_c("h5", [_vm._v("Descripción de la actividad")]), _vm._v(" "), _c("div", {
@@ -8143,10 +8143,7 @@ var render = function render() {
   }, [_c("div", {
     staticClass: "row"
   }, [_c("div", {
-    staticClass: "col-12 col-md-3 order-2 order-md-1 px-0",
-    staticStyle: {
-      "background-color": "rgb(250 250 250)"
-    }
+    staticClass: "col-12 col-md-3 order-2 order-md-1 px-0"
   }, [_c("div", {
     staticClass: "card"
   }, [_c("div", {

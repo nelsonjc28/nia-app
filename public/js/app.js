@@ -6240,7 +6240,7 @@ var render = function render() {
     staticClass: "fas fa-times-circle",
     "class": _vm.result.color
   }) : _vm._e(), _vm._v("\n    " + _vm._s(_vm.result.title) + "\n  ")]), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))])]), _vm._v(" "), _c("div", {
-    staticClass: "bg-grey py-3"
+    staticClass: "py-3"
   }, [_c("div", {
     staticClass: "mx-15"
   }, [_c("h5", [_vm._v("Descripción de la actividad")]), _vm._v(" "), _c("div", {
@@ -6435,7 +6435,7 @@ var render = function render() {
   }, [_vm._v("Guardar")])]), _vm._v(" "), _vm.isSavedResponse && (_vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4) ? _c("div", {
     staticClass: "col-md-2"
   }, [_c("button", {
-    staticClass: "btn btn-secondary mt-3",
+    staticClass: "btn btn-success mt-3",
     on: {
       click: function click($event) {
         return _vm.send();
@@ -8137,12 +8137,9 @@ var render = function render() {
   }, [_c("div", {
     staticClass: "row"
   }, [_c("div", {
-    staticClass: "col-12 col-md-3 order-2 order-md-1 px-0",
-    staticStyle: {
-      "background-color": "rgb(250 250 250)"
-    }
+    staticClass: "col-12 col-md-3 order-2 order-md-1 px-0"
   }, [_c("div", {
-    staticClass: "card"
+    staticClass: "card rounded-0"
   }, [_c("div", {
     staticClass: "card-body"
   }, [_c("div", {
@@ -8158,7 +8155,7 @@ var render = function render() {
       "aria-valuemin": "0",
       "aria-valuemax": "100"
     }
-  }, [_vm._v("\n              " + _vm._s(_vm.progress) + "%\n            ")])])])]), _vm._v(" "), _c("div", {}, [_c("menu-component")], 1)]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                            " + _vm._s(_vm.progress) + "%\n                        ")])])])]), _vm._v(" "), _c("div", {}, [_c("menu-component")], 1)]), _vm._v(" "), _c("div", {
     staticClass: "col-12 col-md-9 order-1 order-md-2 min-h-responsive"
   }, [_vm.isLoading ? [_c("spinner-component")] : [_vm.currentLesson.lesson.lesson_type_id == 1 ? [_c("video-component", {
     key: _vm.currentLesson.lesson.lessonResource.id
@@ -16360,7 +16357,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".bg-grey[data-v-39b17eb3] {\n  background-color: rgb(240, 240, 240);\n}\n.mx-15[data-v-39b17eb3] {\n  margin-left: 10%;\n  margin-right: 10%;\n}\n.list-item[data-v-39b17eb3] {\n  list-style-type: lower-alpha;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".bg-grey[data-v-39b17eb3] {\n  background-color: rgb(240, 240, 240);\n}\n.mx-15[data-v-39b17eb3] {\n  margin-left: 10%;\n  margin-right: 10%;\n}\n.list-item[data-v-39b17eb3] {\n  list-style-type: lower-alpha;\n}\n.quill-editor[data-v-39b17eb3] {\n  background-color: white;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -16672,7 +16669,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-640f1fda]:first-child {\r\n  border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-640f1fda] {\r\n  padding: 0.5rem 1rem;\r\n  margin-bottom: 0;\r\n  background-color: rgba(0, 0, 0, 0.03);\r\n  border-bottom: 1px px solid rgba(0, 0, 0, 0.125);\n}\n.fill[data-v-640f1fda] {\r\n  min-height: calc(100vh - 0px);\r\n  height: 100%;\n}\n.min-h-responsive[data-v-640f1fda] {\r\n  min-height: 40vh;\r\n  max-height: 100%;\r\n  overflow-y: auto;\n}\n@media (max-width: 767px) {\n.min-h-responsive[data-v-640f1fda] {\r\n    min-height: 40vh;\r\n    max-height: 50vh;\r\n    overflow-y: auto;\n}\n}\r\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-640f1fda]:first-child {\r\n    border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-640f1fda] {\r\n    padding: 0.5rem 1rem;\r\n    margin-bottom: 0;\r\n    background-color: rgba(0, 0, 0, 0.03);\r\n    border-bottom: 1px px solid rgba(0, 0, 0, 0.125);\n}\n.fill[data-v-640f1fda] {\r\n    min-height: calc(100vh - 0px);\r\n    height: 100%;\n}\n.min-h-responsive[data-v-640f1fda] {\r\n    min-height: 40vh;\r\n    max-height: 100%;\r\n    overflow-y: auto;\n}\n@media (max-width: 767px) {\n.min-h-responsive[data-v-640f1fda] {\r\n        min-height: 40vh;\r\n        max-height: 50vh;\r\n        overflow-y: auto;\n}\n}\r\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 

@@ -78,10 +78,9 @@
             <!-- Logo START -->
             <div class="d-flex align-items-center d-xl-none">
               <a class="navbar-brand" href="{{ route('home') }}">
-                <img class="light-mode-item navbar-brand-item h-30px" src="{{ asset('images/logo/favicon.png') }}"
-                  alt="">
-                <img class="dark-mode-item navbar-brand-item h-30px" src="{{ asset('images/logo/favicon.png') }}"
-                  alt="">
+                <img class="light-mode-item logo_navbar" src="{{ asset('images/logo/logo-nia.png') }}" alt="logo">
+                <img class="dark-mode-item logo_navbar" src="{{ asset('images/logo/logo-nia-white.png') }}"
+                  alt="logo">
               </a>
             </div>
             <!-- Logo END -->

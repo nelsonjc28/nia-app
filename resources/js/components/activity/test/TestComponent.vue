@@ -11,7 +11,7 @@
             </div>
             <div class="col-md-2"
                 v-if="isSavedResponse && (currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4)">
-                <button class="btn btn-secondary mt-3" @click="send()">Enviar</button>
+                <button class="btn btn-success mt-3" @click="send()">Enviar</button>
             </div>
 
         </div>
@@ -85,5 +85,9 @@ export default {
 
 .list-item {
     list-style-type: lower-alpha;
+}
+
+.quill-editor{
+  background-color: white;
 }
 </style>

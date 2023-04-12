@@ -6000,15 +6000,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var alto = window.innerHeight;
     }
     /* getMenuLessons: function () {
-            console.log(this.$store.state)
-            /* axios.get(`${window.location.origin}/api/menu/data/${state.enlist_id}`)
-                .then(function (response) {
-                    // handle success
-                    console.log(response);
-                })
-        } */
+        console.log(this.$store.state)
+        /* axios.get(`${window.location.origin}/api/menu/data/${state.enlist_id}`)
+            .then(function (response) {
+                // handle success
+                console.log(response);
+            })
+    } */
   }),
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["menuLessons", "enlist_id", 'chapter_id']))
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(["menuLessons", "enlist_id", "chapter_id"]))
 });
 
 /***/ }),
@@ -6248,7 +6248,7 @@ var render = function render() {
     staticClass: "fas fa-times-circle",
     "class": _vm.result.color
   }) : _vm._e(), _vm._v("\n    " + _vm._s(_vm.result.title) + "\n  ")]), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))])]), _vm._v(" "), _c("div", {
-    staticClass: "bg-grey py-3"
+    staticClass: "py-3"
   }, [_c("div", {
     staticClass: "mx-15"
   }, [_c("h5", [_vm._v("Descripción de la actividad")]), _vm._v(" "), _c("div", {
@@ -8197,10 +8197,7 @@ var render = function render() {
   }, [_c("div", {
     staticClass: "row"
   }, [_c("div", {
-    staticClass: "col-12 col-md-3 order-2 order-md-1 px-0",
-    staticStyle: {
-      "background-color": "rgb(250 250 250)"
-    }
+    staticClass: "col-12 col-md-3 order-2 order-md-1 px-0"
   }, [_c("div", {
     staticClass: "card"
   }, [_c("div", {
@@ -8218,7 +8215,7 @@ var render = function render() {
       "aria-valuemin": "0",
       "aria-valuemax": "100"
     }
-  }, [_vm._v("\n              " + _vm._s(_vm.progress) + "%\n            ")])])])]), _vm._v(" "), _c("div", {}, [_c("menu-component")], 1)]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                            " + _vm._s(_vm.progress) + "%\n                        ")])])])]), _vm._v(" "), _c("div", [_c("menu-component")], 1)]), _vm._v(" "), _c("div", {
     staticClass: "col-12 col-md-9 order-1 order-md-2 min-h-responsive"
   }, [_vm.isLoading ? [_c("spinner-component")] : [_vm.currentLesson.lesson.lesson_type_id == 1 ? [_c("video-component", {
     key: _vm.currentLesson.lesson.lessonResource.id
@@ -8287,9 +8284,9 @@ var render = function render() {
       staticClass: "d-flex"
     }, [_vm._m(0, true), _vm._v(" "), _typeof(item[0].name) === "object" ? _c("p", {
       staticClass: "text-break mb-0 nameLesson"
-    }, [_vm._v("\n              " + _vm._s(item[0].name.es) + " \n            ")]) : _c("span", [_vm._v(_vm._s(item[0].name))])]), _vm._v(" "), _c("p", {
+    }, [_vm._v("\n                            " + _vm._s(item[0].name.es) + "\n                        ")]) : _c("span", [_vm._v(_vm._s(item[0].name))])]), _vm._v(" "), _c("p", {
       staticClass: "mb-0"
-    }, [_vm._v(_vm._s(item[0].first_lesson) + "/" + _vm._s(item[0].last_lesson))])])])]), _vm._v(" "), _c("div", {
+    }, [_vm._v("\n                        " + _vm._s(item[0].first_lesson) + "/" + _vm._s(item[0].last_lesson) + "\n                    ")])])])]), _vm._v(" "), _c("div", {
       staticClass: "accordion-collapse collapse row",
       "class": "collapse-" + item[0].id,
       attrs: {
@@ -16644,7 +16641,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-24a5991e]:first-child {\r\n  border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-24a5991e] {\r\n  padding: 0.5rem 1rem;\r\n  margin-bottom: 0;\r\n  background-color: rgba(0, 0, 0, 0.03);\r\n  border-bottom: 1px px solid rgba(0, 0, 0, 0.125);\n}\n.fill[data-v-24a5991e] {\r\n  min-height: calc(100vh - 0px);\r\n  height: 100%;\n}\n.min-h-responsive[data-v-24a5991e] {\r\n  min-height: 40vh;\r\n  max-height: 100%;\r\n  overflow-y: auto;\n}\n@media (max-width: 767px) {\n.min-h-responsive[data-v-24a5991e] {\r\n    min-height: 40vh;\r\n    max-height: 50vh;\r\n    overflow-y: auto;\n}\n}\r\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-24a5991e]:first-child {\r\n    border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-24a5991e] {\r\n    padding: 0.5rem 1rem;\r\n    margin-bottom: 0;\r\n    background-color: rgba(0, 0, 0, 0.03);\r\n    border-bottom: 1px px solid rgba(0, 0, 0, 0.125);\n}\n.fill[data-v-24a5991e] {\r\n    min-height: calc(100vh - 0px);\r\n    height: 100%;\n}\n.min-h-responsive[data-v-24a5991e] {\r\n    min-height: 40vh;\r\n    max-height: 100%;\r\n    overflow-y: auto;\n}\n@media (max-width: 767px) {\n.min-h-responsive[data-v-24a5991e] {\r\n        min-height: 40vh;\r\n        max-height: 50vh;\r\n        overflow-y: auto;\n}\n}\r\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
