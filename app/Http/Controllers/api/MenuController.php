@@ -35,7 +35,7 @@ class MenuController extends Controller
             ->get()->map(function (Chapter $chapter) use ($enlist) {
 
                 $lessons = Lesson::join('enlist_lessons', function ($join) use ($enlist) {
-                    $join->on('lessons.id', '=', 'enlist_lessons.lesson_id')->On('enlist_lessons.enlist_id', $enlist->id);
+                    $join->on('lessons.id', '=', 'enlist_lessons.lesson_id')->where('enlist_lessons.enlist_id', $enlist->id);
                 })
                     ->select([
                         'lessons.id as id',
