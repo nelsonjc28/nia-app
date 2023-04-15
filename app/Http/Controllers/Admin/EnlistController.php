@@ -147,6 +147,7 @@ class EnlistController extends Controller
         $data['chapter'] = Chapter::where('id', $data['enlist_lessons']->lesson->chapter_id)->first();
         $data['activity'] = Activity::where('lesson_id', $data['enlist_lessons']->lesson_id)->first();
         $data['statusLesson'] = StatusLesson::all();
+        // dd($data['activity']);
         if ($data['activity'] != null) {
             if ($data['activity']->activity_type_id == '1') {
                 $data['answer'] = ActivityAnswer::where('enlist_lesson_id', $data['enlist_lessons']->id)->get();
