@@ -3,7 +3,6 @@
     <div class="row">
       <div
         class="col-12 col-md-3 order-2 order-md-1 px-0"
-        style="background-color: rgb(250 250 250)"
       >
         <div class="card">
           <!-- <div class="card-header-2">Featured</div> -->

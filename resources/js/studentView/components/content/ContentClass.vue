@@ -4,7 +4,7 @@
     <br />
     <p>Instrucciones:</p>
     <p>Responde con tus propias palabras.</p>
-    <div class="bg-grey py-3">
+    <div class="py-3">
       <div class="mx-15">
         <h5>Descripción de la actividad</h5>
         <ol class="list-item">

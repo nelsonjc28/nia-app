@@ -269,8 +269,8 @@ class LessonController extends Controller
     {
         $fileName = time() . '.' . $file->getClientOriginalExtension();
         $destinationPath = public_path($path);
-        file_put_contents($destinationPath.'/'.$fileName, $file);
-        // $file->move($destinationPath, $fileName);
+        // file_put_contents($destinationPath.'/'.$fileName, $file);
+        $file->move($destinationPath, $fileName);
 
         return $fileName;
     }
