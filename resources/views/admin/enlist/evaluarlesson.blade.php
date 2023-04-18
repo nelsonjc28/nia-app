@@ -149,7 +149,7 @@
                                 <p>
                                 <h4>Respuesta:</h4>
                                 </p>
-                                {!! is_object(json_decode($item->response)) ? json_decode($item->response) : $item->response !!}
+                                {!! json_decode($item->response) != null ? json_decode($item->response) : $item->response !!}
                                 @if (array_key_exists($key, $comments))
                                     <p>
                                     <h4>Observacion:</h4>
