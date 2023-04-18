@@ -112,11 +112,13 @@
                                 <td>
                                     <div class="row">
                                         <div class="col-md-3">
+                                            @if ($lesson->lesson->activity != null)    
                                             <a href="{{ route('enlist_lesson.evaluar', $lesson->id) }}"
                                                 class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
                                                 data-bs-toggle="tooltip" data-bs-placement="top" title="Evaluar">
                                                 <i class="fas fa-pencil-ruler"></i>
                                             </a>
+                                            @endif
                                         </div>
                                         <div class="col-md-3">
                                             <form method="post" action="{{ route('enlist_lesson.delete', $lesson->id) }}"
