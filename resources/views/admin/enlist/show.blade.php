@@ -120,16 +120,7 @@
                                             </a>
                                             @endif
                                         </div>
-                                        <div class="col-md-3">
-                                            <form method="post" action="{{ route('enlist_lesson.delete', $lesson->id) }}"
-                                                class="form-horizontal form-label-left">
-                                                @csrf
-                                                {{ method_field('DELETE') }}
-                                                <button type="button" class="btn btn-danger-soft btn-round mb-0 btn-delete"
-                                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Borrar"><i
-                                                        class="bi bi-trash"></i></button>
-                                            </form>
-                                        </div>
+                                        
                                     </div>
                                 </td>
 
