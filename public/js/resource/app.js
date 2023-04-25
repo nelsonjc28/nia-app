@@ -8398,7 +8398,7 @@ var render = function render() {
       height: "500px"
     },
     attrs: {
-      src: _vm.currentLesson.lesson.urlFile + "#toolbar=0#zoom=100"
+      src: _vm.currentLesson.lesson.urlFile + "#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&scrollbar=0&#zoom=100"
     }
   }) : _c("iframe", {
     staticClass: "col-md-12 responsive-iframe",
