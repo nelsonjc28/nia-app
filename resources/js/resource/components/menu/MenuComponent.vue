@@ -71,36 +71,6 @@
                             >
                                 <i class="bi bi-check-circle-fill"></i>
                             </a>
-                            <a
-                                v-if="lesson.status_lesson_id == 2"
-                                href="#"
-                                class="p-2 mb-0 text-secondary"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Completed"
-                            >
-                                <i class="bi bi-lock-fill"></i>
-                            </a>
-                            <a
-                                v-if="lesson.status_lesson_id == 3"
-                                href="#"
-                                class="p-2 mb-0 text-warning"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Completed"
-                            >
-                                <i class="bi bi-unlock-fill"></i>
-                            </a>
-                            <a
-                                v-if="lesson.status_lesson_id == 4"
-                                href="#"
-                                class="p-2 mb-0 text-danger"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Completed"
-                            >
-                                <i class="bi bi-x-circle-fill"></i>
-                            </a>
                             <div
                                 class="ms-1 d-flex flex-column justify-content-center my-2"
                             >
@@ -115,26 +85,7 @@
                                         <a
                                             href="#"
                                             class="text-success"
-                                            v-if="lesson.status_lesson_id == 1"
                                             >Aprobado</a
-                                        >
-                                        <a
-                                            href="#"
-                                            class="text-secondary"
-                                            v-if="lesson.status_lesson_id == 2"
-                                            >Sin realizar</a
-                                        >
-                                        <a
-                                            href="#"
-                                            class="text-warning"
-                                            v-if="lesson.status_lesson_id == 3"
-                                            >Sin revisar</a
-                                        >
-                                        <a
-                                            href="#"
-                                            class="text-danger"
-                                            v-if="lesson.status_lesson_id == 4"
-                                            >Rechazado</a
                                         >
                                     </li>
                                 </ul>

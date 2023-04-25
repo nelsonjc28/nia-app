@@ -8315,36 +8315,6 @@ var render = function render() {
         }
       }, [_c("i", {
         staticClass: "bi bi-check-circle-fill"
-      })]) : _vm._e(), _vm._v(" "), lesson.status_lesson_id == 2 ? _c("a", {
-        staticClass: "p-2 mb-0 text-secondary",
-        attrs: {
-          href: "#",
-          "data-bs-toggle": "tooltip",
-          "data-bs-placement": "top",
-          title: "Completed"
-        }
-      }, [_c("i", {
-        staticClass: "bi bi-lock-fill"
-      })]) : _vm._e(), _vm._v(" "), lesson.status_lesson_id == 3 ? _c("a", {
-        staticClass: "p-2 mb-0 text-warning",
-        attrs: {
-          href: "#",
-          "data-bs-toggle": "tooltip",
-          "data-bs-placement": "top",
-          title: "Completed"
-        }
-      }, [_c("i", {
-        staticClass: "bi bi-unlock-fill"
-      })]) : _vm._e(), _vm._v(" "), lesson.status_lesson_id == 4 ? _c("a", {
-        staticClass: "p-2 mb-0 text-danger",
-        attrs: {
-          href: "#",
-          "data-bs-toggle": "tooltip",
-          "data-bs-placement": "top",
-          title: "Completed"
-        }
-      }, [_c("i", {
-        staticClass: "bi bi-x-circle-fill"
       })]) : _vm._e(), _vm._v(" "), _c("div", {
         staticClass: "ms-1 d-flex flex-column justify-content-center my-2"
       }, [_c("a", {
@@ -8352,31 +8322,7 @@ var render = function render() {
         attrs: {
           href: "#"
         }
-      }, [_c("span", [_vm._v(_vm._s(lesson.lesson_title) + " ")])]), _vm._v(" "), _c("ul", {
-        staticClass: "nav nav-divider small mb-0"
-      }, [_c("li", {
-        staticClass: "nav-item"
-      }, [lesson.status_lesson_id == 1 ? _c("a", {
-        staticClass: "text-success",
-        attrs: {
-          href: "#"
-        }
-      }, [_vm._v("Aprobado")]) : _vm._e(), _vm._v(" "), lesson.status_lesson_id == 2 ? _c("a", {
-        staticClass: "text-secondary",
-        attrs: {
-          href: "#"
-        }
-      }, [_vm._v("Sin realizar")]) : _vm._e(), _vm._v(" "), lesson.status_lesson_id == 3 ? _c("a", {
-        staticClass: "text-warning",
-        attrs: {
-          href: "#"
-        }
-      }, [_vm._v("Sin revisar")]) : _vm._e(), _vm._v(" "), lesson.status_lesson_id == 4 ? _c("a", {
-        staticClass: "text-danger",
-        attrs: {
-          href: "#"
-        }
-      }, [_vm._v("Rechazado")]) : _vm._e()])])])])]);
+      }, [_c("span", [_vm._v(_vm._s(lesson.lesson_title) + " ")])]), _vm._v(" "), _vm._m(1, true)])])]);
     }), 0)])]);
   })], 2);
 };
@@ -8393,6 +8339,19 @@ var staticRenderFns = [function () {
   }, [_c("i", {
     staticClass: "bi bi-check-circle-fill"
   })]);
+}, function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("ul", {
+    staticClass: "nav nav-divider small mb-0"
+  }, [_c("li", {
+    staticClass: "nav-item"
+  }, [_c("a", {
+    staticClass: "text-success",
+    attrs: {
+      href: "#"
+    }
+  }, [_vm._v("Aprobado")])])]);
 }];
 render._withStripped = true;
 
