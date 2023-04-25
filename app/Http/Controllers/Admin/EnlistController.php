@@ -131,7 +131,7 @@ class EnlistController extends Controller
         foreach ($data['lessonsOrder'] as $lessonOrder) {
             $data['enlist_all'][] = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('lesson_id', $lessonOrder->id)->where('enlist_id', $id)->first();
         }
-        // dd($data['enlist_all']);
+        // dd($data['enlist_all'][1]->lesson->activity);
         if ($data['enlist_lessons_all']->isNotEmpty()) {
             $data['user'] = User::where('id', $data['enlist_lessons_all'][0]->enlist->user_id)->first();
             $data['course'] = Course::where('id', $data['enlist_lessons_all'][0]->enlist->course_id)->first();

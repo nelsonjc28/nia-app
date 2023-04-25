@@ -3,9 +3,11 @@
     <title>Cursos Nia - Cursos - Crear</title>
 @endsection
 @section('content')
-    <section>
-        <form method="POST" action="{{ route('save.evaluar', [$activity->id]) }}" enctype="multipart/form-data"
-            id="evaluacionForm">
+    <div class="d-flex justify-content-end mt-3">
+        <a href="{{ url()->previous() }}" class="btn btn-primary next-btn mb-0"><i class="fas fa-arrow-left"></i></a>
+    </div>
+    <section style="padding-top: 1.5rem">
+        <form method="POST" action="{{ route('save.evaluar', [$activity->id]) }}" enctype="multipart/form-data" id="evaluacionForm">
             @csrf
             <div class="row">
                 <div class="col-6">

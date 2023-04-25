@@ -116,6 +116,7 @@
             <thead>
                 <tr>
                     <th scope="col" class="border-0 rounded-start">Nombre</th>
+                    <th scope="col" class="border-0">Correo</th>
                     <th scope="col" class="border-0">Se unio en</th>
                     <th scope="col" class="border-0">Status</th>
                     <th scope="col" class="border-0">Cursos</th>
@@ -142,6 +143,7 @@
                                 </div>
                             </div>
                         </td>
+                        <td>{{ $student->email }}</td>
                         <td>29 Aug 2021</td>
                         {{-- <td class="text-center text-sm-start">
                             <div class="overflow-hidden">
