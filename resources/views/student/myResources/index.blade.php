@@ -96,11 +96,6 @@
                                         <!-- Card body -->
                                         <div class="card-body pb-0">
                                             <!-- Badge and favorite -->
-                                            <div class="d-flex justify-content-between mb-2">
-                                                <a href="#" class="badge bg-success bg-opacity-10 text-success">
-                                                    {{-- {{ $enlist->course->category->name }} --}}</a>
-                                                <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
-                                            </div>
                                             <!-- Title -->
                                             <h5 class="card-title fw-normal"><a
                                                     href="{{ route('resourceCourse', $resource->id) }}">{{ $resource->name }}</a>

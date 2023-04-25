@@ -94,7 +94,7 @@
                                         id="course_{{ $course->id }}">
                                         @csrf
 
-                                        <div class="card shadow h-100" onclick="goToCourse({{ $course->id }})">
+                                        <div class="card shadow h-100" >
                                             <!-- Image -->
                                             <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
                                                 class="img-card-courses" alt="course image" >
