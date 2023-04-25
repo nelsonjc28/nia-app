@@ -8305,24 +8305,14 @@ var render = function render() {
             return _vm.loadLesson(lesson);
           }
         }
-      }, [lesson.status_lesson_id == 1 ? _c("a", {
-        staticClass: "p-2 mb-0 text-success",
-        attrs: {
-          href: "#",
-          "data-bs-toggle": "tooltip",
-          "data-bs-placement": "top",
-          title: "Completed"
-        }
-      }, [_c("i", {
-        staticClass: "bi bi-check-circle-fill"
-      })]) : _vm._e(), _vm._v(" "), _c("div", {
+      }, [_vm._m(1, true), _vm._v(" "), _c("div", {
         staticClass: "ms-1 d-flex flex-column justify-content-center my-2"
       }, [_c("a", {
         staticClass: "d-inline-block text-primary mb-0 h6 fw-normal w-100px w-sm-200px w-md-200px",
         attrs: {
           href: "#"
         }
-      }, [_c("span", [_vm._v(_vm._s(lesson.lesson_title) + " ")])]), _vm._v(" "), _vm._m(1, true)])])]);
+      }, [_c("span", [_vm._v(_vm._s(lesson.lesson_title) + " ")])]), _vm._v(" "), _vm._m(2, true)])])]);
     }), 0)])]);
   })], 2);
 };
@@ -8335,6 +8325,20 @@ var staticRenderFns = [function () {
       "data-bs-toggle": "tooltip",
       "data-bs-placement": "top",
       title: "Completado"
+    }
+  }, [_c("i", {
+    staticClass: "bi bi-check-circle-fill"
+  })]);
+}, function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("a", {
+    staticClass: "p-2 mb-0 text-success",
+    attrs: {
+      href: "#",
+      "data-bs-toggle": "tooltip",
+      "data-bs-placement": "top",
+      title: "Completed"
     }
   }, [_c("i", {
     staticClass: "bi bi-check-circle-fill"

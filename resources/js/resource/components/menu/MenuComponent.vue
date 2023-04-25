@@ -62,7 +62,6 @@
                             @click="loadLesson(lesson)"
                         >
                             <a
-                                v-if="lesson.status_lesson_id == 1"
                                 href="#"
                                 class="p-2 mb-0 text-success"
                                 data-bs-toggle="tooltip"
