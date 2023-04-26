@@ -148,7 +148,7 @@
                                                     </div>
 
                                                     <!-- Title -->
-                                                    <h5 class="card-title"><a href="#">{{ $course->title }}</a>
+                                                    <h5 class="card-title"><a href="{{ route('coursedetail', $course->id) }}">{{ $course->title }}</a>
                                                     </h5>
                                                     <p class="text-truncate-2 d-none d-lg-block">
                                                         {{ $course->sub_short_detail }}
