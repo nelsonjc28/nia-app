@@ -91,81 +91,86 @@
                         @foreach ($courses as $course)
                             <div class="col-12">
                                 <div class="card shadow overflow-hidden p-2">
-                                    <div class="row g-0">
-                                        <div class="col-md-5 overflow-hidden">
-                                            <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
-                                                class="img-card-courses" alt="Card image">
-                                            <!-- Ribbon -->
-                                            <div class="card-img-overlay">
-                                                <div class="ribbon"><span>Free</span></div>
+                                    <a href="{{ route('coursedetail', $course->id) }}">
+                                        <div class="row g-0">
+                                            <div class="col-md-5 overflow-hidden">
+                                                <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
+                                                    class="img-card-courses" alt="Card image">
+                                                <!-- Ribbon -->
+                                                <div class="card-img-overlay">
+                                                    <div class="ribbon"><span>Free</span></div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-md-7">
-                                            <div class="card-body">
-                                                <!-- Badge and rating -->
-                                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div class="col-md-7">
+                                                <div class="card-body">
+                                                    <!-- Badge and rating -->
+                                                    <div class="d-flex justify-content-between align-items-center mb-2">
 
-                                                    <!-- Rating and wishlist -->
-                                                    @if (Auth::check())
-                                                        @php
-                                                            $whis = App\Models\Wishlist::where('course_id', $course->id)
-                                                                ->where('user_id', Auth::user()->id)
-                                                                ->count();
-                                                        @endphp
-                                                        {{--  <span class="h6 fw-light me-3"><i
+                                                        <!-- Rating and wishlist -->
+                                                        @if (Auth::check())
+                                                            @php
+                                                                $whis = App\Models\Wishlist::where('course_id', $course->id)
+                                                                    ->where('user_id', Auth::user()->id)
+                                                                    ->count();
+                                                            @endphp
+                                                            {{--  <span class="h6 fw-light me-3"><i
                                                         class="fas fa-star text-warning me-1"></i>4.5</span> --}}
-                                                        <form action="{{ route('wishlist.store') }}" method="post">
-                                                            <input name="course_id" type="hidden"
-                                                                value="{{ $course->id }}">
-                                                            @csrf
-                                                            <button type="submit"
+                                                            <form action="{{ route('wishlist.store') }}" method="post">
+                                                                <input name="course_id" type="hidden"
+                                                                    value="{{ $course->id }}">
+                                                                @csrf
+                                                                <button type="submit"
+                                                                    style="padding: 0; border: none; background: none;"><i
+                                                                        class="{{ $whis != 0 ? 'text-danger' : 'text-black-50' }}  fas fa-heart"></i></button>
+                                                            </form>
+                                                        @else
+                                                            <button type="button"
                                                                 style="padding: 0; border: none; background: none;"><i
-                                                                    class="{{ $whis != 0 ? 'text-danger' : 'text-black-50' }}  fas fa-heart"></i></button>
-                                                        </form>
-                                                    @else
-                                                        <button type="button"
-                                                            style="padding: 0; border: none; background: none;"><i
-                                                                class="text-black-50' fas fa-heart"></i></button>
-                                                    @endif
-                                                </div>
-
-                                                <!-- Title -->
-                                                <h5 class="card-title"><a href="#">{{ $course->title }}</a>
-                                                </h5>
-                                                <p class="text-truncate-2 d-none d-lg-block">
-                                                    {{ $course->sub_short_detail }}
-                                                </p>
-
-                                                <!-- Info -->
-                                                <ul class="list-inline">
-                                                    <li class="list-inline-item h6 fw-light mb-1 mb-sm-0"><i
-                                                            class="fas fa-table text-orange me-2"></i>{{ $course->total_Lessons }}
-                                                        clases</li>
-                                                    <li class="list-inline-item h6 fw-light"><i
-                                                            class="fas fa-signal text-success me-2"></i>Intermediate</li>
-                                                </ul>
-
-                                                <!-- Price and avatar -->
-                                                <div class="d-sm-flex justify-content-sm-between align-items-center">
-                                                    <!-- Avatar -->
-                                                    <div class="d-flex align-items-center">
-                                                        <div class="avatar">
-                                                            <img class="avatar-img rounded-circle"
-                                                                src="{{ $course->user->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
-                                                                alt="avatar">
-                                                        </div>
-                                                        <p class="mb-0 ms-2"><a href="#"
-                                                                class="h6 fw-light">{{ $course->user->fullname }}</a></p>
+                                                                    class="text-black-50' fas fa-heart"></i></button>
+                                                        @endif
                                                     </div>
-                                                    <!-- Price -->
-                                                    <div class="mt-3 mt-sm-0">
-                                                        <a href="{{ route('coursedetail', $course->id) }}"
-                                                            class="btn btn-dark">Ver mas</a>
+
+                                                    <!-- Title -->
+                                                    <h5 class="card-title"><a href="#">{{ $course->title }}</a>
+                                                    </h5>
+                                                    <p class="text-truncate-2 d-none d-lg-block">
+                                                        {{ $course->sub_short_detail }}
+                                                    </p>
+
+                                                    <!-- Info -->
+                                                    <ul class="list-inline">
+                                                        <li class="list-inline-item h6 fw-light mb-1 mb-sm-0"><i
+                                                                class="fas fa-table text-orange me-2"></i>{{ $course->total_Lessons }}
+                                                            clases</li>
+                                                        <li class="list-inline-item h6 fw-light"><i
+                                                                class="fas fa-signal text-success me-2"></i>Intermediate
+                                                        </li>
+                                                    </ul>
+
+                                                    <!-- Price and avatar -->
+                                                    <div class="d-sm-flex justify-content-sm-between align-items-center">
+                                                        <!-- Avatar -->
+                                                        <div class="d-flex align-items-center">
+                                                            <div class="avatar">
+                                                                <img class="avatar-img rounded-circle"
+                                                                    src="{{ $course->user->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                                                                    alt="avatar">
+                                                            </div>
+                                                            <p class="mb-0 ms-2"><a href="#"
+                                                                    class="h6 fw-light">{{ $course->user->fullname }}</a>
+                                                            </p>
+                                                        </div>
+                                                        <!-- Price -->
+                                                        <div class="mt-3 mt-sm-0">
+                                                            <a href="{{ route('coursedetail', $course->id) }}"
+                                                                class="btn btn-dark">Ver mas</a>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </a>
+
                                 </div>
                             </div>
                         @endforeach
