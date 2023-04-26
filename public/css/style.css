@@ -179,6 +179,7 @@ p {
   margin-bottom: 1rem;
 }
 
+
 abbr[title] {
   -webkit-text-decoration: underline dotted;
           text-decoration: underline dotted;
@@ -10272,7 +10273,7 @@ textarea.form-control-lg {
 
 .text-success {
   --bs-text-opacity: 1;
-  color: rgba(var(--bs-success-rgb), var(--bs-text-opacity)) !important;
+  color: #098d65 !important;
 }
 
 .text-info {
@@ -22790,6 +22791,7 @@ html[dir=rtl] .choices__input {
 .ql-snow .ql-stroke {
   stroke: #747579;
 }
+
 
 /*User CSS*/
 /*# sourceMappingURL=style.css.map */
