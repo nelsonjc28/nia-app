@@ -2669,7 +2669,7 @@
                 $('#edit_Lesson #edit_inputPdf').show();
                 $('#edit_Lesson #edit_pdf_url').prop('required', false);
                 $('#edit_Lesson #edit_pdf_url').val('');
-                $('#edit_Lesson #edit_pdf').attr('required', true);
+                /* $('#edit_Lesson #edit_pdf').attr('required', true); */
             })
 
             $('#edit_Lesson #edit_activity_type_id').on('change', function() {
