@@ -50,4 +50,8 @@ class EnlistLesson extends Model
     {
         return $this->morphOne(AnotherFile::class, 'anotherFileable');
     }
+    public function pdf()
+    {
+        return $this->hasOne(Pdf::class, 'pdfable_id', 'id');
+    }
 }

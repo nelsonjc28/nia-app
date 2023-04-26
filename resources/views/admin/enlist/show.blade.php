@@ -106,7 +106,7 @@
                                         $color = 'danger';
                                     }
                                     @endphp    
-                                    <span class="badge bg-{{ $color }} bg-opacity-15 text-{{ $color }}">{{ $lesson->statusLesson->name }}</span>
+                                    <span class="badge bg-{{ $color }} bg-opacity-15 text-{{ $color }}">{{ $lesson->statusLesson->name == 'Aprobado' && $lesson->pdf != null ? 'Realizado' : $lesson->statusLesson->name }}</span>
                                 </td>
                                 <!-- Table data -->
                                 <td>

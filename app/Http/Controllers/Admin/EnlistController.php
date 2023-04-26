@@ -175,7 +175,8 @@ class EnlistController extends Controller
                     }
                 }
             }
-            if ($data['activity']->activity_type_id == '3') {
+            if ($data['activity']->activity_type_id == '3') {      
+                // dd($data['enlist_lessons']->pdf);     
                 $data['answer'] = 'file';
                 $data['comment'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->orderBy('created_at', 'desc')->first();
             }

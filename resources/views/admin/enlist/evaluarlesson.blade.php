@@ -72,7 +72,7 @@
                                             <input type="radio" class="btn-check" name="status" id="success-outlined"
                                                 autocomplete="off" value="1"
                                                 {{ $enlist_lessons->statusLesson->id == '1' ? 'checked' : '' }}>
-                                            <label class="btn btn-outline-success" for="success-outlined">Aprobado</label>
+                                            <label class="btn btn-outline-success" for="success-outlined">{{ $enlist_lessons->pdf != null ? 'Realizado' : 'Aprobado' }}</label>
 
                                             <input type="radio" class="btn-check" name="status" id="danger-outlined"
                                                 autocomplete="off" value="4"
@@ -90,12 +90,12 @@
                                         <div class="col-12" style="margin-top: 0px;">
                                             <label class="form-label">Observación:</label>
                                             <textarea class="form-control" name="observacion" id="observacion" type="text">
-@if ($answer == 'seleccion' || $answer == 'file')
-@if ($comment != null)
-{{ $comment['mensaje'] }}
-@endif
-@endif
-</textarea>
+                                            @if ($answer == 'seleccion' || $answer == 'file')
+                                            @if ($comment != null)
+                                            {{ $comment['mensaje'] }}
+                                            @endif
+                                            @endif
+                                            </textarea>
                                         </div>
                                     </div>
                                 </div>
