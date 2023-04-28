@@ -42,17 +42,15 @@ class CurrentLessonController extends Controller
             $enlistLesson = EnlistLesson::where('id', $enlist_lesson_id)->first();
         } else {
             $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
-                ->where('enlist_lessons.enlist_id', $enlist->id)
-                ->where('enlist_lessons.status_lesson_id', self::SIN_REALIZAR)
                 ->select([
                     'enlist_lessons.id as id',
                     'enlist_lessons.enlist_id',
                     'enlist_lessons.lesson_id',
                     'enlist_lessons.status_lesson_id',
                     'lessons.position as position',
-                ])
+                ])->where('enlist_lessons.enlist_id', $enlist->id)
+                ->where('enlist_lessons.status_lesson_id', self::SIN_REALIZAR)
                 ->orderBy('lessons.position', 'ASC')->first();
-
             if ($enlistLesson == null) {
                 $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
                     ->where('status_lesson_id', self::APROBADO)->orderBy('updated_at', 'DESC')->first();
@@ -165,6 +163,7 @@ class CurrentLessonController extends Controller
             $lessonResource = $lesson->pdf;
         } else if ($lesson->lesson_type_id == self::ACTIVITY) {
             $lessonResource = $lesson->activity;
+            dd($lessonResource);
             if ($lessonResource->activity_type_id == self::SELECCION_MULTIPLE) {
                 $multiple = $lessonResource->response->map(function (Response $response) use ($enlistLesson) {
 
