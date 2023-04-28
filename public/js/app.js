@@ -8369,7 +8369,7 @@ var render = function render() {
     staticClass: "fas fa-check-circle text-success"
   }), _vm._v(" Aprobada\n  ")]) : _vm._e(), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _c("div", {
     staticClass: "container-iframe"
-  }, [_vm.currentLesson.lesson.lessonResource.type == "url" ? _c("embed", {
+  }, [_vm._v("\n      " + _vm._s(_vm.currentLesson.lesson.lessonResource.type) + "\n      "), _vm.currentLesson.lesson.lessonResource.type == "url" ? _c("embed", {
     staticClass: "col-md-12 responsive-iframe",
     staticStyle: {
       height: "500px"
