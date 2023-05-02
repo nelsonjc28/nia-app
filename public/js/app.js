@@ -7331,7 +7331,30 @@ var render = function render() {
     }
   }, [_vm._v("Muy largo")])]), _vm._v(" "), _c("div", {
     staticClass: "col-12"
-  })])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }, [_c("textarea", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.finalSurvey.q5_explanation,
+      expression: "finalSurvey.q5_explanation"
+    }],
+    staticClass: "form-control",
+    attrs: {
+      required: "",
+      name: "q5_explanation",
+      cols: "3",
+      rows: "3"
+    },
+    domProps: {
+      value: _vm.finalSurvey.q5_explanation
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.finalSurvey, "q5_explanation", $event.target.value);
+      }
+    }
+  })])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
     staticClass: "row"
