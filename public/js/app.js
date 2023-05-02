@@ -8816,6 +8816,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit = _ref.commit;
       axios.get("".concat(window.location.origin, "/api/get/previous/lesson/").concat(this.state.enlist_id, "/").concat(position)).then(function (response) {
         commit('setCurrentLesson', response.data);
+        var lesson_type_id = response.data.lesson.lesson_type_id;
         var booleanVal = true;
         if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
           booleanVal = false;
