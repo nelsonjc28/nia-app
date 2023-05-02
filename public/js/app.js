@@ -8947,7 +8947,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       });
     },
     loadLesson: function loadLesson(context, enlist_lesson_id) {
-      this.commit('setIsLoading', true);
+      context.commit('setIsLoading', true);
       axios.get("".concat(window.location.origin, "/api/load/lesson/").concat(enlist_lesson_id)).then(function (response) {
         context.commit('setCurrentLesson', response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
@@ -8955,7 +8955,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
           booleanVal = false;
         }
-        this.commit('setIsLoading', false);
+        context.commit('setIsLoading', false);
         context.commit('setIsDisabledButtonNext', booleanVal);
       });
     }
