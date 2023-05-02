@@ -271,7 +271,7 @@ const store = new Vuex.Store({
         loadLesson(context, enlist_lesson_id) {
             axios.get(`${window.location.origin}/api/load/lesson/${enlist_lesson_id}`)
                 .then(function (response) {
-                    context.commit('setCurrentLesson', response.data)
+                    commit('setCurrentLesson', response.data)
                     let lesson_type_id = response.data.lesson.lesson_type_id;
                     let booleanVal = true;
                     if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
