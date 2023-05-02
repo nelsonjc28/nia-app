@@ -162,7 +162,6 @@ class CurrentLessonController extends Controller
         } else if ($lesson->lesson_type_id == self::PDF) {
             $lessonResource = $lesson->pdf;
         } else if ($lesson->lesson_type_id == self::ACTIVITY) {
-            dd($lesson);
             $lessonResource = $lesson->activity;
             if ($lessonResource->activity_type_id == self::SELECCION_MULTIPLE) {
                 $multiple = $lessonResource->response->map(function (Response $response) use ($enlistLesson) {
