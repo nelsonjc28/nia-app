@@ -31,16 +31,18 @@
           </div>
           <div class="footer-certificate" style="text-align:center;">
             <div class="row" style="margin-top:15%">
+              <div class="col-md-12 d-flex justify-content-between">
 
-              <div class="col-4" style="margin-top: 39px; right: 20%;">
-                <span style="right:40%;">{{ moment(certificate.certificate.created_at).format('L') }}</span>
-                <p style="border-top:2px solid #507DBE;color: #507DBE;">Fecha</p>
-              </div>
-              <div class="col-4" style="left:60%">
-                <!-- {{asset('images/default/firma-coordinador.png')}} -->
-                <img :src="image" class="img-fluid" style="width: 45%;" alt="firma">
-                <p style="border-top:2px solid #507DBE;color:#507DBE;">Coordinador de Certificación</p>
-                <p style="color: #507DBE;"><strong>Jaquelin Kalach</strong></p>
+                <div class="col-4" style="margin-top: 39px; right: 20%;">
+                  <span style="right:40%;">{{ moment(certificate.certificate.created_at).format('L') }}</span>
+                  <p style="border-top:2px solid #507DBE;color: #507DBE;">Fecha</p>
+                </div>
+                <div class="col-4" style="left:60%">
+                  <!-- {{asset('images/default/firma-coordinador.png')}} -->
+                  <img :src="image" class="img-fluid" style="width: 45%;" alt="firma">
+                  <p style="border-top:2px solid #507DBE;color:#507DBE;">Coordinador de Certificación</p>
+                  <p style="color: #507DBE;"><strong>Jaquelin Kalach</strong></p>
+                </div>
               </div>
             </div>
             <div style="padding-top:5%;">

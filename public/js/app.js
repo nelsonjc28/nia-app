@@ -6609,6 +6609,8 @@ var render = function render() {
       "margin-top": "15%"
     }
   }, [_c("div", {
+    staticClass: "col-md-12 d-flex justify-content-between"
+  }, [_c("div", {
     staticClass: "col-4",
     staticStyle: {
       "margin-top": "39px",
@@ -6642,7 +6644,7 @@ var render = function render() {
       "border-top": "2px solid #507DBE",
       color: "#507DBE"
     }
-  }, [_vm._v("Coordinador de Certificación")]), _vm._v(" "), _vm._m(2)])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("Coordinador de Certificación")]), _vm._v(" "), _vm._m(2)])])]), _vm._v(" "), _c("div", {
     staticStyle: {
       "padding-top": "5%"
     }
