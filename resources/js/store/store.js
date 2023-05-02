@@ -107,7 +107,7 @@ const store = new Vuex.Store({
                 })
         },
         getCurrentLessons(context) {
-            console.log('se ejecuto');
+           
             let url = '';
             if (this.state.enlist_lesson_id != null) {
                 url = `${window.location.origin}/api/get/lesson/${this.state.enlist_id}/${this.state.enlist_lesson_id}`
@@ -269,6 +269,7 @@ const store = new Vuex.Store({
                 });
         },
         loadLesson(context, enlist_lesson_id) {
+            this.commit('setIsLoading', true);
             axios.get(`${window.location.origin}/api/load/lesson/${enlist_lesson_id}`)
                 .then(function (response) {
                     context.commit('setCurrentLesson', response.data)
@@ -277,6 +278,7 @@ const store = new Vuex.Store({
                     if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
                         booleanVal = false;
                     }
+                    this.commit('setIsLoading', false);
                     context.commit('setIsDisabledButtonNext', booleanVal)
                 })
         },
