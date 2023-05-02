@@ -70,16 +70,6 @@ export default {
   },
   methods: {
     ...mapMutations(["setCurrentLessons"]),
-    saveTest() {
-      if (this.response.length > 0) {
-        this.$store.dispatch("saveTest", {
-          response: this.response,
-          toast: this.$toastr,
-        });
-      } else {
-        this.$toastr.e("Debe responder a la actividad");
-      }
-    },
   },
   computed: {
     ...mapState(["position", "currentLesson"]),

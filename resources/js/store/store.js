@@ -121,7 +121,7 @@ const store = new Vuex.Store({
                     let lesson_type_id = response.data.lesson.lesson_type_id;
 
                     let booleanVal = true;
-                    if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 4 || lesson_type_id == 6) {
+                    if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
                         booleanVal = false;
                     }
 

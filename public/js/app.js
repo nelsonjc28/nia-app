@@ -6052,18 +6052,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     };
   },
   mounted: function mounted() {},
-  methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapMutations)(["setCurrentLessons"])), {}, {
-    saveTest: function saveTest() {
-      if (this.response.length > 0) {
-        this.$store.dispatch("saveTest", {
-          response: this.response,
-          toast: this.$toastr
-        });
-      } else {
-        this.$toastr.e("Debe responder a la actividad");
-      }
-    }
-  }),
+  methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapMutations)(["setCurrentLessons"])),
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(["position", "currentLesson"]))
 });
 
@@ -8816,7 +8805,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         context.commit('setCurrentLesson', response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
         var booleanVal = true;
-        if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 4 || lesson_type_id == 6) {
+        if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
           booleanVal = false;
         }
         context.commit('setIsDisabledButtonNext', booleanVal);
