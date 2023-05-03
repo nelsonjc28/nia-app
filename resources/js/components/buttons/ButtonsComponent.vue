@@ -1,27 +1,16 @@
 <template>
   <div class="row container mx-0">
     <div class="col-6 px-0">
-      <button
-        type="button"
-        class="btn btn-sm btn-light"
-        v-if="position > 1"
-        @click="previousLesson(currentLesson.lesson.lessonContent.position)"
-      >
+      <button type="button" class="btn btn-sm btn-light" v-if="position > 1"
+        @click="previousLesson(currentLesson.lesson.lessonContent.position)">
         Anterior
       </button>
     </div>
-    <div
-      class="col-6 px-0 text-end"
-      v-if="currentLesson.lesson.lessonContent.position != last_position"
-    >
-      <button
-        type="button"
-        class="btn btn-success"
-        @click="nextLesson(currentLesson.lesson.lesson_type_id)"
-        :disabled="isDisabledButtonNext"
-      >
-       <span v-if="currentLesson.lesson.lessonContent.position + 1 == last_position">Finalizar curso</span>
-       <span v-else>Siguiente</span>
+    <div class="col-6 px-0 text-end" v-if="currentLesson.lesson.lessonContent.position != last_position">
+      <button type="button" class="btn btn-success" @click="nextLesson(currentLesson.lesson.lesson_type_id)"
+        :disabled="isDisabledButtonNext">
+        <span v-if="currentLesson.lesson.lessonContent.position + 1 == last_position">Finalizar curso</span>
+        <span v-else>Siguiente</span>
       </button>
     </div>
   </div>
@@ -48,6 +37,11 @@ export default {
         lesson_type_id == 6
       ) {
         this.$store.dispatch("approvedLesson", this.$toastr);
+        let currentPosition = this.position + 1;
+        let last_position = this.last_position;
+        if (currentPosition == last_position) {
+          this.$store.dispatch("getCurrentLessons");
+        }
       } else {
         this.$store.dispatch("getCurrentLessons");
       }

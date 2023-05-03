@@ -165,19 +165,15 @@ const store = new Vuex.Store({
 
             axios.post(`${window.location.origin}/api/activity/answer/approved/lesson/${this.state.currentLesson.enlist.id}`)
                 .then(function (response) {
-                    console.log(currentPosition != last_position)
-                    console.log(currentPosition)
-                    console.log(last_position)
 
-                    /* if (currentPosition != last_position) { */
+                     if (currentPosition != last_position) { 
                         dispatch('getCurrentLessons');
-                    /* } */
+                     } 
 
                     dispatch('getClientProgress');
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);
 
-                    console.log(lesson_type_id);
                     if (lesson_type_id != 4) {
                         toast.s("Exito!", "Clase aprobada");
                     } else {
@@ -208,7 +204,6 @@ const store = new Vuex.Store({
                     responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
 
                     if (currentPosition != last_position) {
-                        console.log('se cumplio');
                         dispatch('getCurrentLessons');
                     } else {
                         commit('setLessonStatus', response.data.status_lesson_id);

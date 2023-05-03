@@ -5703,6 +5703,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     nextLesson: function nextLesson(lesson_type_id) {
       if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
         this.$store.dispatch("approvedLesson", this.$toastr);
+        var currentPosition = this.position + 1;
+        var last_position = this.last_position;
+        if (currentPosition == last_position) {
+          this.$store.dispatch("getCurrentLessons");
+        }
       } else {
         this.$store.dispatch("getCurrentLessons");
       }
@@ -8867,18 +8872,12 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/approved/lesson/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
-        console.log(currentPosition != last_position);
-        console.log(currentPosition);
-        console.log(last_position);
-
-        /* if (currentPosition != last_position) { */
-        dispatch('getCurrentLessons');
-        /* } */
-
+        if (currentPosition != last_position) {
+          dispatch('getCurrentLessons');
+        }
         dispatch('getClientProgress');
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
-        console.log(lesson_type_id);
         if (lesson_type_id != 4) {
           toast.s("Exito!", "Clase aprobada");
         } else {
@@ -8910,7 +8909,6 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       axios.post("".concat(window.location.origin, "/api/activity/answer/send/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
         responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
         if (currentPosition != last_position) {
-          console.log('se cumplio');
           dispatch('getCurrentLessons');
         } else {
           commit('setLessonStatus', response.data.status_lesson_id);
