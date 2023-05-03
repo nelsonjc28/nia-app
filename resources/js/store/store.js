@@ -165,9 +165,13 @@ const store = new Vuex.Store({
 
             axios.post(`${window.location.origin}/api/activity/answer/approved/lesson/${this.state.currentLesson.enlist.id}`)
                 .then(function (response) {
-                    if (currentPosition != last_position) {
+                    console.log(currentPosition != last_position)
+                    console.log(currentPosition)
+                    console.log(last_position)
+
+                    /* if (currentPosition != last_position) { */
                         dispatch('getCurrentLessons');
-                    }
+                    /* } */
 
                     dispatch('getClientProgress');
                     dispatch('getMenuLessons');

@@ -8867,9 +8867,14 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/approved/lesson/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
-        if (currentPosition != last_position) {
-          dispatch('getCurrentLessons');
-        }
+        console.log(currentPosition != last_position);
+        console.log(currentPosition);
+        console.log(last_position);
+
+        /* if (currentPosition != last_position) { */
+        dispatch('getCurrentLessons');
+        /* } */
+
         dispatch('getClientProgress');
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
