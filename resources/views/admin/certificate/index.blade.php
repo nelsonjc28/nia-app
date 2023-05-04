@@ -19,17 +19,7 @@
             <!-- Search and select START -->
             <div class="row g-3 align-items-center justify-content-between">
                 <!-- Search bar -->
-                <div class="col-md-8">
-                    {{-- <form class="rounded position-relative" method="get" action="{{ route('course') }}">
-                        <input class="form-control bg-body" name="search" type="search" placeholder="Search"
-                            aria-label="Search" value="">
-                        <button
-                            class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
-                            type="submit">
-                            <i class="fas fa-search fs-6 "></i>
-                        </button>
-                    </form> --}}
-                </div>
+                
             </div>
             <!-- Search and select END -->
         </div>
@@ -40,7 +30,7 @@
             <!-- Course table START -->
             <div class="table-responsive border-0 rounded-3">
                 <!-- Table START -->
-                <table class="table">
+                <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
                     <!-- Table head -->
                     <thead>
                         <tr>
