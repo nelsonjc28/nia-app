@@ -40,7 +40,7 @@
             <!-- Course table START -->
             <div class="table-responsive border-0 rounded-3">
                 <!-- Table START -->
-                <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+                <table class="table">
                     <!-- Table head -->
                     <thead>
                         <tr>
