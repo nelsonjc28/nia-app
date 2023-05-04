@@ -125,6 +125,7 @@
 
 @section('script')
     <script>
+        let table = new DataTable('#table');
         $(document).ready(function() {
 
             $('.btn-delete').on('click', function() {
