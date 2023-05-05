@@ -18,7 +18,7 @@ class CreateExamAttemptsTable extends Migration
             $table->unsignedBigInteger('activity_response_id');
             $table->integer('quantity');
 
-            $table->foreign('activity_response_id')->references('id')->on('responses')
+            $table->foreign('activity_response_id')->references('id')->on('activity_responses')
                 ->onUpdate('cascade')
                 ->onDelete('cascade');
             $table->timestamps();
