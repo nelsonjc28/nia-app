@@ -162,7 +162,6 @@ class ActivityAnswerController extends Controller
                     'response_id' => $response['response_id'],
                     'selected_option' => $response['val'],
                 ]);
-                dd($activityResponse);
                 ExamAttempt::create([
                     'activity_response_id' => $activityResponse->id,
                     'quantity' => $request->response['attempts'][$key],
