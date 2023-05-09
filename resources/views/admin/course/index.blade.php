@@ -100,7 +100,10 @@
                                     <div class="d-flex align-items-center position-relative">
                                         <!-- Image -->
                                         <div class="w-60px">
-                                            <img src="{{ asset('courses/coverImg/'.$course->image->image) }}" class="rounded" alt="">
+                                            @if ($course->image)
+                                                <img src="{{ asset('courses/coverImg/' . $course->image->image) }}"
+                                                    class="rounded" alt="">
+                                            @endif
                                         </div>
                                         <!-- Title -->
 
@@ -115,7 +118,8 @@
                                     <div class="d-flex align-items-center mb-3">
                                         <!-- Avatar -->
                                         <div class="avatar avatar-xs flex-shrink-0">
-                                            <img class="avatar-img rounded-circle" src="{{ $course->user->image ? asset('profile/' . $course->user->image->image) : asset('images/user.jpg') }}"
+                                            <img class="avatar-img rounded-circle"
+                                                src="{{ $course->user->image ? asset('profile/' . $course->user->image->image) : asset('images/user.jpg') }}"
                                                 alt="avatar">
                                         </div>
                                         <!-- Info -->
@@ -134,11 +138,13 @@
                                 <td>{{ \Carbon\Carbon::parse($course->created_at)->diffForHumans() }}</td>
 
                                 <!-- Table data -->
-                                <td> 
+                                <td>
                                     @if ($course->state->name == 'Activo')
-                                    <span class="badge bg-success bg-opacity-15 text-success">{{ $course->state->name }}</span> 
+                                        <span
+                                            class="badge bg-success bg-opacity-15 text-success">{{ $course->state->name }}</span>
                                     @else
-                                    <span class="badge bg-danger bg-opacity-15 text-danger">{{ $course->state->name }}</span>
+                                        <span
+                                            class="badge bg-danger bg-opacity-15 text-danger">{{ $course->state->name }}</span>
                                     @endif
                                 </td>
 
