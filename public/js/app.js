@@ -6770,9 +6770,8 @@ var render = function render() {
   }), _vm._v("\n         Descargar\n      ")]) : _c("a", {
     staticClass: "btn btn-primary",
     attrs: {
-      href: _vm.currentLesson.lesson.lessonResource.url,
+      href: _vm.currentLesson.lesson.urlFile,
       target: "_blank",
-      download: "16745073283izi1e.rar",
       title: "Descargar .Zip"
     }
   }, [_c("i", {

@@ -30,9 +30,8 @@
         <a
           class="btn btn-primary"
           v-else
-          :href="currentLesson.lesson.lessonResource.url"
+          :href="currentLesson.lesson.urlFile"
           target="_blank"
-          download="16745073283izi1e.rar"
           title="Descargar .Zip"
           ><i class="far fa-file-archive"></i>&nbsp;Descargar</a
         >
