@@ -28,10 +28,12 @@
           class="embed-responsive-item responsive-iframe"
         >
         </iframe> -->
-        
-        <iframe v-if="currentLesson.lesson.lessonResource.type == 'Pdf'" :src="currentLesson.lesson.urlFile"
-          class="col-md-12 responsive-iframe" style="height: 500px"  frameborder="0" ></iframe>
-        <iframe v-else :src="currentLesson.lesson.urlFile+ '#zoom=100'" class="col-md-12 responsive-iframe" style="height: 500px"></iframe>
+
+        <iframe v-if="currentLesson.lesson.lessonResource.type == 'Pdf'"
+          :src="currentLesson.lesson.urlFile + '&embedded=true'" class="col-md-12 responsive-iframe" style="height: 500px"
+          frameborder="0"></iframe>
+        <iframe v-else :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
+          style="height: 500px"></iframe>
 
       </div>
     </div>

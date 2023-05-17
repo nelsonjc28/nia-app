@@ -8393,7 +8393,7 @@ var render = function render() {
       height: "500px"
     },
     attrs: {
-      src: _vm.currentLesson.lesson.urlFile,
+      src: _vm.currentLesson.lesson.urlFile + "&embedded=true",
       frameborder: "0"
     }
   }) : _c("iframe", {
