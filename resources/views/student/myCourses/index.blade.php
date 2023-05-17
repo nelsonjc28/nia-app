@@ -91,7 +91,7 @@
                                 <a href="{{ route('courseContent', $enlist->id) }}">
                                     <div class="card shadow h-100">
                                         <!-- Image -->
-                                        <img src="{{ $enlist->course->image? asset('courses/coverImg/' . $enlist->course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
+                                        <img src="{{ $enlist->course->image? asset('courses/coverImg/' . $enlist->course->image->image): Avatar::create($enlist->course->title)->setDimension(320, 250)->toBase64() }}"
                                             class="img-card-courses" alt="course image" >
                                         <!-- Card body -->
                                         <div class="card-body pb-0">
