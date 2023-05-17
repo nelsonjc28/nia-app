@@ -25,14 +25,16 @@ class DatabaseSeeder extends Seeder
             UsersTableSeeder::class,
             CategoriesTableSeeder::class,
             SubcategoriesTableSeeder::class,
-                        ActivityAnswersSedder::class,
-            FilesSeeder::class,
+                        
             SelectMultipleSedder::class,
-            ObservationSeeder::class
             ChangeStatusSeeder::class,
             AddfinalLessonSeeder::class
-            CertificateSeeder::class*/
             EnrollLessonsSedder::class,
+            CertificateSeeder::class*/
+            FilesSeeder::class,
+            ActivityAnswersSedder::class,
+            ActivityResponsesSeeder::class,
+            ObservationSeeder::class
 
         ]);
     }
