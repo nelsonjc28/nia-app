@@ -29,7 +29,7 @@
         >
         </iframe> -->
         
-        <embed v-if="currentLesson.lesson.lessonResource.type == 'Pdf'" :src="currentLesson.lesson.urlFile + '#toolbar=0&zoom=100'"
+        <embed v-if="currentLesson.lesson.lessonResource.type == 'Pdf'" :src="currentLesson.lesson.urlFile + '#toolbar=0'"
           class="col-md-12 responsive-iframe" style="height: 500px" />
         <iframe v-else :src="currentLesson.lesson.urlFile+ '#zoom=100'" class="col-md-12 responsive-iframe" style="height: 500px"></iframe>
 
