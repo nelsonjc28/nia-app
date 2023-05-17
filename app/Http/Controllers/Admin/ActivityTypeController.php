@@ -12,5 +12,6 @@ class ActivityTypeController extends Controller
     {
         $activityTypes = ActivityType::get();
         return response()->json($activityTypes);
+        
     }
 }
