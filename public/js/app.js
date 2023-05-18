@@ -6062,11 +6062,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapMutations)(["setCurrentLessons"])), {}, {
     hiddeToolbar: function hiddeToolbar() {
       var type = this.$store.state.currentLesson.lesson.lessonResource.type;
-      console.log(this.$refs.emb.querySelector("embed"));
+      console.log(this.$refs.emb /* .querySelector("embed") */);
       // embed #outerContainer #mainContainer #toolbar"
-      this.$el.querySelector("span").style.color = 'pink';
+      /* this.$el.querySelector("span").style.color = 'pink'; */
     }
   }),
+
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(["position", "currentLesson"]))
 });
 
