@@ -43,15 +43,12 @@ class LessonController extends Controller
 
         $ids = $this->chapterIds($course_id);
         $lessons = $lessons->whereIn('chapter_id', $ids);
-        if ($query) {
-            $lessons = $lessons->where('title', 'LIKE', '%' . $query . '%')
-                ->orWhere('position', 'LIKE', '%' . $query . '%');
-        }
+        
         $haveFinalClass = Lesson::whereIn('chapter_id', $ids)->where('title', 'El curso ha finalizado')->count();
-        $lessons = $lessons->groupBy('id')->orderBy('position', 'ASC')->paginate(20);
+        $lessons = $lessons->orderBy('position', 'ASC')->get();
         return response()->json([
             view('admin.course.sectionLesson.tcontent', compact('lessons'))->render(),
-            view('admin.course.sectionLesson.pagination', compact('lessons', 'haveFinalClass'))->render(),
+            view('admin.course.sectionLesson.pagination', compact('haveFinalClass'))->render(),
         ]);
     }
 

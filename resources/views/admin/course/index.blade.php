@@ -43,7 +43,7 @@
             <div class="row g-3 align-items-center justify-content-between">
                 <!-- Search bar -->
                 <div class="col-md-8">
-                    <form class="rounded position-relative" method="get" action="{{ route('course') }}">
+                    {{-- <form class="rounded position-relative" method="get" action="{{ route('course') }}">
                         <input class="form-control bg-body" name="search" type="search" placeholder="Search"
                             aria-label="Search" value="{{ $search }}">
                         <button
@@ -51,7 +51,7 @@
                             type="submit">
                             <i class="fas fa-search fs-6 "></i>
                         </button>
-                    </form>
+                    </form> --}}
                 </div>
 
                 <!-- Select option -->
@@ -195,13 +195,13 @@
         <!-- Card body END -->
 
         <!-- Card footer START -->
-        <div class="card-footer bg-transparent pt-0">
+        {{-- <div class="card-footer bg-transparent pt-0">
             <!-- Pagination START -->
             <div class="d-sm-flex justify-content-sm-between align-items-sm-center">
                 {!! $courses->links('pagination::bootstrap-4') !!}
             </div>
             <!-- Pagination END -->
-        </div>
+        </div> --}}
         <!-- Card footer END -->
     </div>
     <!-- Card END -->
@@ -210,6 +210,12 @@
 @section('script')
     <script>
         $(document).ready(function() {
+
+            $('.table').DataTable({
+                language: {
+                    emptyTable: "No hay datos disponibles en la tabla"
+                }
+            });
 
             $('.btn-delete').on('click', function() {
                 btn = $(this);

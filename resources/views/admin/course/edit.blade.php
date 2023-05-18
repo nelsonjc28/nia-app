@@ -79,7 +79,8 @@
                 <!-- Tabs content item START -->
                 <div class="tab-pane fade" id="course-tab">
                     <div class="bs-stepper-content">
-                        <form method="POST" action="{{ route('course.update', $course->id) }}" id="courseForm" enctype="multipart/form-data">
+                        <form method="POST" action="{{ route('course.update', $course->id) }}" id="courseForm"
+                            enctype="multipart/form-data">
                             <textarea name="detail" style="display:none" id="detailCourse"></textarea>
                             @csrf
                             <!-- Step 1 content START -->
@@ -247,15 +248,15 @@
                         <div class="row g-3 align-items-center justify-content-between">
                             <!-- Search bar -->
                             <div class="col-md-8">
-                                <form class="rounded position-relative" id="searchFormChapter">
+                                {{-- <form class="rounded position-relative" id="searchFormChapter">
                                     <input class="form-control bg-body" type="search" placeholder="Search"
                                         id="searchChapter" aria-label="Search">
                                     <button
                                         class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
                                         type="submit">
                                         <i class="fas fa-search fs-6 "></i>
-                                    </button>
-                                </form>
+                                    </button> 
+                                </form>--}}
                             </div>
 
                             <!-- Select option -->
@@ -286,7 +287,7 @@
                         <div class="row g-3 align-items-center justify-content-between">
                             <!-- Search bar -->
                             <div class="col-md-8">
-                                <form class="rounded position-relative" id="searchFormLesson">
+                                {{-- <form class="rounded position-relative" id="searchFormLesson">
                                     <input class="form-control bg-body" type="search" placeholder="Search"
                                         id="searchLesson" aria-label="Search">
                                     <button
@@ -294,7 +295,7 @@
                                         type="submit">
                                         <i class="fas fa-search fs-6 "></i>
                                     </button>
-                                </form>
+                                </form> --}}
                             </div>
 
                             <!-- Select option -->
@@ -302,7 +303,8 @@
                                 <div class="btn-group" role="group">
                                     <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                                         data-bs-target="#createLesson">Crear</button>
-                                    <a type="button" class="btn btn-success" title="Vista de estudiante" href="{{route('studentViewContent',$course->id)}}" target="_blank"><i
+                                    <a type="button" class="btn btn-success" title="Vista de estudiante"
+                                        href="{{ route('studentViewContent', $course->id) }}" target="_blank"><i
                                             class="bi bi-eye-fill"></i></a>
                                 </div>
                             </div>
@@ -1114,7 +1116,7 @@
 
 
             function getChapterContent() {
-                let query = $('#searchChapter').val();
+                let query = null;
                 let course_id = $('#editChapter #course_id').val();
                 $.get({
                     url: window.location.origin + "/chapter/data/" + course_id + "/" + query,
@@ -1123,9 +1125,15 @@
                         $('.pagination-chapter').empty();
                         $('.table-chapter').append(data[0])
                         $('.pagination-chapter').append(data[1])
+                        $('.table-chapter #chapterTable').DataTable({
+                            language: {
+                                emptyTable: "No hay datos disponibles en la tabla"
+                            }
+                        });
                         /* toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!'); */
+
                     },
                     error: function(errors) {
 
@@ -1147,7 +1155,7 @@
 
             $(document).on('click', '.pagination-chapter .pagination a', function(e) {
                 e.preventDefault();
-                let query = $('#searchChapter').val();
+                let query = null;
                 let page = $(this).attr('href').split('page=')[1];
                 let course_id = $('#editChapter #course_id').val();
                 $.ajax({
@@ -1159,7 +1167,6 @@
                         $('.table-chapter').empty();
                         $('.pagination-chapter').empty();
                         $('.table-chapter').append(data[0])
-                        $('.pagination-chapter').append(data[1])
                     },
                     error: function(errors) {
 
@@ -1353,7 +1360,7 @@
 
 
             function getLessonContent() {
-                let query = $('#searchLesson').val();
+                let query = null;
                 let course_id = $('#editChapter #course_id').val();
                 $.get({
                     url: window.location.origin + "/lesson/data/" + course_id + "/" + query,
@@ -1362,7 +1369,12 @@
                         $('.pagination-lesson').empty();
                         $('.table-lesson').append(data[0])
                         $('.pagination-lesson').append(data[1])
-                        
+
+                        $('#lessonTable').DataTable({
+                            language: {
+                                emptyTable: "No hay datos disponibles en la tabla"
+                            }
+                        });
 
                     },
                     error: function(errors) {
@@ -1539,7 +1551,7 @@
 
             $(document).on('click', '.pagination-lesson .pagination a', function(e) {
                 e.preventDefault();
-                let query = $('#searchLesson').val();
+                let query = null;
                 let page = $(this).attr('href').split('page=')[1];
                 let course_id = $('#editChapter #course_id').val();
                 $.ajax({
@@ -2162,7 +2174,7 @@
                          modal.find('#edit_name').val(data[0].name);
                          modal.find('#edit_position').val(data[0].position);
                          choicesEditState.setChoiceByValue(state_id.toString()); */
-                         
+
                     }
                 })
             };
@@ -2232,7 +2244,7 @@
                         type: 'POST',
                         data: data,
                         success: function(data) {
-                            
+
                             editLesson(data);
                             toastr.success(
                                 'El registro se a completado exitosamente.',
@@ -2730,7 +2742,7 @@
                             toastr.success(
                                 'El registro se a completado exitosamente.',
                                 'Exito!');
-                                
+
                         },
                         error: function(errors) {
                             if (typeof errors.responseJSON.errors != 'undefined') {

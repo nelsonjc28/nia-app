@@ -7,7 +7,7 @@
     {{-- @php
 dd($instructors->render())    
 @endphp --}}
-    {!! $lessons->links('pagination::bootstrap-4') !!}
+   {{--  {!! $lessons->links('pagination::bootstrap-4') !!} --}}
 
 </div>
 <div class="dflex justify-content-start">

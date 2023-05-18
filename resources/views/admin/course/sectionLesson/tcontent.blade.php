@@ -1,4 +1,4 @@
-        <table id="chapterTable" class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+        <table id="lessonTable" class="table table-dark-gray align-middle p-4 mb-0 table-hover">
             <!-- Table head -->
             <thead>
                 <tr>

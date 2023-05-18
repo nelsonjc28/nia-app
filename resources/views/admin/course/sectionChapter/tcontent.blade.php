@@ -3,7 +3,7 @@
             <thead>
                 <tr>
                     <th scope="col" class="border-0 rounded-start">Posicion</th>
-                    <th scope="col" class="border-0 rounded-start">Nombre</th>
+                    <th scope="col" class="border-0 ">Nombre</th>
                     <th scope="col" class="border-0">Estatus</th>
                     <th scope="col" class="border-0 rounded-end">Acciones</th>
                 </tr>
