@@ -59,7 +59,6 @@
 
 <script>
 import { mapMutations, mapState } from "vuex";
-import $ from 'jquery';
 
 import VuePdfEmbed from "vue-pdf-embed/dist/vue2-pdf-embed";
 export default {
@@ -72,13 +71,13 @@ export default {
     };
   },
   mounted() {
-    this.hiddeToolbar();
+    
   },
   methods: {
     ...mapMutations(["setCurrentLessons"]),
     hiddeToolbar() {
-      let type = this.$store.state.currentLesson.lesson.lessonResource.type;
-      console.log($("embed"));
+      /* let type = this.$store.state.currentLesson.lesson.lessonResource.type;
+      console.log($("embed")); */
       // embed #outerContainer #mainContainer #toolbar"
       /* this.$el.querySelector("span").style.color = 'pink'; */
     }
