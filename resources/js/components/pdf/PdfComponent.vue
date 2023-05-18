@@ -22,7 +22,7 @@
     <div>
       <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
 
-      <div class="container-iframe">
+      <div class="container-iframe p-0">
         <!-- <iframe
           :src="currentLesson.lesson.urlFile"
           class="embed-responsive-item responsive-iframe"
