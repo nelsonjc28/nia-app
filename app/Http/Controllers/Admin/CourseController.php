@@ -72,32 +72,70 @@ class CourseController extends Controller
 
         return response()->view('admin.course.index', compact('coursesActive', 'totalCourses', 'courses', 'search'));
     }
-    public function suscritos($id)
+    public function suscritos(Request $request, $id)
     {   
-        $data['suscritos'] = Enlist::where('course_id', $id)->get();
-        $data['course'] = Course::where('id', $id)->first();
-        $data['students'] = [];
-        foreach ($data['suscritos'] as $suscrito) {
-            $data['students'][] = User::where('id', $suscrito->user_id)->get();
-        }
-        
-        $data['chapters'] = Chapter::where('course_id', $id)->get();
-        $data['lessons'] = [];
-        $data['total_lessons'] = [];
-        foreach ($data['chapters'] as $key => $chapter) {
-            $data['lessons'][] = Lesson::where('chapter_id', $chapter['id'])->get();
-            $data['total_lessons'][] = count(Lesson::where('chapter_id', $chapter['id'])->get());
+        if ($request['search']) {
+            $data['search'] = request()->query('search');
+
+            $users = User::where('name', 'LIKE', '%'. $request['search'] .'%')->orWhere('last_name', 'LIKE', $request['search'] .'%')->pluck('id');
             
+            $data['suscritos'] = Enlist::where('course_id', $id)->whereIn('user_id', $users)->get();
+            
+            $data['course'] = Course::where('id', $id)->first();
+            
+            
+            $data['students'] = User::whereIn('id', $users)->get();
+                
+            
+            
+            $data['chapters'] = Chapter::where('course_id', $id)->get();
+            $data['lessons'] = [];
+            $data['total_lessons'] = [];
+            foreach ($data['chapters'] as $key => $chapter) {
+                $data['lessons'][] = Lesson::where('chapter_id', $chapter['id'])->get();
+                $data['total_lessons'][] = count(Lesson::where('chapter_id', $chapter['id'])->get());
+                
+            }
+            $data['lessons_by_enlist'] = array_sum($data['total_lessons']);
+            
+            $data['completed_lessons'] = [];
+            $data['total_completed_lessons'] = [];
+            foreach ($data['suscritos'] as $key => $enlist) {
+                
+                    $data['completed_lessons'][$key ] = EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get();
+                    $data['total_completed_lessons'][$key] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
+                
+            }
+
+        } else {
+            $data['search'] = null;
+
+            $data['suscritos'] = Enlist::where('course_id', $id)->get();
+            $data['course'] = Course::where('id', $id)->first();
+            $data['students'] = [];
+            foreach ($data['suscritos'] as $suscrito) {
+                $data['students'][] = User::where('id', $suscrito->user_id)->get();
+            }
+            
+            $data['chapters'] = Chapter::where('course_id', $id)->get();
+            $data['lessons'] = [];
+            $data['total_lessons'] = [];
+            foreach ($data['chapters'] as $key => $chapter) {
+                $data['lessons'][] = Lesson::where('chapter_id', $chapter['id'])->get();
+                $data['total_lessons'][] = count(Lesson::where('chapter_id', $chapter['id'])->get());
+                
+            }
+            $data['lessons_by_enlist'] = array_sum($data['total_lessons']);
+            
+            $data['completed_lessons'] = [];
+            $data['total_completed_lessons'] = [];
+            foreach ($data['suscritos'] as $enlist) {
+                $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get();
+                $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
+            }
         }
-        $data['lessons_by_enlist'] = array_sum($data['total_lessons']);
-        
-        $data['completed_lessons'] = [];
-        $data['total_completed_lessons'] = [];
-        foreach ($data['suscritos'] as $enlist) {
-            $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get();
-            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
-        }
-        // dd(count($data['completed_lessons'][3]));
+
+        // dd(($data['suscritos']));
         return view('admin.course.suscritos', $data);
 
 
