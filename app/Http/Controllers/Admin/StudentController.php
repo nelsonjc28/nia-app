@@ -35,7 +35,7 @@ class StudentController extends Controller
 
         $students = $students->groupBy('id')->paginate(20);
         foreach ($students as $key => $student) {
-            $student->total_enlists = count(Enlist::where('user_id', $student->id)->get());;
+            $student->total_enlists = count(Enlist::where('user_id', $student->id)->get());
         }
         // return response()->json($students);
 
@@ -53,7 +53,18 @@ class StudentController extends Controller
 
     public function index()
     {
-        return response()->view('admin.student.index');
+        $students = User::where('role_id', self::STUDENT);
+
+        if (Auth::user()->role_id == self::INSTRUCTOR) {
+            $students = $students->whereIn('id', $this->getUserEnlist());
+        }
+
+        $students = $students->get();
+        foreach ($students as $key => $student) {
+            $student->total_enlists = count(Enlist::where('user_id', $student->id)->get());
+        }
+
+        return response()->view('admin.student.index', compact('students'));
     }
 
     public function getCourses()

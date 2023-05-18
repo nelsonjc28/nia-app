@@ -26,7 +26,7 @@
 
                 <!-- Search bar -->
                 <div class="col-md-8">
-                    <form class="rounded position-relative" id="searchForm">
+                    {{-- <form class="rounded position-relative" id="searchForm">
                         <input class="form-control bg-transparent" type="search" placeholder="Search" aria-label="Search"
                             id="search">
                         <button
@@ -34,13 +34,13 @@
                             type="submit">
                             <i class="fas fa-search fs-6 "></i>
                         </button>
-                    </form>
+                    </form> --}}
                 </div>
 
                 <!-- Tab buttons -->
                 <div class="col-md-3">
                     <!-- Tabs START -->
-                    <ul class="list-inline mb-0 nav nav-pills nav-pill-dark-soft border-0 justify-content-end"
+                    {{-- <ul class="list-inline mb-0 nav nav-pills nav-pill-dark-soft border-0 justify-content-end"
                         id="pills-tab" role="tablist">
                         <!-- Grid tab -->
                         <li class="nav-item">
@@ -54,7 +54,7 @@
                                 <i class="fas fa-fw fa-list-ul"></i>
                             </a>
                         </li>
-                    </ul>
+                    </ul> --}}
                     <!-- Tabs end -->
                 </div>
             </div>
@@ -67,7 +67,94 @@
             <!-- Tabs content START -->
             <div class="tab-content" id="content">
 
+                <div class="tab-pane fade show active" id="nav-html-tab-1">
+                    <!-- Table START -->
+                    <div class="table-responsive border-0">
+                        <table id="studentTable" class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+                            <!-- Table head -->
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="border-0 rounded-start">Nombre</th>
+                                    <th scope="col" class="border-0">Correo</th>
+                                    <th scope="col" class="border-0">Se unio en</th>
+                                    <th scope="col" class="border-0">Status</th>
+                                    <th scope="col" class="border-0">Cursos</th>
+                                    <th scope="col" class="border-0 rounded-end">Acciones</th>
+                                </tr>
+                            </thead>
 
+                            <!-- Table body START -->
+                            <tbody>
+                                @foreach ($students as $key => $student)
+                                    <tr id="student_{{ $student->id }}">
+                                        <!-- Table data -->
+                                        <td>
+                                            <div class="d-flex align-items-center position-relative">
+                                                <!-- Image -->
+                                                <div class="avatar avatar-md">
+                                                    <img src="{{ $student->image ? asset('profile/' . $student->image->image) : asset('images/user.jpg') }}"
+                                                        class="rounded-circle imgStudent" alt="">
+                                                </div>
+                                                <div class="mb-0 ms-2">
+                                                    <!-- Title -->
+                                                    <h6 class="mb-0"><a href="#"
+                                                            class="stretched-link nameStudent">{{ $student->full_name }}</a>
+                                                    </h6>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{ $student->email }}</td>
+                                        <td>29 Aug 2021</td>
+                                        {{-- <td class="text-center text-sm-start">
+                                            <div class="overflow-hidden">
+                                                <h6 class="mb-0">85%</h6>
+                                                <div class="progress progress-sm bg-primary bg-opacity-10">
+                                                    <div class="progress-bar bg-primary aos" role="progressbar"
+                                                        data-aos="slide-right" data-aos-delay="200" data-aos-duration="1000"
+                                                        data-aos-easing="ease-in-out" style="width: 85%" aria-valuenow="85"
+                                                        aria-valuemin="0" aria-valuemax="100">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td> --}}
+                                        <!-- Table data -->
+                                        <td>
+                                            @if ($student->state_id == '1')
+                                                <span class="badge bg-success bg-opacity-15 text-success">Activo</span>
+                                            @else
+                                                <span class="badge bg-danger bg-opacity-15 text-danger">Inactivo</span>
+                                            @endif
+                                        </td>
+                                        <td><a
+                                                href="{{ route('enlist', [$student->id]) }}">{{ $student->total_enlists }}</a>
+                                        </td>
+
+                                        <!-- Table data -->
+                                        <td>
+                                            {{--  <a href="#" class="btn btn-info-soft btn-round me-1 mb-1 mb-md-0"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Message">
+                                                <i class="bi bi-envelope"></i>
+                                            </a> --}}
+                                            <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Editar"
+                                                onclick="editStudent({{ $student->id }})">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Delete"
+                                                onclick="deleteStudent({{ $student->id }})">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                                <!-- Table row -->
+                            </tbody>
+                            <!-- Table body END -->
+                        </table>
+                    </div>
+                    <!-- Table END -->
+                </div>
             </div>
             <!-- Tabs content END -->
         </div>
@@ -215,6 +302,12 @@
     <script>
         $(document).ready(function() {
 
+            $('.table').DataTable({
+                language: {
+                    emptyTable: "No hay datos disponibles en la tabla"
+                }
+            });
+
             function getContent() {
                 let query = $('#search').val();
                 $.get({
@@ -238,41 +331,7 @@
                     }
                 })
             }
-
-            getContent();
-
-            $('#searchForm').on('submit', function(e) {
-                e.preventDefault()
-                getContent();
-            });
-
-            $(document).on('click', '.pagination a', function(e) {
-                e.preventDefault();
-                let query = $('#search').val();
-                let page = $(this).attr('href').split('page=')[1];
-                $.ajax({
-                    url: window.location.origin + "/student/data/" + query,
-                    data: {
-                        page: page
-                    },
-                    success: function(data) {
-                        $('#content').empty();
-                        $('#pagination').empty();
-                        $('#content').append(data[0])
-                        $('#pagination').append(data[1])
-                    },
-                    error: function(errors) {
-
-                        $.each(errors.responseJSON.errors, function(i, item) {
-
-                            toastr.error(
-                                item[0],
-                                'Error!')
-                        });
-                    }
-                })
-            })
-
+            
 
             $("#state_id").select2({
                 placeholder: 'Seleccione',
@@ -610,7 +669,7 @@
 
                         name.text(data[0].name + ' ' + data[0].last_name)
                         nameCard.text(data[0].name + ' ' + data[0].last_name)
-                        
+
                         toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!');
