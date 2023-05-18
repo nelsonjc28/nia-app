@@ -84,6 +84,7 @@
                             <th scope="col" class="border-0 rounded-start">Nombre</th>
                             <th scope="col" class="border-0">Instructor</th>
                             <th scope="col" class="border-0">Fecha de Creacion</th>
+                            <th scope="col" class="border-0">Estudiantes</th>
                             <th scope="col" class="border-0">Estatus</th>
                             <th scope="col" class="border-0 rounded-end">Acciones</th>
                         </tr>
@@ -136,6 +137,8 @@
                                     \Carbon\Carbon::setlocale(config('app.locale'));
                                 @endphp
                                 <td>{{ \Carbon\Carbon::parse($course->created_at)->diffForHumans() }}</td>
+                                <td><a href="{{ route('suscritos', [$course->id]) }}">{{ count($course->enlists) }}</a></td>
+
 
                                 <!-- Table data -->
                                 <td>

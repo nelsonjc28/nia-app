@@ -139,6 +139,8 @@ Route::get('/course/show/{course}', [CourseController::class, 'show'])->name('co
 Route::post('/course/update/{course}', [CourseController::class, 'update'])->name('course.update');
 Route::get('/course/copy/{course}', [CourseController::class, 'copy'])->name('course.copy');
 Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->name('course.delete');
+Route::get('/suscritos/{id}', [CourseController::class, 'suscritos'])->name('suscritos');
+
 
 
 

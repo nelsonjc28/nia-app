@@ -8,7 +8,9 @@ use App\Models\Category;
 use App\Models\Chapter;
 use App\Models\Compressed;
 use App\Models\Course;
+use App\Models\Certificate;
 use App\Models\Enlist;
+use App\Models\EnlistLesson;
 use App\Models\Subcategory;
 use App\Models\Language;
 use App\Models\State;
@@ -64,15 +66,42 @@ class CourseController extends Controller
             $search = $request->search;
             $courses = $courses->where('title', 'LIKE', '%' . $search . '%');
         }
-        $courses = $courses->select(['id', 'user_id', 'title', 'created_at', 'state_id'])
-            ->groupBy('id')->orderBy('state_id')->paginate(20);
+        $courses = $courses->select(['id', 'user_id', 'title', 'created_at', 'state_id'])->with('enlists')->groupBy('id')->orderBy('state_id')->paginate(20);
         // dd($courses);
 
-        /* dd($courses); */
 
         return response()->view('admin.course.index', compact('coursesActive', 'totalCourses', 'courses', 'search'));
     }
+    public function suscritos($id)
+    {   
+        $data['suscritos'] = Enlist::where('course_id', $id)->get();
+        $data['course'] = Course::where('id', $id)->first();
+        $data['students'] = [];
+        foreach ($data['suscritos'] as $suscrito) {
+            $data['students'][] = User::where('id', $suscrito->user_id)->get();
+        }
+        
+        $data['chapters'] = Chapter::where('course_id', $id)->get();
+        $data['lessons'] = [];
+        $data['total_lessons'] = [];
+        foreach ($data['chapters'] as $key => $chapter) {
+            $data['lessons'][] = Lesson::where('chapter_id', $chapter['id'])->get();
+            $data['total_lessons'][] = count(Lesson::where('chapter_id', $chapter['id'])->get());
+            
+        }
+        $data['lessons_by_enlist'] = array_sum($data['total_lessons']);
+        
+        $data['completed_lessons'] = [];
+        $data['total_completed_lessons'] = [];
+        foreach ($data['suscritos'] as $enlist) {
+            $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get();
+            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
+        }
+        // dd(count($data['completed_lessons'][3]));
+        return view('admin.course.suscritos', $data);
 
+
+    }
 
     public function coursesAll()
     {

@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 
 class Course extends Model
 {
@@ -62,6 +64,10 @@ class Course extends Model
     public function chapters()
     {
         return $this->hasMany(Chapter::class);
+    }
+    public function enlists(): HasMany
+    {
+        return $this->hasMany(Enlist::class, 'course_id', 'id');
     }
     public function lessons()
     {
