@@ -96,8 +96,7 @@
                                     <a class="list-group-item {{ url()->current() == route('dashboard.student') ? 'active' : '' }}"
                                         href="{{ route('dashboard.student') }}"><i
                                             class="bi bi-ui-checks-grid fa-fw me-2"></i>Dashboard</a>
-                                    <a class="list-group-item" href="student-subscription.html"><i
-                                            class="bi bi-card-checklist fa-fw me-2"></i>Mis Subscripciones</a>
+                                    
                                     <a class="list-group-item {{ url()->current() == route('myCourses') ? 'active' : '' }}"
                                         href="{{ route('myCourses') }}"><i class="bi bi-basket fa-fw me-2"></i>Mis
                                         Cursos</a>
