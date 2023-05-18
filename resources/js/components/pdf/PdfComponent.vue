@@ -29,9 +29,11 @@
         >
         </iframe>  -->
 
-        <embed v-if="currentLesson.lesson.lessonResource.type == 'Pdf'" :src="currentLesson.lesson.urlFile + '#toolbar=0'"
-          class="col-md-12 responsive-iframe" style="height: 500px" />
-
+        <pdf-component v-if="currentLesson.lesson.lessonResource.type == 'Pdf'" :source="currentLesson.lesson.urlFile"
+          class="col-md-12"></pdf-component>
+        <!-- <embed ref="emb" v-if="currentLesson.lesson.lessonResource.type == 'Pdf'"
+          :src="currentLesson.lesson.urlFile + '#toolbar=0'" class="col-md-12 responsive-iframe" style="height: 500px" />
+ -->
         <iframe v-else :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
           style="height: 500px"></iframe>
 
@@ -57,6 +59,7 @@
 
 <script>
 import { mapMutations, mapState } from "vuex";
+import $ from 'jquery';
 
 import VuePdfEmbed from "vue-pdf-embed/dist/vue2-pdf-embed";
 export default {
@@ -75,8 +78,9 @@ export default {
     ...mapMutations(["setCurrentLessons"]),
     hiddeToolbar() {
       let type = this.$store.state.currentLesson.lesson.lessonResource.type;
-      console.log(this.$el.querySelector("embed #outerContainer #mainContainer #toolbar"));
-      this.$el.querySelector("span").style.color = 'pink';
+      console.log($("embed"));
+      // embed #outerContainer #mainContainer #toolbar"
+      /* this.$el.querySelector("span").style.color = 'pink'; */
     }
   },
   computed: {

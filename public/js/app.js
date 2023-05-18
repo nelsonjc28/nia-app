@@ -8403,8 +8403,7 @@ var render = function render() {
   }, [_vm.currentLesson.lesson.lessonResource.type == "Pdf" ? _c("pdf-component", {
     staticClass: "col-md-12",
     attrs: {
-      source: _vm.currentLesson.lesson.urlFile,
-      height: -100
+      source: _vm.currentLesson.lesson.urlFile
     }
   }) : _c("iframe", {
     staticClass: "col-md-12 responsive-iframe",
