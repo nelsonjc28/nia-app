@@ -29,15 +29,16 @@
         >
         </iframe> -->
 
-        <iframe v-if="currentLesson.lesson.lessonResource.type == 'Pdf'"
-          :src="currentLesson.lesson.urlFile + '&embedded=true'" class="col-md-12 responsive-iframe" style="height: 500px"
-          frameborder="0"></iframe>
-        <iframe v-else :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
+        <embed v-if="currentLesson.lesson.lessonResource.type == 'Pdf'"
+          :src="currentLesson.lesson.urlFile + 'toolbar=true'" class="col-md-12 responsive-iframe" style="height: 500px"
+          />
+
+        <iframe :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
           style="height: 500px"></iframe>
 
       </div>
     </div>
-    <!-- <div class="container-sm" >
+    <!-- v-else <div class="container-sm" >
             <div class="col align-self-center">
                 <embed src="{{ asset('/files/pdf/' . $clas->url . '#toolbar=0') }}" class="pdf">
 
