@@ -6056,8 +6056,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       response: ""
     };
   },
-  mounted: function mounted() {},
-  methods: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapMutations)(["setCurrentLessons"])),
+  mounted: function mounted() {
+    this.hiddeToolbar();
+  },
+  methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapMutations)(["setCurrentLessons"])), {}, {
+    hiddeToolbar: function hiddeToolbar() {
+      var type = this.$store.state.currentLesson.lesson.lessonResource.type;
+      console.log(this.$el.querySelector("embed #outerContainer #mainContainer #toolbar"));
+      this.$el.querySelector("span").style.color = 'pink';
+    }
+  }),
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(["position", "currentLesson"]))
 });
 
@@ -8387,7 +8395,15 @@ var render = function render() {
     staticClass: "fas fa-check-circle text-success"
   }), _vm._v(" Aprobada\n  ")]) : _vm._e(), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _c("div", {
     staticClass: "container-iframe"
-  }, [_c("iframe", {
+  }, [_vm.currentLesson.lesson.lessonResource.type == "Pdf" ? _c("embed", {
+    staticClass: "col-md-12 responsive-iframe",
+    staticStyle: {
+      height: "500px"
+    },
+    attrs: {
+      src: _vm.currentLesson.lesson.urlFile + "#toolbar=0"
+    }
+  }) : _c("iframe", {
     staticClass: "col-md-12 responsive-iframe",
     staticStyle: {
       height: "500px"

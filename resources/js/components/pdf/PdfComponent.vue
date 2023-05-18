@@ -27,18 +27,17 @@
           :src="currentLesson.lesson.urlFile"
           class="embed-responsive-item responsive-iframe"
         >
-        </iframe> -->
+        </iframe>  -->
 
-        <embed v-if="currentLesson.lesson.lessonResource.type == 'Pdf'"
-          :src="currentLesson.lesson.urlFile + 'toolbar=true'" class="col-md-12 responsive-iframe" style="height: 500px"
-          />
+        <embed v-if="currentLesson.lesson.lessonResource.type == 'Pdf'" :src="currentLesson.lesson.urlFile + '#toolbar=0'"
+          class="col-md-12 responsive-iframe" style="height: 500px" />
 
-        <iframe :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
+        <iframe v-else :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
           style="height: 500px"></iframe>
 
       </div>
     </div>
-    <!-- v-else <div class="container-sm" >
+    <!--  <div class="container-sm" >
             <div class="col align-self-center">
                 <embed src="{{ asset('/files/pdf/' . $clas->url . '#toolbar=0') }}" class="pdf">
 
@@ -70,9 +69,15 @@ export default {
     };
   },
   mounted() {
+    this.hiddeToolbar();
   },
   methods: {
     ...mapMutations(["setCurrentLessons"]),
+    hiddeToolbar() {
+      let type = this.$store.state.currentLesson.lesson.lessonResource.type;
+      console.log(this.$el.querySelector("embed #outerContainer #mainContainer #toolbar"));
+      this.$el.querySelector("span").style.color = 'pink';
+    }
   },
   computed: {
     ...mapState(["position", "currentLesson"]),
