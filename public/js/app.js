@@ -8401,10 +8401,9 @@ var render = function render() {
   }), _vm._v(" Aprobada\n   ")]) : _vm._e(), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _c("div", {
     staticClass: "container-iframe"
   }, [_vm.currentLesson.lesson.lessonResource.type == "Pdf" ? _c("pdf-component", {
-    staticClass: "col-md-12 responsive-iframe",
+    staticClass: "col-md-12",
     attrs: {
-      source: _vm.currentLesson.lesson.urlFile,
-      width: 300
+      source: _vm.currentLesson.lesson.urlFile
     }
   }) : _c("iframe", {
     staticClass: "col-md-12 responsive-iframe",
