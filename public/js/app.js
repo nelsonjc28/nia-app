@@ -6062,7 +6062,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapMutations)(["setCurrentLessons"])), {}, {
     hiddeToolbar: function hiddeToolbar() {
       var type = this.$store.state.currentLesson.lesson.lessonResource.type;
-      console.log(this.$el.querySelector(".container-iframe"));
+      console.log(this.$refs.emb.querySelector("embed"));
       // embed #outerContainer #mainContainer #toolbar"
       this.$el.querySelector("span").style.color = 'pink';
     }
@@ -8397,6 +8397,7 @@ var render = function render() {
   }), _vm._v(" Aprobada\n  ")]) : _vm._e(), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _c("div", {
     staticClass: "container-iframe"
   }, [_vm.currentLesson.lesson.lessonResource.type == "Pdf" ? _c("embed", {
+    ref: "emb",
     staticClass: "col-md-12 responsive-iframe",
     staticStyle: {
       height: "500px"
