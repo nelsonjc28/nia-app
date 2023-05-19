@@ -5700,16 +5700,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       currentPosition = currentPosition - 1;
       this.$store.dispatch("getPreviousLesson", currentPosition);
     },
-    nextLesson: function nextLesson(lesson_type_id) {
+    nextLesson: function nextLesson(lesson_type_id, nextPosition) {
+      nextPosition = nextPosition + 1;
       if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
         this.$store.dispatch("approvedLesson", this.$toastr);
         var currentPosition = this.position + 1;
         var last_position = this.last_position;
         if (currentPosition == last_position) {
-          this.$store.dispatch("getCurrentLessons");
+          this.$store.dispatch("getCurrentLessons", nextPosition);
         }
       } else {
-        this.$store.dispatch("getCurrentLessons");
+        this.$store.dispatch("getCurrentLessons", nextPosition);
       }
     }
   }),
@@ -6544,7 +6545,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.nextLesson(_vm.currentLesson.lesson.lesson_type_id);
+        return _vm.nextLesson(_vm.currentLesson.lesson.lesson_type_id, _vm.currentLesson.lesson.lessonContent.position);
       }
     }
   }, [_vm.currentLesson.lesson.lessonContent.position + 1 == _vm.last_position ? _c("span", [_vm._v("Finalizar curso")]) : _c("span", [_vm._v("Siguiente")])])]) : _vm._e()]);
@@ -8825,27 +8826,31 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         context.commit('setClientProgress', response.data);
       });
     },
-    getCurrentLessons: function getCurrentLessons(context) {
+    getCurrentLessons: function getCurrentLessons(_ref, nextPosition) {
+      var context = _ref.context,
+        commit = _ref.commit;
       var url = '';
       if (this.state.enlist_lesson_id != null) {
         url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id, "/").concat(this.state.enlist_lesson_id);
-        context.commit('setEnlistLessonId');
+        commit('setEnlistLessonId');
+      } else if (nextPosition != null) {
+        url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id, "/0/").concat(nextPosition);
       } else {
         url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id);
       }
       axios.get(url).then(function (response) {
-        context.commit('setCurrentLesson', response.data);
+        commit('setCurrentLesson', response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
         var booleanVal = true;
         if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
           booleanVal = false;
         }
-        context.commit('setIsDisabledButtonNext', booleanVal);
+        commit('setIsDisabledButtonNext', booleanVal);
       });
     },
-    getPreviousLesson: function getPreviousLesson(_ref, position) {
-      var context = _ref.context,
-        commit = _ref.commit;
+    getPreviousLesson: function getPreviousLesson(_ref2, position) {
+      var context = _ref2.context,
+        commit = _ref2.commit;
       axios.get("".concat(window.location.origin, "/api/get/previous/lesson/").concat(this.state.enlist_id, "/").concat(position)).then(function (response) {
         commit('setCurrentLesson', response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
@@ -8866,17 +8871,17 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         context.commit('setCertificate', response.data);
       });
     },
-    approvedLesson: function approvedLesson(_ref2, toast) {
-      var context = _ref2.context,
-        dispatch = _ref2.dispatch,
-        commit = _ref2.commit;
+    approvedLesson: function approvedLesson(_ref3, toast) {
+      var context = _ref3.context,
+        dispatch = _ref3.dispatch,
+        commit = _ref3.commit;
       this.commit('setIsLoading', true);
       var lesson_type_id = this.state.currentLesson.lesson.lessonContent.lesson_type_id;
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/approved/lesson/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
         if (currentPosition != last_position) {
-          dispatch('getCurrentLessons');
+          dispatch('getCurrentLessons', currentPosition);
         }
         dispatch('getClientProgress');
         dispatch('getMenuLessons');
@@ -8888,31 +8893,32 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         }
       });
     },
-    saveTest: function saveTest(_ref3, responseActivity) {
-      var context = _ref3.context,
-        dispatch = _ref3.dispatch,
-        commit = _ref3.commit;
+    saveTest: function saveTest(_ref4, responseActivity) {
+      var context = _ref4.context,
+        dispatch = _ref4.dispatch,
+        commit = _ref4.commit;
       this.commit('setIsLoading', true);
+      var currentPosition = this.state.currentLesson.lesson.lessonContent.position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/test/").concat(this.state.currentLesson.enlist.id), {
         response: responseActivity.response
       }).then(function (response) {
         responseActivity.toast.i("Exito!", "La clase se a guardado");
-        dispatch('getCurrentLessons');
+        dispatch('getCurrentLessons', currentPosition);
         dispatch('getMenuLessons');
         commit('setIsLoading', false);
       });
     },
-    send: function send(_ref4, responseActivity) {
-      var context = _ref4.context,
-        dispatch = _ref4.dispatch,
-        commit = _ref4.commit;
+    send: function send(_ref5, responseActivity) {
+      var context = _ref5.context,
+        dispatch = _ref5.dispatch,
+        commit = _ref5.commit;
       this.commit('setIsLoading', true);
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/send/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
         responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
         if (currentPosition != last_position) {
-          dispatch('getCurrentLessons');
+          dispatch('getCurrentLessons', currentPosition);
         } else {
           commit('setLessonStatus', response.data.status_lesson_id);
         }
@@ -8920,10 +8926,10 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit('setIsLoading', false);
       });
     },
-    saveMultiple: function saveMultiple(_ref5, responseActivity) {
-      var context = _ref5.context,
-        dispatch = _ref5.dispatch,
-        commit = _ref5.commit;
+    saveMultiple: function saveMultiple(_ref6, responseActivity) {
+      var context = _ref6.context,
+        dispatch = _ref6.dispatch,
+        commit = _ref6.commit;
       this.commit('setIsLoading', true);
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
@@ -8932,7 +8938,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       }).then(function (response) {
         responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
         if (currentPosition != last_position) {
-          dispatch('getCurrentLessons');
+          dispatch('getCurrentLessons', currentPosition);
         } else {
           commit('setLessonStatus', response.data.status_lesson_id);
         }
@@ -8940,10 +8946,10 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit('setIsLoading', false);
       });
     },
-    saveFinalSurvey: function saveFinalSurvey(_ref6, finalSurvey) {
-      var context = _ref6.context,
-        dispatch = _ref6.dispatch,
-        commit = _ref6.commit;
+    saveFinalSurvey: function saveFinalSurvey(_ref7, finalSurvey) {
+      var context = _ref7.context,
+        dispatch = _ref7.dispatch,
+        commit = _ref7.commit;
       this.commit('setIsLoading', true);
       axios.post("".concat(window.location.origin, "/api/activity/answer/final/survey/").concat(this.state.currentLesson.enlist.id), {
         response: finalSurvey.response
@@ -8954,10 +8960,10 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit('setIsLoading', false);
       });
     },
-    submitFile: function submitFile(_ref7, fileData) {
-      var context = _ref7.context,
-        dispatch = _ref7.dispatch,
-        commit = _ref7.commit;
+    submitFile: function submitFile(_ref8, fileData) {
+      var context = _ref8.context,
+        dispatch = _ref8.dispatch,
+        commit = _ref8.commit;
       this.commit('setIsLoading', true);
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
@@ -8969,7 +8975,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       }).then(function (response) {
         fileData.toast.i("Exito!", "La clase se encuentra en revision");
         if (currentPosition != last_position) {
-          dispatch('getCurrentLessons');
+          dispatch('getCurrentLessons', currentPosition);
         } else {
           commit('setLessonStatus', response.data.status_lesson_id);
         }

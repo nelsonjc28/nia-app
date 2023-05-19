@@ -7,7 +7,8 @@
       </button>
     </div>
     <div class="col-6 px-0 text-end" v-if="currentLesson.lesson.lessonContent.position != last_position">
-      <button type="button" class="btn btn-success" @click="nextLesson(currentLesson.lesson.lesson_type_id)"
+      <button type="button" class="btn btn-success"
+        @click="nextLesson(currentLesson.lesson.lesson_type_id, currentLesson.lesson.lessonContent.position)"
         :disabled="isDisabledButtonNext">
         <span v-if="currentLesson.lesson.lessonContent.position + 1 == last_position">Finalizar curso</span>
         <span v-else>Siguiente</span>
@@ -28,7 +29,8 @@ export default {
       currentPosition = currentPosition - 1;
       this.$store.dispatch("getPreviousLesson", currentPosition);
     },
-    nextLesson(lesson_type_id) {
+    nextLesson(lesson_type_id, nextPosition) {
+      nextPosition = nextPosition + 1;
       if (
         lesson_type_id == 1 ||
         lesson_type_id == 2 ||
@@ -40,10 +42,10 @@ export default {
         let currentPosition = this.position + 1;
         let last_position = this.last_position;
         if (currentPosition == last_position) {
-          this.$store.dispatch("getCurrentLessons");
+          this.$store.dispatch("getCurrentLessons", nextPosition);
         }
       } else {
-        this.$store.dispatch("getCurrentLessons");
+        this.$store.dispatch("getCurrentLessons", nextPosition);
       }
     },
   },

@@ -57,6 +57,9 @@ class ActivityAnswerController extends Controller
         $enlistLessonResource->status_lesson_id = self::SIN_REVISAR;
         $enlistLessonResource->save();
 
+        dd($request->all());
+
+
         return response()->json($enlistLessonResource);
     }
 

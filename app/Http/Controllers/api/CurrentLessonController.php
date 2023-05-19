@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Auth;
 class CurrentLessonController extends Controller
 {
     protected const SIN_REALIZAR = 2;
+    protected const RECHAZADO = 4;
     protected const APROBADO = 1;
 
     protected const VIDEO = 1;
@@ -36,9 +37,9 @@ class CurrentLessonController extends Controller
         $this->middleware('auth');
     } */
 
-    public function data(Enlist $enlist, $enlist_lesson_id = null)
+    public function data(Enlist $enlist, $enlist_lesson_id = null, $position = null)
     {
-        if ($enlist_lesson_id != null) {
+        if ($enlist_lesson_id != null && $enlist_lesson_id != 0) {
             $enlistLesson = EnlistLesson::where('id', $enlist_lesson_id)->first();
         } else {
             $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
@@ -48,9 +49,15 @@ class CurrentLessonController extends Controller
                     'enlist_lessons.lesson_id',
                     'enlist_lessons.status_lesson_id',
                     'lessons.position as position',
-                ])->where('enlist_lessons.enlist_id', $enlist->id)
-                ->where('enlist_lessons.status_lesson_id', self::SIN_REALIZAR)
-                ->orderBy('lessons.position', 'ASC')->first();
+                ])->where('enlist_lessons.enlist_id', $enlist->id);
+
+            if ($position != null) {
+                $enlistLesson = $enlistLesson->where('lessons.position', $position);
+            } else {
+                $enlistLesson = $enlistLesson->where('enlist_lessons.status_lesson_id', self::SIN_REALIZAR);
+            }
+            $enlistLesson = $enlistLesson->orderBy('lessons.position', 'ASC')->first();
+
             if ($enlistLesson == null) {
                 $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
                     ->where('status_lesson_id', self::APROBADO)->orderBy('updated_at', 'DESC')->first();
