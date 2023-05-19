@@ -76,23 +76,21 @@ class User extends Authenticatable
 
     public function resources()
     {
-        return $this->belongsToMany(Resource::class);
+        return $this->belongsToMany(Resource::class, 'resource_user', 'resource_id', 'user_id');
     }
 
     public function courses()
     {
         return $this->hasMany(Course::class);
     }
-    
+
     public function enlists()
     {
         return $this->hasMany(Enlist::class, 'user_id');
     }
-    
+
     public function notifications()
     {
         return $this->hasMany(ActivityNotification::class);
     }
-
-
 }

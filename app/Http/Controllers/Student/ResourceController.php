@@ -18,28 +18,29 @@ class ResourceController extends Controller
 
     public function myResources()
     {
+        dd(auth()->user()->resources);
         $courseList = [];
         $resources = auth()->user()->resources;
-        $categories = Category::select(['id','icon', 'name'])->get();
+        $categories = Category::select(['id', 'icon', 'name'])->get();
         /* auth()->user()->resources->each(function ($resource) use (&$courseList) {
             $resource->courses->each(function ($course) use (&$courseList) {
                 array_push($courseList, $course->toArray());
             });
         }); */
-        return response()->view('student.myResources.index', compact('resources','categories'));
+        return response()->view('student.myResources.index', compact('resources', 'categories'));
     }
 
     public function resourceCourses(Resource $resource)
     {
         $courseList = [];
-        $categories = Category::select(['id','icon', 'name'])->get();
+        $categories = Category::select(['id', 'icon', 'name'])->get();
         $res = auth()->user()->resources->where('id', $resource->id)
-        ->where('state_id', self::ACTIVE)->first();
+            ->where('state_id', self::ACTIVE)->first();
         if ($res) {
             $res->courses->each(function ($course) use (&$courseList) {
                 array_push($courseList, $course);
             });
         }
-        return response()->view('student.myResources.content', compact('courseList', 'resource','categories'));
+        return response()->view('student.myResources.content', compact('courseList', 'resource', 'categories'));
     }
 }

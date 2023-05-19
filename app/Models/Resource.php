@@ -23,6 +23,7 @@ class Resource extends Model
     {
         return $this->belongsToMany(Course::class, 'course_resource', 'resource_id', 'course_id');
     }
+    
     public function state()
     {
         return $this->BelongsTo(State::class);
