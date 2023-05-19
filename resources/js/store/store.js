@@ -106,18 +106,19 @@ const store = new Vuex.Store({
                     context.commit('setClientProgress', response.data)
                 })
         },
-        getCurrentLessons(context) {
-           
+        getCurrentLessons({ context, commit }, nextPosition) {
             let url = '';
             if (this.state.enlist_lesson_id != null) {
                 url = `${window.location.origin}/api/get/lesson/${this.state.enlist_id}/${this.state.enlist_lesson_id}`
-                context.commit('setEnlistLessonId')
+                commit('setEnlistLessonId')
+            } else if (nextPosition != null) {
+                url = `${window.location.origin}/api/get/lesson/${this.state.enlist_id}/0/${nextPosition}`
             } else {
                 url = `${window.location.origin}/api/get/lesson/${this.state.enlist_id}`
             }
             axios.get(url)
                 .then(function (response) {
-                    context.commit('setCurrentLesson', response.data)
+                    commit('setCurrentLesson', response.data)
                     let lesson_type_id = response.data.lesson.lesson_type_id;
 
                     let booleanVal = true;
@@ -125,11 +126,13 @@ const store = new Vuex.Store({
                         booleanVal = false;
                     }
 
-                    context.commit('setIsDisabledButtonNext', booleanVal)
+                    commit('setIsDisabledButtonNext', booleanVal)
+                    commit('setIsLoading', false);
                 })
         },
 
         getPreviousLesson({ context, commit }, position) {
+            commit('setIsLoading', true);
             axios.get(`${window.location.origin}/api/get/previous/lesson/${this.state.enlist_id}/${position}`)
                 .then(function (response) {
                     commit('setCurrentLesson', response.data)
@@ -138,7 +141,8 @@ const store = new Vuex.Store({
                     if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
                         booleanVal = false;
                     }
-                    commit('setIsDisabledButtonNext', booleanVal)
+                    commit('setIsDisabledButtonNext', booleanVal);
+                    commit('setIsLoading', false);
                 })
         },
 
@@ -166,13 +170,13 @@ const store = new Vuex.Store({
             axios.post(`${window.location.origin}/api/activity/answer/approved/lesson/${this.state.currentLesson.enlist.id}`)
                 .then(function (response) {
 
-                     if (currentPosition != last_position) { 
-                        dispatch('getCurrentLessons');
-                     } 
+                    if (currentPosition != last_position) {
+                        dispatch('getCurrentLessons', currentPosition);
+                    }
 
                     dispatch('getClientProgress');
                     dispatch('getMenuLessons');
-                    commit('setIsLoading', false);
+
 
                     if (lesson_type_id != 4) {
                         toast.s("Exito!", "Clase aprobada");
@@ -184,10 +188,11 @@ const store = new Vuex.Store({
 
         saveTest({ context, dispatch, commit }, responseActivity) {
             this.commit('setIsLoading', true);
+            let currentPosition = this.state.currentLesson.lesson.lessonContent.position;
             axios.post(`${window.location.origin}/api/activity/answer/save/test/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
                     responseActivity.toast.i("Exito!", "La clase se a guardado");
-                    dispatch('getCurrentLessons');
+                    dispatch('getCurrentLessons', currentPosition);
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);
 
@@ -204,7 +209,7 @@ const store = new Vuex.Store({
                     responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
 
                     if (currentPosition != last_position) {
-                        dispatch('getCurrentLessons');
+                        dispatch('getCurrentLessons', currentPosition);
                     } else {
                         commit('setLessonStatus', response.data.status_lesson_id);
                     }
@@ -223,7 +228,7 @@ const store = new Vuex.Store({
                 .then(function (response) {
                     responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
                     if (currentPosition != last_position) {
-                        dispatch('getCurrentLessons');
+                        dispatch('getCurrentLessons', currentPosition);
                     } else {
                         commit('setLessonStatus', response.data.status_lesson_id)
                     }
@@ -259,7 +264,7 @@ const store = new Vuex.Store({
                 }).then((response) => {
                     fileData.toast.i("Exito!", "La clase se encuentra en revision");
                     if (currentPosition != last_position) {
-                        dispatch('getCurrentLessons');
+                        dispatch('getCurrentLessons', currentPosition);
                     } else {
                         commit('setLessonStatus', response.data.status_lesson_id)
                     }

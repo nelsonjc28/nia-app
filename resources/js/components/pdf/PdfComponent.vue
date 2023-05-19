@@ -22,22 +22,22 @@
     <div>
       <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
 
-      <div class="container-iframe p-0">
+      <div class="container-iframe p-0" v-if="currentLesson.lesson.lessonResource.type == 'Pdf'">
         <!-- <iframe
           :src="currentLesson.lesson.urlFile"
           class="embed-responsive-item responsive-iframe"
         >
         </iframe>  -->
 
-        <pdf-component v-if="currentLesson.lesson.lessonResource.type == 'Pdf'" :source="currentLesson.lesson.urlFile"
-          class="col-md-12"></pdf-component>
-        <!-- <embed ref="emb" v-if="currentLesson.lesson.lessonResource.type == 'Pdf'"
-          :src="currentLesson.lesson.urlFile + '#toolbar=0'" class="col-md-12 responsive-iframe" style="height: 500px" />
- -->
-        <iframe v-else :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
-          style="height: 500px"></iframe>
+        <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"></pdf-component>
 
       </div>
+
+      <div class="container-iframe" v-else>
+        <iframe :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
+          style="height: 500px"></iframe>
+      </div>
+
     </div>
     <!--  <div class="container-sm" >
             <div class="col align-self-center">
@@ -71,7 +71,7 @@ export default {
     };
   },
   mounted() {
-    
+
   },
   methods: {
     ...mapMutations(["setCurrentLessons"]),

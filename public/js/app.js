@@ -8385,22 +8385,24 @@ var render = function render() {
     staticClass: "container"
   }, [_typeof(_vm.currentLesson.lesson.lessonContent.title) === "object" ? _c("h3", {
     staticClass: "text-primary"
-  }, [_vm._v("\n     " + _vm._s(_vm.currentLesson.lesson.lessonContent.title.es) + "\n   ")]) : _c("h3", {
+  }, [_vm._v("\n    " + _vm._s(_vm.currentLesson.lesson.lessonContent.title.es) + "\n  ")]) : _c("h3", {
     staticClass: "text-primary"
-  }, [_vm._v("\n     " + _vm._s(_vm.currentLesson.lesson.lessonContent.title) + "\n   ")]), _vm._v(" "), _c("br"), _vm._v(" "), _c("h6", [_vm._v("Estado de actividad")]), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 2 ? _c("p", [_c("i", {
+  }, [_vm._v("\n    " + _vm._s(_vm.currentLesson.lesson.lessonContent.title) + "\n  ")]), _vm._v(" "), _c("br"), _vm._v(" "), _c("h6", [_vm._v("Estado de actividad")]), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 2 ? _c("p", [_c("i", {
     staticClass: "fas fa-times-circle text-danger"
-  }), _vm._v(" Sin Realizar\n   ")]) : _vm._e(), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 3 ? _c("p", [_c("i", {
+  }), _vm._v(" Sin Realizar\n  ")]) : _vm._e(), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 3 ? _c("p", [_c("i", {
     staticClass: "fas fa-info-circle text-warning"
-  }), _vm._v(" En Revisión\n   ")]) : _vm._e(), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 1 ? _c("p", [_c("i", {
+  }), _vm._v(" En Revisión\n  ")]) : _vm._e(), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 1 ? _c("p", [_c("i", {
     staticClass: "fas fa-check-circle text-success"
-  }), _vm._v(" Aprobada\n   ")]) : _vm._e(), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _c("div", {
+  }), _vm._v(" Aprobada\n  ")]) : _vm._e(), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _vm.currentLesson.lesson.lessonResource.type == "Pdf" ? _c("div", {
     staticClass: "container-iframe p-0"
-  }, [_vm.currentLesson.lesson.lessonResource.type == "Pdf" ? _c("pdf-component", {
+  }, [_c("pdf-component", {
     staticClass: "col-md-12",
     attrs: {
       source: _vm.currentLesson.lesson.urlFile
     }
-  }) : _c("iframe", {
+  })], 1) : _c("div", {
+    staticClass: "container-iframe"
+  }, [_c("iframe", {
     staticClass: "col-md-12 responsive-iframe",
     staticStyle: {
       height: "500px"
@@ -8408,7 +8410,7 @@ var render = function render() {
     attrs: {
       src: _vm.currentLesson.lesson.urlFile + "#zoom=100"
     }
-  })], 1)])]);
+  })])])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -8846,11 +8848,13 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
           booleanVal = false;
         }
         commit('setIsDisabledButtonNext', booleanVal);
+        commit('setIsLoading', false);
       });
     },
     getPreviousLesson: function getPreviousLesson(_ref2, position) {
       var context = _ref2.context,
         commit = _ref2.commit;
+      commit('setIsLoading', true);
       axios.get("".concat(window.location.origin, "/api/get/previous/lesson/").concat(this.state.enlist_id, "/").concat(position)).then(function (response) {
         commit('setCurrentLesson', response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
@@ -8859,6 +8863,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
           booleanVal = false;
         }
         commit('setIsDisabledButtonNext', booleanVal);
+        commit('setIsLoading', false);
       });
     },
     getLastLesson: function getLastLesson(context) {
@@ -8885,7 +8890,6 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         }
         dispatch('getClientProgress');
         dispatch('getMenuLessons');
-        commit('setIsLoading', false);
         if (lesson_type_id != 4) {
           toast.s("Exito!", "Clase aprobada");
         } else {
