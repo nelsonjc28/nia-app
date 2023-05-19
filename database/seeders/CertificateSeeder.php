@@ -142,13 +142,14 @@ class CertificateSeeder extends Seeder
             ['id' => 125, 'course_id' => 82, 'user_id' => 81],
             ['id' => 126, 'course_id' => 82, 'user_id' => 146],
             ['id' => 127, 'course_id' => 85, 'user_id' => 81],
+            ['id' => 128, 'course_id' => 83, 'user_id' => 67],
+            ['id' => 129, 'course_id' => 83, 'user_id' => 67],
+
         ];
 
         foreach ($certificates as $item) {
             $findEnlist = Enlist::where('course_id', $item['course_id'])
                 ->where('user_id', $item['user_id'])->first();
-
-
 
             if ($findEnlist != null) {
                 try {
