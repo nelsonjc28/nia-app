@@ -18,15 +18,10 @@ class ResourceController extends Controller
 
     public function myResources()
     {
-        dd(auth()->user()->resources);
         $courseList = [];
         $resources = auth()->user()->resources;
         $categories = Category::select(['id', 'icon', 'name'])->get();
-        /* auth()->user()->resources->each(function ($resource) use (&$courseList) {
-            $resource->courses->each(function ($course) use (&$courseList) {
-                array_push($courseList, $course->toArray());
-            });
-        }); */
+        
         return response()->view('student.myResources.index', compact('resources', 'categories'));
     }
 
