@@ -24,11 +24,16 @@ class DashboardController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($certificados = false)
     {
+        if ($certificados != false) {
+            $data['tabla_certificados'] = 'Yes';
+        } else {
+            $data['tabla_certificados'] = 'No';
+        }
         $user = Auth::User();
         $data['certificates'] = Certificate::where('user_id', $user->id)->get();
-        // dd($data['certificates']);
+        // dd($data['certificates'][0]);
         $data['enlists'] = Enlist::where('user_id', $user->id)->get();
         $data['courses'] = []; 
         foreach ($data['enlists'] as $key => $enlist) {

@@ -68,7 +68,7 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::DELETE('/instructor/destroy/{user}', [InstructorController::class, 'delete'])->name('instructor.delete');
 });
 //dashboard
-Route::get('/dashboard/student', [DashboardStudentController::class, 'index'])->name('dashboard.student');
+Route::get('/dashboard/student/{certificates?}', [DashboardStudentController::class, 'index'])->name('dashboard.student');
 
 //ProfileStudent
 Route::get('/edit-student-profile/{id}', [ProfileStudentController::class, 'edit'])->name('student.profile');

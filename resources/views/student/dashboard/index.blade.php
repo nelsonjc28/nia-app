@@ -76,7 +76,9 @@
     <section class="pt-0">
         <div class="container">
             <div class="row">
-
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                    @csrf
+                </form>
                 <!-- Left sidebar START -->
                 <div class="col-xl-3">
                     <!-- Responsive offcanvas body START -->
@@ -103,10 +105,10 @@
                                     <a class="list-group-item {{ url()->current() == route('student.profile', [Auth::user()->id]) ? 'active' : '' }}"
                                         href="{{ route('student.profile', [Auth::user()->id]) }}"><i
                                             class="bi bi-pencil-square fa-fw me-2"></i>Editar Perfil</a>
-                                    <a class="list-group-item text-danger bg-danger-soft-hover" href="#"><i
+                                    <a class="list-group-item text-danger bg-danger-soft-hover" href="{{ route('logout') }}" onclick="event.preventDefault();
+                                    document.getElementById('logout-form').submit();"><i
                                             class="fas fa-sign-out-alt fa-fw me-2"
-                                            onclick="event.preventDefault();
-                                            document.getElementById('logout-form').submit();"></i>Cerrar
+                                            ></i>Cerrar
                                         sesión</a>
                                 </div>
                             </div>
@@ -166,7 +168,7 @@
                                             data-purecounter-delay="300">
                                             {{ count($certificates) }}</h5>
                                     </div>
-                                    <p class="mb-0 h6 fw-light">Certificados</p>
+                                   <a href="{{ route('dashboard.student', ['certificados']) }}"><p class="mb-0 h6 fw-light">Certificados</p></a> 
                                 </div>
                             </div>
                         </div>
@@ -183,39 +185,38 @@
                         <!-- Card body START -->
                         <div class="card-body">
 
-                            <!-- Search and select START -->
-                            {{-- <div class="row g-3 align-items-center justify-content-between mb-4">
-                                <!-- Content -->
-                                <div class="col-md-8">
-                                    <form class="rounded position-relative">
-                                        <input type="text" id="myInputTextField" class="form-control" placeholder="Search Anything here">
-                                        <button
-                                            class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
-                                            type="submit">
-                                            <i class="fas fa-search fs-6 "></i>
-                                        </button>
-                                    </form>
-                                </div>
-
-                                <!-- Select option -->
-                                <div class="col-md-3">
-                                    <!-- Short by filter -->
-                                    <form>
-                                        <select class="form-select js-choice border-0 z-index-9 bg-transparent"
-                                            aria-label=".form-select-sm">
-                                            <option value="">Sort by</option>
-                                            <option>Free</option>
-                                            <option>Newest</option>
-                                            <option>Most popular</option>
-                                            <option>Most Viewed</option>
-                                        </select>
-                                    </form>
-                                </div>
-                            </div> --}}
-                            <!-- Search and select END -->
-
-                            <!-- Course list table START -->
                             <div class="table-responsive border-0">
+                                @if ($tabla_certificados == 'Yes')
+                                <table class="table table-dark-gray align-middle p-2 mb-0 table-hover" id="myTable">
+                                    <!-- Table head -->
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="border-0 rounded-start">Course Title</th>
+                                            <th scope="col" class="border-0 rounded-end">Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <!-- Table body START -->
+                                    <tbody>
+                                        <!-- Table item -->
+                                        @foreach ($certificates as $key => $certificate)
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="mb-0 ms-2">
+                                                            <h6>{{ $certificate->course->title }}</h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <a href="{{ route('certificate.show', [$certificate->enlist_id, $certificate->user_id]) }}" class="btn btn-sm btn-primary-soft me-1 mb-1 mb-md-0"><i class="fas fa-medal fa-fw"></i>Descargar</a>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                    <!-- Table body END -->
+                                </table>
+                                @else    
                                 <table class="table table-dark-gray align-middle p-2 mb-0 table-hover" id="myTable">
                                     <!-- Table head -->
                                     <thead>
@@ -277,27 +278,10 @@
                                     </tbody>
                                     <!-- Table body END -->
                                 </table>
+                                @endif
+                                
                             </div>
-                            <!-- Course list table END -->
-
-                            <!-- Pagination START -->
-                            {{-- <div class="d-sm-flex justify-content-sm-between align-items-sm-center mt-4 mt-sm-3">
-                                <!-- Content -->
-                                <p class="mb-0 text-center text-sm-start">Showing 1 to 8 of 20 entries</p>
-                                <!-- Pagination -->
-                                <nav class="d-flex justify-content-center mb-0" aria-label="navigation">
-                                    <ul
-                                        class="pagination pagination-sm pagination-primary-soft d-inline-block d-md-flex rounded mb-0">
-                                        <li class="page-item mb-0"><a class="page-link" href="#" tabindex="-1"><i
-                                                    class="fas fa-angle-left"></i></a></li>
-                                        <li class="page-item mb-0"><a class="page-link" href="#">1</a></li>
-                                        <li class="page-item mb-0 active"><a class="page-link" href="#">2</a></li>
-                                        <li class="page-item mb-0"><a class="page-link" href="#">3</a></li>
-                                        <li class="page-item mb-0"><a class="page-link" href="#"><i
-                                                    class="fas fa-angle-right"></i></a></li>
-                                    </ul>
-                                </nav>
-                            </div> --}}
+                           
                             <!-- Pagination END -->
                         </div>
                         <!-- Card body START -->
