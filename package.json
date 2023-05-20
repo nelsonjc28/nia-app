@@ -27,6 +27,7 @@
     },
     "dependencies": {
         "@tinymce/tinymce-vue": "^3.2.8",
+        "jquery": "^3.7.0",
         "pdfvuer": "^1.10.0",
         "videojs-resolution-switcher": "^0.4.2",
         "videojs-youtube": "^2.6.1",

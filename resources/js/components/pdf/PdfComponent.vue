@@ -22,7 +22,7 @@
     <div>
       <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
 
-      <div class="container-iframe p-0" v-if="currentLesson.lesson.lessonResource.type == 'Pdf'">
+      <div class="container-iframe p-0" v-if="currentLesson.lesson.lessonResource.type == 'url'">
         <!-- <iframe
           :src="currentLesson.lesson.urlFile"
           class="embed-responsive-item responsive-iframe"

@@ -8393,7 +8393,7 @@ var render = function render() {
     staticClass: "fas fa-info-circle text-warning"
   }), _vm._v(" En Revisión\n  ")]) : _vm._e(), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 1 ? _c("p", [_c("i", {
     staticClass: "fas fa-check-circle text-success"
-  }), _vm._v(" Aprobada\n  ")]) : _vm._e(), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _vm.currentLesson.lesson.lessonResource.type == "Pdf" ? _c("div", {
+  }), _vm._v(" Aprobada\n  ")]) : _vm._e(), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _vm.currentLesson.lesson.lessonResource.type == "url" ? _c("div", {
     staticClass: "container-iframe p-0"
   }, [_c("pdf-component", {
     staticClass: "col-md-12",
