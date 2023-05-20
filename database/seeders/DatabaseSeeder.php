@@ -31,12 +31,14 @@ class DatabaseSeeder extends Seeder
             AddfinalLessonSeeder::class
             FilesSeeder::class,
             
-            ActivityResponsesSeeder::class,
+            
             ObservationSeeder::class,
             AddfinalLessonSeeder::class
             EnrollLessonsSedder::class,
-            CertificateSeeder::class*/
+            
             ActivityAnswersSedder::class,
+            CertificateSeeder::class*/
+            ActivityResponsesSeeder::class,
         ]);
     }
 }
