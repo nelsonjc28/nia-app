@@ -123,7 +123,8 @@
                         </td>
 
                         <!-- Table data -->
-                        <td>{{ $instructor->courses->count() }}</td>
+                        {{-- <td>{{ $instructor->courses->count() }}</td> --}}
+                        <td><a href="{{ route('course', [$instructor->id]) }}">{{ $instructor->courses->count() }}</a></td>
 
                         <!-- Table data -->
                         <td>

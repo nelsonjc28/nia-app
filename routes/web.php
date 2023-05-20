@@ -130,7 +130,7 @@ Route::DELETE('/language/destroy/{language}', [LanguageController::class, 'delet
 
 
 //course
-Route::get('/course', [CourseController::class, 'index'])->name('course');
+Route::get('/course/{instructor?}', [CourseController::class, 'index'])->name('course');
 Route::get('/course/create', [CourseController::class, 'create'])->name('course.create');
 Route::post('/course/store', [CourseController::class, 'store'])->name('course.store');
 Route::get('/course/edit/{course}', [CourseController::class, 'edit'])->name('course.edit');
@@ -163,8 +163,8 @@ Route::DELETE('/resource/destroy/{resource}', [ResourceController::class, 'delet
 Route::get('/course/detail/{course}', [CourseDetailController::class, 'index'])->name('coursedetail');
 
 //coursePosition
-Route::get('/course/position', [CoursePositionController::class, 'index'])->name('coursePosition');
-Route::get('/course/position/data/{search}', [CoursePositionController::class, 'data'])->name('coursePosition.data');
+Route::get('/position/course', [CoursePositionController::class, 'index'])->name('coursePosition');
+Route::get('/position/course/data/{search}', [CoursePositionController::class, 'data'])->name('coursePosition.data');
 Route::post('/course/position/store', [CoursePositionController::class, 'store'])->name('coursePosition.store');
 
 

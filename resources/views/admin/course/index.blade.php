@@ -77,7 +77,7 @@
             <!-- Course table START -->
             <div class="table-responsive border-0 rounded-3">
                 <!-- Table START -->
-                <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+                <table class="table table-dark-gray align-middle p-4 mb-0 table-hover" id="myTable">
                     <!-- Table head -->
                     <thead>
                         <tr>
@@ -211,10 +211,13 @@
     <script>
         $(document).ready(function() {
 
-            $('.table').DataTable({
+            $('#myTable').DataTable({
+                ordering: false,
+                responsive: true,
                 language: {
                     emptyTable: "No hay datos disponibles en la tabla"
                 }
+               
             });
 
             $('.btn-delete').on('click', function() {

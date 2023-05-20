@@ -51,7 +51,7 @@ class CourseController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-    public function index(Request $request)
+    public function index(Request $request, $instructor_id = false)
     {
         $coursesActive = Course::select(['id', 'state_id'])->where('state_id', self::ACTIVE)->count();
         $totalCourses = Course::select(['id'])->count();
@@ -60,13 +60,19 @@ class CourseController extends Controller
         if (Auth::user()->role_id != 1) {
             $courses = $courses->where('user_id', Auth::user()->id);
         }
+        if ($instructor_id != false) {
+            $courses = $courses->where('user_id', $instructor_id);
+            $coursesActive = Course::select(['id', 'state_id'])->where('state_id', self::ACTIVE)->where('user_id', $instructor_id)->count();
+            $totalCourses = Course::select(['id'])->where('user_id', $instructor_id)->count();
+
+        }
 
         $search = '';
         if ($request->search) {
             $search = $request->search;
             $courses = $courses->where('title', 'LIKE', '%' . $search . '%');
         }
-        $courses = $courses->select(['id', 'user_id', 'title', 'created_at', 'state_id'])->with('enlists')->get();
+        $courses = $courses->select(['id', 'user_id', 'title', 'created_at', 'state_id'])->orderBy('state_id', 'asc')->with('enlists')->get();
         // dd($courses);
 
 
