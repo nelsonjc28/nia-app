@@ -25,7 +25,7 @@
                         </td>
 
                         <!-- Table data -->
-                        <td><i class="iconCategory {{ $category->icon }}"></i></td>
+                        <td><i class="iconCategory fas {{ $category->icon }}"></i></td>
 
                         <!-- Table data -->
                         <td class="stateCategory">{{ $category->state->name }}</td>
