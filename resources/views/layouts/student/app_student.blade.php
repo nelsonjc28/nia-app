@@ -13,6 +13,7 @@
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 
 
+
     <!-- Favicon -->
     <link rel="shortcut icon" href="{{ asset('images/logo/favicon.png') }}">
 
@@ -30,6 +31,9 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/overlay-scrollbar/css/OverlayScrollbars.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/choices/css/choices.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/aos/aos.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('fontawesome/all.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('fontawesome-iconpicker.min.css') }}">
+
     <!-- Theme CSS -->
     <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
     <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/custom.css') }}">

@@ -27,6 +27,8 @@
   <link rel="stylesheet" type="text/css" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.css') }}">
   <link rel="stylesheet" type="text/css" href="{{ asset('vendor/tiny-slider/tiny-slider.css') }}">
   <link rel="stylesheet" type="text/css" href="{{ asset('vendor/glightbox/css/glightbox.css') }}">
+  <link rel="stylesheet" type="text/css" href="{{ asset('fontawesome/all.min.css') }}">
+  <link rel="stylesheet" type="text/css" href="{{ asset('fontawesome-iconpicker.min.css') }}">
 
   <!-- Theme CSS -->
   <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
@@ -220,7 +222,7 @@
           <li class="breadcrumb-item active" aria-current="page">
             <a href="{{ route('categoryCourses', $category->id) }}">
 
-              <i class="{{ $category->icon }} fs-6 pr-2"></i>
+              <i class="fas {{ $category->icon }} fs-6 pr-2"></i>
               {{ $category->name }}
             </a>
 
