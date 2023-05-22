@@ -256,7 +256,7 @@
                                         type="submit">
                                         <i class="fas fa-search fs-6 "></i>
                                     </button> 
-                                </form>--}}
+                                </form> --}}
                             </div>
 
                             <!-- Select option -->
@@ -752,11 +752,13 @@
                             </div>
                             <div id="edit_pdfDiv">
                                 <div class="col-12 uploadPdf  mb-3">
-                                    <input type="radio" name="checkPdf" id="edit_checkPdf" value="Pdf">
+                                    <input type="radio" name="checkPdf" id="edit_checkPdfUrl" value="url" checked>
                                     <label class="form-label">Pdf restringido</label>
 
-                                    <input type="radio" name="checkPdf" id="edit_checkPdfUrl" value="url" checked>
+                                    <input type="radio" name="checkPdf" id="edit_checkPdf" value="Pdf">
                                     <label class="form-label">Pdf sin restricción</label>
+
+
 
                                     <div id="edit_inputPdf">
                                         <div class="form-group">
@@ -2080,6 +2082,7 @@
                             }
                         } else if (data[0].lesson_type_id == 4) {
                             $('#edit_Lesson #edit_pdfDiv').show();
+
 
                             typePdf = data[4].type;
                             if (typePdf == 'url') {
