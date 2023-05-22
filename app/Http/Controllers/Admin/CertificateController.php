@@ -63,7 +63,7 @@ class CertificateController extends Controller
         $image = public_path('default/firma-coordinador.png');
         date_default_timezone_set("Europe/Madrid");
         setlocale(LC_TIME, "spanish");
-        return  Pdf::loadView('admin.certificate.download', compact('title', 'nameUser', 'date_certificate', 'certificate', 'image'))
+        return  Pdf::loadView('admin.certificate.download', compact('title', 'nameUser', 'date_certificate', 'certificate', 'image'))->setPaper('a4', 'landscape');
             ->stream('certificate.pdf');
     }
 
