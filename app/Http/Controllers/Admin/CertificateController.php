@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+
 use App\Http\Controllers\Controller;
 use App\Models\Certificate;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -54,7 +55,7 @@ class CertificateController extends Controller
         set_time_limit(0);
         ini_set('memory_limit', '-1');
         $certificate = Certificate::where('user_id', $user_id)->where('enlist_id', $enlist_id)->first();
-        
+
         $course = $certificate->course;
         // dd($certificate->user->full_name);
         $title = $course->title;
@@ -63,8 +64,8 @@ class CertificateController extends Controller
         $image = public_path('default/firma-coordinador.png');
         date_default_timezone_set("Europe/Madrid");
         setlocale(LC_TIME, "spanish");
-        return  Pdf::loadView('admin.certificate.download', compact('title', 'nameUser', 'date_certificate', 'certificate', 'image'))->setPaper('a4', 'landscape');
-            ->stream('certificate.pdf');
+        return  Pdf::loadView('admin.certificate.download', compact('title', 'nameUser', 'date_certificate', 'certificate', 'image'))
+            ->setPaper('a4', 'landscape')->stream('certificate.pdf');
     }
 
     /**
