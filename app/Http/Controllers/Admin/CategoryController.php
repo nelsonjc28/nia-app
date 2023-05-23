@@ -18,7 +18,7 @@ class CategoryController extends Controller
     public function data($query = null)
     {
         $categories = Category::query()/* where('role_id', self::INSTRUCTOR) */;
-        if ($query) {
+        if ($query != 'null') {
             $categories = $categories->where('name', 'LIKE', '%' . $query . '%');
         }
         

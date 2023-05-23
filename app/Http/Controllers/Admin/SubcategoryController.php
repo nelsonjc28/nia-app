@@ -18,7 +18,7 @@ class SubcategoryController extends Controller
     {
 
         $subcategories = Subcategory::query()/* where('role_id', self::INSTRUCTOR) */;
-        if ($query) {
+        if ($query != 'null') {
             $subcategories = $subcategories->where('name', 'LIKE', '%' . $query . '%');
         }
 

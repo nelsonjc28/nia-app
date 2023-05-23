@@ -25,7 +25,7 @@
             <div class="row g-3 align-items-center justify-content-between">
 
                 <!-- Search bar -->
-                <div class="col-md-8">
+                {{-- <div class="col-md-8">
                     <form class="rounded position-relative" id="searchForm">
                         <input class="form-control bg-transparent" type="search" placeholder="Search" aria-label="Search"
                             id="search">
@@ -35,7 +35,7 @@
                             <i class="fas fa-search fs-6 "></i>
                         </button>
                     </form>
-                </div>
+                </div> --}}
             </div>
             <!-- Search and select END -->
         </div>
@@ -128,11 +128,10 @@
                                 <label for="icon">Icono</label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
-                                        <button type="button" class="input-group-text h-100 selected-icon" id="selected-icon"
-                                            data-icon="bi bi-alarm" role="iconpicker"></button>
+                                        <button type="button" class="input-group-text h-100 selected-icon"
+                                            id="selected-icon" data-icon="bi bi-alarm" role="iconpicker"></button>
                                     </div>
-                                    <input name="icon" id="edit_icon" type="text" class="form-control"
-                                        required>
+                                    <input name="icon" id="edit_icon" type="text" class="form-control" required>
                                 </div>
                             </div>
                             <div class="col-md-6 mb-3">
@@ -164,14 +163,24 @@
         $(document).ready(function() {
 
             function getContent() {
-                let query = $('#search').val();
+                let query = null;
                 $.get({
                     url: window.location.origin + "/category/data/" + query,
                     success: function(data) {
                         $('#content').empty();
                         $('#pagination').empty();
                         $('#content').append(data[0])
-                        $('#pagination').append(data[1])
+                       /*  $('#pagination').append(data[1]) */
+                        
+                        $('#content #categoryTable').DataTable({
+                            ordering: false,
+                            responsive: true,
+                            language: {
+                                emptyTable: "No hay datos disponibles en la tabla"
+                            }
+
+                        });
+
                     },
                     error: function(errors) {
 
@@ -3115,7 +3124,7 @@
                         modal.find('#edit_password').val(data[0].password);
                         edit_iconpicker.set('')
                         edit_iconpicker.set(data[0].icon) // Reset with a value
-                         modal.find('#edit_state_id').append('<option value="' + data[1].id + '">' +
+                        modal.find('#edit_state_id').append('<option value="' + data[1].id + '">' +
                             data[1].name + '</option>').trigger('change');
 
                     }

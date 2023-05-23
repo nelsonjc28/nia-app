@@ -25,7 +25,7 @@
             <div class="row g-3 align-items-center justify-content-between">
 
                 <!-- Search bar -->
-                <div class="col-md-8">
+                {{-- <div class="col-md-8">
                     <form class="rounded position-relative" id="searchForm">
                         <input class="form-control bg-transparent" type="search" placeholder="Search" aria-label="Search"
                             id="search">
@@ -35,7 +35,7 @@
                             <i class="fas fa-search fs-6 "></i>
                         </button>
                     </form>
-                </div>
+                </div> --}}
             </div>
             <!-- Search and select END -->
         </div>
@@ -165,14 +165,22 @@
         $(document).ready(function() {
 
             function getContent() {
-                let query = $('#search').val();
+                let query = null;
                 $.get({
                     url: window.location.origin + "/subcategory/data/" + query,
                     success: function(data) {
                         $('#content').empty();
                         $('#pagination').empty();
                         $('#content').append(data[0])
-                        $('#pagination').append(data[1])
+                        /* $('#pagination').append(data[1]) */
+                        $('#content #subcategoryTable').DataTable({
+                            ordering: false,
+                            responsive: true,
+                            language: {
+                                emptyTable: "No hay datos disponibles en la tabla"
+                            }
+
+                        });
                     },
                     error: function(errors) {
 
