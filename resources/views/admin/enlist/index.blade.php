@@ -148,34 +148,35 @@
 @section('script')
     <script>
         $(document).ready(function() {
-                    $('.table').DataTable({
-                        ordering: false,
-                        responsive: true,
-                        language: {
-                            emptyTable: "No hay datos disponibles en la tabla"
-                        }
+            $('.table').DataTable({
+                ordering: false,
+                responsive: true,
+                language: {
+                    emptyTable: "No hay datos disponibles en la tabla"
+                }
+            })
 
-                        $('.btn-delete').on('click', function() {
-                            btn = $(this);
-                            Swal.fire({
-                                title: 'Esta seguro que desea eliminar?',
-                                text: "No podra revertir esta accion!",
-                                icon: 'warning',
-                                showCancelButton: true,
-                                confirmButtonColor: '#3085d6',
-                                cancelButtonColor: '#d33',
-                                cancelButtonText: 'Cancelar',
-                                confirmButtonText: 'Si, borrar!'
-                            }).then((result) => {
-                                if (result.isConfirmed) {
-                                    btn.closest('form').submit();
-                                }
-                            })
+            $('.btn-delete').on('click', function() {
+                btn = $(this);
+                Swal.fire({
+                    title: 'Esta seguro que desea eliminar?',
+                    text: "No podra revertir esta accion!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Si, borrar!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        btn.closest('form').submit();
+                    }
+                })
 
-                        })
+            })
 
 
 
-                    })
+        })
     </script>
 @endsection
