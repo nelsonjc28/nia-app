@@ -107,8 +107,9 @@
 
             function getData() {
                 let search = $('#search').val() ? $('#search').val() : null;
+                
                 $.get({
-                    url: window.location.origin + "/course/position/data/" + search,
+                    url: window.location.origin + "/position/course/data/" + search,
 
                     success: function(data) {
                         $('div .card-body .row #categories').empty();
