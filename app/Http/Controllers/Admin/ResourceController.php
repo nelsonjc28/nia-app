@@ -22,7 +22,7 @@ class ResourceController extends Controller
     public function data($query = null)
     {
         $resources = Resource::query()/* where('role_id', self::INSTRUCTOR) */;
-        if ($query) {
+        if ($query != 'null') {
             $resources = $resources->where('name', 'LIKE', '%' . $query . '%');
         }
 
