@@ -145,7 +145,15 @@ class ResourceController extends Controller
 
     public function usersAll()
     {
-        return response()->json(User::where('state_id', self::ACTIVE)->get());
+        $users = User::where('state_id', self::ACTIVE)->get()->map(function (User $user) {
+            return
+                [
+                    'id' => $user->id,
+                    'full_name' => $user->full_name . ' ' . $user->role->name,
+
+                ];
+        });
+        return response()->json($users);
     }
 
 
