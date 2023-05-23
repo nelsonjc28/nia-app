@@ -32,6 +32,7 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/choices/css/choices.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/aos/aos.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('fontawesome/all.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('fontawesome/all.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('fontawesome-iconpicker.min.css') }}">
 
     <!-- Theme CSS -->

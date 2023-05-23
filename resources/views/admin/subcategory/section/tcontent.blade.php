@@ -33,7 +33,7 @@
                         </td>
 
                         <!-- Table data -->
-                        <td><i class="iconSubcategory {{ $subcategory->icon }}"></i></td>
+                        <td><i class="iconSubcategory fa fas {{ $subcategory->icon }}"></i></td>
 
                         <!-- Table data -->
                         <td class="stateSubcategory">{{ $subcategory->state->name }}</td>

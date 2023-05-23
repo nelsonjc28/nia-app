@@ -25,7 +25,7 @@
             <div class="row g-3 align-items-center justify-content-between">
 
                 <!-- Search bar -->
-                <div class="col-md-8">
+                {{-- <div class="col-md-8">
                     <form class="rounded position-relative" id="searchForm">
                         <input class="form-control bg-transparent" type="search" placeholder="Search" aria-label="Search"
                             id="search">
@@ -35,7 +35,7 @@
                             <i class="fas fa-search fs-6 "></i>
                         </button>
                     </form>
-                </div>
+                </div> --}}
 
                 <!-- Tab buttons -->
                 {{-- <div class="col-md-3">

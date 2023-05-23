@@ -31,8 +31,9 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/glightbox/css/glightbox.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/quill/css/quill.snow.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/stepper/css/bs-stepper.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('fontawesome/all.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('fontawesome-iconpicker.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/fontawesome/all.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/fontawesome/all.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/fontawesome-iconpicker.min.css') }}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.css"
         integrity="sha512-oe8OpYjBaDWPt2VmSFR+qYOdnTjeV9QPLJUeqZyprDEQvQLJ9C5PCFclxwNuvb/GQgQngdCXzKSFltuHD3eCxA=="
@@ -99,7 +100,8 @@
                             <button class="navbar-toggler me-auto" type="button" data-bs-toggle="offcanvas"
                                 data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar"
                                 aria-expanded="false" aria-label="Toggle navigation" data-bs-auto-close="outside">
-                                <i class="bi bi-text-right fa-fw h2 lh-0 mb-0 rtl-flip" data-bs-target="#offcanvasMenu">
+                                <i class="bi bi-text-right fa-fw h2 lh-0 mb-0 rtl-flip"
+                                    data-bs-target="#offcanvasMenu">
                                 </i>
                             </button>
                         </div>

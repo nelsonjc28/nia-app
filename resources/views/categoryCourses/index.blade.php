@@ -148,7 +148,8 @@
                                                     </div>
 
                                                     <!-- Title -->
-                                                    <h5 class="card-title"><a href="{{ route('coursedetail', $course->id) }}">{{ $course->title }}</a>
+                                                    <h5 class="card-title"><a
+                                                            href="{{ route('coursedetail', $course->id) }}">{{ $course->title }}</a>
                                                     </h5>
                                                     <p class="text-truncate-2 d-none d-lg-block">
                                                         {{ $course->sub_short_detail }}
@@ -226,8 +227,8 @@
                                         @foreach ($category->subcategories as $sub)
                                             <li class="list-inline-item">
                                                 <a href="{{ route('subcategoryCourses', $sub->id) }}"
-                                                    class="btn btn-light btn-primary-soft-check"
-                                                    for="option1">{{ $sub->name }}</a>
+                                                    class="btn btn-light btn-primary-soft-check" for="option1"><i
+                                                        class="fa fas {{ $sub->icon }} fs-6 pr-2"></i> {{ $sub->name }}</a>
                                             </li>
                                         @endforeach
                                     </ul>
