@@ -21,7 +21,7 @@ class InstructorController extends Controller
     {
 
         $instructors = User::where('role_id', self::INSTRUCTOR);
-        if ($query) {
+        if ($query != 'null') {
             $instructors = $instructors->where('name', 'LIKE', '%' . $query . '%')
                 ->orWhere('last_name', 'LIKE', '%' . $query . '%');
         }

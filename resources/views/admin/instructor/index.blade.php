@@ -38,7 +38,7 @@
                 </div>
 
                 <!-- Tab buttons -->
-                <div class="col-md-3">
+                {{-- <div class="col-md-3">
                     <!-- Tabs START -->
                     <ul class="list-inline mb-0 nav nav-pills nav-pill-dark-soft border-0 justify-content-end"
                         id="pills-tab" role="tablist">
@@ -56,7 +56,7 @@
                         </li>
                     </ul>
                     <!-- Tabs end -->
-                </div>
+                </div> --}}
             </div>
             <!-- Search and select END -->
         </div>
@@ -216,18 +216,28 @@
     <script>
         $(document).ready(function() {
 
+            
+
             function getContent() {
-                let query = $('#search').val();
+                let query = null;
                 $.get({
                     url: window.location.origin + "/instructor/data/" + query,
                     success: function(data) {
                         $('#content').empty();
                         $('#pagination').empty();
                         $('#content').append(data[0])
-                        $('#pagination').append(data[1])
+                        /* $('#pagination').append(data[1]) */
                         /* toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!'); */
+                            $('#content #instructorTable').DataTable({
+                            ordering: false,
+                            responsive: true,
+                            language: {
+                                emptyTable: "No hay datos disponibles en la tabla"
+                            }
+
+                        });
                     },
                     error: function(errors) {
 
