@@ -52,14 +52,14 @@
                         <li class="nav-item"> <a
                                 class="nav-link {{ url()->current() == route('course') ? 'active' : '' }}"
                                 href="{{ route('course') }}">Cursos</a></li>
+                        <li class="nav-item"> <a
+                            class="nav-link {{ url()->current() == route('certificate.index') ? 'active' : '' }}"
+                            href="{{ route('certificate.index') }}">Consultar
+                            Certificados</a></li>
                         @if (Auth::user()->role_id == 1)
                             <li class="nav-item"> <a
                                     class="nav-link {{ url()->current() == route('multiple.lessons') ? 'active' : '' }}"
                                     href="{{ route('multiple.lessons') }}">Actualizar multiples clases</a></li>
-                            <li class="nav-item"> <a
-                                    class="nav-link {{ url()->current() == route('certificate.index') ? 'active' : '' }}"
-                                    href="{{ route('certificate.index') }}">Consultar
-                                    Certificados</a></li>
                             <li class="nav-item"> <a
                                     class="nav-link {{ url()->current() == route('resource') ? 'active' : '' }}"
                                     href="{{ route('resource') }}">Recursos</a></li>
@@ -94,14 +94,14 @@
                         href="{{ route('enlist') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Clientes Subscritos en
                         cursos </a>
                 </li> --}}
-                @if (Auth::user()->role_id == 1)
+                
                     <li class="nav-item"> <a
                             class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
                             href="{{ route('finalSurvey.index') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Encuesta
                             Final del
                             curso </a>
                     </li>
-                @endif
+                
 
                 <li class="nav-item"> <a
                         class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"

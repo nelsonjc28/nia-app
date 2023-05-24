@@ -140,6 +140,7 @@ Route::post('/course/update/{course}', [CourseController::class, 'update'])->nam
 Route::get('/course/copy/{course}', [CourseController::class, 'copy'])->name('course.copy');
 Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->name('course.delete');
 Route::get('/suscritos/{id}', [CourseController::class, 'suscritos'])->name('suscritos');
+Route::get('/change-course-status/{id}', [CourseController::class, 'changeStatus'])->name('change.status');
 
 
 

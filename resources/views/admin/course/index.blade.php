@@ -143,17 +143,16 @@
                                 <!-- Table data -->
                                 <td>
                                     @if ($course->state->name == 'Activo')
-                                        <span
-                                            class="badge bg-success bg-opacity-15 text-success">{{ $course->state->name }}</span>
+                                        <a href="{{ route('change.status', [$course->id]) }}"><span class="badge bg-success bg-opacity-15 text-success">{{ $course->state->name }}</span></a>    
                                     @else
-                                        <span
-                                            class="badge bg-danger bg-opacity-15 text-danger">{{ $course->state->name }}</span>
+                                        <a href="{{ route('change.status', [$course->id]) }}"><span class="badge bg-danger bg-opacity-15 text-danger">{{ $course->state->name }}</span></a>
                                     @endif
                                 </td>
 
                                 <!-- Table data -->
                                 <td>
                                     <div class="row">
+                                        @if (Auth::user()->role_id == 1)
                                         <div class="col-md-4">
                                             <a href="{{ route('course.edit', $course->id) }}"
                                                 class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
@@ -161,7 +160,7 @@
                                                 <i class="bi bi-pencil-square"></i>
                                             </a>
                                         </div>
-
+                                        @endif
                                         <div class="col-md-4">
                                             <a href="{{ route('course.copy', $course->id) }}"
                                                 class="btn btn-info-soft btn-round me-1 mb-1 mb-md-0"

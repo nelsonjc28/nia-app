@@ -116,7 +116,7 @@ class CourseController extends Controller
         } else {
             $data['search'] = null;
 
-            $data['suscritos'] = Enlist::where('course_id', $id)->get();
+            $data['suscritos'] = Enlist::where('course_id', $id)->orderBy('created_at', 'desc')->get();
             $data['course'] = Course::where('id', $id)->first();
             $data['students'] = [];
             foreach ($data['suscritos'] as $suscrito) {
@@ -145,6 +145,24 @@ class CourseController extends Controller
         return view('admin.course.suscritos', $data);
 
 
+    }
+
+    public function changeStatus($id)
+    {
+        // dd($id);
+        $course = Course::where('id', $id)->first();
+        if ($course->state_id == 1) {
+            $course->update([
+                'state_id' => '2'
+            ]
+            );
+        } else {
+            $course->update([
+                'state_id' => '1'
+            ]
+            );
+        }
+        return redirect('/course');
     }
 
     public function coursesAll()
