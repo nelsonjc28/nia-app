@@ -102,6 +102,9 @@
                                     <a class="list-group-item {{ url()->current() == route('myCourses') ? 'active' : '' }}"
                                         href="{{ route('myCourses') }}"><i class="bi bi-basket fa-fw me-2"></i>Mis
                                         Cursos</a>
+                                    <a class="list-group-item"
+                                        href="/my/resources"><i class="fas fa-list fa-fw me-2"></i>Mis
+                                        recursos</a>
                                     <a class="list-group-item {{ url()->current() == route('student.profile', [Auth::user()->id]) ? 'active' : '' }}"
                                         href="{{ route('student.profile', [Auth::user()->id]) }}"><i
                                             class="bi bi-pencil-square fa-fw me-2"></i>Editar Perfil</a>

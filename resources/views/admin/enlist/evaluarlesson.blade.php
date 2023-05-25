@@ -152,13 +152,15 @@
                                 <h4>Respuesta:</h4>
                                 </p>
                                 {!! json_decode($item->response) != null ? json_decode($item->response) : $item->response !!}
-                                @if (array_key_exists($key, $comments))
+                               
+                                @foreach ($comments as $key2 => $comment)  
                                     <p>
                                     <h4>Observacion:</h4>
                                     </p>
-                                    {{ $comments[$key]['mensaje'] }}
-                                @endif
-                                <p><br></p>
+                                    {{ $comment['mensaje'] }}
+                                    <p><br></p>
+                                @endforeach
+                                
                             @endforeach
                         </div>
                     </div>

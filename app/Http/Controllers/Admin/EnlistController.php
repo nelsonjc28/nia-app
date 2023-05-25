@@ -152,6 +152,7 @@ class EnlistController extends Controller
             if ($data['activity']->activity_type_id == '1') {
                 $data['answer'] = ActivityAnswer::where('enlist_lesson_id', $data['enlist_lessons']->id)->get();
                 $data['comments'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->get()->toArray();
+                // dd($data['comments']);
             }
             if ($data['activity']->activity_type_id == '2') {
                 $data['answer'] = 'seleccion';
