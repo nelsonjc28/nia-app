@@ -1,5 +1,13 @@
 require('./bootstrap');
 
+import { BootstrapVue } from 'bootstrap-vue'
+
+// Import Bootstrap and BootstrapVue CSS files (order is important)
+import 'bootstrap/dist/css/bootstrap.css'
+import 'bootstrap-vue/dist/bootstrap-vue.css'
+
+// Make BootstrapVue available throughout your project
+
 import route from './routes/route';
 import App from './components/index/IndexComponent';
 import store from './store/store';
@@ -20,6 +28,8 @@ window.Vue = require('vue').default;
 Vue.use(VueToastr);
 Vue.prototype.moment = moment
 Vue.use(VueVideoPlayer);
+Vue.use(BootstrapVue);
+
 /* Vue.use(axios); */
 
 
