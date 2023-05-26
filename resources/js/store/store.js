@@ -204,7 +204,7 @@ const store = new Vuex.Store({
             let currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
             let last_position = this.state.last_position;
 
-            axios.post(`${window.location.origin}/api/activity/answer/send/${this.state.currentLesson.enlist.id}`)
+            axios.post(`${window.location.origin}/api/activity/answer/send/${this.state.currentLesson.enlist.id}`,{ response: responseActivity.response })
                 .then(function (response) {
                     responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
 

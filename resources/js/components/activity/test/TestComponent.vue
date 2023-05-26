@@ -9,9 +9,9 @@
                     :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Guardar</button>
 
             </div>
-            <div class="col-md-2"
-                v-if="isSavedResponse && (currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4)">
-                <button class="btn btn-success mt-3" @click="send()">Enviar</button>
+            <div class="col-md-2">
+                <button class="btn btn-success mt-3" @click="send()"
+                    :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Enviar</button>
             </div>
 
         </div>
@@ -48,7 +48,7 @@ export default {
             }
         },
         send() {
-            this.$store.dispatch('send', { toast: this.$toastr });
+            this.$store.dispatch('send', { response: this.response, toast: this.$toastr });
         },
         loadResponse() {
             let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
@@ -87,7 +87,7 @@ export default {
     list-style-type: lower-alpha;
 }
 
-.quill-editor{
-  background-color: white;
+.quill-editor {
+    background-color: white;
 }
 </style>

@@ -5580,6 +5580,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     send: function send() {
       this.$store.dispatch('send', {
+        response: this.response,
         toast: this.$toastr
       });
     },
@@ -6434,16 +6435,19 @@ var render = function render() {
         return _vm.saveTest();
       }
     }
-  }, [_vm._v("Guardar")])]), _vm._v(" "), _vm.isSavedResponse && (_vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4) ? _c("div", {
+  }, [_vm._v("Guardar")])]), _vm._v(" "), _c("div", {
     staticClass: "col-md-2"
   }, [_c("button", {
     staticClass: "btn btn-success mt-3",
+    attrs: {
+      disabled: _vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4 ? false : true
+    },
     on: {
       click: function click($event) {
         return _vm.send();
       }
     }
-  }, [_vm._v("Enviar")])]) : _vm._e()])]);
+  }, [_vm._v("Enviar")])])])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -8909,7 +8913,9 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       this.commit('setIsLoading', true);
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
-      axios.post("".concat(window.location.origin, "/api/activity/answer/send/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
+      axios.post("".concat(window.location.origin, "/api/activity/answer/send/").concat(this.state.currentLesson.enlist.id), {
+        response: responseActivity.response
+      }).then(function (response) {
         responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
         if (currentPosition != last_position) {
           dispatch('getCurrentLessons', currentPosition);

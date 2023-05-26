@@ -63,8 +63,9 @@ class ActivityAnswerController extends Controller
         return response()->json($enlistLesson);
     }
 
-    public function send(EnlistLesson $enlistLesson)
+    public function send(Request $request, EnlistLesson $enlistLesson)
     {
+        $this->saveTest($request, $enlistLesson);
         $user_id = $enlistLesson->enlist->course->user_id;
         $enlistLesson->status_lesson_id = self::SIN_REVISAR;
         $enlistLesson->save();
