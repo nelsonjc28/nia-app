@@ -34,8 +34,8 @@
                         <td>
                             
                             <a class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Editar" href="{{ route('category.courses', [$category->id]) }}">
-                                <i class="fas fa-eye"></i>
+                                data-bs-placement="top" title="Posiciones" href="{{ route('category.courses', [$category->id]) }}">
+                                <i class="fas fa-list"></i>
                             </a>
                             <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
                                 data-bs-placement="top" title="Editar" onclick="editCategory({{ $category->id }})">

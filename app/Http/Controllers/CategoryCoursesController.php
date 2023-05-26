@@ -42,7 +42,7 @@ class CategoryCoursesController extends Controller
     {
         $categories = Category::select(['id','icon', 'name'])->get();
         $courses = Course::where('category_id', $category->id)->where('state_id', self::ACTIVE)
-            ->orderBy('id', 'DESC')->paginate(20);
+            ->orderBy('position', 'asc')->paginate(20);
         $password = 1;
 
         return view('categoryCourses.index', compact('category','categories', 'courses', 'password'));

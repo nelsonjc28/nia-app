@@ -142,7 +142,7 @@
 
                                 <!-- Table data -->
                                 <td>
-                                    @if ($course->state->name == 'Activo')
+                                    @if ($course->state_id == '1')
                                         <a href="{{ route('change.status', [$course->id]) }}"><span class="badge bg-success bg-opacity-15 text-success">{{ $course->state->name }}</span></a>    
                                     @else
                                         <a href="{{ route('change.status', [$course->id]) }}"><span class="badge bg-danger bg-opacity-15 text-danger">{{ $course->state->name }}</span></a>
@@ -220,6 +220,7 @@
         $(document).ready(function() {
 
             $('#myTable').DataTable({
+                order:[['4', 'asc']],
                 ordering: true,
                 responsive: true,
                 language: {

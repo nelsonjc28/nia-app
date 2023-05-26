@@ -58,7 +58,7 @@ class CategoryController extends Controller
 
     public function categoryCourses($id)
     {
-        $courses = Course::where('category_id', $id)->orderBy('position', 'asc')->get();
+        $courses = Course::where('category_id', $id)->where('state_id', '1')->orderBy('position', 'asc')->get();
         return view('admin.category.courses', compact('courses', 'id'));
     }
     public function savePositionCourses(Request $request, $id)
