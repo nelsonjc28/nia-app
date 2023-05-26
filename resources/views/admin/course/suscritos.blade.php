@@ -17,7 +17,7 @@
         <!-- Card header START -->
         <div class="card-header bg-light border-bottom">
             <!-- Search and select START -->
-            <div class="row g-3 align-items-center justify-content-between">
+            {{-- <div class="row g-3 align-items-center justify-content-between">
                 <!-- Search bar -->
                 <div class="col-md-8">
                     <form class="rounded position-relative" method="get" action="{{ route('suscritos', [$course->id]) }}">
@@ -30,7 +30,7 @@
                         </button>
                     </form>
                 </div>
-            </div>
+            </div> --}}
             <!-- Search and select END -->
         </div>
         <!-- Card header END -->
@@ -95,31 +95,31 @@
                                             $percentege = number_format((count($completed_lessons[$key]) / $lessons_by_enlist) * 100, 2);
                                             // $percentege = 100;
                                         @endphp
-                                        <h6 class="mb-0 text-end">{{ $percentege . '%'}}</h6>
+                                        <h6 class="mb-0 text-end">{{ $percentege . '%' }}</h6>
                                         <div class="progress progress-sm bg-primary bg-opacity-10">
-                                            <div class="progress-bar bg-primary aos"
-                                                role="progressbar" data-aos="slide-right"
-                                                data-aos-delay="200" data-aos-duration="1000"
+                                            <div class="progress-bar bg-primary aos" role="progressbar"
+                                                data-aos="slide-right" data-aos-delay="200" data-aos-duration="1000"
                                                 data-aos-easing="ease-in-out" style="width: {{ $percentege . '%' }}"
-                                                aria-valuenow="{{ $percentege }}" aria-valuemin="0"
-                                                aria-valuemax="100">
+                                                aria-valuenow="{{ $percentege }}" aria-valuemin="0" aria-valuemax="100">
                                             </div>
                                         </div>
                                     </div>
                                 </td>
                                 <!-- Table data -->
-                                <td> 
-                                @if ($enlist->state->name == 'Activo')
-                                    <span class="badge bg-warning bg-opacity-15 text-warning">{{ $enlist->state->name }}</span>
-                                @else
-                                    <span class="badge bg-danger bg-opacity-15 text-danger">{{ $enlist->state->name }}</span> 
-                                @endif
+                                <td>
+                                    @if ($enlist->state->name == 'Activo')
+                                        <span
+                                            class="badge bg-warning bg-opacity-15 text-warning">{{ $enlist->state->name }}</span>
+                                    @else
+                                        <span
+                                            class="badge bg-danger bg-opacity-15 text-danger">{{ $enlist->state->name }}</span>
+                                    @endif
                                 </td>
                                 <!-- Table data -->
                                 <td>
                                     <div class="row">
                                         <div class="col-md-3">
-                                            <a href={{ route('enlist.show', $enlist->id ) }}
+                                            <a href={{ route('enlist.show', $enlist->id) }}
                                                 class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
                                                 data-bs-toggle="tooltip" data-bs-placement="top" title="Show">
                                                 <i class="fas fa-eye"></i>
@@ -155,6 +155,15 @@
 @section('script')
     <script>
         $(document).ready(function() {
+
+            $('.table').DataTable({
+                ordering: true,
+                responsive: true,
+                language: {
+                    emptyTable: "No hay datos disponibles en la tabla"
+                }
+
+            });
 
             $('.btn-delete').on('click', function() {
                 btn = $(this);

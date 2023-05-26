@@ -174,7 +174,7 @@
                         $('#content').append(data[0])
                         /* $('#pagination').append(data[1]) */
                         $('#content #subcategoryTable').DataTable({
-                            ordering: false,
+                            ordering: true,
                             responsive: true,
                             language: {
                                 emptyTable: "No hay datos disponibles en la tabla"

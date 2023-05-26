@@ -231,7 +231,7 @@
                             'El registro se a completado exitosamente.',
                             'Exito!'); */
                             $('#content #instructorTable').DataTable({
-                            ordering: false,
+                            ordering: true,
                             responsive: true,
                             language: {
                                 emptyTable: "No hay datos disponibles en la tabla"

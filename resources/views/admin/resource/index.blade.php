@@ -392,7 +392,7 @@
                         $('#content').append(data[0])
 
                         $('#content #resourceTable').DataTable({
-                            ordering: false,
+                            ordering: true,
                             responsive: true,
                             language: {
                                 emptyTable: "No hay datos disponibles en la tabla"

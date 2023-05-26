@@ -173,7 +173,7 @@
                        /*  $('#pagination').append(data[1]) */
                         
                         $('#content #categoryTable').DataTable({
-                            ordering: false,
+                            ordering: true,
                             responsive: true,
                             language: {
                                 emptyTable: "No hay datos disponibles en la tabla"
