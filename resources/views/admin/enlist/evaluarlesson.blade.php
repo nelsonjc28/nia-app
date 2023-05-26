@@ -145,23 +145,36 @@
                                 <button class="ql-clean"></button>
                             </span>
                         </div>
-                        <!-- Main toolbar -->
                         <div class="bg-body border rounded-bottom h-400px overflow-hidden" id="quilleditor">
                             @foreach ($answer as $key => $item)
                                 <p>
                                 <h4>Respuesta:</h4>
                                 </p>
                                 {!! json_decode($item->response) != null ? json_decode($item->response) : $item->response !!}
-                               
-                                @foreach ($comments as $key2 => $comment)  
+                                @if ($comments)    
+                                    <p>
+                                    <h4>Observacion:</h4>
+                                    </p>
+                                    {{ $comments[$key]['mensaje'] }}
+                                    <p><br></p>
+                                @endif
+                            @endforeach
+                            @php
+                                $countAnswers = count($answer);
+                                $countComments = count($comments);
+                            @endphp
+                            @if ($countComments > $countAnswers)    
+                                @php
+                                    $newcomments = array_slice($comments, $countAnswers);
+                                @endphp
+                                @foreach ($newcomments as $comment)  
                                     <p>
                                     <h4>Observacion:</h4>
                                     </p>
                                     {{ $comment['mensaje'] }}
                                     <p><br></p>
                                 @endforeach
-                                
-                            @endforeach
+                            @endif
                         </div>
                     </div>
                 @endif
