@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Course;
 use PhpParser\Node\Expr\Cast;
 
 class CategoryController extends Controller
@@ -53,6 +54,28 @@ class CategoryController extends Controller
     public function index()
     {
         return response()->view('admin.category.index');
+    }
+
+    public function categoryCourses($id)
+    {
+        $courses = Course::where('category_id', $id)->orderBy('position', 'asc')->get();
+        return view('admin.category.courses', compact('courses', 'id'));
+    }
+    public function savePositionCourses(Request $request, $id)
+    {
+        if ($request->order != null) {
+            $order = json_decode($request->order);
+            $count = count($order);
+
+            foreach ($order as $key => $course) {
+                Course::where('category_id', $id)->where('id', $course)->update([
+                    'position' => $key + 1
+                ]);
+            }
+
+        }
+        
+        return redirect('/category-courses' . '/' . $id)->with('message', 'Posiciones Actualizadas');
     }
 
     /**

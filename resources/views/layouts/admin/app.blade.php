@@ -22,6 +22,8 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
     <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="/resources/demos/style.css">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/font-awesome/css/all.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('vendor/apexcharts/css/apexcharts.css') }}">
@@ -63,6 +65,17 @@
         table.dataTable.no-footer {
             border-bottom: none !important;
         }
+       
+        #sortable { 
+            list-style-type: none; margin: 0; padding-top: 30px; width: 60%;
+        }
+        #sortable li { 
+            margin: 0 3px 3px 3px; padding: 0.4em; padding-left: 1.5em; font-size: 1rem; height: 40px; 
+        }
+        #sortable li span { 
+            position: absolute; margin-left: -1.3em; 
+        }
+
     </style>
 </head>
 
