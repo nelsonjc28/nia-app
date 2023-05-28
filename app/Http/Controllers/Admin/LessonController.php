@@ -911,34 +911,27 @@ class LessonController extends Controller
         }
         if ($lesson->lesson_type_id == '4') {
             $pdf = $lesson->pdf;
-            if ($request->updatePdf == 'url') {
-                if ($pdf->type == 'pdf') {
-                    File::delete(public_path('courses/lessons/pdf/' . $pdf->url));
-                }
-                $pdf->update([
-                    'type' => $request->updatePdf,
-                    'url' => $request->pdf_url
-                ]);
-            }
-            if ($request->updatePdf == 'pdf') {
+
+            if ($request->hasFile('pdf')) {
                 $destinationPath = 'courses/lessons/pdf/';
-                if ($pdf->type == 'pdf') {
+                File::delete(public_path($destinationPath . $pdf->url));
+                $file = $request->file('pdf');
+                $fileName = $this->saveStorege($file, $destinationPath);
+            } else {
+                $fileName = $lesson->pdf->url;
+            }
 
-                    if ($request->hasFile('pdf')) {
-                        File::delete(public_path($destinationPath . $pdf->url));
-                        $file = $request->file('pdf');
-                        $destinationPath = 'courses/lessons/pdf/';
-                        $fileName = $this->saveStorege($file, $destinationPath);
-                    }
-                }
-
-                /* $fileName = $this->saveStorege($request->file('pdf'), $destinationPath); */
-                // dd($fileName);
+            if ($request->updatePdf == 'url') {
                 $pdf->update([
                     'type' => $request->updatePdf,
                     'url' => $fileName
                 ]);
-                // dd($pdf);
+            }
+            if ($request->updatePdf == 'pdf') {
+                $pdf->update([
+                    'type' => $request->updatePdf,
+                    'url' => $fileName
+                ]);
             }
         }
         if ($lesson->lesson_type_id == '5') {
