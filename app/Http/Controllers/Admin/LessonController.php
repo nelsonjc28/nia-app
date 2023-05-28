@@ -833,6 +833,7 @@ class LessonController extends Controller
         $lesson = Lesson::find($id);
 
         $fileName = '';
+        $oldName = $lesson->title;
 
         $lesson->update([
             'state_id' => $request->state_id,
@@ -947,11 +948,10 @@ class LessonController extends Controller
                 'content' => $request->content
             ]);
         }
-
         // if ($lesson->lesson_type_id == '1') {
         //     $videos = Video::where('')$lesson->video;
         // }
-        $lessons = Lesson::where('title', $lesson->title)->where('lesson_type_id', $lesson->lesson_type_id)
+        $lessons = Lesson::where('title', $oldName)->where('lesson_type_id', $lesson->lesson_type_id)
             ->whereNotIn('id', [$id])->get();
         foreach ($lessons as $lesson) {
             $lesson->update([
@@ -1010,7 +1010,7 @@ class LessonController extends Controller
                 if ($request->updatePdf == 'url') {
                     $pdf->update([
                         'type' => $request->updatePdf,
-                        'url' => $request->pdf_url
+                        'url' => $fileName
                     ]);
                 }
                 if ($request->updatePdf == 'pdf') {
