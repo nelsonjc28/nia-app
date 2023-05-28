@@ -958,7 +958,8 @@ class LessonController extends Controller
         // if ($lesson->lesson_type_id == '1') {
         //     $videos = Video::where('')$lesson->video;
         // }
-        $lessons = Lesson::where('title', $lesson->title)->where('lesson_type_id', $lesson->lesson_type_id)->get();
+        $lessons = Lesson::where('title', $lesson->title)->where('lesson_type_id', $lesson->lesson_type_id)
+            ->whereNotIn('id', [$id])->get();
         foreach ($lessons as $lesson) {
             $lesson->update([
                 'state_id' => $request->state_id,
