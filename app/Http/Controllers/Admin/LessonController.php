@@ -804,7 +804,7 @@ class LessonController extends Controller
         $data['courses'] = Course::all();
         $data['lessonsSearch'] = Lesson::query();
         $data['coursesSearch'] = null;
-
+        
         $search = '';
         if ($request->search) {
             $search = $request->search;

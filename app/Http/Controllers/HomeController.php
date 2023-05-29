@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\Category;
 use App\Models\Chapter;
@@ -28,8 +29,10 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
+        // dd($request);
+        $search = null;
 
         $courses = CourseFront::with('course')->get()->map(function ($courseFront) {
             $ListedUser = 0;
@@ -50,10 +53,15 @@ class HomeController extends Controller
                 'totalLessons' => $this->getTotalLessons($chapterIds),
             ];
         });
-
+        $coursesSearch = null;
+        if ($request->search) {
+            $search = $request->search;
+            $coursesSearch = Course::where('title', 'LIKE', '%' . $search . '%')->with('category')->get();
+            // dd($coursesSearch);
+        }
         $categories = Category::select(['id','icon', 'name'])->get();
 
-        return view('home', compact('courses', 'categories'));
+        return view('home', compact('courses', 'categories', 'search', 'coursesSearch'));
     }
 
     public function getChapterIds($course_id)
