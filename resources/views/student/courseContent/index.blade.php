@@ -5,6 +5,7 @@
 @section('content')
     <input type="hidden" value="{{ $enlist->id }}" id="enlist_id">
     <input type="hidden" value="{{ $enlist_lesson_id }}" id="enlist_lesson_id">
+   
     <div id="app"></div>
 @endsection
 
@@ -14,6 +15,9 @@
 
     <script>
         $(document).ready(function() {
+
+            $('.collapse').collapse
+
 
             $('.avatar-img').on('click', function(e) {
                 if ($('#profileMenu').hasClass("show")) {
