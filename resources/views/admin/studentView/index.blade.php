@@ -15,7 +15,10 @@
     <script>
         $(document).ready(function() {
 
-            $('.avatar-img').on('click', function(e) {
+            $('.collapse').collapse()
+
+
+            $('#dropAvatar').on('click', function(e) {
                 if ($('#profileMenu').hasClass("show")) {
                     $('#profileMenu').removeClass("show");
                 } else {

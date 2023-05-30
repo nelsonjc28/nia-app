@@ -1,7 +1,7 @@
 <template>
-  <div class="accordion accordion-icon accordion-border h-menu" id="accordionExample2">
+  <!-- <div class="accordion accordion-icon accordion-border h-menu" id="accordionExample2">
     <h5 class="ms-3 mt-2">Contenido del curso</h5>
-    <!-- Item -->
+    <!-- Item --
     <div class="col-12 accordion-item px-0" v-for="item in menuLessons" :key="item[0].id">
       <div class="accordion-header font-base" id="heading-1">
         <a class="
@@ -13,7 +13,7 @@
             pointer
           " data-bs-toggle="collapse" :data-bs-target="'.collapse-' + item[0].id" aria-expanded="false"
           :aria-controls="'collapse-' + item[0].id">
-          <!-- Mark button -->
+          <!-- Mark button --
           <div class="d-flex justify-content-between" style="width:90%">
             <div class="d-flex">
               <span class="text-secondary pe-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Completado">
@@ -33,7 +33,7 @@
       <div :class="'collapse-' + item[0].id" class="accordion-collapse collapse row" aria-labelledby="heading-1"
         data-bs-parent="#accordionExample2">
         <div class="accordion-body mt-3 col-md-12">
-          <!-- Course lecture -->
+          <!-- Course lecture --
           <div v-for="lesson in item[1]" :key="'lesson' + lesson.id">
             <div class="d-inline-flex align-items-center ms-3" @click="loadLesson(lesson)">
               <a  href="#" class="p-2 mb-0 text-success" data-bs-toggle="tooltip"
@@ -64,6 +64,40 @@
         </div>
       </div>
     </div>
+  </div> -->
+  <div class="accordion accordion-icon accordion-border h-menu" role="tablist">
+    <b-card class="rounded-0" no-body lg="12" v-for="item in menuLessons" :key="item[0].id">
+      <ul class="custom_ul ">
+        <a href="#" v-b-toggle="'collapse-' + item[0].id">
+          <li>
+            {{ item[0].name }}
+          </li>
+        </a>
+      </ul>
+
+      <b-collapse :id="'collapse-' + item[0].id" accordion="my-accordion" role="tabpanel">
+        <b-card-body>
+          <div v-for="lesson in item[1]" :key="'lesson' + lesson.id">
+            <div class="d-inline-flex align-items-center ms-3" @click="loadLesson(lesson)">
+              <a href="#" class="p-2 mb-0 text-success" data-bs-toggle="tooltip" data-bs-placement="top"
+                title="Completed">
+                <i class="bi bi-check-circle-fill"></i>
+              </a>
+              <div class="ms-1 d-flex flex-column justify-content-center my-2">
+                <a href="#" class="d-inline-block text-primary mb-0 h6 fw-normal w-100px w-sm-200px w-md-200px">
+                  <span>{{ lesson.title }} </span>
+                </a>
+                <ul class="nav nav-divider small mb-0">
+                  <li class="nav-item">
+                    <a href="#" class="text-success">Aprobado</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </b-card-body>
+      </b-collapse>
+    </b-card>
   </div>
 </template>
 <script>
@@ -84,7 +118,7 @@ export default {
     ...mapMutations(["setMenuLessons"]),
     loadLesson(lesson) {
       /* if (lesson.status_lesson_id != 2) { */
-        this.$store.dispatch("loadLesson", lesson.id);
+      this.$store.dispatch("loadLesson", lesson.id);
       /* } */
     },
 

@@ -1,11 +1,14 @@
 require('./bootstrap');
 
+import { BootstrapVue } from 'bootstrap-vue'
 import route from './routes/route';
 import App from './components/index/IndexComponent';
 import store from './store/store';
 import VueVideoPlayer from 'vue-video-player'
 import VueToastr from "vue-toastr";
 import moment from 'moment';
+import 'bootstrap/dist/css/bootstrap.css'
+import 'bootstrap-vue/dist/bootstrap-vue.css'
 /* import VueQuillEditor from 'vue-quill-editor'
 import 'quill/dist/quill.core.css' // import styles
 import 'quill/dist/quill.snow.css' // for snow theme
@@ -21,7 +24,7 @@ Vue.use(VueToastr);
 Vue.prototype.moment = moment
 Vue.use(VueVideoPlayer);
 /* Vue.use(axios); */
-
+Vue.use(BootstrapVue);
 
 const app = new Vue({
     route,

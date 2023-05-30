@@ -9,7 +9,7 @@
     </h3>
     <br />
     <h6>Estado de actividad</h6>
-
+    
     <p>
       <i class="fas fa-check-circle text-success"></i> Aprobada
     </p>
@@ -17,18 +17,24 @@
     <div>
       <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
 
-      <div class="container-iframe">
+      <div class="container-iframe p-0" v-if="currentLesson.lesson.lessonResource.type == 'url'">
         <!-- <iframe
           :src="currentLesson.lesson.urlFile"
           class="embed-responsive-item responsive-iframe"
         >
-        </iframe> -->
-        <embed v-if="currentLesson.lesson.lessonResource.type == 'url'" :src="currentLesson.lesson.urlFile + '#toolbar=0#zoom=90'"
-          class="col-md-12 responsive-iframe" style="height: 500px" />
-        <iframe v-else :src="currentLesson.lesson.urlFile+ '#zoom=100'" class="col-md-12 responsive-iframe" style="height: 500px"></iframe>
+        </iframe>  -->
+
+        <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"></pdf-component>
+
       </div>
+
+      <div class="container-iframe" v-else>
+        <iframe :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
+          style="height: 500px"></iframe>
+      </div>
+
     </div>
-    <!-- <div class="container-sm" >
+    <!--  <div class="container-sm" >
             <div class="col align-self-center">
                 <embed src="{{ asset('/files/pdf/' . $clas->url . '#toolbar=0') }}" class="pdf">
 

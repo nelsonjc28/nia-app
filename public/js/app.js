@@ -5593,6 +5593,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
       axios.get("".concat(window.location.origin, "/api/lesson/get/response/test/").concat(enlist_id)).then(function (response) {
         _this.response = response.data.response_decode;
+        _this.isSavedResponse = _this.response != '' ? _this.response != null ? true : false : false;
         if (status_lesson_id != 2) {
           _this.$store.commit('setIsDisabledButtonNext', false);
         }
@@ -6426,6 +6427,9 @@ var render = function render() {
     staticClass: "col-md-2 me-4"
   }, [_c("button", {
     staticClass: "btn btn-primary mt-3",
+    attrs: {
+      disabled: _vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4 ? false : true
+    },
     on: {
       click: function click($event) {
         return _vm.saveTest();
@@ -6435,6 +6439,9 @@ var render = function render() {
     staticClass: "col-md-2"
   }, [_c("button", {
     staticClass: "btn btn-success mt-3",
+    attrs: {
+      disabled: _vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4 ? false : true
+    },
     on: {
       click: function click($event) {
         return _vm.send();
