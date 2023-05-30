@@ -1,5 +1,10 @@
 require('./bootstrap');
 
+import { BootstrapVue } from 'bootstrap-vue'
+
+// Import Bootstrap and BootstrapVue CSS files (order is important)
+import 'bootstrap/dist/css/bootstrap.css'
+import 'bootstrap-vue/dist/bootstrap-vue.css'
 import route from './routes/route';
 import App from './components/index/IndexComponent';
 import store from './store/store';
@@ -21,7 +26,7 @@ Vue.use(VueToastr);
 Vue.prototype.moment = moment
 Vue.use(VueVideoPlayer);
 /* Vue.use(axios); */
-
+Vue.use(BootstrapVue);
 
 const app = new Vue({
     route,
