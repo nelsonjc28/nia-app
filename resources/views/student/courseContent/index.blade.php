@@ -16,10 +16,10 @@
     <script>
         $(document).ready(function() {
 
-            $('.collapse').collapse
+            $('.collapse').collapse()
 
 
-            $('.avatar-img').on('click', function(e) {
+            $('.dropdown').on('click', function(e) {
                 if ($('#profileMenu').hasClass("show")) {
                     $('#profileMenu').removeClass("show");
                 } else {
