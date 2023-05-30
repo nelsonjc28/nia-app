@@ -139,7 +139,7 @@
                     <a class="nav-link no-wrap" href="{{ route('myResources') }}">Mis recursos</a>
                 </div>
 
-                <div class="dropdown ms-1 ms-lg-0">
+                <div class="dropdown ms-1 ms-lg-0" id="dropAvatar">
                     <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
                         data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
                         aria-expanded="false">

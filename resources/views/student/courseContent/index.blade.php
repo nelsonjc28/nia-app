@@ -19,7 +19,7 @@
             $('.collapse').collapse()
 
 
-            $('.dropdown').on('click', function(e) {
+            $('#dropAvatar').on('click', function(e) {
                 if ($('#profileMenu').hasClass("show")) {
                     $('#profileMenu').removeClass("show");
                 } else {
