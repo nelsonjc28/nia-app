@@ -40,7 +40,7 @@ class UserAnsweredActivity extends Notification
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->line('Hola!, tienes un nuevo mensaje')
+            ->line('Hola!, un estudiante acaba de responder a una actividad')
             ->action('Ir a la pagina', url('/'))
             ->line('Gracias por usar nuestra aplicación!');
     }

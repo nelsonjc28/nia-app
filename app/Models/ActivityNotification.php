@@ -13,6 +13,7 @@ class ActivityNotification extends Model
         'enlist_lesson_id',
         'user_id',
         'read',
+        'enlist_id',
     ];
 
     public function enlistLesson()

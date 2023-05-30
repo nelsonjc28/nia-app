@@ -41,7 +41,7 @@ class InstructorEvaluatedActivity extends Notification
     public function toMail($notifiable)
     {
         return (new MailMessage)
-                    ->line('Hola!, tienes un nuevo mensaje')
+                    ->line('Hola!, tu actividad acaba de ser evaluada')
                     ->action('Ir a la pagina', url('/'))
                     ->line('Gracias por usar nuestra aplicación!');
     }

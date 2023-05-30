@@ -151,13 +151,13 @@
                                 <h4>Respuesta:</h4>
                                 </p>
                                 {!! json_decode($item->response) != null ? json_decode($item->response) : $item->response !!}
-                                @if ($comments)    
+                                {{-- @if ($comments)    
                                     <p>
                                     <h4>Observacion:</h4>
                                     </p>
                                     {{ $comments[$key]['mensaje'] }}
                                     <p><br></p>
-                                @endif
+                                @endif --}}
                             @endforeach
                             @php
                                 $countAnswers = count($answer);

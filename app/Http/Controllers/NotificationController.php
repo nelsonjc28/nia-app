@@ -14,8 +14,8 @@ class NotificationController extends Controller
         $notifications = ActivityNotification::where('user_id', Auth::user()->id)->where('read', 0)
             ->get()->map(function (ActivityNotification $notification) {
 
-                $comment = Comment::where('activity_id', $notification->enlistLesson->lesson->activity->id)
-                    ->where('user_id', Auth::user()->id)->orderBy('created_at', 'DESC')->first();
+                $comment = $notification->enlist_id == null ? Comment::where('activity_id', $notification->enlistLesson->lesson->activity->id)
+                    ->where('user_id', Auth::user()->id)->orderBy('created_at', 'DESC')->first() : '';
                 $user = '';
                 if (Auth::user()->role_id == 3) {
                     $user = [
@@ -49,7 +49,6 @@ class NotificationController extends Controller
     {
         $activityNotification->read = true;
         $activityNotification->save();
-
         if (Auth::user()->role_id == 3) {
             /* item[0].enlist_lesson.enlist_id+'/'+item[0].enlist_lesson_id */
             return redirect()->route('courseContent', [
@@ -57,7 +56,11 @@ class NotificationController extends Controller
                 'enlist_lesson_id' => $activityNotification->enlist_lesson_id,
             ]);
         } else {
-            return redirect()->route('enlist_lesson.evaluar', $activityNotification->enlist_lesson_id);
+            if ($activityNotification->enlist_id != null) {
+                return redirect()->route('enlist.show', $activityNotification->enlist_id);
+            } else {
+                return redirect()->route('enlist_lesson.evaluar', $activityNotification->enlist_lesson_id);
+            }
         }
     }
 

@@ -1179,8 +1179,16 @@ Footer END -->
                                                             .location.origin +
                                                             '/enlists-lesson/evaluar/' + item[0].enlist_lesson_id; */
 
-                            let message = item[2][2] == 2 ? item[1].mensaje :
-                                'Respondio una actividad'
+                            let message = '';
+                            if (item[2][2] == 3) {
+                                if (item[0].enlist_id != null) {
+                                    message = 'Se registro en un curso ';
+                                } else {
+                                    message = 'Respondio una actividad';
+                                }
+                            } else {
+                                message = item[1].mensaje;
+                            }
                             $('#notificationContent').append(
                                 '<li><a href="' + url +
                                 '" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +

@@ -65,17 +65,26 @@
         table.dataTable.no-footer {
             border-bottom: none !important;
         }
-       
-        #sortable { 
-            list-style-type: none; margin: 0; padding-top: 30px; width: 60%;
-        }
-        #sortable li { 
-            margin: 0 3px 3px 3px; padding: 0.4em; padding-left: 1.5em; font-size: 1rem; height: 40px; 
-        }
-        #sortable li span { 
-            position: absolute; margin-left: -1.3em; 
+
+        #sortable {
+            list-style-type: none;
+            margin: 0;
+            padding-top: 30px;
+            width: 60%;
         }
 
+        #sortable li {
+            margin: 0 3px 3px 3px;
+            padding: 0.4em;
+            padding-left: 1.5em;
+            font-size: 1rem;
+            height: 40px;
+        }
+
+        #sortable li span {
+            position: absolute;
+            margin-left: -1.3em;
+        }
     </style>
 </head>
 
@@ -484,8 +493,16 @@
                                                             .location.origin +
                                                             '/enlists-lesson/evaluar/' + item[0].enlist_lesson_id; */
 
-                            let message = item[2][2] == 2 ? item[1].mensaje :
-                                'Respondio una actividad'
+                            let message = '';
+                            if (item[2][2] == 3) {
+                                if (item[0].enlist_id != null) {
+                                    message = 'Se registro en un curso ';
+                                } else {
+                                    message = 'Respondio una actividad';
+                                }
+                            } else {
+                                message = item[1].mensaje;
+                            }
                             $('#notificationContent').append(
                                 '<li><a href="' + url +
                                 '" class="list-group-item-action border-0 border-bottom d-flex p-3"><div class="me-3">' +
