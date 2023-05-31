@@ -165,6 +165,7 @@ Route::DELETE('/resource/destroy/{resource}', [ResourceController::class, 'delet
 
 //course detail
 Route::get('/course/detail/{course}', [CourseDetailController::class, 'index'])->name('coursedetail');
+Route::match(['get', 'post'],'/course/detail/search/{course}', [CourseDetailController::class, 'detailSearch'])->name('coursedetailSearch');
 
 //coursePosition
 Route::get('/position/course', [CoursePositionController::class, 'index'])->name('coursePosition');
