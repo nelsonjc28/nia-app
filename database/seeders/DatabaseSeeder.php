@@ -36,10 +36,10 @@ class DatabaseSeeder extends Seeder
             AddfinalLessonSeeder::class
             
             
-            ActivityAnswersSedder::class,
+            EnrollLessonsSedder::class,
             CertificateSeeder::class
             ActivityResponsesSeeder::class,*/
-            EnrollLessonsSedder::class,
+            ActivityAnswersSedder::class,
         ]);
     }
 }
