@@ -31,8 +31,8 @@ class DatabaseSeeder extends Seeder
             AddfinalLessonSeeder::class
             
             
-            ObservationSeeder::class,
             AddfinalLessonSeeder::class
+            FilesSeeder::class,
             
             
             EnrollLessonsSedder::class,
@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
             ActivityAnswersSedder::class,
             ActivityResponsesSeeder::class
             ,*/
-            FilesSeeder::class,
+            ObservationSeeder::class,
         ]);
     }
 }
