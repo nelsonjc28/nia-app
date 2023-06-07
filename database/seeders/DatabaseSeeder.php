@@ -38,7 +38,8 @@ class DatabaseSeeder extends Seeder
             
             EnrollLessonsSedder::class,
             CertificateSeeder::class
-            ActivityAnswersSedder::class,,*/
+            ,*/
+            ActivityAnswersSedder::class,
             ActivityResponsesSeeder::class
         ]);
     }
