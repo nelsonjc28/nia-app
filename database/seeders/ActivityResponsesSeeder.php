@@ -532,6 +532,16 @@ class ActivityResponsesSeeder extends Seeder
 ['id' =>7769,'course_id' =>80,'class_id' =>12019,'response' => 'B','user_id' =>146,'activity_id' =>2275,'response_id' =>104],
 ['id' =>7770,'course_id' =>80,'class_id' =>12019,'response' => 'A','user_id' =>146,'activity_id' =>2275,'response_id' =>105],
 ['id' =>7771,'course_id' =>80,'class_id' =>12019,'response' => 'A','user_id' =>146,'activity_id' =>2275,'response_id' =>107],
+['id' =>8010,'course_id' =>82,'class_id' =>12811,'response' => 'D','user_id' =>45,'activity_id' =>2331,'response_id' =>115],
+['id' =>8011,'course_id' =>82,'class_id' =>12811,'response' => 'C','user_id' =>45,'activity_id' =>2331,'response_id' =>116],
+['id' =>8012,'course_id' =>82,'class_id' =>12811,'response' => 'B','user_id' =>45,'activity_id' =>2331,'response_id' =>117],
+['id' =>8013,'course_id' =>82,'class_id' =>12811,'response' => 'C','user_id' =>45,'activity_id' =>2331,'response_id' =>118],
+['id' =>8014,'course_id' =>82,'class_id' =>12811,'response' => 'D','user_id' =>45,'activity_id' =>2331,'response_id' =>119],
+['id' =>8015,'course_id' =>82,'class_id' =>12811,'response' => 'A','user_id' =>45,'activity_id' =>2331,'response_id' =>120],
+['id' =>8016,'course_id' =>82,'class_id' =>12811,'response' => 'A','user_id' =>45,'activity_id' =>2331,'response_id' =>121],
+['id' =>8017,'course_id' =>82,'class_id' =>12811,'response' => 'C','user_id' =>45,'activity_id' =>2331,'response_id' =>122],
+['id' =>8018,'course_id' =>82,'class_id' =>12811,'response' => 'B','user_id' =>45,'activity_id' =>2331,'response_id' =>123],
+['id' =>8019,'course_id' =>82,'class_id' =>12811,'response' => 'B','user_id' =>45,'activity_id' =>2331,'response_id' =>124],
 
         ];
 
