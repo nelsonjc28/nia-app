@@ -144,6 +144,11 @@ class CertificateSeeder extends Seeder
             ['id' => 127, 'course_id' => 85, 'user_id' => 81],
             ['id' => 128, 'course_id' => 83, 'user_id' => 67],
             ['id' => 129, 'course_id' => 83, 'user_id' => 67],
+            ['id' => 130, 'course_id' => 80, 'user_id' => 21],
+            ['id' => 131, 'course_id' => 12, 'user_id' => 175],
+            ['id' => 132, 'course_id' => 83, 'user_id' => 21],
+            ['id' => 133, 'course_id' => 12, 'user_id' => 188],
+            ['id' => 134, 'course_id' => 85, 'user_id' => 67],
 
         ];
 
