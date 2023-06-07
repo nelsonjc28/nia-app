@@ -29,7 +29,6 @@ class DatabaseSeeder extends Seeder
             SelectMultipleSedder::class,
             ChangeStatusSeeder::class,
             AddfinalLessonSeeder::class
-            FilesSeeder::class,
             
             
             ObservationSeeder::class,
@@ -38,9 +37,10 @@ class DatabaseSeeder extends Seeder
             
             EnrollLessonsSedder::class,
             CertificateSeeder::class
-            ,*/
             ActivityAnswersSedder::class,
             ActivityResponsesSeeder::class
+            ,*/
+            FilesSeeder::class,
         ]);
     }
 }
