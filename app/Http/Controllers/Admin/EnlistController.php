@@ -95,15 +95,14 @@ class EnlistController extends Controller
         }
         $data['lessons_by_enlist'] = [];
         foreach ($data['total_lessons'] as $total_lesson) {
-            $data['lessons_by_enlist'][] = array_sum($total_lesson);
+            $data['lessons_by_enlist'][] = array_sum($total_lesson) - 1;
         }
         $data['completed_lessons'] = [];
         $data['total_completed_lessons'] = [];
         foreach ($data['enlists'] as $enlist) {
-            $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get();
-            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
+            $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->whereIn('status_lesson_id', [1,3, 4])->get();
+            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->whereIn('status_lesson_id', [1,3, 4])->get());
         }
-        // dd($data['enlists']);
 
         $data['completed_courses'] = [];
         foreach ($data['enlists'] as $key => $enlist) {
