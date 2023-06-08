@@ -53,7 +53,7 @@ class DashboardController extends Controller
         }
         $data['lessons_by_enlist'] = [];
         foreach ($data['total_lessons'] as $total_lesson) {
-            $data['lessons_by_enlist'][] = array_sum($total_lesson);
+            $data['lessons_by_enlist'][] = array_sum($total_lesson) - 1;
         }
         $data['completed_lessons'] = [];
         $data['total_completed_lessons'] = [];

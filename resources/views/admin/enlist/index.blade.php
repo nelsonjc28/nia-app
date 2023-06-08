@@ -88,7 +88,7 @@
                                         @php
                                             $percentege = number_format((count($completed_lessons[$key]) / $lessons_by_enlist[$key]) * 100, 2);
                                         @endphp
-                                        <h6 class="mb-0 text-end">{{ $percentege . '%' }}</h6>
+                                        <h6 class="mb-0 text-end">{{ floor($percentege) . '%' }}</h6>
                                         <div class="progress progress-sm bg-primary bg-opacity-10">
                                             <div class="progress-bar bg-primary aos" role="progressbar"
                                                 data-aos="slide-right" data-aos-delay="200" data-aos-duration="1000"
