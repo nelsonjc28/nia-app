@@ -74,10 +74,10 @@ class ActivityAnswerController extends Controller
             'enlist_lesson_id' => $enlistLesson->id,
             'user_id' => $user_id,
         ]);
-        /*  try {
+         try {
             Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
         } catch (\Exception $e) {
-        } */
+        }
         return response()->json($enlistLesson);
     }
 
@@ -137,10 +137,10 @@ class ActivityAnswerController extends Controller
             'user_id' => $user_id,
         ]);
 
-        /* try {
+        try {
             Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
         } catch (\Exception $e) {
-        } */
+        }
 
         return response()->json($enlistLesson);
     }
@@ -195,10 +195,10 @@ class ActivityAnswerController extends Controller
             'user_id' => $user_id,
         ]);
 
-        /*  try {
+         try {
             Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
         } catch (\Exception $e) {
-        } */
+        }
         return response()->json($enlistLesson);
         /* $this->notification($courclass, $activityAnswer); */
     }
