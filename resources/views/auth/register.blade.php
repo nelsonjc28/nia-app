@@ -25,12 +25,13 @@
                             <input type="text" name="name"
                                 class="form-control border-0 bg-light rounded-end ps-1 @error('name') is-invalid @enderror"
                                 placeholder="Nombre" id="exampleInputName">
+                            @error('name')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
                         </div>
-                        @error('name')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $message }}</strong>
-                            </span>
-                        @enderror
+
                     </div>
                     <div class="mb-4">
                         <label for="last_name" class="form-label">Apellido *</label>
@@ -40,12 +41,13 @@
                             <input type="text" name="last_name"
                                 class="form-control border-0 bg-light rounded-end ps-1 @error('last_name') is-invalid @enderror"
                                 placeholder="apellido" id="last_name">
+                            @error('last_name')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
                         </div>
-                        @error('last_name')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $message }}</strong>
-                            </span>
-                        @enderror
+
                     </div>
                     <!-- Email -->
                     <div class="mb-4">
@@ -56,12 +58,16 @@
                             <input type="email" name="email"
                                 class="form-control border-0 bg-light rounded-end ps-1 @error('email') is-invalid @enderror"
                                 placeholder="E-mail" id="exampleInputEmail1">
+                            @error('email')
+                                {{-- @php
+                            dd($message)
+                        @endphp --}}
+                                <span class="invalid-feedback">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
                         </div>
-                        @error('email')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $message }}</strong>
-                            </span>
-                        @enderror
+
                     </div>
                     <!-- Password -->
                     <div class="mb-4">
@@ -72,12 +78,14 @@
                             <input type="password" name="password"
                                 class="form-control border-0 bg-light rounded-end ps-1 @error('password') is-invalid @enderror"
                                 placeholder="*********" id="inputPassword5">
+
+                            @error('password')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
                         </div>
-                        @error('password')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $message }}</strong>
-                            </span>
-                        @enderror
+
                     </div>
                     <!-- Confirm Password -->
                     <div class="mb-4">

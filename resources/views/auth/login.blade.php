@@ -7,7 +7,7 @@
 @section('content')
     <!-- Right -->
     <div class="col-12 col-lg-6 m-auto">
-        
+
         <div class="row my-5">
             <div class="col-sm-10 col-xl-8 m-auto">
                 <!-- Title -->
@@ -28,12 +28,13 @@
                             <input type="email" name="email"
                                 class="form-control border-0 bg-light rounded-end ps-1 @error('email') is-invalid @enderror"
                                 placeholder="E-mail" id="exampleInputEmail1" required value="{{ old('email') }}">
+                            @error('email')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
                         </div>
-                        @error('email')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $message }}</strong>
-                            </span>
-                        @enderror
+
                     </div>
                     <!-- Password -->
                     <div class="mb-4">
@@ -44,12 +45,13 @@
                             <input type="password" name="password"
                                 class="form-control border-0 bg-light rounded-end ps-1 @error('password') is-invalid @enderror"
                                 placeholder="password" required id="inputPassword5">
+                            @error('password')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
                         </div>
-                        @error('password')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $message }}</strong>
-                            </span>
-                        @enderror
+
                         <div id="passwordHelpBlock" class="form-text">
                             Tu contraseña debe tener al menos 8 caracteres
                         </div>
