@@ -91,7 +91,7 @@
                         @if ($search != null)
                             @foreach ($coursesSearch as $course)
                                 <div class="col-sm-6 col-lg-4 col-xl-3">
-                                    <a class="box-ancla" href="{{ route('coursedetail', $course['id']) }}">
+                                    <a class="box-ancla" href="{{ route('coursedetailSearch', $course['id']) }}">
                                         <div class="card shadow h-100">
                                             <!-- Image -->
                                             {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"

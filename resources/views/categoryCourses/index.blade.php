@@ -80,6 +80,12 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
+        @if (session()->has('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>Error!</strong> {{ session()->get('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        @endif
         <!-- Title and select END -->
         @if ($category->password && $password == null)
             <form action="{{ route('categoryCourses.unlock', $category->id) }}" method="post">
@@ -228,7 +234,8 @@
                                             <li class="list-inline-item">
                                                 <a href="{{ route('subcategoryCourses', $sub->id) }}"
                                                     class="btn btn-light btn-primary-soft-check" for="option1"><i
-                                                        class="fa fas {{ $sub->icon }} fs-6 pr-2"></i> {{ $sub->name }}</a>
+                                                        class="fa fas {{ $sub->icon }} fs-6 pr-2"></i>
+                                                    {{ $sub->name }}</a>
                                             </li>
                                         @endforeach
                                     </ul>

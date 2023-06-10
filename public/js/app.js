@@ -5852,8 +5852,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   mounted: function mounted() {},
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapMutations)(["setCurrentLessons"])), {}, {
     savefinalSurvey: function savefinalSurvey() {
-      console.log('se ejecuto');
-      console.log(this.finalSurvey.q1 != null, this.finalSurvey.q2 != null, this.finalSurvey.q3 != null, this.finalSurvey.q3_explanation != null, this.finalSurvey.q4 != null, this.finalSurvey.q4_explanation != null, this.finalSurvey.q5 != null, this.finalSurvey.q5_explanation != null, this.finalSurvey.q6 != null, this.finalSurvey.q6_explanation != null, this.finalSurvey.q7 != null, this.finalSurvey.q7_explanation != null, this.finalSurvey.q8 != null, this.finalSurvey.q8_explanation != null, this.finalSurvey.q9 != null, this.finalSurvey.q9_explanation != null, this.finalSurvey.q10 != null);
       if (this.finalSurvey.q1 != null && this.finalSurvey.q2 != null && this.finalSurvey.q3 != null && this.finalSurvey.q3_explanation != null && this.finalSurvey.q4 != null && this.finalSurvey.q4_explanation != null && this.finalSurvey.q5 != null && this.finalSurvey.q5_explanation != null && this.finalSurvey.q6 != null && this.finalSurvey.q6_explanation != null && this.finalSurvey.q7 != null && this.finalSurvey.q7_explanation != null && this.finalSurvey.q8 != null && this.finalSurvey.q8_explanation != null && this.finalSurvey.q9 != null && this.finalSurvey.q9_explanation != null && this.finalSurvey.q10 != null) {
         console.log('se cumpliko el if');
         this.$store.dispatch("saveFinalSurvey", {
@@ -5861,7 +5859,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           toast: this.$toastr
         });
       } else {
-        console.log('se cumpliko el else');
+        console.log(this.$toastr.e("Debe responder a la actividad"));
         this.$toastr.e("Debe responder a la actividad");
       }
     }
@@ -6695,7 +6693,7 @@ var staticRenderFns = [function () {
       rigth: "30%"
     },
     attrs: {
-      src: "https://niacursos.789.com.mx/images/default/Logo_png_chico-02.png",
+      src: "https://niacursos.789.com.mx/images/Logo_png_chico-02.png",
       alt: "logo"
     }
   })]);
@@ -8889,6 +8887,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         } else {
           toast.s("Exito!", "Realizado");
         }
+        console.log(toast.s("Exito!", "Realizado"));
       });
     },
     saveTest: function saveTest(_ref4, responseActivity) {

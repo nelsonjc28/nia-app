@@ -20,4 +20,25 @@ class CourseDetailController extends Controller
         }
         return response()->view('student.courseDetail.index', compact('course', 'listedUser', 'coursesCount', 'studentsCount'));
     }
+
+    public function detailSearch(Request $request, Course $course)
+    {
+        $password = null;
+        $category = $course->category;
+        $listedUser = 0;
+        $coursesCount = Course::where('user_id', $course->user->id)->count();
+        $studentsCount = Enlist::where('course_id', $course->id)->count();
+        if (Auth::check()) {
+            $listedUserQuery = Enlist::where('course_id', $course->id)->where('user_id', Auth::user()->id)->first();
+            $listedUser = $listedUserQuery != null ? $listedUserQuery->id : 0;
+        }
+        if ($request->password == $category->password) {
+            $password = 1;
+        } else {
+            if ($request->password == null) {
+                return response()->view('student.courseDetail.detail2', compact('category', 'password', 'course', 'listedUser', 'coursesCount', 'studentsCount'));
+            }
+            return redirect()->back()->with('error', 'Clave incorrecta');
+        }
+    }
 }

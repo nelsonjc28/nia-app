@@ -7,7 +7,7 @@
 
 @section('content')
     <!-- =======================
-                                                                                                                    Page intro START -->
+                                                                                                                        Page intro START -->
     <section class="bg-light py-0 py-sm-5">
         <div class="container">
             <div class="row py-5">
@@ -35,12 +35,18 @@
         </div>
     </section>
     <!-- =======================
-                                                                                                                    Page intro END -->
+                                                                                                                        Page intro END -->
 
     <!-- =======================
-                                                                                                                    Page content START -->
+                                                                                                                        Page content START -->
     <section class="pb-0 py-lg-5">
         <div class="container">
+            @if (session()->has('error'))
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>Error!</strong> {{ session()->get('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
             @if ($category->password && $password == null)
                 <form action="{{ route('coursedetailSearch', $course->id) }}" method="post">
                     @csrf
@@ -1795,7 +1801,7 @@
                                             class="card-img" alt="course image">
                                         <!-- Overlay -->
                                         {{-- <div class="bg-overlay bg-dark opacity-6"></div> --}}
-                                        {{--<div class="card-img-overlay d-flex align-items-start flex-column p-3">
+                                        {{-- <div class="card-img-overlay d-flex align-items-start flex-column p-3">
                                             <!-- Video button and link -->
                                              <div class="m-auto">
                                                 <a href="https://www.youtube.com/embed/tXHviS-4ygo"
@@ -1804,7 +1810,7 @@
                                                     <i class="fas fa-play"></i>
                                                 </a>
                                             </div> 
-                                        </div>--}}
+                                        </div> --}}
                                     </div>
 
                                     <!-- Card body -->
@@ -1905,10 +1911,10 @@
         </div>
     </section>
     <!-- =======================
-                                                                                                                    Page content END -->
+                                                                                                                        Page content END -->
 
     <!-- =======================
-                                                                                                                    Listed courses START -->
+                                                                                                                        Listed courses START -->
     {{-- <section class="pt-0">
         <div class="container">
             <!-- Title -->
@@ -2163,5 +2169,5 @@
         </div>
     </section> --}}
     <!-- =======================
-                                                                                                                    Listed courses END -->
+                                                                                                                        Listed courses END -->
 @endsection
