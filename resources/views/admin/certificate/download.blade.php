@@ -68,7 +68,7 @@
       <tbody>
         <tr>
           <td scope="row">
-            <img src="https://niacursos.789.com.mx/images/default/Logo_png_chico-02.png"
+            <img src="https://niacursos.789.com.mx/images/Logo_png_chico-02.png"
               style="width:100%; max-width:250px; " alt="logo">
           </td>
         </tr>

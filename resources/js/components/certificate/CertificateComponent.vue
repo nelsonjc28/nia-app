@@ -4,7 +4,7 @@
       <div class="row">
         <div class="col-lg-12">
           <div class="logo-certificate">
-            <img src="https://niacursos.789.com.mx/images/default/Logo_png_chico-02.png" style="width:25%; rigth:30%; "
+            <img src="https://niacursos.789.com.mx/images/Logo_png_chico-02.png" style="width:25%; rigth:30%; "
               alt="logo">
           </div>
           <div class="heading-certificate">
