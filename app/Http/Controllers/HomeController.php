@@ -42,7 +42,7 @@ class HomeController extends Controller
                     ->where('user_id', Auth::user()->id)->first();
                 $ListedUser = $listedUserQuery != null ? $listedUserQuery->id : 0;
             }
-          /*   dd($ListedUser); */
+            /*   dd($ListedUser); */
             return [
                 'id' => $courseFront->course_id,
                 'title' => $courseFront->course->title,
@@ -56,10 +56,21 @@ class HomeController extends Controller
         $coursesSearch = null;
         if ($request->search) {
             $search = $request->search;
-            $coursesSearch = Course::where('title', 'LIKE', '%' . $search . '%')->with('category')->get();
+            $coursesSearch = Course::where('title', 'LIKE', '%' . $search . '%')->with('category')->get()->map(function ($courseFront) {
+                $chapterIds = $this->getChapterIds($courseFront->id);
+                return [
+                    'id' => $courseFront->id,
+                    'title' => $courseFront->title,
+                    'sub_short_detail' => $courseFront->sub_short_detail,
+                    'category' => $courseFront->category->name,
+                    'image' => $courseFront->image->image,
+                    'totalLessons' => $this->getTotalLessons($chapterIds),
+
+                ];
+            });
             // dd($coursesSearch);
         }
-        $categories = Category::select(['id','icon', 'name'])->get();
+        $categories = Category::select(['id', 'icon', 'name'])->get();
 
         return view('home', compact('courses', 'categories', 'search', 'coursesSearch'));
     }

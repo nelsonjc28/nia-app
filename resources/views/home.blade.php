@@ -103,7 +103,7 @@
                                                 <!-- Badge and favorite -->
                                                 <div class="d-flex justify-content-between mb-2">
                                                     <a href="#" class="badge bg-success bg-opacity-10 text-success">
-                                                        {{ $course->category->name }}</a>
+                                                        {{ $course['category'] }}</a>
                                                     <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
                                                 </div>
                                                 <!-- Title -->
