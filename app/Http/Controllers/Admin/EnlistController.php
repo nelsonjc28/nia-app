@@ -100,8 +100,8 @@ class EnlistController extends Controller
         $data['completed_lessons'] = [];
         $data['total_completed_lessons'] = [];
         foreach ($data['enlists'] as $enlist) {
-            $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->whereIn('status_lesson_id', [1,3, 4])->get();
-            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->whereIn('status_lesson_id', [1,3, 4])->get());
+            $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->whereIn('status_lesson_id', [1, 3, 4])->get();
+            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->whereIn('status_lesson_id', [1, 3, 4])->get());
         }
 
         $data['completed_courses'] = [];
@@ -121,10 +121,10 @@ class EnlistController extends Controller
     {
         $data['enlist_lessons_all'] = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get();
 
-        $data['lessons'] = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get()->map(function($item){
+        $data['lessons'] = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get()->map(function ($item) {
             return $item->lesson_id;
         })->toArray();
-        
+
         $data['lessonsOrder'] = Lesson::whereIn('id', $data['lessons'])->orderBy('position', 'asc')->get();
         $data['enlist_all'] = [];
         foreach ($data['lessonsOrder'] as $lessonOrder) {
@@ -175,7 +175,7 @@ class EnlistController extends Controller
                     }
                 }
             }
-            if ($data['activity']->activity_type_id == '3') {      
+            if ($data['activity']->activity_type_id == '3') {
                 // dd($data['enlist_lessons']->pdf);     
                 $data['answer'] = 'file';
                 $data['comment'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->orderBy('created_at', 'desc')->first();
@@ -216,9 +216,31 @@ class EnlistController extends Controller
             Notification::send($enlistLesson->enlist->user, new InstructorEvaluatedActivity());
         } catch (\Exception $e) {
         }
-        // dd($enlistLesson->enlist);
+
+        $completed_lessons = EnlistLesson::where('enlist_id', $enlistLesson->enlist->id)->whereIn('status_lesson_id', [1, 3, 4])->count();
+        $enlistLessonCount = EnlistLesson::where('enlist_id', $enlistLesson->enlist->id)->count();
+        $percentege = number_format(($completed_lessons / $enlistLessonCount) * 100, 2);
+
+        if ($percentege == '100.00') {
+            $this->certificate($enlistLesson);
+        }
 
         return redirect('/enlists/show/' . $enlistLesson->enlist->id)->with('success', 'Actividad evaluada correctamente');
+    }
+
+    public function certificate(EnlistLesson $enlistLesson)
+    {
+
+        $haveCertificate = $enlistLesson->enlist->course->includes_certificate;
+        $course = $enlistLesson->enlist->course;
+
+        if ($haveCertificate) {
+            Certificate::create([
+                'enlist_id' => $enlistLesson->enlist->id,
+                'course_id' => $course->id,
+                'user_id' => $enlistLesson->enlist->user->id,
+            ]);
+        }
     }
 
     public function downloadActivityFile($id)

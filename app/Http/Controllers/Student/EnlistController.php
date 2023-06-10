@@ -40,6 +40,8 @@ class EnlistController extends Controller
         $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)->orderBy('id', 'ASC')->first();
         $user_id = $enlistLesson->enlist->course->user_id;
 
+        
+
         $this->notificationEnlist($enlistLesson->id, $user_id, $enlist->id);
 
         return redirect()->route('coursedetail', $course->id)->with('success', 'se ha enlistado exitosamente');
@@ -94,9 +96,9 @@ class EnlistController extends Controller
             'enlist_id' => $enlist_id,
         ]);
         $user = User::find($user_id);
-        /*  try {
+        try {
             Notification::send($user, new UserAnsweredActivity());
         } catch (\Exception $e) {
-        } */
+        }
     }
 }

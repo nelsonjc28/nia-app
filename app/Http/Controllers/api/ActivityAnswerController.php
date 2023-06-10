@@ -231,7 +231,7 @@ class ActivityAnswerController extends Controller
             'q10' => $request->response['q10'],
         ]);
 
-        $this->certificate($request, $enlistLesson);
+        /* $this->certificate($request, $enlistLesson); */
 
         $enlistLesson->status_lesson_id = self::APROBADO;
         $enlistLesson->save();
