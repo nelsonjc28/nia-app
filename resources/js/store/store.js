@@ -183,6 +183,7 @@ const store = new Vuex.Store({
                     } else {
                         toast.s("Exito!", "Realizado");
                     }
+                    console.log(toast.s("Exito!", "Realizado"));
                 })
         },
 
