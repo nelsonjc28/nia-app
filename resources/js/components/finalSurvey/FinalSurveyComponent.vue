@@ -358,6 +358,25 @@ export default {
     methods: {
         ...mapMutations(["setCurrentLessons"]),
         savefinalSurvey() {
+            console.log('se ejecuto');
+            console.log(this.finalSurvey.q1 != null,
+                this.finalSurvey.q2 != null,
+                this.finalSurvey.q3 != null,
+                this.finalSurvey.q3_explanation != null,
+                this.finalSurvey.q4 != null,
+                this.finalSurvey.q4_explanation != null,
+                this.finalSurvey.q5 != null,
+                this.finalSurvey.q5_explanation != null,
+                this.finalSurvey.q6 != null,
+                this.finalSurvey.q6_explanation != null,
+                this.finalSurvey.q7 != null,
+                this.finalSurvey.q7_explanation != null,
+                this.finalSurvey.q8 != null,
+                this.finalSurvey.q8_explanation != null,
+                this.finalSurvey.q9 != null,
+                this.finalSurvey.q9_explanation != null,
+                this.finalSurvey.q10 != null);
+
             if (
                 this.finalSurvey.q1 != null &&
                 this.finalSurvey.q2 != null &&
@@ -377,11 +396,14 @@ export default {
                 this.finalSurvey.q9_explanation != null &&
                 this.finalSurvey.q10 != null
             ) {
+                console.log('se cumpliko el if');
+
                 this.$store.dispatch("saveFinalSurvey", {
                     response: this.finalSurvey,
                     toast: this.$toastr,
                 });
             } else {
+                console.log('se cumpliko el else');
                 this.$toastr.e("Debe responder a la actividad");
             }
         },

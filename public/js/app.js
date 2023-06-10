@@ -5852,12 +5852,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   mounted: function mounted() {},
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapMutations)(["setCurrentLessons"])), {}, {
     savefinalSurvey: function savefinalSurvey() {
+      console.log('se ejecuto');
+      console.log(this.finalSurvey.q1 != null, this.finalSurvey.q2 != null, this.finalSurvey.q3 != null, this.finalSurvey.q3_explanation != null, this.finalSurvey.q4 != null, this.finalSurvey.q4_explanation != null, this.finalSurvey.q5 != null, this.finalSurvey.q5_explanation != null, this.finalSurvey.q6 != null, this.finalSurvey.q6_explanation != null, this.finalSurvey.q7 != null, this.finalSurvey.q7_explanation != null, this.finalSurvey.q8 != null, this.finalSurvey.q8_explanation != null, this.finalSurvey.q9 != null, this.finalSurvey.q9_explanation != null, this.finalSurvey.q10 != null);
       if (this.finalSurvey.q1 != null && this.finalSurvey.q2 != null && this.finalSurvey.q3 != null && this.finalSurvey.q3_explanation != null && this.finalSurvey.q4 != null && this.finalSurvey.q4_explanation != null && this.finalSurvey.q5 != null && this.finalSurvey.q5_explanation != null && this.finalSurvey.q6 != null && this.finalSurvey.q6_explanation != null && this.finalSurvey.q7 != null && this.finalSurvey.q7_explanation != null && this.finalSurvey.q8 != null && this.finalSurvey.q8_explanation != null && this.finalSurvey.q9 != null && this.finalSurvey.q9_explanation != null && this.finalSurvey.q10 != null) {
+        console.log('se cumpliko el if');
         this.$store.dispatch("saveFinalSurvey", {
           response: this.finalSurvey,
           toast: this.$toastr
         });
       } else {
+        console.log('se cumpliko el else');
         this.$toastr.e("Debe responder a la actividad");
       }
     }
@@ -8322,7 +8326,7 @@ var render = function render() {
         attrs: {
           href: "#"
         }
-      }, [_vm._v("Sin realizar")]) : _vm._e(), _vm._v(" "), lesson.status_lesson_id == 3 ? _c("a", {
+      }, [_vm._v("Sin\n                                          realizar")]) : _vm._e(), _vm._v(" "), lesson.status_lesson_id == 3 ? _c("a", {
         staticClass: "text-warning",
         attrs: {
           href: "#"
