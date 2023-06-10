@@ -1794,17 +1794,17 @@
                                         <img src="{{ $course->image ? asset('courses/coverImg/' . $course->image->image) : asset('images/courses/4by3/01.jpg') }}"
                                             class="card-img" alt="course image">
                                         <!-- Overlay -->
-                                        <div class="bg-overlay bg-dark opacity-6"></div>
-                                        <div class="card-img-overlay d-flex align-items-start flex-column p-3">
+                                        {{-- <div class="bg-overlay bg-dark opacity-6"></div> --}}
+                                        {{--<div class="card-img-overlay d-flex align-items-start flex-column p-3">
                                             <!-- Video button and link -->
-                                            <div class="m-auto">
+                                             <div class="m-auto">
                                                 <a href="https://www.youtube.com/embed/tXHviS-4ygo"
                                                     class="btn btn-lg text-danger btn-round btn-white-shadow mb-0"
                                                     data-glightbox="" data-gallery="course-video">
                                                     <i class="fas fa-play"></i>
                                                 </a>
-                                            </div>
-                                        </div>
+                                            </div> 
+                                        </div>--}}
                                     </div>
 
                                     <!-- Card body -->
