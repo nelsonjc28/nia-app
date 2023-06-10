@@ -42,13 +42,19 @@ export default {
         ...mapMutations(["setCurrentLessons"]),
         saveTest() {
             if (this.response.length > 0) {
-                this.$store.dispatch('saveTest', { response: this.response, toast: this.$toastr });
+                this.$store.dispatch('saveTest', { response: this.response, toast: this.$notify });
             } else {
-                this.$toastr.e("Debe responder a la actividad");
+                this.$notify({
+                group: 'foo',
+                title: 'Error',
+                text: 'Debe responder a la actividad',
+                type:'danger'
+            });
             }
         },
         send() {
-            this.$store.dispatch('send', { response: this.response, toast: this.$toastr });
+            
+             this.$store.dispatch('send', { response: this.response, toast: this.$notify });
         },
         loadResponse() {
             let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;

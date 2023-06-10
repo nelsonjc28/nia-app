@@ -179,11 +179,20 @@ const store = new Vuex.Store({
 
 
                     if (lesson_type_id != 4) {
-                        toast.s("Exito!", "Clase aprobada");
+                        toast({
+                            group: 'foo',
+                            title: 'Exito!',
+                            text: 'Clase aprobada',
+                            type: 'success',
+                        });
                     } else {
-                        toast.s("Exito!", "Realizado");
+                        toast({
+                            group: 'foo',
+                            title: 'Exito!',
+                            text: 'Realizado',
+                            type: 'info',
+                        });
                     }
-                    console.log(toast.s("Exito!", "Realizado"));
                 })
         },
 
@@ -192,7 +201,12 @@ const store = new Vuex.Store({
             let currentPosition = this.state.currentLesson.lesson.lessonContent.position;
             axios.post(`${window.location.origin}/api/activity/answer/save/test/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
-                    responseActivity.toast.i("Exito!", "La clase se a guardado");
+                    responseActivity.toast({
+                        group: 'foo',
+                        title: 'Exito!',
+                        text: 'La clase se a guardado',
+                        type: 'info',
+                    });
                     dispatch('getCurrentLessons', currentPosition);
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);
@@ -205,9 +219,14 @@ const store = new Vuex.Store({
             let currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
             let last_position = this.state.last_position;
 
-            axios.post(`${window.location.origin}/api/activity/answer/send/${this.state.currentLesson.enlist.id}`,{ response: responseActivity.response })
+            axios.post(`${window.location.origin}/api/activity/answer/send/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
-                    responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
+                    responseActivity.toast({
+                        group: 'foo',
+                        title: 'Exito!',
+                        text: 'La clase se encuentra en revision',
+                        type: 'info',
+                    });
 
                     if (currentPosition != last_position) {
                         dispatch('getCurrentLessons', currentPosition);
@@ -227,7 +246,12 @@ const store = new Vuex.Store({
 
             axios.post(`${window.location.origin}/api/activity/answer/save/multiple/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
                 .then(function (response) {
-                    responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
+                    responseActivity.toast({
+                        group: 'foo',
+                        title: 'Exito!',
+                        text: 'La clase se encuentra en revision',
+                        type: 'info',
+                    });
                     if (currentPosition != last_position) {
                         dispatch('getCurrentLessons', currentPosition);
                     } else {
@@ -242,7 +266,12 @@ const store = new Vuex.Store({
             this.commit('setIsLoading', true);
             axios.post(`${window.location.origin}/api/activity/answer/final/survey/${this.state.currentLesson.enlist.id}`, { response: finalSurvey.response })
                 .then(function (response) {
-                    finalSurvey.toast.i("Exito!", "Encuesta completada");
+                    finalSurvey.toast({
+                        group: 'foo',
+                        title: 'Exito!',
+                        text: 'Encuesta completada',
+                        type: 'info',
+                    });
                     dispatch('getCurrentLessons');
                     dispatch('getMenuLessons');
                     commit('setIsLoading', false);
@@ -263,7 +292,12 @@ const store = new Vuex.Store({
 
                     }
                 }).then((response) => {
-                    fileData.toast.i("Exito!", "La clase se encuentra en revision");
+                    fileData.toast({
+                        group: 'foo',
+                        title: 'Exito!',
+                        text: 'La clase se encuentra en revision',
+                        type: 'info',
+                    });
                     if (currentPosition != last_position) {
                         dispatch('getCurrentLessons', currentPosition);
                     } else {

@@ -1,23 +1,14 @@
 <template>
     <div class="container-fluid">
         <div class="row">
-            <div
-                class="col-12 col-md-3 order-2 order-md-1 px-0"
-            >
+            <div class="col-12 col-md-3 order-2 order-md-1 px-0">
                 <div class="card rounded-0">
                     <!-- <div class="card-header-2">Featured</div> -->
                     <div class="card-body">
                         <div class="progress">
-                            <div
-                                class="progress-bar progress-bar-striped progress-bar-animated"
-                                role="progressbar"
-                                :style="{
-                                    width: progress + '%',
-                                }"
-                                aria-valuenow="25"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                            >
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" :style="{
+                                width: progress + '%',
+                            }" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
                                 {{ progress }}%
                             </div>
                         </div>
@@ -36,38 +27,26 @@
                 </template>
                 <template v-else>
                     <template v-if="currentLesson.lesson.lesson_type_id == 1">
-                        <video-component
-                            :key="currentLesson.lesson.lessonResource.id"
-                        ></video-component>
+                        <video-component :key="currentLesson.lesson.lessonResource.id"></video-component>
                     </template>
 
                     <template v-if="currentLesson.lesson.lesson_type_id == 2">
-                        <image-component
-                            :key="currentLesson.lesson.lessonResource.id"
-                        ></image-component>
+                        <image-component :key="currentLesson.lesson.lessonResource.id"></image-component>
                     </template>
 
                     <template v-if="currentLesson.lesson.lesson_type_id == 3">
                         <compressed-component></compressed-component>
                     </template>
                     <template v-if="currentLesson.lesson.lesson_type_id == 4">
-                        <pdf-component
-                            :key="currentLesson.lesson.lessonResource.id"
-                        ></pdf-component>
+                        <pdf-component :key="currentLesson.lesson.lessonResource.id"></pdf-component>
                     </template>
 
                     <template v-if="currentLesson.lesson.lesson_type_id == 5">
-                        <activity-component
-                            :key="currentLesson.lesson.lessonResource.id"
-                        ></activity-component>
+                        <activity-component :key="currentLesson.lesson.lessonResource.id"></activity-component>
                     </template>
 
-                    <template
-                        v-else-if="currentLesson.lesson.lesson_type_id == 6"
-                    >
-                        <read-component
-                            :key="currentLesson.lesson.id"
-                        ></read-component>
+                    <template v-else-if="currentLesson.lesson.lesson_type_id == 6">
+                        <read-component :key="currentLesson.lesson.id"></read-component>
                     </template>
                 </template>
 
@@ -75,6 +54,7 @@
                 <!--     <video-component :options="playerOptions"></video-component>-->
             </div>
         </div>
+        <notifications group="foo" />
     </div>
 </template>
 

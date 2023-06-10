@@ -38,7 +38,7 @@ export default {
         lesson_type_id == 4 ||
         lesson_type_id == 6
       ) {
-        this.$store.dispatch("approvedLesson", this.$toastr);
+        this.$store.dispatch("approvedLesson", this.$notify);
         let currentPosition = this.position + 1;
         let last_position = this.last_position;
         if (currentPosition == last_position) {

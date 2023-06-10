@@ -48,7 +48,7 @@ export default {
             formData.append('file', this.file);
             this.$store.dispatch('submitFile', {
                 file: formData,
-                toast: this.$toastr
+                toast: this.$notify
             });
         },
 

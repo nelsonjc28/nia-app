@@ -382,11 +382,15 @@ export default {
 
                 this.$store.dispatch("saveFinalSurvey", {
                     response: this.finalSurvey,
-                    toast: this.$toastr,
+                    toast: this.$notify,
                 });
             } else {
-                console.log(this.$toastr.e("Debe responder a la actividad"))
-                this.$toastr.e("Debe responder a la actividad");
+                this.$notify({
+                        group: 'foo',
+                        title: 'Error',
+                        text: 'Debe responder a la actividad',
+                        type: 'danger',
+                    });
             }
         },
     },

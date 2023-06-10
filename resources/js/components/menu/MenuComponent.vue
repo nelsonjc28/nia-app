@@ -1,8 +1,5 @@
 <template>
-    <div
-        class="accordion accordion-icon accordion-border h-menu"
-        role="tablist"
-    >
+    <div class="accordion accordion-icon accordion-border h-menu" role="tablist">
         <b-card class="rounded-0" no-body lg="12" v-for="item in menuLessons" :key="item[0].id">
             <ul class="custom_ul ">
                 <a href="#" v-b-toggle="'collapse-' + item[0].id">
@@ -23,92 +20,38 @@
                 </a>
             </ul>
 
-            <b-collapse
-                :id="'collapse-' + item[0].id"
-                accordion="my-accordion"
-                role="tabpanel"
-            >
+            <b-collapse :id="'collapse-' + item[0].id" accordion="my-accordion" role="tabpanel">
                 <b-card-body>
                     <div v-for="lesson in item[1]" :key="'lesson' + lesson.id">
-                        <div
-                            class="d-inline-flex align-items-center ms-3"
-                            @click="loadLesson(lesson)"
-                        >
-                            <a
-                                v-if="lesson.status_lesson_id == 1"
-                                href="#"
-                                class="p-2 mb-0 text-success"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Completed"
-                            >
+                        <div class="d-inline-flex align-items-center ms-3" @click="loadLesson(lesson)">
+                            <a v-if="lesson.status_lesson_id == 1" href="#" class="p-2 mb-0 text-success"
+                                data-bs-toggle="tooltip" data-bs-placement="top" title="Completed">
                                 <i class="bi bi-check-circle-fill"></i>
                             </a>
-                            <a
-                                v-if="lesson.status_lesson_id == 2"
-                                href="#"
-                                class="p-2 mb-0 text-secondary"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Completed"
-                            >
+                            <a v-if="lesson.status_lesson_id == 2" href="#" class="p-2 mb-0 text-secondary"
+                                data-bs-toggle="tooltip" data-bs-placement="top" title="Completed">
                                 <i class="bi bi-lock-fill"></i>
                             </a>
-                            <a
-                                v-if="lesson.status_lesson_id == 3"
-                                href="#"
-                                class="p-2 mb-0 text-warning"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Completed"
-                            >
+                            <a v-if="lesson.status_lesson_id == 3" href="#" class="p-2 mb-0 text-warning"
+                                data-bs-toggle="tooltip" data-bs-placement="top" title="Completed">
                                 <i class="bi bi-unlock-fill"></i>
                             </a>
-                            <a
-                                v-if="lesson.status_lesson_id == 4"
-                                href="#"
-                                class="p-2 mb-0 text-danger"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Completed"
-                            >
+                            <a v-if="lesson.status_lesson_id == 4" href="#" class="p-2 mb-0 text-danger"
+                                data-bs-toggle="tooltip" data-bs-placement="top" title="Completed">
                                 <i class="bi bi-x-circle-fill"></i>
                             </a>
-                            <div
-                                class="ms-1 d-flex flex-column justify-content-center my-2"
-                            >
-                                <a
-                                    href="#"
-                                    class="d-inline-block text-primary mb-0 h6 fw-normal w-100px w-sm-200px w-md-200px"
-                                >
+                            <div class="ms-1 d-flex flex-column justify-content-center my-2">
+                                <a href="#"
+                                    class="d-inline-block text-primary mb-0 h6 fw-normal w-100px w-sm-200px w-md-200px">
                                     <span>{{ lesson.lesson_title }} </span>
                                 </a>
                                 <ul class="nav nav-divider small mb-0">
                                     <li class="nav-item">
-                                        <a
-                                            href="#"
-                                            class="text-success"
-                                            v-if="lesson.status_lesson_id == 1"
-                                            >Aprobado</a
-                                        >
-                                        <a
-                                            href="#"
-                                            class="text-secondary"
-                                            v-if="lesson.status_lesson_id == 2"
-                                            >Sin realizar</a
-                                        >
-                                        <a
-                                            href="#"
-                                            class="text-warning"
-                                            v-if="lesson.status_lesson_id == 3"
-                                            >Sin revisar</a
-                                        >
-                                        <a
-                                            href="#"
-                                            class="text-danger"
-                                            v-if="lesson.status_lesson_id == 4"
-                                            >Rechazado</a
-                                        >
+                                        <a href="#" class="text-success" v-if="lesson.status_lesson_id == 1">Aprobado</a>
+                                        <a href="#" class="text-secondary" v-if="lesson.status_lesson_id == 2">Sin
+                                            realizar</a>
+                                        <a href="#" class="text-warning" v-if="lesson.status_lesson_id == 3">Sin revisar</a>
+                                        <a href="#" class="text-danger" v-if="lesson.status_lesson_id == 4">Rechazado</a>
                                     </li>
                                 </ul>
                             </div>

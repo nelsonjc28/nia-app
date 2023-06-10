@@ -10,7 +10,7 @@
                     <!-- Feed ques item -->
                     <div class="col-12 col-sm-6">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option1' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_a == selectMultiple.responseActivity.selected_option ? true
-                        : false) : false">
+                            : false) : false">
                         <label class="btn btn-outline-primary w-100" :for="'option1' + index"
                             @click="selectOption(index, selectMultiple.response.id, selectMultiple.response.option_a)">{{
                                 selectMultiple.response.option_a
@@ -56,7 +56,6 @@
             <button class="btn btn-primary mt-3" @click="saveMultiple()">Guardar</button>
         </div>
     </div>
-
 </template>
 
 <script>
@@ -83,15 +82,21 @@ export default {
     methods: {
         ...mapMutations(["setCurrentLessons"]),
         saveMultiple() {
+
             let selectMultiple = this.$store.state.currentLesson.lesson.selectMultiple;
             if (this.response.length > 0 && selectMultiple.length == this.response.length) {
                 this.$store.dispatch('saveMultiple', {
                     response:
                         { response: this.response, attempts: this.attempts, hits: this.hit }
-                    , toast: this.$toastr
+                    , toast: this.$notify
                 });
             } else {
-                this.$toastr.e("Debe responder a la actividad");
+                this.$notify({
+                    group: 'foo',
+                    title: 'Error',
+                    text: 'Debe responder a la actividad',
+                    type: 'danger'
+                });
             }
         },
         selectOption(index, response_id, val) {
@@ -109,36 +114,76 @@ export default {
 
             if (selectMultiple.response_type_id == 1) {
                 if (val == selectMultiple.option_a) {
-                    this.$toastr.s("Exito", "Respuesta excitosa");
+                    this.$notify({
+                        group: 'foo',
+                        title: 'Exito',
+                        text: 'Respuesta excitosa',
+                        type:'success'
+                    });
                     this.hits(index, 1);
                 } else {
-                    this.$toastr.e("Error", "Respuesta incorrecta");
+                    this.$notify({
+                        group: 'foo',
+                        title: 'Error',
+                        text: 'Respuesta incorrecta',
+                        type: 'danger',
+                    });
                     this.hits(index, 0);
                 }
 
             } else if (selectMultiple.response_type_id == 2) {
                 if (val == selectMultiple.option_b) {
-                    this.$toastr.s("Exito", "Respuesta excitosa");
+                    this.$notify({
+                        group: 'foo',
+                        title: 'Exito',
+                        text: 'Respuesta excitosa',
+                        type:'success'
+                    });
                     this.hits(index, 1);
 
                 } else {
-                    this.$toastr.e("Error", "Respuesta incorrecta");
+                    this.$notify({
+                        group: 'foo',
+                        title: 'Error',
+                        text: 'Respuesta incorrecta',
+                        type: 'danger',
+                    });
                     this.hits(index, 0);
                 }
             } else if (selectMultiple.response_type_id == 3) {
                 if (val == selectMultiple.option_c) {
-                    this.$toastr.s("Exito", "Respuesta excitosa");
+                    this.$notify({
+                        group: 'foo',
+                        title: 'Exito',
+                        text: 'Respuesta excitosa',
+                        type:'success'
+                    });
                     this.hits(index, 1);
                 } else {
-                    this.$toastr.e("Error", "Respuesta incorrecta");
+                    this.$notify({
+                        group: 'foo',
+                        title: 'Error',
+                        text: 'Respuesta incorrecta',
+                        type: 'danger',
+                    });
                     this.hits(index, 0);
                 }
             } else if (selectMultiple.response_type_id == 4) {
                 if (val == selectMultiple.option_d) {
-                    this.$toastr.s("Exito", "Respuesta excitosa");
+                    this.$notify({
+                        group: 'foo',
+                        title: 'Exito',
+                        text: 'Respuesta excitosa',
+                        type:'success'
+                    });
                     this.hits(index, 1);
                 } else {
-                    this.$toastr.e("Error", "Respuesta incorrecta");
+                    this.$notify({
+                        group: 'foo',
+                        title: 'Error',
+                        text: 'Respuesta incorrecta',
+                        type: 'danger',
+                    });
                     this.hits(index, 1);
                 }
             }
