@@ -42,25 +42,33 @@ class CurrentLessonController extends Controller
         if ($enlist_lesson_id != null && $enlist_lesson_id != 0) {
             $enlistLesson = EnlistLesson::where('id', $enlist_lesson_id)->first();
         } else {
-            $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
-                ->select([
-                    'enlist_lessons.id as id',
-                    'enlist_lessons.enlist_id',
-                    'enlist_lessons.lesson_id',
-                    'enlist_lessons.status_lesson_id',
-                    'lessons.position as position',
-                ])->where('enlist_lessons.enlist_id', $enlist->id);
-
             if ($position != null) {
-                $enlistLesson = $enlistLesson->where('lessons.position', $position);
+                $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
+                    ->select([
+                        'enlist_lessons.id as id',
+                        'enlist_lessons.enlist_id',
+                        'enlist_lessons.lesson_id',
+                        'enlist_lessons.status_lesson_id',
+                        'lessons.position as position',
+                    ])->where('enlist_lessons.enlist_id', $enlist->id)
+                    ->where('lessons.position', $position)->first();
             } else {
-                $enlistLesson = $enlistLesson->where('enlist_lessons.status_lesson_id', self::SIN_REALIZAR);
+                $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
+                    ->select([
+                        'enlist_lessons.id as id',
+                        'enlist_lessons.enlist_id',
+                        'enlist_lessons.lesson_id',
+                        'enlist_lessons.status_lesson_id',
+                        'lessons.position as position',
+                    ])->where('enlist_lessons.enlist_id', $enlist->id)
+                    ->where('enlist_lessons.status_lesson_id', self::SIN_REALIZAR)
+                    ->orderBy('lessons.position', 'ASC')->first();
             }
-            $enlistLesson = $enlistLesson->orderBy('lessons.position', 'ASC')->first();
 
             if ($enlistLesson == null) {
                 $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
-                    ->where('status_lesson_id', self::APROBADO)->orderBy('updated_at', 'DESC')->first();
+                    ->where('status_lesson_id', self::APROBADO)
+                    ->orderBy('created_at', 'DESC')->first();
             }
         }
 
