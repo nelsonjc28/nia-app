@@ -45,7 +45,7 @@ class MenuController extends Controller
                         'enlist_lessons.id as enlist_lessons_id',
                         'enlist_lessons.status_lesson_id',
                     ])->where('lessons.chapter_id', $chapter->id)
-                    ->orderBy('lessons.position')->get();
+                    ->orderBy('lessons.position','ASC')->get();
 
                 return [$chapter, $lessons];
             });
