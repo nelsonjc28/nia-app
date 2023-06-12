@@ -74,12 +74,10 @@ class ActivityAnswerController extends Controller
             'enlist_lesson_id' => $enlistLesson->id,
             'user_id' => $user_id,
         ]);
-        $user = User::find(69);
-        /* dd($user); */
-       /*  try { */
-            Notification::send($user/* $enlistLesson->enlist->course->user */, new UserAnsweredActivity());
-       /*  } catch (\Exception $e) {
-        } */
+         try { 
+            Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
+         } catch (\Exception $e) {
+        } 
         return response()->json($enlistLesson);
     }
 
