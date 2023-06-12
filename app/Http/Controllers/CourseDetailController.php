@@ -23,6 +23,7 @@ class CourseDetailController extends Controller
 
     public function detailSearch(Request $request, Course $course)
     {
+        // dd($course);
         $password = null;
         $category = $course->category;
         $listedUser = 0;
@@ -34,6 +35,7 @@ class CourseDetailController extends Controller
         }
         if ($request->password == $category->password) {
             $password = 1;
+            return redirect()->route('coursedetail', [$course->id]);
         } else {
             if ($request->password == null) {
                 return response()->view('student.courseDetail.detail2', compact('category', 'password', 'course', 'listedUser', 'coursesCount', 'studentsCount'));
