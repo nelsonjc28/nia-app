@@ -11,6 +11,7 @@ use App\Models\Enlist;
 use App\Models\EnlistLesson;
 use App\Models\Lesson;
 use App\Models\User;
+use App\Notifications\UserAnsweredActivity;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 
