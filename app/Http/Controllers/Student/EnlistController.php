@@ -12,6 +12,8 @@ use App\Models\EnlistLesson;
 use App\Models\Lesson;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
+
 
 class EnlistController extends Controller
 {
