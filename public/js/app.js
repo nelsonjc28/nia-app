@@ -8896,6 +8896,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
     getCurrentLessons: function getCurrentLessons(_ref, nextPosition) {
       var context = _ref.context,
         commit = _ref.commit;
+      console.log(nextPosition);
       var url = '';
       if (this.state.enlist_lesson_id != null) {
         url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id, "/").concat(this.state.enlist_lesson_id);
