@@ -6881,6 +6881,13 @@ var render = function render() {
     attrs: {
       id: " question_block"
     }
+  }, [_c("form", {
+    on: {
+      submit: function submit($event) {
+        $event.preventDefault();
+        return _vm.savefinalSurvey();
+      }
+    }
   }, [_c("div", {
     staticClass: "question",
     attrs: {
@@ -7018,7 +7025,7 @@ var render = function render() {
     attrs: {
       "for": "q22"
     }
-  }, [_vm._v("\n                                Bueno")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                    Bueno")])]), _vm._v(" "), _c("div", {
     staticClass: "col-12 col-md-3"
   }, [_c("input", {
     directives: [{
@@ -7112,7 +7119,7 @@ var render = function render() {
     attrs: {
       "for": "q33"
     }
-  }, [_vm._v("\n                                Algunas cosas")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                    Algunas cosas")])]), _vm._v(" "), _c("div", {
     staticClass: "col-3 col-md-3"
   }, [_c("input", {
     directives: [{
@@ -7142,7 +7149,7 @@ var render = function render() {
     attrs: {
       "for": "q32"
     }
-  }, [_vm._v("\n                                Muy pocas cosas")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                    Muy pocas cosas")])]), _vm._v(" "), _c("div", {
     staticClass: "col-3 col-md-3"
   }, [_c("input", {
     directives: [{
@@ -7172,7 +7179,7 @@ var render = function render() {
     attrs: {
       "for": "q31"
     }
-  }, [_vm._v("\n                                No")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                    No")])]), _vm._v(" "), _c("div", {
     staticClass: "col-12"
   }, [_c("textarea", {
     directives: [{
@@ -7262,7 +7269,7 @@ var render = function render() {
     attrs: {
       "for": "q41"
     }
-  }, [_vm._v("\n                                No")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                    No")])]), _vm._v(" "), _c("div", {
     staticClass: "col-12"
   }, [_c("textarea", {
     directives: [{
@@ -7651,7 +7658,7 @@ var render = function render() {
     attrs: {
       "for": "q73"
     }
-  }, [_vm._v("\n                                En su mayoría")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                    En su mayoría")])]), _vm._v(" "), _c("div", {
     staticClass: "col-3 col-md-3"
   }, [_c("input", {
     directives: [{
@@ -7711,7 +7718,7 @@ var render = function render() {
     attrs: {
       "for": "q71"
     }
-  }, [_vm._v("No\n                            ")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("No\n                                ")])]), _vm._v(" "), _c("div", {
     staticClass: "col"
   }, [_c("textarea", {
     directives: [{
@@ -7801,7 +7808,7 @@ var render = function render() {
     attrs: {
       "for": "q83"
     }
-  }, [_vm._v("\n                                En su mayoría")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                    En su mayoría")])]), _vm._v(" "), _c("div", {
     staticClass: "col-3 col-md-3"
   }, [_c("input", {
     directives: [{
@@ -7861,7 +7868,7 @@ var render = function render() {
     attrs: {
       "for": "q81"
     }
-  }, [_vm._v("No\n                            ")])]), _vm._v(" "), _c("textarea", {
+  }, [_vm._v("No\n                                ")])]), _vm._v(" "), _c("textarea", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -7948,7 +7955,7 @@ var render = function render() {
     attrs: {
       "for": "q93"
     }
-  }, [_vm._v("\n                                En su mayoría")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                    En su mayoría")])]), _vm._v(" "), _c("div", {
     staticClass: "col-3 col-md-3"
   }, [_c("input", {
     directives: [{
@@ -8008,7 +8015,7 @@ var render = function render() {
     attrs: {
       "for": "q91"
     }
-  }, [_vm._v("No\n                            ")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("No\n                                ")])]), _vm._v(" "), _c("div", {
     staticClass: "col-12"
   }, [_c("textarea", {
     directives: [{
@@ -8064,19 +8071,7 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q10", $event.target.value);
       }
     }
-  })])])])])])]), _vm._v(" "), _c("div", {
-    staticClass: "col-md-12 d-flex justify-content-center"
-  }, [_c("button", {
-    staticClass: "btn btn-md btn-primary",
-    attrs: {
-      type: "submit"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.savefinalSurvey();
-      }
-    }
-  }, [_vm._v("\n            Enviar encuesta\n        ")])])]);
+  })])])])])])]), _vm._v(" "), _vm._m(10)])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -8085,7 +8080,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                ¿Qué fue lo que más te gusto del curso?\n                            ")])]);
+  }, [_vm._v("\n                                    ¿Qué fue lo que más te gusto del curso?\n                                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8093,7 +8088,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12 col-md-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                Califica el curso por su valor y utilidad.\n                            ")])]);
+  }, [_vm._v("\n                                    Califica el curso por su valor y utilidad.\n                                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8101,7 +8096,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12 col-md-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                ¿Sientes que puedes aplicar el curso a tu\n                                puesto y a tu vida? Explica tu respuesta\n                            ")])]);
+  }, [_vm._v("\n                                    ¿Sientes que puedes aplicar el curso a tu\n                                    puesto y a tu vida? Explica tu respuesta\n                                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8109,7 +8104,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12 col-md-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                ¿Se te hizo práctico realizar el curso en\n                                línea? Explica tu respuesta\n                            ")])]);
+  }, [_vm._v("\n                                    ¿Se te hizo práctico realizar el curso en\n                                    línea? Explica tu respuesta\n                                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8117,7 +8112,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12 col-md-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                Califica la longitud del curso. Explica tu\n                                respuesta\n                            ")])]);
+  }, [_vm._v("\n                                    Califica la longitud del curso. Explica tu\n                                    respuesta\n                                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8125,7 +8120,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12 col-md-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                Califica las referencias y los datos del\n                                curso. Explica tu respuesta.\n                            ")])]);
+  }, [_vm._v("\n                                    Califica las referencias y los datos del\n                                    curso. Explica tu respuesta.\n                                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8133,7 +8128,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12 col-md-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                ¿Los ensayos te hicieron reflexionar y te\n                                ayudaron a retener y aplicar el\n                                conocimiento? Explica tu respuesta.\n                            ")])]);
+  }, [_vm._v("\n                                    ¿Los ensayos te hicieron reflexionar y te\n                                    ayudaron a retener y aplicar el\n                                    conocimiento? Explica tu respuesta.\n                                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8141,7 +8136,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12 col-md-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                ¿Los demos te ayudaron a comprender mejor\n                                los conceptos y a aplicarlos a tu puesto?\n                                Explica tu respuesta.\n                            ")])]);
+  }, [_vm._v("\n                                    ¿Los demos te ayudaron a comprender mejor\n                                    los conceptos y a aplicarlos a tu puesto?\n                                    Explica tu respuesta.\n                                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8149,7 +8144,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12 col-md-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                ¿Los ejercicios prácticos presenciales te\n                                ayudaron a aplicar los escenarios en tu\n                                puesto y en tu vida? Explica tu respuesta.\n                            ")])]);
+  }, [_vm._v("\n                                    ¿Los ejercicios prácticos presenciales te\n                                    ayudaron a aplicar los escenarios en tu\n                                    puesto y en tu vida? Explica tu respuesta.\n                                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8157,7 +8152,18 @@ var staticRenderFns = [function () {
     staticClass: "col-12 col-md-12"
   }, [_c("p", {
     staticClass: "h5"
-  }, [_vm._v("\n                                10. ¿Qué mejorarías del curso? Se detallado.\n                                De esta forma nos ayudas a que el resto del\n                                personal se beneficie de los cambios\n                                realizados.\n                            ")])]);
+  }, [_vm._v("\n                                    10. ¿Qué mejorarías del curso? Se detallado.\n                                    De esta forma nos ayudas a que el resto del\n                                    personal se beneficie de los cambios\n                                    realizados.\n                                ")])]);
+}, function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", {
+    staticClass: "col-md-12 d-flex justify-content-center"
+  }, [_c("button", {
+    staticClass: "btn btn-md btn-primary",
+    attrs: {
+      type: "submit"
+    }
+  }, [_vm._v("\n                Enviar encuesta\n            ")])]);
 }];
 render._withStripped = true;
 
