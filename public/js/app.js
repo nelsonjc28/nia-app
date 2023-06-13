@@ -8536,13 +8536,13 @@ var staticRenderFns = [function () {
     }
   }, [_c("h4", {
     staticClass: "alert-heading"
-  }, [_vm._v("El curso ha finalizado!")]), _vm._v(" "), _c("p", [_vm._v("Gracias por haber culminado nuentro curso.\n          ")])]);
+  }, [_vm._v("El curso ha finalizado!")]), _vm._v(" "), _c("p", [_vm._v("Gracias por haber culminado nuestro curso.\n          ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
   return _c("div", {
     staticClass: "col align-self-center"
-  }, [_c("p", [_vm._v(" Haz llegado a la ultima clase, pero aun tienes clases pendinetes por evaluación. Atento a las\n              notificaciones de tu instructor")]), _vm._v(" "), _c("img", {
+  }, [_c("p", [_vm._v(" Haz llegado a la ultima clase, pero aun tienes clases pendientes por evaluación. Atento a las\n              notificaciones de tu instructor")]), _vm._v(" "), _c("img", {
     staticClass: "img-fluid",
     attrs: {
       src: "https://media.giphy.com/media/26ufmAlKt4ne2JDnq/giphy.gif"
