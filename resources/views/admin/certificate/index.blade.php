@@ -123,7 +123,7 @@
     let table = new DataTable('.table');
     $(document).ready(function() {
 
-      $('.btn-delete').on('click', function() {
+      $('table').on('click','.btn-delete', function() {
         btn = $(this);
         Swal.fire({
           title: 'Esta seguro que desea eliminar?',
