@@ -5629,10 +5629,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     send: function send() {
-      this.$store.dispatch('send', {
-        response: this.response,
-        toast: this.$notify
-      });
+      if (this.response.length > 0) {
+        this.$store.dispatch('send', {
+          response: this.response,
+          toast: this.$notify
+        });
+      } else {
+        this.$notify({
+          group: 'foo',
+          title: 'Error',
+          text: 'Debe responder a la actividad',
+          type: 'danger'
+        });
+      }
     },
     loadResponse: function loadResponse() {
       var _this = this;
