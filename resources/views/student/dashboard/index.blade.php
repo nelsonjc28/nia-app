@@ -245,7 +245,7 @@
                                                             <!-- Info -->
                                                             <div class="overflow-hidden">
                                                                 @php
-                                                                    $percentege = number_format((count($completed_lessons[$key]) / $lessons_by_enlist[$key]) * 100, 2);
+                                                                    $percentege = number_format((count($completed_lessons[$key]) / $total_completed_lessons[$key]) * 100, 2);
                                                                 @endphp
                                                                 <h6 class="mb-0 text-end">{{ floor($percentege) . '%' }}</h6>
                                                                 <div class="progress progress-sm bg-primary bg-opacity-10">
