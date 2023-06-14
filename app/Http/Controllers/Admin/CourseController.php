@@ -141,6 +141,7 @@ class CourseController extends Controller
             }
         }
 
+        
         // dd(($data['suscritos']));
         return view('admin.course.suscritos', $data);
 
