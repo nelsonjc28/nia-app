@@ -133,8 +133,8 @@ Route::DELETE('/language/destroy/{language}', [LanguageController::class, 'delet
 
 
 //course
-Route::get('/course/{instructor?}', [CourseController::class, 'index'])->name('course');
 Route::get('/course/create', [CourseController::class, 'create'])->name('course.create');
+Route::get('/course/{instructor?}', [CourseController::class, 'index'])->name('course');
 Route::post('/course/store', [CourseController::class, 'store'])->name('course.store');
 Route::get('/course/edit/{course}', [CourseController::class, 'edit'])->name('course.edit');
 Route::get('/courses/all', [CourseController::class, 'coursesAll'])->name('course.all');

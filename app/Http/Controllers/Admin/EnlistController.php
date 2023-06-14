@@ -217,11 +217,10 @@ class EnlistController extends Controller
         } catch (\Exception $e) {
         }
 
-        $completed_lessons = EnlistLesson::where('enlist_id', $enlistLesson->enlist->id)->whereIn('status_lesson_id', [1, 3, 4])->count();
+        $completed_lessons = EnlistLesson::where('enlist_id', $enlistLesson->enlist->id)->where('status_lesson_id', 1)->count();
         $enlistLessonCount = EnlistLesson::where('enlist_id', $enlistLesson->enlist->id)->count();
-        $percentege = number_format(($completed_lessons / $enlistLessonCount) * 100, 2);
 
-        if ($percentege == '100.00') {
+        if ($completed_lessons == $enlistLessonCount) {
             $this->certificate($enlistLesson);
         }
 
@@ -235,11 +234,15 @@ class EnlistController extends Controller
         $course = $enlistLesson->enlist->course;
 
         if ($haveCertificate) {
-            Certificate::create([
-                'enlist_id' => $enlistLesson->enlist->id,
-                'course_id' => $course->id,
-                'user_id' => $enlistLesson->enlist->user->id,
-            ]);
+            $userHasCertificate = Certificate::where('enlist_id', $enlistLesson->enlist->id)
+                ->where('course_id', $course->id)->count();
+            if ($userHasCertificate == 0) {
+                Certificate::create([
+                    'enlist_id' => $enlistLesson->enlist->id,
+                    'course_id' => $course->id,
+                    'user_id' => $enlistLesson->enlist->user->id,
+                ]);
+            }
         }
     }
 

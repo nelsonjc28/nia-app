@@ -45,16 +45,25 @@ export default {
                 this.$store.dispatch('saveTest', { response: this.response, toast: this.$notify });
             } else {
                 this.$notify({
-                group: 'foo',
-                title: 'Error',
-                text: 'Debe responder a la actividad',
-                type:'danger'
-            });
+                    group: 'foo',
+                    title: 'Error',
+                    text: 'Debe responder a la actividad',
+                    type: 'danger'
+                });
             }
         },
         send() {
-            
-             this.$store.dispatch('send', { response: this.response, toast: this.$notify });
+            if (this.response.length > 0) {
+                this.$store.dispatch('send', { response: this.response, toast: this.$notify });
+
+            } else {
+                this.$notify({
+                    group: 'foo',
+                    title: 'Error',
+                    text: 'Debe responder a la actividad',
+                    type: 'danger'
+                });
+            }
         },
         loadResponse() {
             let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;

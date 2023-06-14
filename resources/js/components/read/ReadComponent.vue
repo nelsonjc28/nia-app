@@ -63,13 +63,13 @@
         <div class="mr-2" v-if="currentLesson.lesson.lessonContent.title == 'El curso ha finalizado'">
           <div role="alert" class="alert alert-success" >
             <h4 class="alert-heading">El curso ha finalizado!</h4>
-            <p>Gracias por haber culminado nuentro curso.
+            <p>Gracias por haber culminado nuestro curso.
             </p>
           </div>
 
           <div class="col-9" v-if="progress != 100">
             <div class="col align-self-center">
-              <p> Haz llegado a la ultima clase, pero aun tienes clases pendinetes por evaluación. Atento a las
+              <p> Haz llegado a la ultima clase, pero aun tienes clases pendientes por evaluación. Atento a las
                 notificaciones de tu instructor</p>
               <img class="img-fluid" src="https://media.giphy.com/media/26ufmAlKt4ne2JDnq/giphy.gif">
             </div>
