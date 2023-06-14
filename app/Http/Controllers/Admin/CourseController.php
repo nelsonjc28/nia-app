@@ -102,7 +102,7 @@ class CourseController extends Controller
                 $data['total_lessons'][] = count(Lesson::where('chapter_id', $chapter['id'])->get());
                 
             }
-            $data['lessons_by_enlist'] = array_sum($data['total_lessons']) - 1;
+            $data['lessons_by_enlist'] = array_sum($data['total_lessons']);
             
             $data['completed_lessons'] = [];
             $data['total_completed_lessons'] = [];
@@ -131,7 +131,7 @@ class CourseController extends Controller
                 $data['total_lessons'][] = count(Lesson::where('chapter_id', $chapter['id'])->get());
                 
             }
-            $data['lessons_by_enlist'] = array_sum($data['total_lessons']) - 1;
+            $data['lessons_by_enlist'] = array_sum($data['total_lessons']);
             
             $data['completed_lessons'] = [];
             $data['total_completed_lessons'] = [];
