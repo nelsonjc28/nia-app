@@ -143,9 +143,11 @@
                                 <!-- Table data -->
                                 <td>
                                     @if ($course->state_id == '1')
-                                        <a href="{{ route('change.status', [$course->id]) }}"><span class="badge bg-success bg-opacity-15 text-success">{{ $course->state->name }}</span></a>    
+                                        <a href="{{ route('change.status', [$course->id]) }}"><span
+                                                class="badge bg-success bg-opacity-15 text-success">{{ $course->state->name }}</span></a>
                                     @else
-                                        <a href="{{ route('change.status', [$course->id]) }}"><span class="badge bg-danger bg-opacity-15 text-danger">{{ $course->state->name }}</span></a>
+                                        <a href="{{ route('change.status', [$course->id]) }}"><span
+                                                class="badge bg-danger bg-opacity-15 text-danger">{{ $course->state->name }}</span></a>
                                     @endif
                                 </td>
 
@@ -153,41 +155,45 @@
                                 <td>
                                     <div class="row">
                                         @if (Auth::user()->role_id == 1)
-                                        <div class="col-md-4">
-                                            <a href="{{ route('course.edit', $course->id) }}"
-                                                class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
-                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Editar">
-                                                <i class="bi bi-pencil-square"></i>
-                                            </a>
-                                        </div>
+                                            <div class="col-md-4">
+                                                <a href="{{ route('course.edit', $course->id) }}"
+                                                    class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Editar">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </a>
+                                            </div>
                                         @endif
                                         @if (Auth::user()->role_id == 2)
-                                        <div class="col-md-4">
-                                            <a href="{{ route('studentViewContent', $course->id) }}"
-                                                class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
-                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Ver">
-                                                <i class="fas fa-eye"></i>
-                                            </a>
-                                        </div>
+                                            <div class="col-md-4">
+                                                <a href="{{ route('studentViewContent', $course->id) }}"
+                                                    class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Ver">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </div>
                                         @endif
-                                        <div class="col-md-4">
-                                            <a href="{{ route('course.copy', $course->id) }}"
-                                                class="btn btn-info-soft btn-round me-1 mb-1 mb-md-0"
-                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Copiar">
-                                                <i class="bi bi-clipboard-data"></i>
-                                            </a>
-                                        </div>
+                                        @if (Auth::user()->role_id == 1)
+                                            <div class="col-md-4">
+                                                <a href="{{ route('course.copy', $course->id) }}"
+                                                    class="btn btn-info-soft btn-round me-1 mb-1 mb-md-0"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Copiar">
+                                                    <i class="bi bi-clipboard-data"></i>
+                                                </a>
+                                            </div>
 
-                                        <div class="col-md-3">
-                                            <form method="post" action="{{ route('course.delete', $course->id) }}"
-                                                class="form-horizontal form-label-left">
-                                                @csrf
-                                                {{ method_field('DELETE') }}
-                                                <button type="button" class="btn btn-danger-soft btn-round mb-0 btn-delete"
-                                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Borrar"><i
-                                                        class="bi bi-trash"></i></button>
-                                            </form>
-                                        </div>
+                                            <div class="col-md-3">
+                                                <form method="post" action="{{ route('course.delete', $course->id) }}"
+                                                    class="form-horizontal form-label-left">
+                                                    @csrf
+                                                    {{ method_field('DELETE') }}
+                                                    <button type="button"
+                                                        class="btn btn-danger-soft btn-round mb-0 btn-delete"
+                                                        data-bs-toggle="tooltip" data-bs-placement="top" title="Borrar"><i
+                                                            class="bi bi-trash"></i></button>
+                                                </form>
+                                            </div>
+                                        @endif
+
                                     </div>
                                 </td>
 
@@ -220,13 +226,15 @@
         $(document).ready(function() {
 
             $('#myTable').DataTable({
-                order:[['4', 'asc']],
+                order: [
+                    ['4', 'asc']
+                ],
                 ordering: true,
                 responsive: true,
                 language: {
                     emptyTable: "No hay datos disponibles en la tabla"
                 }
-               
+
             });
 
             $('.btn-delete').on('click', function() {
