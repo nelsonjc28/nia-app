@@ -7,7 +7,8 @@
         <a href="{{ url()->previous() }}" class="btn btn-primary next-btn mb-0"><i class="fas fa-arrow-left"></i></a>
     </div>
     <section style="padding-top: 1.5rem">
-        <form method="POST" action="{{ route('save.evaluar', [$activity->id]) }}" enctype="multipart/form-data" id="evaluacionForm">
+        <form method="POST" action="{{ route('save.evaluar', [$activity->id]) }}" enctype="multipart/form-data"
+            id="evaluacionForm">
             @csrf
             <div class="row">
                 <div class="col-6">
@@ -72,7 +73,8 @@
                                             <input type="radio" class="btn-check" name="status" id="success-outlined"
                                                 autocomplete="off" value="1"
                                                 {{ $enlist_lessons->statusLesson->id == '1' ? 'checked' : '' }}>
-                                            <label class="btn btn-outline-success" for="success-outlined">{{ $enlist_lessons->pdf != null ? 'Realizado' : 'Aprobado' }}</label>
+                                            <label class="btn btn-outline-success"
+                                                for="success-outlined">{{ $enlist_lessons->pdf != null ? 'Realizado' : 'Aprobado' }}</label>
 
                                             <input type="radio" class="btn-check" name="status" id="danger-outlined"
                                                 autocomplete="off" value="4"
@@ -89,13 +91,16 @@
                                         </div>
                                         <div class="col-12" style="margin-top: 0px;">
                                             <label class="form-label">Observación:</label>
-                                            <textarea class="form-control" name="observacion" id="observacion" type="text">
-                                            @if ($answer == 'seleccion' || $answer == 'file')
-                                            @if ($comment != null)
-                                            {{ $comment['mensaje'] }}
-                                            @endif
-                                            @endif
-                                            </textarea>
+                                            @php
+                                                $content = '';
+                                                if ($answer == 'seleccion' || $answer == 'file') {
+                                                    if ($comment != null) {
+                                                        $content = $comment['mensaje'];
+                                                    }
+                                                }
+                                                
+                                            @endphp
+                                            <textarea class="form-control" name="observacion" id="observacion" type="text">{{ $content }}</textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -163,11 +168,11 @@
                                 $countAnswers = count($answer);
                                 $countComments = count($comments);
                             @endphp
-                            @if ($countComments > $countAnswers)    
+                            @if ($countComments > $countAnswers)
                                 @php
                                     $newcomments = array_slice($comments, $countAnswers);
                                 @endphp
-                                @foreach ($newcomments as $comment)  
+                                @foreach ($newcomments as $comment)
                                     <p>
                                     <h4>Observacion:</h4>
                                     </p>
