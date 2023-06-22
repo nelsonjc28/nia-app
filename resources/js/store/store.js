@@ -109,7 +109,7 @@ const store = new Vuex.Store({
         getCurrentLessons({ context, commit }, nextPosition) {
             console.log(nextPosition);
             let url = '';
-            if (this.state.enlist_lesson_id != null) {
+            if (this.state.enlist_lesson_id != null && nextPosition == null) {
                 url = `${window.location.origin}/api/get/lesson/${this.state.enlist_id}/${this.state.enlist_lesson_id}`
                 commit('setEnlistLessonId')
             } else if (nextPosition != null) {

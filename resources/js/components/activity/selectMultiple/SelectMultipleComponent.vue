@@ -8,7 +8,7 @@
 
                 <div class="row ">
                     <!-- Feed ques item -->
-                    <div class="col-12 col-sm-6">
+                    <div class="col-12">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option1' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_a == selectMultiple.responseActivity.selected_option ? true
                             : false) : false">
                         <label class="btn btn-outline-primary w-100" :for="'option1' + index"
@@ -17,7 +17,7 @@
                             }}</label>
                     </div>
                     <!-- Feed ques item -->
-                    <div class="col-12 col-sm-6">
+                    <div class="col-12">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option2' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_b == selectMultiple.responseActivity.selected_option ? true : false
                         ) : false">
                         <label class="btn btn-outline-primary w-100" :for="'option2' + index"
@@ -26,7 +26,7 @@
                             }}</label>
                     </div>
                     <!-- Feed ques item -->
-                    <div class="col-12 col-sm-6">
+                    <div class="col-12">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option3' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_c == selectMultiple.responseActivity.selected_option ? true : false
                         ) : false">
                         <label class="btn btn-outline-primary w-100" :for="'option3' + index"
@@ -35,7 +35,7 @@
                             }}</label>
                     </div>
                     <!-- Feed ques item -->
-                    <div class="col-12 col-sm-6">
+                    <div class="col-12">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option4' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_d == selectMultiple.responseActivity.selected_option ? true : false
                         ) : false">
                         <label class="btn btn-outline-primary w-100" :for="'option4' + index"

@@ -5766,6 +5766,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.$store.dispatch("approvedLesson", this.$notify);
         var currentPosition = this.position + 1;
         var last_position = this.last_position;
+        //dispara el cambio a la ultima leccion
         if (currentPosition == last_position) {
           this.$store.dispatch("getCurrentLessons", nextPosition);
         }
@@ -6353,7 +6354,7 @@ var render = function render() {
     }, [_vm._v(_vm._s(selectMultiple.response.question))]), _vm._v(" "), _c("div", {
       staticClass: "row"
     }, [_c("div", {
-      staticClass: "col-12 col-sm-6"
+      staticClass: "col-12"
     }, [_c("input", {
       staticClass: "btn-check",
       attrs: {
@@ -6375,7 +6376,7 @@ var render = function render() {
         }
       }
     }, [_vm._v(_vm._s(selectMultiple.response.option_a))])]), _vm._v(" "), _c("div", {
-      staticClass: "col-12 col-sm-6"
+      staticClass: "col-12"
     }, [_c("input", {
       staticClass: "btn-check",
       attrs: {
@@ -6397,7 +6398,7 @@ var render = function render() {
         }
       }
     }, [_vm._v(_vm._s(selectMultiple.response.option_b))])]), _vm._v(" "), _c("div", {
-      staticClass: "col-12 col-sm-6"
+      staticClass: "col-12"
     }, [_c("input", {
       staticClass: "btn-check",
       attrs: {
@@ -6419,7 +6420,7 @@ var render = function render() {
         }
       }
     }, [_vm._v(_vm._s(selectMultiple.response.option_c))])]), _vm._v(" "), _c("div", {
-      staticClass: "col-12 col-sm-6"
+      staticClass: "col-12"
     }, [_c("input", {
       staticClass: "btn-check",
       attrs: {
@@ -8913,7 +8914,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
         commit = _ref.commit;
       console.log(nextPosition);
       var url = '';
-      if (this.state.enlist_lesson_id != null) {
+      if (this.state.enlist_lesson_id != null && nextPosition == null) {
         url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id, "/").concat(this.state.enlist_lesson_id);
         commit('setEnlistLessonId');
       } else if (nextPosition != null) {

@@ -41,6 +41,7 @@ export default {
         this.$store.dispatch("approvedLesson", this.$notify);
         let currentPosition = this.position + 1;
         let last_position = this.last_position;
+        //dispara el cambio a la ultima leccion
         if (currentPosition == last_position) {
           this.$store.dispatch("getCurrentLessons", nextPosition);
         }
