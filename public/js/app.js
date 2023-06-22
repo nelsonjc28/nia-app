@@ -5631,11 +5631,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     send: function send() {
-      if (this.response.length > 0) {
-        this.$store.dispatch('send', {
-          response: this.response,
-          toast: this.$notify
-        });
+      if (typeof this.response === 'string') {
+        if (this.response.length > 0) {
+          this.$store.dispatch('send', {
+            response: this.response,
+            toast: this.$notify
+          });
+        }
       } else {
         this.$notify({
           group: 'foo',

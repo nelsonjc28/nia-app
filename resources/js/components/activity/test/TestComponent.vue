@@ -55,9 +55,11 @@ export default {
             }
         },
         send() {
-            if (this.response.length > 0) {
-                this.$store.dispatch('send', { response: this.response, toast: this.$notify });
+            if (typeof this.response === 'string') {
+                if (this.response.length > 0) {
+                    this.$store.dispatch('send', { response: this.response, toast: this.$notify });
 
+                }
             } else {
                 this.$notify({
                     group: 'foo',
