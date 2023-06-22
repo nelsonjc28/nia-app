@@ -5614,11 +5614,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapMutations)(["setCurrentLessons"])), {}, {
     saveTest: function saveTest() {
-      if (this.response.length > 0) {
-        this.$store.dispatch('saveTest', {
-          response: this.response,
-          toast: this.$notify
-        });
+      if (typeof this.response === 'string') {
+        if (this.response.length > 0) {
+          this.$store.dispatch('saveTest', {
+            response: this.response,
+            toast: this.$notify
+          });
+        }
       } else {
         this.$notify({
           group: 'foo',
