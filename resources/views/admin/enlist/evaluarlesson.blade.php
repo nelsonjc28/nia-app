@@ -198,7 +198,7 @@
                         <label class="form-label">
                             <h5>Selección Multiple</h5>
                         </label>
-                        <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+                        <table class="table table-responsive table-dark-gray align-middle p-4 mb-0 table-hover">
                             <thead>
                                 <tr>
                                     <th scope="col">#</th>
