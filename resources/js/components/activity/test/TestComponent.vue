@@ -44,6 +44,13 @@ export default {
             if (typeof this.response === 'string') {
                 if (this.response.length > 0) {
                     this.$store.dispatch('saveTest', { response: this.response, toast: this.$notify });
+                }else{
+                    this.$notify({
+                    group: 'foo',
+                    title: 'Error',
+                    text: 'Debe responder a la actividad',
+                    type: 'danger'
+                });
                 }
             } else {
                 this.$notify({
@@ -59,6 +66,13 @@ export default {
                 if (this.response.length > 0) {
                     this.$store.dispatch('send', { response: this.response, toast: this.$notify });
 
+                }else{
+                    this.$notify({
+                    group: 'foo',
+                    title: 'Error',
+                    text: 'Debe responder a la actividad',
+                    type: 'danger'
+                });
                 }
             } else {
                 this.$notify({

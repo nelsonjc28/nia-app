@@ -5620,6 +5620,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             response: this.response,
             toast: this.$notify
           });
+        } else {
+          this.$notify({
+            group: 'foo',
+            title: 'Error',
+            text: 'Debe responder a la actividad',
+            type: 'danger'
+          });
         }
       } else {
         this.$notify({
@@ -5636,6 +5643,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           this.$store.dispatch('send', {
             response: this.response,
             toast: this.$notify
+          });
+        } else {
+          this.$notify({
+            group: 'foo',
+            title: 'Error',
+            text: 'Debe responder a la actividad',
+            type: 'danger'
           });
         }
       } else {
