@@ -199,7 +199,7 @@
                             <h5>Selección Multiple</h5>
                         </label>
                         <div class="table-responsive border-0">
-                            <table class="tabletable-dark-gray align-middle p-4 mb-0 table-hover">
+                            <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
                                 <thead>
                                     <tr>
                                         <th scope="col">#</th>
