@@ -156,7 +156,7 @@
                                 <h4>Respuesta:</h4>
                                 </p>
                                 {!! json_decode($item->response) != null ? json_decode($item->response) : $item->response !!}
-                                @if ($comments)    
+                                @if ($comments)
                                     <p>
                                     <h4>Observacion:</h4>
                                     </p>
@@ -211,92 +211,97 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+
                                     @foreach ($responses as $key => $response)
-                                        <tr>
-                                            <td>{{ $response->id }}</td>
-                                            <td>{{ $questions[$key]->question }}</td>
-                                            @if ($correct_responses[$key] == $response->selected_option)
-                                                <td>1</td>
-                                            @else
-                                                <td>0</td>
-                                            @endif
-                                            <td>{{ $correct_responses[$key] }}</td>
-                                            <td>{{ $response->selected_option }}</td>
-                                            <td>
-                                                <a type="button" class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#exampleModal-{{ $key }}">
-                                                    <i class="fas fa-eye"></i></a>
-                                                <div class="modal fade" id="exampleModal-{{ $key }}"
-                                                    tabindex="-1" aria-labelledby="exampleModalLabel"
-                                                    aria-hidden="true">
-                                                    <div class="modal-dialog modal-lg">
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h5 class="modal-title" id="exampleModalLabel">Ver
-                                                                    Pregunta
-                                                                </h5>
-                                                                <button type="button" class="btn-close"
-                                                                    data-bs-dismiss="modal" aria-label="Close"></button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                <div class="row">
-                                                                    <div class="col-6">
-                                                                        <label for="pregunta">Pregunta:</label>
-                                                                        <br>
-                                                                        <textarea class="form-control" name="pregunta" id="pregunta" cols="20" rows="5" disabled>{{ $questions[$key]->question }}</textarea>
-                                                                        <br>
-                                                                        <label for="correct_response">Respuesta
-                                                                            Correcta:</label>
-                                                                        <br>
-                                                                        <input class="form-control" type="text"
-                                                                            disabled
-                                                                            value="{{ $correct_responses[$key] }}">
-                                                                        <br>
-                                                                        <label for="selected_option">Respuesta del
-                                                                            Estudiante:</label>
-                                                                        <br>
-                                                                        <input class="form-control" type="text"
-                                                                            disabled
-                                                                            value="{{ $responses[$key]->selected_option }}">
-                                                                    </div>
-                                                                    <div class="col-6">
-                                                                        <label for="option_a">Opción A:</label>
-                                                                        <br>
-                                                                        <input class="form-control" type="text"
-                                                                            disabled
-                                                                            value="{{ $questions[$key]->option_a }}">
-                                                                        <br>
-                                                                        <label for="option_b">Opción B:</label>
-                                                                        <br>
-                                                                        <input class="form-control" type="text"
-                                                                            disabled
-                                                                            value="{{ $questions[$key]->option_b }}">
-                                                                        <br>
-                                                                        <label for="option_c">Opción C:</label>
-                                                                        <br>
-                                                                        <input class="form-control" type="text"
-                                                                            disabled
-                                                                            value="{{ $questions[$key]->option_c }}">
-                                                                        <br>
-                                                                        <label for="option_d">Opción D:</label>
-                                                                        <br>
-                                                                        <input class="form-control" type="text"
-                                                                            disabled
-                                                                            value="{{ $questions[$key]->option_d }}">
+                                        @if ($responses != null)
+                                            <tr>
+                                                <td>{{ $response->id }}</td>
+                                                <td>{{ $questions[$key]->question }}</td>
+                                                @if ($correct_responses[$key] == $response->selected_option)
+                                                    <td>1</td>
+                                                @else
+                                                    <td>0</td>
+                                                @endif
+                                                <td>{{ $correct_responses[$key] }}</td>
+                                                <td>{{ $response->selected_option }}</td>
+                                                <td>
+                                                    <a type="button"
+                                                        class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#exampleModal-{{ $key }}">
+                                                        <i class="fas fa-eye"></i></a>
+                                                    <div class="modal fade" id="exampleModal-{{ $key }}"
+                                                        tabindex="-1" aria-labelledby="exampleModalLabel"
+                                                        aria-hidden="true">
+                                                        <div class="modal-dialog modal-lg">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title" id="exampleModalLabel">Ver
+                                                                        Pregunta
+                                                                    </h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <div class="row">
+                                                                        <div class="col-6">
+                                                                            <label for="pregunta">Pregunta:</label>
+                                                                            <br>
+                                                                            <textarea class="form-control" name="pregunta" id="pregunta" cols="20" rows="5" disabled>{{ $questions[$key]->question }}</textarea>
+                                                                            <br>
+                                                                            <label for="correct_response">Respuesta
+                                                                                Correcta:</label>
+                                                                            <br>
+                                                                            <input class="form-control" type="text"
+                                                                                disabled
+                                                                                value="{{ $correct_responses[$key] }}">
+                                                                            <br>
+                                                                            <label for="selected_option">Respuesta del
+                                                                                Estudiante:</label>
+                                                                            <br>
+                                                                            <input class="form-control" type="text"
+                                                                                disabled
+                                                                                value="{{ $responses[$key]->selected_option }}">
+                                                                        </div>
+                                                                        <div class="col-6">
+                                                                            <label for="option_a">Opción A:</label>
+                                                                            <br>
+                                                                            <input class="form-control" type="text"
+                                                                                disabled
+                                                                                value="{{ $questions[$key]->option_a }}">
+                                                                            <br>
+                                                                            <label for="option_b">Opción B:</label>
+                                                                            <br>
+                                                                            <input class="form-control" type="text"
+                                                                                disabled
+                                                                                value="{{ $questions[$key]->option_b }}">
+                                                                            <br>
+                                                                            <label for="option_c">Opción C:</label>
+                                                                            <br>
+                                                                            <input class="form-control" type="text"
+                                                                                disabled
+                                                                                value="{{ $questions[$key]->option_c }}">
+                                                                            <br>
+                                                                            <label for="option_d">Opción D:</label>
+                                                                            <br>
+                                                                            <input class="form-control" type="text"
+                                                                                disabled
+                                                                                value="{{ $questions[$key]->option_d }}">
+                                                                        </div>
                                                                     </div>
                                                                 </div>
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <button type="button"
-                                                                    class="btn btn-primary next-btn mb-0"
-                                                                    data-bs-dismiss="modal">Close</button>
+                                                                <div class="modal-footer">
+                                                                    <button type="button"
+                                                                        class="btn btn-primary next-btn mb-0"
+                                                                        data-bs-dismiss="modal">Close</button>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </td>
-                                        </tr>
+                                                </td>
+                                            </tr>
+                                        @endif
                                     @endforeach
                                 </tbody>
                             </table>
