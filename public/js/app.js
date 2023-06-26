@@ -5432,7 +5432,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapMutations)(["setCurrentLessons"])), {}, {
     saveMultiple: function saveMultiple() {
       var selectMultiple = this.$store.state.currentLesson.lesson.selectMultiple;
-      if (this.response.length > 0 && selectMultiple.length == this.response.length) {
+      if (this.response.length > 0 && selectMultiple.length == this.response.length && this.response.includes(undefined) == false) {
         this.$store.dispatch('saveMultiple', {
           response: {
             response: this.response,

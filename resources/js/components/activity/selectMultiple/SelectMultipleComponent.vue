@@ -84,7 +84,7 @@ export default {
         saveMultiple() {
 
             let selectMultiple = this.$store.state.currentLesson.lesson.selectMultiple;
-            if (this.response.length > 0 && selectMultiple.length == this.response.length) {
+            if (this.response.length > 0 && selectMultiple.length == this.response.length && this.response.includes(undefined) ==false) {
                 this.$store.dispatch('saveMultiple', {
                     response:
                         { response: this.response, attempts: this.attempts, hits: this.hit }
