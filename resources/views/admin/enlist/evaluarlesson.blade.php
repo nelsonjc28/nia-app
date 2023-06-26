@@ -213,7 +213,7 @@
                                 <tbody>
 
                                     @foreach ($responses as $key => $response)
-                                        @if ($responses != null)
+                                        @if ($response != null)
                                             <tr>
                                                 <td>{{ $response->id }}</td>
                                                 <td>{{ $questions[$key]->question }}</td>
