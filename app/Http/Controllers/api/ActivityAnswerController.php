@@ -164,15 +164,19 @@ class ActivityAnswerController extends Controller
                     'selected_option' => $response['val'],
                 ]);
                 ExamAttempt::create([
+                    'enlist_lesson_id' => $enlistLesson->id,
                     'activity_response_id' => $activityResponse->id,
                     'quantity' => $request->response['attempts'][$key],
                 ]);
                 ExamHit::create([
+                    'enlist_lesson_id' => $enlistLesson->id,
                     'activity_response_id' => $activityResponse->id,
                     'quantity' => $request->response['hits'][$key],
                 ]);
             } else {
-                $activityResponse = ActivityResponse::where('response_id', $response['response_id'])->first();
+                $activityResponse = ActivityResponse::where('response_id', $response['response_id'])
+                    ->where('enlist_lesson_id', $enlistLesson->id)->first();
+
                 $activityResponse->selected_option = $response['val'];
                 $activityResponse->save();
 
@@ -182,6 +186,7 @@ class ActivityAnswerController extends Controller
                     $examAttempt->save();
                 } else {
                     ExamAttempt::create([
+                        'enlist_lesson_id' => $enlistLesson->id,
                         'activity_response_id' => $activityResponse->id,
                         'quantity' => $request->response['attempts'][$key],
                     ]);
@@ -195,6 +200,7 @@ class ActivityAnswerController extends Controller
                 } else {
 
                     ExamHit::create([
+                        'enlist_lesson_id' => $enlistLesson->id,
                         'activity_response_id' => $activityResponse->id,
                         'quantity' => $request->response['hits'][$key],
                     ]);

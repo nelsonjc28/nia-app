@@ -10,6 +10,7 @@ class ExamAttempt extends Model
     use HasFactory;
 
     protected $fillable = [
+        'enlist_lesson_id',
         'activity_response_id',
         'quantity',
     ];
