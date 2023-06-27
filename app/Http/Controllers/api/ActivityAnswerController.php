@@ -74,10 +74,10 @@ class ActivityAnswerController extends Controller
             'enlist_lesson_id' => $enlistLesson->id,
             'user_id' => $user_id,
         ]);
-         try { 
+        try {
             Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
-         } catch (\Exception $e) {
-        } 
+        } catch (\Exception $e) {
+        }
         return response()->json($enlistLesson);
     }
 
@@ -177,12 +177,28 @@ class ActivityAnswerController extends Controller
                 $activityResponse->save();
 
                 $examAttempt = ExamAttempt::where('activity_response_id', $activityResponse->id)->first();
-                $examAttempt->quantity = $examAttempt->quantity + $request->response['attempts'][$key];
-                $examAttempt->save();
+                if ($examAttempt != null) {
+                    $examAttempt->quantity = $examAttempt->quantity + $request->response['attempts'][$key];
+                    $examAttempt->save();
+                } else {
+                    ExamAttempt::create([
+                        'activity_response_id' => $activityResponse->id,
+                        'quantity' => $request->response['attempts'][$key],
+                    ]);
+                }
+
 
                 $examHit = ExamHit::where('activity_response_id', $activityResponse->id)->first();
-                $examHit->quantity = $request->response['hits'][$key];
-                $examHit->save();
+                if ($examHit != null) {
+                    $examHit->quantity = $request->response['hits'][$key];
+                    $examHit->save();
+                } else {
+
+                    ExamHit::create([
+                        'activity_response_id' => $activityResponse->id,
+                        'quantity' => $request->response['hits'][$key],
+                    ]);
+                }
             }
 
 
