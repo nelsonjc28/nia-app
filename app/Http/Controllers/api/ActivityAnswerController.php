@@ -55,11 +55,18 @@ class ActivityAnswerController extends Controller
             'response' => 'required',
         ]);
 
-        $activity = ActivityAnswer::create([
-            'enlist_lesson_id' => $enlistLesson->id,
-            'response' => json_encode($request->response),
-        ]);
+        if ($enlistLesson->status_lesson_id == self::SIN_REVISAR) {
+            $activityAnswer = ActivityAnswer::where('enlist_lesson_id', $enlistLesson->id)
+                ->orderBy('created_at', 'DESC')->first();
 
+            $activityAnswer->response = json_encode($request->response);
+            $activityAnswer->save();
+        } else {
+            $activity = ActivityAnswer::create([
+                'enlist_lesson_id' => $enlistLesson->id,
+                'response' => json_encode($request->response),
+            ]);
+        }
         return response()->json($enlistLesson);
     }
 
@@ -67,17 +74,22 @@ class ActivityAnswerController extends Controller
     {
         $this->saveTest($request, $enlistLesson);
         $user_id = $enlistLesson->enlist->course->user_id;
-        $enlistLesson->status_lesson_id = self::SIN_REVISAR;
-        $enlistLesson->save();
 
-        ActivityNotification::create([
-            'enlist_lesson_id' => $enlistLesson->id,
-            'user_id' => $user_id,
-        ]);
-        try {
-            Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
-        } catch (\Exception $e) {
+        if ($enlistLesson->status_lesson_id != self::SIN_REVISAR) {
+
+            $enlistLesson->status_lesson_id = self::SIN_REVISAR;
+            $enlistLesson->save();
+
+            ActivityNotification::create([
+                'enlist_lesson_id' => $enlistLesson->id,
+                'user_id' => $user_id,
+            ]);
+            try {
+                Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
+            } catch (\Exception $e) {
+            }
         }
+
         return response()->json($enlistLesson);
     }
 
