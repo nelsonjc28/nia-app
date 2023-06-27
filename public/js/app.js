@@ -5556,8 +5556,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               response_id: response_id,
               val: val
             };
-            _this.hit[i] = response.data[i][2].quantity;
-            _this.attempts[i] = response.data[i][1].quantity;
+            if (response.data[i][2] != null) {
+              _this.hit[i] = response.data[i][2].quantity;
+            } else {
+              _this.hit[i] = 0;
+            }
+            if (response.data[i][1] != null) {
+              _this.attempts[i] = response.data[i][1].quantity;
+            } else {
+              _this.attempts[i] = 0;
+            }
           }
           /*  = response.data.forEach(($item) => {
               console.log($item);

@@ -84,7 +84,7 @@ export default {
         saveMultiple() {
 
             let selectMultiple = this.$store.state.currentLesson.lesson.selectMultiple;
-            if (this.response.length > 0 && selectMultiple.length == this.response.length && this.response.includes(undefined) ==false) {
+            if (this.response.length > 0 && selectMultiple.length == this.response.length && this.response.includes(undefined) == false) {
                 this.$store.dispatch('saveMultiple', {
                     response:
                         { response: this.response, attempts: this.attempts, hits: this.hit }
@@ -118,7 +118,7 @@ export default {
                         group: 'foo',
                         title: 'Exito',
                         text: 'Respuesta excitosa',
-                        type:'success'
+                        type: 'success'
                     });
                     this.hits(index, 1);
                 } else {
@@ -137,7 +137,7 @@ export default {
                         group: 'foo',
                         title: 'Exito',
                         text: 'Respuesta excitosa',
-                        type:'success'
+                        type: 'success'
                     });
                     this.hits(index, 1);
 
@@ -156,7 +156,7 @@ export default {
                         group: 'foo',
                         title: 'Exito',
                         text: 'Respuesta excitosa',
-                        type:'success'
+                        type: 'success'
                     });
                     this.hits(index, 1);
                 } else {
@@ -174,7 +174,7 @@ export default {
                         group: 'foo',
                         title: 'Exito',
                         text: 'Respuesta excitosa',
-                        type:'success'
+                        type: 'success'
                     });
                     this.hits(index, 1);
                 } else {
@@ -204,8 +204,18 @@ export default {
                             let response_id = response.data[i][0].response_id;
                             let val = response.data[i][0].selected_option;
                             this.response[i] = { response_id, val };
-                            this.hit[i] = response.data[i][2].quantity;
-                            this.attempts[i] = response.data[i][1].quantity;
+                            if (response.data[i][2] != null) {
+                                this.hit[i] = response.data[i][2].quantity;
+                            } else {
+                                this.hit[i] = 0;
+                            }
+
+                            if (response.data[i][1] != null) {
+                                this.attempts[i] = response.data[i][1].quantity;
+                            } else {
+                                this.attempts[i] = 0;
+                            }
+
                         }
                         /*  = response.data.forEach(($item) => {
                             console.log($item);
