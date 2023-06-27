@@ -6520,7 +6520,7 @@ var render = function render() {
   }, [_c("button", {
     staticClass: "btn btn-primary mt-3",
     attrs: {
-      disabled: _vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4 ? false : true
+      disabled: _vm.currentLesson.enlist.status_lesson_id == 3 || _vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4 ? false : true
     },
     on: {
       click: function click($event) {
@@ -6532,7 +6532,7 @@ var render = function render() {
   }, [_c("button", {
     staticClass: "btn btn-success mt-3",
     attrs: {
-      disabled: _vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4 ? false : true
+      disabled: _vm.currentLesson.enlist.status_lesson_id == 3 || _vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4 ? false : true
     },
     on: {
       click: function click($event) {

@@ -6,12 +6,12 @@
         <div class="d-flex justify-content-center row">
             <div class="col-md-2 me-4">
                 <button class="btn btn-primary mt-3" @click="saveTest()"
-                    :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Guardar</button>
+                    :disabled="currentLesson.enlist.status_lesson_id == 3 || currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Guardar</button>
 
             </div>
             <div class="col-md-2">
                 <button class="btn btn-success mt-3" @click="send()"
-                    :disabled="currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Enviar</button>
+                    :disabled="currentLesson.enlist.status_lesson_id == 3 || currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Enviar</button>
             </div>
 
         </div>
@@ -44,13 +44,13 @@ export default {
             if (typeof this.response === 'string') {
                 if (this.response.length > 0) {
                     this.$store.dispatch('saveTest', { response: this.response, toast: this.$notify });
-                }else{
+                } else {
                     this.$notify({
-                    group: 'foo',
-                    title: 'Error',
-                    text: 'Debe responder a la actividad',
-                    type: 'danger'
-                });
+                        group: 'foo',
+                        title: 'Error',
+                        text: 'Debe responder a la actividad',
+                        type: 'danger'
+                    });
                 }
             } else {
                 this.$notify({
@@ -66,13 +66,13 @@ export default {
                 if (this.response.length > 0) {
                     this.$store.dispatch('send', { response: this.response, toast: this.$notify });
 
-                }else{
+                } else {
                     this.$notify({
-                    group: 'foo',
-                    title: 'Error',
-                    text: 'Debe responder a la actividad',
-                    type: 'danger'
-                });
+                        group: 'foo',
+                        title: 'Error',
+                        text: 'Debe responder a la actividad',
+                        type: 'danger'
+                    });
                 }
             } else {
                 this.$notify({
