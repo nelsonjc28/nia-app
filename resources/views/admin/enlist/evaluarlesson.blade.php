@@ -204,10 +204,10 @@
                                     <tr>
                                         <th scope="col">#</th>
                                         <th scope="col">Pregunta</th>
-                                        <th scope="col">Correcto</th>
+                                        <th scope="col">Respuesta del Estudiante</th>
                                         <th scope="col">Respuesta Correcta</th>
                                         <th scope="col">Respuesta</th>
-                                        <th scope="col">Ver</th>
+                                        {{-- <th scope="col">Ver</th> --}}
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -217,20 +217,16 @@
                                             <tr>
                                                 <td>{{ $response->id }}</td>
                                                 <td>{{ $questions[$key]->question }}</td>
-                                                @if ($correct_responses[$key] == $response->selected_option)
-                                                    <td>1</td>
-                                                @else
-                                                    <td>0</td>
-                                                @endif
+                                                <td>{{ $responses[$key]->selected_option }}</td>
                                                 <td>{{ $correct_responses[$key] }}</td>
                                                 <td>{{ $response->selected_option }}</td>
-                                                <td>
+                                                {{-- <td>
                                                     <a type="button"
                                                         class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
                                                         data-bs-toggle="modal"
                                                         data-bs-target="#exampleModal-{{ $key }}">
-                                                        <i class="fas fa-eye"></i></a>
-                                                    <div class="modal fade" id="exampleModal-{{ $key }}"
+                                                        <i class="fas fa-eye"></i></a> --}}
+                                                    {{-- <div class="modal fade" id="exampleModal-{{ $key }}"
                                                         tabindex="-1" aria-labelledby="exampleModalLabel"
                                                         aria-hidden="true">
                                                         <div class="modal-dialog modal-lg">
@@ -262,7 +258,7 @@
                                                                             <br>
                                                                             <input class="form-control" type="text"
                                                                                 disabled
-                                                                                value="{{ $responses[$key]->selected_option }}">
+                                                                                value="">
                                                                         </div>
                                                                         <div class="col-6">
                                                                             <label for="option_a">Opción A:</label>
@@ -298,8 +294,8 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </td>
+                                                    </div> --}}
+                                               {{--  </td> --}}
                                             </tr>
                                         @endif
                                     @endforeach
