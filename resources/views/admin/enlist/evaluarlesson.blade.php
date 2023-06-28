@@ -206,7 +206,6 @@
                                         <th scope="col">Pregunta</th>
                                         <th scope="col">Respuesta del Estudiante</th>
                                         <th scope="col">Respuesta Correcta</th>
-                                        <th scope="col">Respuesta</th>
                                         {{-- <th scope="col">Ver</th> --}}
                                     </tr>
                                 </thead>
@@ -219,7 +218,7 @@
                                                 <td>{{ $questions[$key]->question }}</td>
                                                 <td>{{ $responses[$key]->selected_option }}</td>
                                                 <td>{{ $correct_responses[$key] }}</td>
-                                                <td>{{ $response->selected_option }}</td>
+                                                
                                                 {{-- <td>
                                                     <a type="button"
                                                         class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
