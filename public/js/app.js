@@ -6414,7 +6414,7 @@ var render = function render() {
         checked: selectMultiple.responseActivity ? selectMultiple.response.option_b == selectMultiple.responseActivity.selected_option ? true : false : false
       }
     }), _vm._v(" "), _c("label", {
-      staticClass: "btn btn-outline-primary w-100",
+      staticClass: "btn btn-outline-primary w-100 text-wrap",
       attrs: {
         "for": "option2" + index
       },
@@ -6436,7 +6436,7 @@ var render = function render() {
         checked: selectMultiple.responseActivity ? selectMultiple.response.option_c == selectMultiple.responseActivity.selected_option ? true : false : false
       }
     }), _vm._v(" "), _c("label", {
-      staticClass: "btn btn-outline-primary w-100",
+      staticClass: "btn btn-outline-primary w-100 text-wrap",
       attrs: {
         "for": "option3" + index
       },
@@ -6458,7 +6458,7 @@ var render = function render() {
         checked: selectMultiple.responseActivity ? selectMultiple.response.option_d == selectMultiple.responseActivity.selected_option ? true : false : false
       }
     }), _vm._v(" "), _c("label", {
-      staticClass: "btn btn-outline-primary w-100",
+      staticClass: "btn btn-outline-primary w-100 text-wrap",
       attrs: {
         "for": "option4" + index
       },

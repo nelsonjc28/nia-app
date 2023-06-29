@@ -20,7 +20,7 @@
                     <div class="col-12">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option2' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_b == selectMultiple.responseActivity.selected_option ? true : false
                         ) : false">
-                        <label class="btn btn-outline-primary w-100" :for="'option2' + index"
+                        <label class="btn btn-outline-primary w-100 text-wrap" :for="'option2' + index"
                             @click="selectOption(index, selectMultiple.response.id, selectMultiple.response.option_b)">{{
                                 selectMultiple.response.option_b
                             }}</label>
@@ -29,7 +29,7 @@
                     <div class="col-12">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option3' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_c == selectMultiple.responseActivity.selected_option ? true : false
                         ) : false">
-                        <label class="btn btn-outline-primary w-100" :for="'option3' + index"
+                        <label class="btn btn-outline-primary w-100 text-wrap" :for="'option3' + index"
                             @click="selectOption(index, selectMultiple.response.id, selectMultiple.response.option_c)">{{
                                 selectMultiple.response.option_c
                             }}</label>
@@ -38,7 +38,7 @@
                     <div class="col-12">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option4' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_d == selectMultiple.responseActivity.selected_option ? true : false
                         ) : false">
-                        <label class="btn btn-outline-primary w-100" :for="'option4' + index"
+                        <label class="btn btn-outline-primary w-100 text-wrap" :for="'option4' + index"
                             @click="selectOption(index, selectMultiple.response.id, selectMultiple.response.option_d)">{{
                                 selectMultiple.response.option_d
                             }}</label>
