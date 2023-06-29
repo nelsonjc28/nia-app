@@ -6392,7 +6392,7 @@ var render = function render() {
         checked: selectMultiple.responseActivity ? selectMultiple.response.option_a == selectMultiple.responseActivity.selected_option ? true : false : false
       }
     }), _vm._v(" "), _c("label", {
-      staticClass: "btn btn-outline-primary w-100",
+      staticClass: "btn btn-outline-primary w-100 text-wrap",
       attrs: {
         "for": "option1" + index
       },
