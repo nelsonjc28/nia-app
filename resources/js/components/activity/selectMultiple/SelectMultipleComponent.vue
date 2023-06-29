@@ -11,7 +11,7 @@
                     <div class="col-12">
                         <input type="radio" class="btn-check" :name="'ques' + index" :id="'option1' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_a == selectMultiple.responseActivity.selected_option ? true
                             : false) : false">
-                        <label class="btn btn-outline-primary w-100" :for="'option1' + index"
+                        <label class="btn btn-outline-primary w-100 text-wrap" :for="'option1' + index"
                             @click="selectOption(index, selectMultiple.response.id, selectMultiple.response.option_a)">{{
                                 selectMultiple.response.option_a
                             }}</label>
