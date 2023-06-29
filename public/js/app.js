@@ -6380,7 +6380,7 @@ var render = function render() {
     }, [_vm._v(_vm._s(selectMultiple.response.question))]), _vm._v(" "), _c("div", {
       staticClass: "row"
     }, [_c("div", {
-      staticClass: "col-12 col-md-6"
+      staticClass: "col-12"
     }, [_c("input", {
       staticClass: "btn-check",
       attrs: {
@@ -6402,7 +6402,7 @@ var render = function render() {
         }
       }
     }, [_vm._v(_vm._s(selectMultiple.response.option_a))])]), _vm._v(" "), _c("div", {
-      staticClass: "col-12 col-md-6"
+      staticClass: "col-12"
     }, [_c("input", {
       staticClass: "btn-check",
       attrs: {
@@ -6424,7 +6424,7 @@ var render = function render() {
         }
       }
     }, [_vm._v(_vm._s(selectMultiple.response.option_b))])]), _vm._v(" "), _c("div", {
-      staticClass: "col-12 col-md-6"
+      staticClass: "col-12"
     }, [_c("input", {
       staticClass: "btn-check",
       attrs: {
@@ -6446,7 +6446,7 @@ var render = function render() {
         }
       }
     }, [_vm._v(_vm._s(selectMultiple.response.option_c))])]), _vm._v(" "), _c("div", {
-      staticClass: "col-12 col-md-6"
+      staticClass: "col-126"
     }, [_c("input", {
       staticClass: "btn-check",
       attrs: {
