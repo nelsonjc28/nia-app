@@ -1376,7 +1376,7 @@
                             language: {
                                 emptyTable: "No hay datos disponibles en la tabla"
                             },
-                            pageLength: 100
+                            "pageLength": 100
                         });
 
                     },
