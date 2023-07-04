@@ -2741,7 +2741,7 @@
                         contentType: false,
                         success: function(data) {
                             getLessonContent();
-
+                            $('#edit_Lesson').modal('hide');
                             toastr.success(
                                 'El registro se a completado exitosamente.',
                                 'Exito!');
