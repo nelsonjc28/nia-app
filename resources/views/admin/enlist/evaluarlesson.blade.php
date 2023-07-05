@@ -160,8 +160,10 @@
                                     <p>
                                     <h4>Observacion:</h4>
                                     </p>
-                                    {{ $comments[$key]['mensaje'] }}
-                                    <p><br></p>
+                                    @if (array_key_exists($key, $comments))
+                                        {{ $comments[$key]['mensaje'] }}
+                                        <p><br></p>
+                                    @endif
                                 @endif
                             @endforeach
                             @php
@@ -218,14 +220,14 @@
                                                 <td>{{ $questions[$key]->question }}</td>
                                                 <td>{{ $responses[$key]->selected_option }}</td>
                                                 <td>{{ $correct_responses[$key] }}</td>
-                                                
+
                                                 {{-- <td>
                                                     <a type="button"
                                                         class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
                                                         data-bs-toggle="modal"
                                                         data-bs-target="#exampleModal-{{ $key }}">
                                                         <i class="fas fa-eye"></i></a> --}}
-                                                    {{-- <div class="modal fade" id="exampleModal-{{ $key }}"
+                                                {{-- <div class="modal fade" id="exampleModal-{{ $key }}"
                                                         tabindex="-1" aria-labelledby="exampleModalLabel"
                                                         aria-hidden="true">
                                                         <div class="modal-dialog modal-lg">
@@ -294,7 +296,7 @@
                                                             </div>
                                                         </div>
                                                     </div> --}}
-                                               {{--  </td> --}}
+                                                {{--  </td> --}}
                                             </tr>
                                         @endif
                                     @endforeach
