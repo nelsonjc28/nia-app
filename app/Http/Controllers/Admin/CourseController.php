@@ -78,6 +78,7 @@ class CourseController extends Controller
 
         return response()->view('admin.course.index', compact('coursesActive', 'totalCourses', 'courses', 'search'));
     }
+    
     public function suscritos(Request $request, $id)
     {   
         if ($request['search']) {
@@ -109,7 +110,7 @@ class CourseController extends Controller
             foreach ($data['suscritos'] as $key => $enlist) {
                 
                     $data['completed_lessons'][$key ] = EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get();
-                    $data['total_completed_lessons'][$key] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
+                    $data['total_completed_lessons'][$key] = count(EnlistLesson::where('enlist_id', $enlist->id)->get());
                 
             }
 

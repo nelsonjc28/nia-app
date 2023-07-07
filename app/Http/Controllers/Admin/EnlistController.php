@@ -76,7 +76,6 @@ class EnlistController extends Controller
     {
         $data['certificates'] = Certificate::where('user_id', $id)->get();
         $data['enlists'] = Enlist::where('user_id', $id)->get();
-        // dd($data['enlists']);
         $data['courses'] = [];
         foreach ($data['enlists'] as $key => $enlist) {
             $data['courses'][$key] = Course::where('id', $enlist->course_id)->first();
@@ -112,7 +111,6 @@ class EnlistController extends Controller
                 $data['completed_courses'][] = 0;
             }
         }
-        // dd('hola');
 
         return view('admin.enlist.index', $data);
     }
