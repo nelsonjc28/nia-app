@@ -19,23 +19,19 @@ class ResourceController extends Controller
     public function myResources()
     {
         $courseList = [];
-        $resources = auth()->user()->resources;
         $categories = Category::select(['id', 'icon', 'name'])->get();
-        
-        return response()->view('student.myResources.index', compact('resources', 'categories'));
+        $res = auth()->user()->resources;
+        if ($res) {
+            $res->each(function ($resource) {
+                $resource->courses->each(function ($course) use (&$courseList) {
+                    array_push($courseList, $course);
+                });
+            });
+        }
+        return response()->view('student.myResources.content', compact('courseList', 'resource', 'categories'));
     }
 
     public function resourceCourses(Resource $resource)
     {
-        $courseList = [];
-        $categories = Category::select(['id', 'icon', 'name'])->get();
-        $res = auth()->user()->resources->where('id', $resource->id)
-            ->where('state_id', self::ACTIVE)->first();
-        if ($res) {
-            $res->courses->each(function ($course) use (&$courseList) {
-                array_push($courseList, $course);
-            });
-        }
-        return response()->view('student.myResources.content', compact('courseList', 'resource', 'categories'));
     }
 }
