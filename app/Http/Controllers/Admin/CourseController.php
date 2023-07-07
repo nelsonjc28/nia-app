@@ -138,7 +138,7 @@ class CourseController extends Controller
             $data['total_completed_lessons'] = [];
             foreach ($data['suscritos'] as $enlist) {
                 $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get();
-                $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
+                $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->get());
             }
         }
 
