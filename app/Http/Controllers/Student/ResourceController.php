@@ -24,7 +24,7 @@ class ResourceController extends Controller
         if ($res) {
             $courseList = $res->map(function ($resource) {
                 return $resource->courses->each(function ($course) use (&$courseList) {
-                    return $course->toArray();
+                    return $course;
                 });
             });
         }
