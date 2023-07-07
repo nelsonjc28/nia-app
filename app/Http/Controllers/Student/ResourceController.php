@@ -28,7 +28,7 @@ class ResourceController extends Controller
                 });
             });
         }
-        return response()->view('student.myResources.content', compact('courseList', 'resource', 'categories'));
+        return response()->view('student.myResources.content', compact('courseList', 'categories'));
     }
 
     public function resourceCourses(Resource $resource)

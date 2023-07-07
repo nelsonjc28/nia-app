@@ -1,6 +1,6 @@
 @extends('layouts.layout_home')
 @section('title')
-    <title>{{ $resource->name }}</title>
+    <title>Mis recursos</title>
 @endsection
 @section('content')
     <section class="bg-dark align-items-center d-flex"
@@ -10,7 +10,7 @@
             <div class="row">
                 <div class="col-12">
                     <!-- Title -->
-                    <h1 class="text-white">{{ $resource->name }}</h1>
+                    <h1 class="text-white">Mis recursos</h1>
                     <!-- Breadcrumb -->
                     <div class="d-flex">
                         <nav aria-label="breadcrumb">
@@ -18,7 +18,6 @@
                                 <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
                                 <li class="breadcrumb-item active" aria-current="page"><a
                                         href="{{ route('myResources') }}">Mis recursos</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">{{ $resource->name }}</li>
                             </ol>
                         </nav>
                     </div>
@@ -94,10 +93,10 @@
                                         id="course_{{ $course->id }}">
                                         @csrf
 
-                                        <div class="card shadow h-100" >
+                                        <div class="card shadow h-100">
                                             <!-- Image -->
                                             <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
-                                                class="img-card-courses" alt="course image" >
+                                                class="img-card-courses" alt="course image">
                                             <!-- Card body -->
                                             <div class="card-body pb-0">
                                                 <!-- Badge and favorite -->
