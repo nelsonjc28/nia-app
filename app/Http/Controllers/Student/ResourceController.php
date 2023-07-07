@@ -22,9 +22,9 @@ class ResourceController extends Controller
         $categories = Category::select(['id', 'icon', 'name'])->get();
         $res = auth()->user()->resources;
         if ($res) {
-            $res->each(function ($resource) {
-                $resource->courses->each(function ($course) use (&$courseList) {
-                    array_push($courseList, $course);
+            $courseList = $res->map(function ($resource) {
+                return $resource->courses->each(function ($course) use (&$courseList) {
+                    return $course->toArray();
                 });
             });
         }
