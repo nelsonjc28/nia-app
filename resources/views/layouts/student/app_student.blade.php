@@ -366,7 +366,8 @@
 
                             $('#content #categoryTable tbody #category_' + data.id)
                                 .remove();
-
+                            $('#notification .animation-blink').removeClass(
+                                'notif-badge');
                             Swal.fire(
                                 'Borrado!',
                                 'El registro a sido eliminado exitosamente.',

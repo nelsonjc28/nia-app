@@ -265,7 +265,7 @@
     <!-- **************** MAIN CONTENT START **************** -->
     <main>
 
-    
+
 
         <!-- =======================
 Popular course START -->
@@ -331,7 +331,7 @@ Action box START -->
 
             </div>
         </section>
-        
+
     </main>
     <!-- **************** MAIN CONTENT END **************** -->
 
@@ -588,6 +588,8 @@ Footer END -->
 
                                 $('#content #categoryTable tbody #category_' + data.id)
                                     .remove();
+                                $('#notification .animation-blink').removeClass(
+                                    'notif-badge');
 
                                 Swal.fire(
                                     'Borrado!',
