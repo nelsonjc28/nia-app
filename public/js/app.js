@@ -5941,7 +5941,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   mounted: function mounted() {},
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapMutations)(["setCurrentLessons"])), {}, {
     validate: function validate() {
-      var forms = document.querySelectorAll('.needs-validation');
+      var forms = document.querySelectorAll('.requires-validation');
 
       // Loop over them and prevent submission
       Array.prototype.slice.call(forms).forEach(function (form) {
@@ -5950,6 +5950,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             event.preventDefault();
             event.stopPropagation();
           }
+          console.log('se ejecuto');
           form.classList.add('was-validated');
         }, false);
       });
@@ -6926,7 +6927,7 @@ var render = function render() {
       id: " question_block"
     }
   }, [_c("form", {
-    staticClass: "needs-validation",
+    staticClass: "requires-validation",
     on: {
       submit: function submit($event) {
         $event.preventDefault();

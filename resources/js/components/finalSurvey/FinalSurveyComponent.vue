@@ -1,6 +1,6 @@
 <template>
     <div id=" question_block" class="question-block">
-        <form class="needs-validation" @submit.prevent="savefinalSurvey()">
+        <form class="requires-validation" @submit.prevent="savefinalSurvey()">
 
             <div class="question" id="question-div">
                 <label class="form-control-label h4">Encuesta final de curso</label>
@@ -421,7 +421,7 @@ export default {
     methods: {
         ...mapMutations(["setCurrentLessons"]),
         validate() {
-            var forms = document.querySelectorAll('.needs-validation')
+            var forms = document.querySelectorAll('.requires-validation')
 
             // Loop over them and prevent submission
             Array.prototype.slice.call(forms)
@@ -431,7 +431,7 @@ export default {
                             event.preventDefault()
                             event.stopPropagation()
                         }
-
+                        console.log('se ejecuto')
                         form.classList.add('was-validated')
                     }, false)
                 })
