@@ -15,9 +15,12 @@
                                         ¿Qué fue lo que más te gusto del curso?
                                     </p>
                                 </div>
-                                <div class="col-12">
+                                <div class="col-12  has-validation">
                                     <textarea class="form-control" required placeholder="Escribe tu respuesta"
                                         v-model="finalSurvey.q1" name="q1" cols="3" rows="3"></textarea>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -50,6 +53,9 @@
                                     <input type="radio" class="btn-check" name="q2" v-model="finalSurvey.q2" id="q21"
                                         value="1" required />
                                     <label class="btn btn-outline-primary w-100" for="q21">No me gustó</label>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -85,11 +91,17 @@
                                         value="1" required />
                                     <label class="btn btn-outline-primary w-100" for="q31">
                                         No</label>
+                                        <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                                 <div class="col-12">
                                     <textarea class="form-control" required placeholder="Escribe tu respuesta"
                                         name="q3_explanation" v-model="finalSurvey.q3_explanation" cols="3"
                                         rows="3"></textarea>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -113,10 +125,13 @@
                                     <label class="btn btn-outline-primary w-100" for="q41">
                                         No</label>
                                 </div>
-                                <div class="col-12">
+                                <div class="col-12 has-validation">
                                     <textarea class="form-control" required placeholder="Escribe tu respuesta"
                                         name="q4_explanation" v-model="finalSurvey.q4_explanation" cols="3"
                                         rows="3"></textarea>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -148,10 +163,16 @@
                                     <input type="radio" class="btn-check" name="q5" v-model="finalSurvey.q5" id="q51"
                                         value="1" required />
                                     <label class="btn btn-outline-primary w-100" for="q51">Muy largo</label>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
-                                <div class="col-12">
+                                <div class="col-12 has-validation">
                                     <textarea class="form-control" required name="q5_explanation"
                                         v-model="finalSurvey.q5_explanation" cols="3" rows="3"></textarea>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -183,11 +204,17 @@
                                     <input type="radio" class="btn-check" name="q6" v-model="finalSurvey.q6" id="q61"
                                         value="1" required />
                                     <label class="btn btn-outline-primary w-100" for="q61">No me gustó</label>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
-                                <div class="col-12">
+                                <div class="col-12 has-validation">
                                     <textarea class="form-control" required placeholder="Escribe tu respuesta"
                                         name="q6_explanation" v-model="finalSurvey.q6_explanation" cols="3"
                                         rows="3"></textarea>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -222,18 +249,24 @@
                                         value="1" required />
                                     <label class="btn btn-outline-primary w-100" for="q71">No
                                     </label>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
-                                <div class="col">
+                                <div class="col has-validation">
                                     <textarea class="form-control" required placeholder="Escribe tu respuesta"
                                         name="q7_explanation" v-model="finalSurvey.q7_explanation" cols="3"
                                         rows="3"></textarea>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <hr />
 
                         <div class="col-md-12 mt-2 mb-4">
-                            <div class="row">
+                            <div class="row has-validation">
                                 <div class="col-12 col-md-12">
                                     <p class="h5">
                                         ¿Los demos te ayudaron a comprender mejor
@@ -262,9 +295,15 @@
                                         value="1" required />
                                     <label class="btn btn-outline-primary w-100" for="q81">No
                                     </label>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                                 <textarea class="form-control" required name="q8_explanation"
                                     v-model="finalSurvey.q8_explanation" cols="3" rows="3"></textarea>
+                                <div class="invalid-feedback">
+                                    Debes completar este campo
+                                </div>
                             </div>
                         </div>
                         <hr />
@@ -298,11 +337,17 @@
                                         value="1" required />
                                     <label class="btn btn-outline-primary w-100" for="q91">No
                                     </label>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
-                                <div class="col-12">
+                                <div class="col-12 has-validation">
                                     <textarea class="form-control" required placeholder="Escribe tu respuesta"
                                         name="q9_explanation" v-model="finalSurvey.q9_explanation" cols="3"
                                         rows="3"></textarea>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -317,9 +362,12 @@
                                         realizados.
                                     </p>
                                 </div>
-                                <div class="col-12 col-md-12">
+                                <div class="col-12 col-md-12 has-validation">
                                     <textarea class="form-control" name="q10" placeholder="Escribe tu respuesta"
                                         v-model="finalSurvey.q10" cols="3" rows="3" required></textarea>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                             </div>
                         </div>

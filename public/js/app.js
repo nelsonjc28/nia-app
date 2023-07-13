@@ -6933,7 +6933,7 @@ var render = function render() {
   }, [_c("div", {
     staticClass: "row"
   }, [_vm._m(0), _vm._v(" "), _c("div", {
-    staticClass: "col-12"
+    staticClass: "col-12 has-validation"
   }, [_c("textarea", {
     directives: [{
       name: "model",
@@ -6958,7 +6958,9 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q1", $event.target.value);
       }
     }
-  })])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
     staticClass: "row"
@@ -7082,7 +7084,9 @@ var render = function render() {
     attrs: {
       "for": "q21"
     }
-  }, [_vm._v("No me gustó")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }, [_vm._v("No me gustó")]), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
     staticClass: "row"
@@ -7206,7 +7210,9 @@ var render = function render() {
     attrs: {
       "for": "q31"
     }
-  }, [_vm._v("\n                                    No")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                    No")]), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])]), _vm._v(" "), _c("div", {
     staticClass: "col-12"
   }, [_c("textarea", {
     directives: [{
@@ -7232,7 +7238,9 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q3_explanation", $event.target.value);
       }
     }
-  })])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
     staticClass: "row"
@@ -7297,7 +7305,7 @@ var render = function render() {
       "for": "q41"
     }
   }, [_vm._v("\n                                    No")])]), _vm._v(" "), _c("div", {
-    staticClass: "col-12"
+    staticClass: "col-12 has-validation"
   }, [_c("textarea", {
     directives: [{
       name: "model",
@@ -7322,7 +7330,9 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q4_explanation", $event.target.value);
       }
     }
-  })])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
     staticClass: "row"
@@ -7446,8 +7456,10 @@ var render = function render() {
     attrs: {
       "for": "q51"
     }
-  }, [_vm._v("Muy largo")])]), _vm._v(" "), _c("div", {
-    staticClass: "col-12"
+  }, [_vm._v("Muy largo")]), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])]), _vm._v(" "), _c("div", {
+    staticClass: "col-12 has-validation"
   }, [_c("textarea", {
     directives: [{
       name: "model",
@@ -7471,7 +7483,9 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q5_explanation", $event.target.value);
       }
     }
-  })])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
     staticClass: "row"
@@ -7595,8 +7609,10 @@ var render = function render() {
     attrs: {
       "for": "q61"
     }
-  }, [_vm._v("No me gustó")])]), _vm._v(" "), _c("div", {
-    staticClass: "col-12"
+  }, [_vm._v("No me gustó")]), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])]), _vm._v(" "), _c("div", {
+    staticClass: "col-12 has-validation"
   }, [_c("textarea", {
     directives: [{
       name: "model",
@@ -7621,7 +7637,9 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q6_explanation", $event.target.value);
       }
     }
-  })])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
     staticClass: "row"
@@ -7745,8 +7763,10 @@ var render = function render() {
     attrs: {
       "for": "q71"
     }
-  }, [_vm._v("No\n                                ")])]), _vm._v(" "), _c("div", {
-    staticClass: "col"
+  }, [_vm._v("No\n                                ")]), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])]), _vm._v(" "), _c("div", {
+    staticClass: "col has-validation"
   }, [_c("textarea", {
     directives: [{
       name: "model",
@@ -7771,10 +7791,12 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q7_explanation", $event.target.value);
       }
     }
-  })])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
-    staticClass: "row"
+    staticClass: "row has-validation"
   }, [_vm._m(7), _vm._v(" "), _c("div", {
     staticClass: "col-3 col-md-3"
   }, [_c("input", {
@@ -7895,7 +7917,9 @@ var render = function render() {
     attrs: {
       "for": "q81"
     }
-  }, [_vm._v("No\n                                ")])]), _vm._v(" "), _c("textarea", {
+  }, [_vm._v("No\n                                ")]), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])]), _vm._v(" "), _c("textarea", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -7918,7 +7942,9 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q8_explanation", $event.target.value);
       }
     }
-  })])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                Debes completar este campo\n                            ")])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
     staticClass: "row"
@@ -8042,8 +8068,10 @@ var render = function render() {
     attrs: {
       "for": "q91"
     }
-  }, [_vm._v("No\n                                ")])]), _vm._v(" "), _c("div", {
-    staticClass: "col-12"
+  }, [_vm._v("No\n                                ")]), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])]), _vm._v(" "), _c("div", {
+    staticClass: "col-12 has-validation"
   }, [_c("textarea", {
     directives: [{
       name: "model",
@@ -8068,12 +8096,14 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q9_explanation", $event.target.value);
       }
     }
-  })])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
+  }), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
     staticClass: "row"
   }, [_vm._m(9), _vm._v(" "), _c("div", {
-    staticClass: "col-12 col-md-12"
+    staticClass: "col-12 col-md-12 has-validation"
   }, [_c("textarea", {
     directives: [{
       name: "model",
@@ -8098,7 +8128,9 @@ var render = function render() {
         _vm.$set(_vm.finalSurvey, "q10", $event.target.value);
       }
     }
-  })])])])])])]), _vm._v(" "), _vm._m(10)])]);
+  }), _vm._v(" "), _c("div", {
+    staticClass: "invalid-feedback"
+  }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])])])])]), _vm._v(" "), _vm._m(10)])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
