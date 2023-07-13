@@ -1,6 +1,6 @@
 <template>
     <div id=" question_block" class="question-block">
-        <form @submit.prevent="savefinalSurvey()">
+        <form class="needs-validation" @submit.prevent="savefinalSurvey()">
 
             <div class="question" id="question-div">
                 <label class="form-control-label h4">Encuesta final de curso</label>
@@ -91,7 +91,7 @@
                                         value="1" required />
                                     <label class="btn btn-outline-primary w-100" for="q31">
                                         No</label>
-                                        <div class="invalid-feedback">
+                                    <div class="invalid-feedback">
                                         Debes completar este campo
                                     </div>
                                 </div>
@@ -124,6 +124,9 @@
                                         value="1" required />
                                     <label class="btn btn-outline-primary w-100" for="q41">
                                         No</label>
+                                    <div class="invalid-feedback">
+                                        Debes completar este campo
+                                    </div>
                                 </div>
                                 <div class="col-12 has-validation">
                                     <textarea class="form-control" required placeholder="Escribe tu respuesta"
@@ -409,9 +412,30 @@ export default {
             },
         };
     },
-    mounted() { },
+    onMounted() {
+        this.validate();
+    },
+    mounted() {
+
+    },
     methods: {
         ...mapMutations(["setCurrentLessons"]),
+        validate() {
+            var forms = document.querySelectorAll('.needs-validation')
+
+            // Loop over them and prevent submission
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        },
         savefinalSurvey() {
 
             if (
