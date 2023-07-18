@@ -229,10 +229,10 @@
                                         <!-- Table head -->
                                         <thead>
                                             <tr>
-                                                <th scope="col" class="border-0 rounded-start">Course Title</th>
-                                                <th scope="col" class="border-0">Total Lectures</th>
-                                                <th scope="col" class="border-0">Completed Lecture</th>
-                                                <th scope="col" class="border-0 rounded-end">Action</th>
+                                                <th scope="col" class="border-0 rounded-start">Curso</th>
+                                                <th scope="col" class="border-0">Lecciones</th>
+                                                <th scope="col" class="border-0">Completadas</th>
+                                                <th scope="col" class="border-0 rounded-end">Acciones</th>
                                             </tr>
                                         </thead>
 
@@ -253,6 +253,7 @@
                                                                             $percentege = 0;
 
                                                                         if ($total_completed_lessons[$key] != 0) {
+                                                                            
                                                                             $percentege = number_format((count($completed_lessons[$key]) / $total_completed_lessons[$key]) * 100, 2);
                                                                         }
                                                                     @endphp
