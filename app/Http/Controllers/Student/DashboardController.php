@@ -59,7 +59,7 @@ class DashboardController extends Controller
         $data['total_completed_lessons'] = [];
         foreach ($data['enlists'] as $enlist) {
             $data['completed_lessons'][] = EnlistLesson::where('enlist_id', $enlist->id)->whereIn('status_lesson_id', [1, 3, 4])->get();
-            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->where('status_lesson_id', '1')->get());
+            $data['total_completed_lessons'][] = count(EnlistLesson::where('enlist_id', $enlist->id)->get());
         }
         $data['completed_courses'] = [];
         foreach ($data['enlists'] as $key => $enlist) {
