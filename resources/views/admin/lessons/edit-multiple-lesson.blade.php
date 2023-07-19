@@ -171,20 +171,23 @@
                             <div id="pdfUpdate">
                                 <label class="form-label">Actualizar PDF</label>
                             </div>
-                            <input type="radio" name="updatePdf" id="updatePdfFile" value="pdf">
+                            {{-- <input type="radio" name="updatePdf" id="updatePdfFile" value="pdf">
                             <label class="form-label">Pdf sin restriccion</label>
                             <input type="radio" name="updatePdf" id="updatePdfUrl" value="url">
-                            <label class="form-label">Pdf restringido</label>
-                            <div id="inputPdf">
-                                <label class="form-label">Pdf sin restriccion</label>
-                                <span>
-                                    <input class="form-control" type="file" name="pdf" id="pdf">
-                                </span>
-                            </div>
-                            <div id="inputPdfUrl">
-                                <label class="form-label">Pdf restringido</label>
-                                <input class="form-control" type="file" name="pdf" id="pdf_url">
-                            </div>
+                            <label class="form-label">Pdf restringido</label> --}}
+                            @if ($lesson->pdf->type == 'pdf')
+                                <div id="inputPdf">
+                                    <label class="form-label">Pdf sin restriccion</label>
+                                    <span>
+                                        <input class="form-control" type="file" name="pdf" id="pdf">
+                                    </span>
+                                </div>
+                            @else
+                                <div id="inputPdfUrl">
+                                    <label class="form-label">Pdf restringido</label>
+                                    <input class="form-control" type="file" name="pdf" id="pdf_url">
+                                </div>
+                            @endif
                         </div>
 
                     </div>
@@ -295,9 +298,7 @@
             $('#inputZip').hide();
             $('#inputZipUrl').show();
         });
-
-        $('#inputPdf').hide();
-        $('#inputPdfUrl').hide();
+        
         $('#updatePdfFile').click(function() {
             $('#inputPdf').show();
             $('#inputPdfUrl').hide();
