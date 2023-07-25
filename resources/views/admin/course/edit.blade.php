@@ -522,13 +522,13 @@
                                     <label class="form-label">Pdf restringido</label>
 
                                     <div id="inputPdf">
-                                        <label class="form-label">Pdf restringido</label>
+                                        <label class="form-label">Pdf sin restricción</label>
                                         <span>
                                             <input class="form-control" type="file" name="pdf" id="pdf" />
                                         </span>
                                     </div>
                                     <div id="inputPdfUrl">
-                                        <label class="form-label">Pdf sin restricción</label>
+                                        <label class="form-label">Pdf restringido</label>
                                         <input class="form-control" type="file" name="pdf_url" id="pdf_url" />
                                     </div>
                                 </div>
@@ -766,7 +766,8 @@
                                             <input class="form-control" type="text" id="edit_pdf_name" readonly />
                                         </div>
                                         <div class="form-group">
-                                            <label class="form-label">Pdf restringido</label>
+                                            <label class="form-label">Pdf sin restricción</label>
+                                            
                                             <span>
                                                 <input class="form-control" type="file" name="pdf"
                                                     id="edit_pdf" />
@@ -779,7 +780,7 @@
                                             <input class="form-control" type="text" id="edit_pdf_url" readonly />
                                         </div>
                                         <div class="form-group">
-                                            <label class="form-label">Pdf sin restricción</label>
+                                            <label class="form-label">Pdf restringido</label>
                                             <span>
                                                 <input class="form-control" type="file" name="pdf_url"
                                                     id="" />
