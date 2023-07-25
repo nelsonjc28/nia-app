@@ -549,7 +549,7 @@
 
                                 <div class="col-12 mb-3">
                                     <label class="form-label">Descripcion de la actividad</label>
-                                    <input name="activity_description" class="form-control" id="activity_description">
+                                    <textarea name="activity_description" class="form-control" id="activity_description"></textarea>
                                 </div>
 
                                 <div class="selectMultipleDiv row">
@@ -804,11 +804,11 @@
                                     <label class="form-label">Titulo de la actividad</label>
                                     <input name="activity_name" class="form-control" id="edit_activity_name">
                                 </div>
-
+                                
                                 <div class="col-12 mb-3">
                                     <label class="form-label">Descripcion de la actividad</label>
-                                    <input name="activity_description" class="form-control"
-                                        id="edit_activity_description">
+                                    <textarea name="activity_description" class="form-control"
+                                        id="edit_activity_description"></textarea>
                                 </div>
 
                                 <div class="edit_selectMultipleDiv row">
