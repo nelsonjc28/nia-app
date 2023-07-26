@@ -8282,6 +8282,7 @@ var render = function render() {
   }, [_vm._v("\n    " + _vm._s(_vm.currentLesson.lesson.lessonContent.title) + "\n  ")]), _vm._v(" "), _c("br"), _vm._v(" "), _c("h6", [_vm._v("Estado de actividad")]), _vm._v(" "), _vm._m(0), _vm._v(" "), _c("p", [_vm._v("Instrucciones:")]), _vm._v(" "), _c("div", [_c("p", [_vm._v(_vm._s(_vm.currentLesson.lesson.lessonContent.instructions))]), _vm._v(" "), _vm.currentLesson.lesson.lessonResource.type == "url" ? _c("div", {
     staticClass: "container-iframe p-0"
   }, [_c("pdf-component", {
+    key: _vm.currentLesson.lesson.lessonResource.id,
     staticClass: "col-md-12",
     attrs: {
       source: _vm.currentLesson.lesson.urlFile
