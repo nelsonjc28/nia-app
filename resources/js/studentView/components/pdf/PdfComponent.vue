@@ -15,11 +15,11 @@
     </p>
     <p>Instrucciones:</p>
     <div>
-      <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
+      <p>{{ currentLesson.lesson.lessonContent.instructions  }}</p>
 
       <div class="container-iframe p-0" v-if="currentLesson.lesson.lessonResource.type == 'url'">
 
-        <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"></pdf-component>
+        <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"  :id="currentLesson.lesson.lessonResource.id"></pdf-component>
 
       </div>
 
