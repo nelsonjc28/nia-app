@@ -237,7 +237,7 @@
 
             });
 
-            $('#myTable .btn-delete').on('click', '.btn-delete', function() {
+            $('#myTable').on('click', '.btn-delete', function() {
                 btn = $(this);
                 Swal.fire({
                     title: 'Esta seguro que desea eliminar?',
