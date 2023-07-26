@@ -8284,8 +8284,7 @@ var render = function render() {
   }, [_c("pdf-component", {
     staticClass: "col-md-12",
     attrs: {
-      source: _vm.currentLesson.lesson.urlFile,
-      id: _vm.currentLesson.lesson.lessonResource.id
+      source: _vm.currentLesson.lesson.urlFile
     }
   })], 1) : _c("div", {
     staticClass: "container-iframe"

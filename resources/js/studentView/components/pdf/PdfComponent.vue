@@ -19,7 +19,7 @@
 
       <div class="container-iframe p-0" v-if="currentLesson.lesson.lessonResource.type == 'url'">
 
-        <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"  :id="currentLesson.lesson.lessonResource.id"></pdf-component>
+        <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"></pdf-component>
 
       </div>
 
