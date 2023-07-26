@@ -5992,23 +5992,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.$toastr.e("Debe responder a la actividad");
       }
     },
-    loadResponse: function loadResponse() {
-      /* let status_lesson_id =
-        this.$store.state.currentLesson.enlist.status_lesson_id;
-      let enlist_id = this.$store.state.currentLesson.enlist.id;
-      if (status_lesson_id == 2) {
-        this.$store.commit("setIsDisabledButtonNext", true);
-      } else {
-        axios
-          .get(
-            `${window.location.origin}/api/lesson/get/response/test/${enlist_id}`
-          )
-          .then((response) => {
-            this.response = JSON.parse(response.data.response);
-            this.$store.commit("setIsDisabledButtonNext", false);
-          });
-      } */
-    }
+    loadResponse: function loadResponse() {}
   }),
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(["position", "currentLesson"]))
 });
