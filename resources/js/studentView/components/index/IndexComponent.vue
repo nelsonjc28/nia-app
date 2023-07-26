@@ -47,11 +47,11 @@
             <compressed-component></compressed-component>
           </template>
           <template v-if="currentLesson.lesson.lesson_type_id == 4">
-            <pdf-component :key="currentLesson.lesson.lessonResource.id"></pdf-component>
+            <pdf-component :key="currentLesson.lesson.id"></pdf-component>
           </template>
 
           <template v-if="currentLesson.lesson.lesson_type_id == 5">
-            <activity-component :key="currentLesson.lesson.lessonResource.id"></activity-component>
+            <activity-component :key="currentLesson.lesson.id"></activity-component>
           </template>
 
           <template v-else-if="currentLesson.lesson.lesson_type_id == 6">

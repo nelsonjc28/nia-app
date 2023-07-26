@@ -8152,9 +8152,9 @@ var render = function render() {
   })] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 2 ? [_c("image-component", {
     key: _vm.currentLesson.lesson.lessonResource.id
   })] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 3 ? [_c("compressed-component")] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 4 ? [_c("pdf-component", {
-    key: _vm.currentLesson.lesson.lessonResource.id
+    key: _vm.currentLesson.lesson.id
   })] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lesson_type_id == 5 ? [_c("activity-component", {
-    key: _vm.currentLesson.lesson.lessonResource.id
+    key: _vm.currentLesson.lesson.id
   })] : _vm.currentLesson.lesson.lesson_type_id == 6 ? [_c("read-component", {
     key: _vm.currentLesson.lesson.id
   })] : _vm._e()], _vm._v(" "), _c("buttons-component")], 2)])]);
