@@ -55,7 +55,7 @@ class ActivityAnswerController extends Controller
             'response' => 'required',
         ]);
 
-        if ($enlistLesson->status_lesson_id != self::RECHAZADO) {
+        if ($enlistLesson->status_lesson_id != self::RECHAZADO && $enlistLesson->status_lesson_id != self::SIN_REALIZAR) {
             $activityAnswer = ActivityAnswer::where('enlist_lesson_id', $enlistLesson->id)
                 ->orderBy('created_at', 'DESC')->first();
 
