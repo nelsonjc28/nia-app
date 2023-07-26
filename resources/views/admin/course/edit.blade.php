@@ -515,12 +515,12 @@
                             </div>
                             <div id="pdfDiv">
                                 <div class="col-12 uploadPdf  mb-3">
-                                    <input type="radio" name="checkPdf" id="checkPdf" value="Pdf">
-                                    <label class="form-label">Pdf sin restricción</label>
                                     
                                     <input type="radio" name="checkPdf" id="checkPdfUrl" value="url" checked>
                                     <label class="form-label">Pdf restringido</label>
-
+                                    
+                                    <input type="radio" name="checkPdf" id="checkPdf" value="Pdf">
+                                    <label class="form-label">Pdf sin restricción</label>
                                     <div id="inputPdf">
                                         <label class="form-label">Pdf sin restricción</label>
                                         <span>
