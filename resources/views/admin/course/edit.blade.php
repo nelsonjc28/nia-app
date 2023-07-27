@@ -515,10 +515,10 @@
                             </div>
                             <div id="pdfDiv">
                                 <div class="col-12 uploadPdf  mb-3">
-                                    
+
                                     <input type="radio" name="checkPdf" id="checkPdfUrl" value="url" checked>
                                     <label class="form-label">Pdf restringido</label>
-                                    
+
                                     <input type="radio" name="checkPdf" id="checkPdf" value="Pdf">
                                     <label class="form-label">Pdf sin restricción</label>
                                     <div id="inputPdf">
@@ -767,7 +767,7 @@
                                         </div>
                                         <div class="form-group">
                                             <label class="form-label">Pdf sin restricción</label>
-                                            
+
                                             <span>
                                                 <input class="form-control" type="file" name="pdf"
                                                     id="edit_pdf" />
@@ -804,11 +804,10 @@
                                     <label class="form-label">Titulo de la actividad</label>
                                     <input name="activity_name" class="form-control" id="edit_activity_name">
                                 </div>
-                                
+
                                 <div class="col-12 mb-3">
                                     <label class="form-label">Descripcion de la actividad</label>
-                                    <textarea name="activity_description" class="form-control"
-                                        id="edit_activity_description"></textarea>
+                                    <textarea name="activity_description" class="form-control" id="edit_activity_description"></textarea>
                                 </div>
 
                                 <div class="edit_selectMultipleDiv row">
@@ -1906,9 +1905,18 @@
 
             })
 
+            function runWaitMe(effect) {
+                $('#createLesson').waitMe({
+                    effect: effect,
+                    text: 'Por favor espere...',
+                    bg: 'rgba(255, 255, 255, 0.7)',
+                    color: '#000'
+                });
+            }
 
 
-            $('#createLesson #createLessonForm').on('submit', function(e) {
+
+            $('#createLesson #createLessonForm ').on('submit ', function(e) {
                 e.preventDefault();
                 let form = $(this)[0];
                 var data = new FormData(form);
@@ -1926,8 +1934,12 @@
                         'Debe llenar todos los campos.',
                         'error!');
                 } else {
+                    if ($('#createLesson #lesson_type_id').val() == 1) {
+                        runWaitMe('stretch');
+                    } else {
+                        $('#createLesson').modal('hide');
 
-                    $('#createLesson').modal('hide');
+                    }
                     $.ajax({
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -1945,9 +1957,11 @@
                             toastr.success(
                                 'El registro se a completado exitosamente.',
                                 'Exito!');
+                            $('#createLesson').waitMe('hide');
+                            $('#createLesson').modal('hide');
                         },
                         error: function(errors) {
-
+                            $('#createLesson').waitMe('hide');
                             $.each(errors.responseJSON.errors, function(i, item) {
                                 toastr.error(
                                     item[0],
@@ -2004,7 +2018,8 @@
                         $('#edit_Lesson #edit_titleLesson').val(title);
                         $('#edit_Lesson #edit_positionLesson').val(data[0].position);
                         edit_choicesStateLesson.setChoiceByValue(data[0].state_id.toString());
-                        edit_choiceslessonType.setChoiceByValue(data[0].lesson_type_id.toString());
+                        edit_choiceslessonType.setChoiceByValue(data[0].lesson_type_id
+                            .toString());
                         if (data[0].lesson_type_id == 1) {
                             $('#edit_Lesson #edit_videoDiv').show();
 
@@ -2239,7 +2254,8 @@
                 } else {
 
                     $('#response').modal('hide');
-                    let url = id != '' && id != null ? window.location.origin + "/lesson/response/update/" +
+                    let url = id != '' && id != null ? window.location.origin +
+                        "/lesson/response/update/" +
                         id : window.location.origin + "/lesson/response/store"
                     $.ajax({
                         headers: {
@@ -2631,14 +2647,15 @@
                 $('#edit_Lesson #edit_video').val('');
                 $('#edit_Lesson #edit_video_name').val('');
 
-            })
+            });
+
             $('#edit_Lesson #edit_checkVideo').on('change', function() {
                 $('#edit_Lesson #edit_inputVideoUrl').hide();
                 $('#edit_Lesson #edit_inputVideo').show();
                 $('#edit_Lesson #edit_video_url').prop('required', false);
                 $('#edit_Lesson #edit_video_url').val('');
                 $('#edit_Lesson #edit_video').attr('required', true);
-            })
+            });
 
 
             $('#edit_Lesson #edit_checkZipUrl').on('change', function() {
@@ -2648,7 +2665,7 @@
                 $('#edit_Lesson #edit_zip').prop('required', false);
                 $('#edit_Lesson #edit_zip').val('');
                 $('#edit_Lesson #edit_zip_name').val('');
-            })
+            });
 
             $('#edit_Lesson #edit_checkZip').on('change', function() {
                 $('#edit_Lesson #edit_inputZipUrl').hide();
@@ -2656,7 +2673,7 @@
                 $('#edit_Lesson #edit_zip_url').prop('required', false);
                 $('#edit_Lesson #edit_zip_url').val('');
                 $('#edit_Lesson #edit_zip').attr('required', true);
-            })
+            });
 
             $('#edit_Lesson #edit_checkImageUrl').on('change', function() {
                 $('#edit_Lesson #edit_inputImageUrl').show();
@@ -2664,14 +2681,15 @@
                 $('#edit_Lesson #edit_imageUrl').attr('required', true);
                 $('#edit_Lesson #edit_image').prop('required', false);
                 $('#edit_Lesson #edit_image').val('');
-            })
+            });
+
             $('#edit_Lesson #edit_checkImage').on('change', function() {
                 $('#edit_Lesson #edit_inputImageUrl').hide();
                 $('#edit_Lesson #edit_inputImage').show();
                 $('#edit_Lesson #edit_image_url').prop('required', false);
                 $('#edit_Lesson #edit_image_url').val('');
                 $('#edit_Lesson #edit_image').attr('required', true);
-            })
+            });
 
             $('#edit_Lesson #edit_checkPdfUrl').on('change', function() {
                 $('#edit_Lesson #edit_inputPdfUrl').show();
@@ -2680,14 +2698,15 @@
                 $('#edit_Lesson #edit_pdf').prop('required', false);
                 $('#edit_Lesson #edit_pdf').val('');
                 $('#edit_Lesson #edit_pdf_name').val('');
-            })
+            });
+
             $('#edit_Lesson #edit_checkPdf').on('change', function() {
                 $('#edit_Lesson #edit_inputPdfUrl').hide();
                 $('#edit_Lesson #edit_inputPdf').show();
                 $('#edit_Lesson #edit_pdf_url').prop('required', false);
                 $('#edit_Lesson #edit_pdf_url').val('');
                 /* $('#edit_Lesson #edit_pdf').attr('required', true); */
-            })
+            });
 
             $('#edit_Lesson #edit_activity_type_id').on('change', function() {
                 let activity_type_id = $(this).val();
@@ -2708,7 +2727,7 @@
                     $('#edit_Lesson #edit_option_d').prop('required', false);
                 }
 
-            })
+            });
 
             $('#edit_Lesson #edit_LessonForm').on('submit', function(e) {
                 e.preventDefault();
