@@ -334,7 +334,8 @@ class CourseController extends Controller
                 'name' => $chapter->name,
                 'position' => $chapter->position
             ]);
-            $this->lessonsCopy($chapterCopy->id, $chapter->lesson);
+            $lessons = Lesson::where('chapter_id',$chapter->id)->orderBy('position','ASC')->get();
+            $this->lessonsCopy($chapterCopy->id, $lessons);
         });
     }
 
@@ -345,7 +346,6 @@ class CourseController extends Controller
                 'state_id' => $lesson->state_id,
                 'chapter_id' => $id,
                 'lesson_type_id' => $lesson->lesson_type_id,
-                'position' => $lesson->position,
                 'title' => $lesson->title,
                 'instructions'  => $lesson->instructions,
             ]);
