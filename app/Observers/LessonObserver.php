@@ -119,10 +119,12 @@ class LessonObserver
 
     public function lastLessonOfPreviousChapter($chapter_id)
     {
-        $actualPosition = Chapter::select(['id', 'position'])->where('id', $chapter_id)->first();
+        $actualPosition = Chapter::select(['id', 'position','course_id'])->where('id', $chapter_id)->first();
 
-        $previousChapter = Chapter::select(['id', 'position'])
-            ->where('position', '<', $actualPosition->position)->orderBy('position', 'DESC')->first();
+        $previousChapter = Chapter::select(['id', 'position','course_id'])
+            ->where('position', '<', $actualPosition->position)
+            ->where('course_id',$actualPosition->course_id)
+            ->orderBy('position', 'DESC')->first();
 
         return $this->lastLessons($previousChapter->id);
     }
