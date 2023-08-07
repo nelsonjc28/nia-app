@@ -1372,13 +1372,13 @@
                         $('.table-lesson').append(data[0])
                         $('.pagination-lesson').append(data[1])
 
-                        $('#lessonTable').DataTable({
+                      /*   $('#lessonTable').DataTable({
                             language: {
                                 emptyTable: "No hay datos disponibles en la tabla"
                             },
                             "pageLength": 100,
                             "order": [[0, 'asc']]
-                        });
+                        }); */
 
                     },
                     error: function(errors) {
