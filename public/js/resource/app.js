@@ -8448,7 +8448,7 @@ var staticRenderFns = [function () {
     }
   }, [_c("h4", {
     staticClass: "alert-heading"
-  }, [_vm._v("El curso ha finalizado!")]), _vm._v(" "), _c("p", [_vm._v("Gracias por haber culminado nuentro curso.\n            ")])]);
+  }, [_vm._v("¡Haz terminado tu curso!")]), _vm._v(" "), _c("p", [_vm._v("Espera las correcciones de tu Supervisor para obtener tu certificado de terminación.\n            ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;

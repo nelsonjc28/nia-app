@@ -7797,11 +7797,11 @@ var render = function render() {
     }],
     staticClass: "form-control",
     attrs: {
-      required: "",
       placeholder: "Escribe tu respuesta",
       name: "q7_explanation",
       cols: "3",
-      rows: "3"
+      rows: "3",
+      required: ""
     },
     domProps: {
       value: _vm.finalSurvey.q7_explanation
@@ -7817,7 +7817,7 @@ var render = function render() {
   }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
-    staticClass: "row has-validation"
+    staticClass: "row"
   }, [_vm._m(7), _vm._v(" "), _c("div", {
     staticClass: "col-3 col-md-3"
   }, [_c("input", {
@@ -7938,7 +7938,7 @@ var render = function render() {
     attrs: {
       "for": "q81"
     }
-  }, [_vm._v("No\n                                ")]), _vm._v(" "), _c("div", {
+  }, [_vm._v("No")]), _vm._v(" "), _c("div", {
     staticClass: "invalid-feedback"
   }, [_vm._v("\n                                    Debes completar este campo\n                                ")])]), _vm._v(" "), _c("textarea", {
     directives: [{
@@ -8631,7 +8631,7 @@ var staticRenderFns = [function () {
     }
   }, [_c("h4", {
     staticClass: "alert-heading"
-  }, [_vm._v("El curso ha finalizado!")]), _vm._v(" "), _c("p", [_vm._v("Gracias por haber culminado nuestro curso.\n          ")])]);
+  }, [_vm._v("¡Haz terminado tu curso!")]), _vm._v(" "), _c("p", [_vm._v("Espera las correcciones de tu Supervisor para obtener tu certificado de terminación.\n          ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;

@@ -10,8 +10,8 @@
         <div>
           <div class="mr-2" v-if="currentLesson.lesson.lessonContent.title.es == 'El curso ha finalizado'">
             <div role="alert" class="alert alert-success">
-              <h4 class="alert-heading">El curso ha finalizado!</h4>
-              <p>Gracias por haber culminado nuentro curso.
+              <h4 class="alert-heading">¡Haz terminado tu curso!</h4>
+              <p>Espera las correcciones de tu Supervisor para obtener tu certificado de terminación.
               </p>
             </div>
             <div v-if="currentLesson.enlist.status_lesson_id == 2">
@@ -66,7 +66,7 @@
             <p>Gracias por haber culminado nuentro curso.
             </p>
           </div>
-          
+
           <div v-if="currentLesson.enlist.status_lesson_id == 2">
             <final-survey-component></final-survey-component>
 
