@@ -6175,8 +6175,11 @@ var render = function render() {
   }, [_c("h5", [_vm._v("Descripción de la actividad")]), _vm._v(" "), _c("div", {
     staticClass: "mr-2"
   }, [_c("div", {
-    staticClass: "ms-2"
-  }, [_vm._v("\n          " + _vm._s(_vm.currentLesson.lesson.lessonResource.description) + "\n        ")]), _vm._v(" "), _c("h6", {
+    staticClass: "ms-2",
+    domProps: {
+      innerHTML: _vm._s(_vm.currentLesson.lesson.lessonResource.full_description)
+    }
+  }), _vm._v(" "), _c("h6", {
     staticClass: "mt-3"
   }, [_vm._v("Observaciones")]), _vm._v(" "), _c("p", [_vm._v("\n          " + _vm._s(_vm.observations) + "\n        ")])])])]), _vm._v(" "), _vm.currentLesson.lesson.lessonResource.activity_type_id == 1 ? [_c("testComponent")] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lessonResource.activity_type_id == 2 ? [_c("select-multiple-component")] : _vm._e(), _vm._v(" "), _vm.currentLesson.lesson.lessonResource.activity_type_id == 3 ? [_c("upload-file-component")] : _vm._e()], 2);
 };

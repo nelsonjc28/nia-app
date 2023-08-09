@@ -33,8 +33,7 @@
       <div class="mx-15">
         <h5>Descripción de la actividad</h5>
         <div class="mr-2">
-          <div class="ms-2">
-            {{ currentLesson.lesson.lessonResource.description }}
+          <div class="ms-2" v-html="currentLesson.lesson.lessonResource.full_description" >
           </div>
 
           <h6 class="mt-3">Observaciones</h6>

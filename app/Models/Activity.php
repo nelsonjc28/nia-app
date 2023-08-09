@@ -15,6 +15,16 @@ class Activity extends Model
         'activity_type_id',
         'lesson_id',
     ];
+
+    protected $appends = [
+        'full_description',
+    ];
+    
+    public function getFullDescriptionAttribute()
+    {
+        return str_replace(array("\r\n", "\n\r", "\r", "\n"), "<br/>", $this->description);
+    }
+
     public function response()
     {
         return $this->hasMany(Response::class);
