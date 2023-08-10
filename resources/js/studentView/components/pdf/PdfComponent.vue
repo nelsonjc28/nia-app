@@ -9,17 +9,31 @@
     </h3>
     <br />
     <h6>Estado de actividad</h6>
-    
+
     <p>
       <i class="fas fa-check-circle text-success"></i> Aprobada
     </p>
     <p>Instrucciones:</p>
     <div>
-      <p>{{ currentLesson.lesson.lessonContent.instructions  }}</p>
+      <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
 
       <div class="container-iframe p-0" v-if="currentLesson.lesson.lessonResource.type == 'url'">
 
-        <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"></pdf-component>
+        <!-- <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"
+          style="border: 3px solid red"></pdf-component> -->
+
+        <div class="container-iframe p-0 iframe-center" v-if="currentLesson.lesson.lessonResource.type == 'url'">
+          <pdf-component :source="currentLesson.lesson.urlFile" class="pdf-container">
+            <template v-slot="{ pages, currentPage }">
+              <div class="pdf-pages">
+                <div v-for="(page, index) in pages" :key="index" class="pdf-page" :style="getPageStyle(index)">
+                  <!-- Render the page content here, you might need to use 'page' object -->
+                  {{ page.content }}
+                </div>
+              </div>
+            </template>
+          </pdf-component>
+        </div>
 
       </div>
 
@@ -29,7 +43,7 @@
       </div>
 
     </div>
-    
+
   </section>
 </template>
 
@@ -43,7 +57,7 @@ export default {
   },
   data() {
     return {
-      response: "",
+      response: "", // Tu objeto de datos
     };
   },
   mounted() {
@@ -62,7 +76,12 @@ export default {
       }
     },
     loadResponse() {
-      
+
+    },
+    getPageStyle(index) {
+      return {
+        border: '3px solid red',
+      };
     },
   },
   computed: {
@@ -71,7 +90,47 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss" >
+.vue-pdf-embed canvas {
+  display: block !important;
+  padding: 10px !important;
+  margin: 10px 0px !important;
+}
+
+.textLayer {
+  position: absolute;
+  text-align: initial;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 1 !important;
+  line-height: 1;
+  -webkit-text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  outline: 4px solid #212321 !important;
+  outline-offset: -4px !important;
+}
+
+.pdf-container {
+  max-width: 871px;
+  margin: auto;
+}
+
+.pdf-pages {
+  display: flex;
+  justify-content: center !important;
+  flex-wrap: wrap;
+}
+
+.pdf-page {
+  flex: 1 0 calc(33.33% - 20px);
+  margin: 10px;
+}
+
 .bg-grey {
   background-color: rgb(240, 240, 240);
 }
@@ -90,7 +149,10 @@ export default {
   width: 100%;
   overflow: hidden;
   padding-top: 56.25%;
-  /* 16:9 Aspect Ratio */
+}
+
+.iframe-center {
+  margin: 0 auto;
 }
 
 .responsive-iframe {
