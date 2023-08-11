@@ -17,7 +17,7 @@
     <div>
       <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
 
-      <div class="container-iframe p-0" v-if="currentLesson.lesson.lessonResource.type == 'url'">
+      <div class="container-iframe p-0  iframe-center" v-if="currentLesson.lesson.lessonResource.type == 'url'">
 
         <!-- <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"
           style="border: 3px solid red"></pdf-component> -->
