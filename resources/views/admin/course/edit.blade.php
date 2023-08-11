@@ -1935,7 +1935,7 @@
                         'Debe llenar todos los campos.',
                         'error!');
                 } else {
-                    if ($('#createLesson #lesson_type_id').val() == 1) {
+                    if ($('#createLesson #lesson_type_id').val() == 1 || $('#createLesson #lesson_type_id').val() == 4) {
                         runWaitMe('stretch');
                     } else {
                         $('#createLesson').modal('hide');
