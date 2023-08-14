@@ -17,6 +17,7 @@ use App\Models\ActivityResponse;
 use App\Models\Certificate;
 use App\Models\Lesson;
 use App\Models\ActivityNotification;
+use App\Models\AnotherFile;
 use App\Models\Image;
 use App\Models\Compressed;
 use App\Models\Pdf;
@@ -257,6 +258,12 @@ class EnlistController extends Controller
         }
         if ($file == null) {
             $file = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)->first();
+            if ($file != null) {
+                $filepath = public_path('courses/student_file/' . $file->url);
+            }
+        }
+        if ($file == null) {
+            $file = AnotherFile::where('another_fileable_type', 'App\Models\EnlistLesson')->where('another_fileable_id', $id)->first();
             if ($file != null) {
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
