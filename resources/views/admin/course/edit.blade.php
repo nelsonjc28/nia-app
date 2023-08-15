@@ -1377,7 +1377,9 @@
                                 emptyTable: "No hay datos disponibles en la tabla"
                             },
                             "pageLength": 100,
-                            "order": [[0, 'asc']]
+                            "order": [
+                                [0, 'asc']
+                            ]
                         });
 
                     },
@@ -1917,6 +1919,8 @@
 
 
 
+
+
             $('#createLesson #createLessonForm ').on('submit ', function(e) {
                 e.preventDefault();
                 let form = $(this)[0];
@@ -1935,7 +1939,8 @@
                         'Debe llenar todos los campos.',
                         'error!');
                 } else {
-                    if ($('#createLesson #lesson_type_id').val() == 1 || $('#createLesson #lesson_type_id').val() == 4) {
+                    if ($('#createLesson #lesson_type_id').val() == 1 || $('#createLesson #lesson_type_id')
+                        .val() == 4) {
                         runWaitMe('stretch');
                     } else {
                         $('#createLesson').modal('hide');
@@ -2709,6 +2714,15 @@
                 /* $('#edit_Lesson #edit_pdf').attr('required', true); */
             });
 
+            function runWaitMeEdit(effect) {
+                $('#edit_Lesson').waitMe({
+                    effect: effect,
+                    text: 'Por favor espere...',
+                    bg: 'rgba(255, 255, 255, 0.7)',
+                    color: '#000'
+                });
+            }
+
             $('#edit_Lesson #edit_activity_type_id').on('change', function() {
                 let activity_type_id = $(this).val();
                 if (activity_type_id == 2) {
@@ -2750,7 +2764,10 @@
                         'Debe llenar todos los campos.',
                         'error!');
                 } else {
-
+                    if ($('#edit_Lesson #edit_lesson_type_id').val() == 1 || $(
+                            '#edit_Lesson #edit_lesson_type_id').val() == 4) {
+                        runWaitMeEdit('stretch');
+                    }
                     $.ajax({
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -2764,12 +2781,14 @@
                         success: function(data) {
                             getLessonContent();
                             $('#edit_Lesson').modal('hide');
+                            $('#edit_Lesson').waitMe('hide');
                             toastr.success(
                                 'El registro se a completado exitosamente.',
                                 'Exito!');
 
                         },
                         error: function(errors) {
+                            $('#edit_Lesson').waitMe('hide');
                             if (typeof errors.responseJSON.errors != 'undefined') {
                                 $.each(errors.responseJSON.errors, function(i, item) {
                                     toastr.error(
