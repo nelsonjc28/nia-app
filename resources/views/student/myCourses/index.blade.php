@@ -85,31 +85,32 @@
                     <!-- Course list START -->
                     <div class="row g-4">
                         <!-- Card list START -->
-                        
+
                         @foreach ($enlists as $enlist)
-                            <div class="col-sm-6 col-lg-6 col-xl-4">
-                                <a href="{{ route('courseContent', $enlist->id) }}">
-                                    <div class="card shadow h-100">
-                                        <!-- Image -->
-                                        <img src="{{ $enlist->course->image? asset('courses/coverImg/' . $enlist->course->image->image): Avatar::create($enlist->course->title)->setDimension(320, 250)->toBase64() }}"
-                                            class="img-card-courses" alt="course image" >
-                                        <!-- Card body -->
-                                        <div class="card-body pb-0">
-                                            <!-- Badge and favorite -->
-                                            <div class="d-flex justify-content-between mb-2">
-                                                <a href="#" class="badge bg-success bg-opacity-10 text-success">
-                                                    {{ $enlist->course->category->name }}</a>
-                                                <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
+                            @if ($enlist->course->state_id == 1)
+                                <div class="col-sm-6 col-lg-6 col-xl-4">
+                                    <a href="{{ route('courseContent', $enlist->id) }}">
+                                        <div class="card shadow h-100">
+                                            <!-- Image -->
+                                            <img src="{{ $enlist->course->image? asset('courses/coverImg/' . $enlist->course->image->image): Avatar::create($enlist->course->title)->setDimension(320, 250)->toBase64() }}"
+                                                class="img-card-courses" alt="course image">
+                                            <!-- Card body -->
+                                            <div class="card-body pb-0">
+                                                <!-- Badge and favorite -->
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <a href="#" class="badge bg-success bg-opacity-10 text-success">
+                                                        {{ $enlist->course->category->name }}</a>
+                                                    <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
+                                                </div>
+                                                <!-- Title -->
+                                                <h5 class="card-title fw-normal"><a
+                                                        href="{{ route('courseContent', $enlist->id) }}">{{ $enlist->course->title }}</a>
+                                                </h5>
+                                                <p class="mb-2 text-truncate-2">{{ $enlist->course->sub_short_detail }}</p>
+                                                <!-- Rating star -->
                                             </div>
-                                            <!-- Title -->
-                                            <h5 class="card-title fw-normal"><a
-                                                    href="{{ route('courseContent', $enlist->id) }}">{{ $enlist->course->title }}</a>
-                                            </h5>
-                                            <p class="mb-2 text-truncate-2">{{ $enlist->course->sub_short_detail }}</p>
-                                            <!-- Rating star -->
-                                        </div>
-                                        <!-- Card footer -->
-                                        {{-- <div class="card-footer pt-0 pb-3">
+                                            <!-- Card footer -->
+                                            {{-- <div class="card-footer pt-0 pb-3">
                                             <hr>
                                             {{-- <div class="d-flex justify-content-between align-items-center gap-2">
                                                 
@@ -122,9 +123,10 @@
                                                 </span> --
                                             </div> --
                                         </div> --}}
-                                    </div>
-                                </a>
-                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            @endif
                         @endforeach
 
                         {{-- @foreach ($courses as $course)
