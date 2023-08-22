@@ -29,24 +29,27 @@ class EnlistController extends Controller
 
     public function store(Course $course)
     {
-        $enlist = Enlist::create([
-            'state_id' => self::ACTIVE,
-            'course_id' => $course->id,
-            'user_id'  => Auth::user()->id,
-        ]);
+        $enlist = Enlist::where('user_id', Auth::user()->id)
+            ->where('course_id', $course->id)->first();
 
-        $chapters_id = $this->getChapterIds($course);
 
-        $this->enlistLessons($chapters_id, $enlist->id);
+        if ($enlist == null) {
+            $enlist = Enlist::create([
+                'state_id' => self::ACTIVE,
+                'course_id' => $course->id,
+                'user_id'  => Auth::user()->id,
+            ]);
 
-        //notificacion de inscripcion de alumno en el curso
-        $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)->orderBy('id', 'ASC')->first();
-        $user_id = $enlistLesson->enlist->course->user_id;
+            $chapters_id = $this->getChapterIds($course);
 
-        
+            $this->enlistLessons($chapters_id, $enlist->id);
 
-        $this->notificationEnlist($enlistLesson->id, $user_id, $enlist->id);
+            //notificacion de inscripcion de alumno en el curso
+            $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)->orderBy('id', 'ASC')->first();
+            $user_id = $enlistLesson->enlist->course->user_id;
 
+            $this->notificationEnlist($enlistLesson->id, $user_id, $enlist->id);
+        }
         return redirect()->route('coursedetail', $course->id)->with('success', 'se ha enlistado exitosamente');
     }
 
