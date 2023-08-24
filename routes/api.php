@@ -35,7 +35,7 @@ Route::middleware('auth','cors:sanctum')->get('/user', function (Request $reques
 
 Route::get('/menu/data/{enlist}', [MenuController::class, 'data'])->middleware('auth','cors');
 Route::get('/menu/client/progress/{enlist}', [MenuController::class, 'getClientProgress'])->middleware('auth','cors');
-Route::get('/get/lesson/{enlist}/{enlist_lesson_id?}/{position?}', [CurrentLessonController::class, 'data'])->middleware('auth','cors');
+Route::get('/get/lesson/{enlist}/{enlist_lesson_id?}/{position?}', [CurrentLessonController::class, 'data'])->middleware('cors');
 Route::get('/get/previous/lesson/{enlist}/{position}', [CurrentLessonController::class, 'previousLesson'])->middleware('auth','cors');
 Route::get('/get/last/lesson/{enlist}', [CurrentLessonController::class, 'lastLesson'])->middleware('auth','cors');
 Route::get('/load/lesson/{enlistLesson}', [CurrentLessonController::class, 'getLesson'])->middleware('auth','cors');
