@@ -96,11 +96,11 @@ class EnlistController extends Controller
 
     public function notificationEnlist($enlist_lesson_id, $user_id, $enlist_id)
     {
-        ActivityNotification::create([
+        /* ActivityNotification::create([
             'enlist_lesson_id' => $enlist_lesson_id,
             'user_id' => $user_id,
             'enlist_id' => $enlist_id,
-        ]);
+        ]); */
         $user = User::find($user_id);
         try {
             Notification::send($user, new UserAnsweredActivity());
