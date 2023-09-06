@@ -75,8 +75,13 @@ class EnlistController extends Controller
 
     public function index($id)
     {
+        if (Auth::user()->role_id != 1) {
+            $courses = Course::where('user_id', Auth::user()->id)->pluck('id');
+        } else {
+            $courses = Course::where('user_id', Auth::user()->id)->pluck('id');
+        }
         $data['certificates'] = Certificate::where('user_id', $id)->get();
-        $data['enlists'] = Enlist::where('user_id', $id)->get();
+        $data['enlists'] = Enlist::where('user_id', $id)->whereIn('course_id', $courses)->get();
         $data['courses'] = [];
         foreach ($data['enlists'] as $key => $enlist) {
             $data['courses'][$key] = Course::where('id', $enlist->course_id)->first();
@@ -147,7 +152,10 @@ class EnlistController extends Controller
         // dd($data['activity']);
         if ($data['activity'] != null) {
             if ($data['activity']->activity_type_id == '1') {
-                $data['answer'] = ActivityAnswer::where('enlist_lesson_id', $data['enlist_lessons']->id)->get();
+                $data['answer'] =  ActivityAnswer::where('enlist_lesson_id', $data['enlist_lessons']->id)
+                    ->where(function ($query) {
+                        $query->whereNull('status')->orWhere('status', 'sent');
+                    })->get();
                 $data['comments'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->get()->toArray();
                 // dd($data['comments']);
             }
