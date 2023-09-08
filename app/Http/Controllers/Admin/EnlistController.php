@@ -78,7 +78,7 @@ class EnlistController extends Controller
         if (Auth::user()->role_id != 1) {
             $courses = Course::where('user_id', Auth::user()->id)->pluck('id');
         } else {
-            $courses = Course::where('user_id', Auth::user()->id)->pluck('id');
+            $courses = Course::pluck('id');
         }
         $data['certificates'] = Certificate::where('user_id', $id)->get();
         $data['enlists'] = Enlist::where('user_id', $id)->whereIn('course_id', $courses)->get();
