@@ -254,24 +254,28 @@ class EnlistController extends Controller
 
     public function downloadActivityFile($id)
     {
-        $file = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)->first();
+        $file = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)
+            ->orderBy('id', 'DESC')->first();
         if ($file != null) {
             $filepath = public_path('courses/student_file/' . $file->image);
         }
         if ($file == null) {
-            $file = Compressed::where('compressedable_type', 'App\Models\EnlistLesson')->where('compressedable_id', $id)->first();
+            $file = Compressed::where('compressedable_type', 'App\Models\EnlistLesson')->where('compressedable_id', $id)
+                ->orderBy('id', 'DESC')->first();
             if ($file != null) {
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
         }
         if ($file == null) {
-            $file = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)->first();
+            $file = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)
+                ->orderBy('id', 'DESC')->first();
             if ($file != null) {
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
         }
         if ($file == null) {
-            $file = AnotherFile::where('another_fileable_type', 'App\Models\EnlistLesson')->where('another_fileable_id', $id)->first();
+            $file = AnotherFile::where('another_fileable_type', 'App\Models\EnlistLesson')->where('another_fileable_id', $id)
+            ->orderBy('id', 'DESC')->first();
             if ($file != null) {
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
