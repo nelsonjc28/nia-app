@@ -254,9 +254,8 @@ class EnlistController extends Controller
 
     public function downloadActivityFile($id)
     {
-        dd('aqui');
-
-        /* $file = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)
+        
+        $file = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)
             ->orderBy('id', 'DESC')->first();
         if ($file != null) {
             $filepath = public_path('courses/student_file/' . $file->image);
@@ -283,7 +282,7 @@ class EnlistController extends Controller
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
         }
-        return Response::download($filepath); */
+        return Response::download($filepath);
     }
 
     public function delete($id)
