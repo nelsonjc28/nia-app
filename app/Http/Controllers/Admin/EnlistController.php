@@ -254,6 +254,7 @@ class EnlistController extends Controller
 
     public function downloadActivityFile($id)
     {
+        dd($id);
         $file = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)
             ->orderBy('id', 'DESC')->first();
         if ($file != null) {
