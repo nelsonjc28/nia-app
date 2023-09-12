@@ -262,6 +262,7 @@ class EnlistController extends Controller
         if ($file == null) {
             $file = Compressed::where('compressedable_type', 'App\Models\EnlistLesson')->where('compressedable_id', $id)
                 ->orderBy('id', 'DESC')->first();
+
             if ($file != null) {
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
@@ -269,13 +270,14 @@ class EnlistController extends Controller
         if ($file == null) {
             $file = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)
                 ->orderBy('id', 'DESC')->first();
+            dd($file);
             if ($file != null) {
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
         }
         if ($file == null) {
             $file = AnotherFile::where('another_fileable_type', 'App\Models\EnlistLesson')->where('another_fileable_id', $id)
-            ->orderBy('id', 'DESC')->first();
+                ->orderBy('id', 'DESC')->first();
             if ($file != null) {
                 $filepath = public_path('courses/student_file/' . $file->url);
             }
