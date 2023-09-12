@@ -186,7 +186,7 @@ Route::get('/enlists/show/{id}', [EnlistAdminController::class, 'show'])->name('
 Route::DELETE('/enlists-lesson/destroy/{id}', [EnlistAdminController::class, 'deleteLesson'])->name('enlist_lesson.delete');
 Route::get('/enlists-lesson/evaluar/{id}', [EnlistAdminController::class, 'evaluarEnlistLesson'])->name('enlist_lesson.evaluar');
 Route::post('/save/evaluar/{id}', [EnlistAdminController::class, 'saveEvaluar'])->name('save.evaluar');
-Route::get('/download/activityfile/{id}', [EnlistAdminController::class, 'downloadActivityFile'])->name('download.activityfile');
+Route::get('/download/activityfile/{id}', [EnlistAdminController::class, 'dowonloadActivityFile'])->name('download.activityfile');
 //CertificateAdmin
 Route::get('/certificates', [CertificateAdminController::class, 'index'])->name('certificate.index');
 Route::DELETE('/certificates/destroy/{id}', [CertificateAdminController::class, 'destroy'])->name('certificate.delete');
