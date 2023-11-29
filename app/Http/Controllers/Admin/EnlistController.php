@@ -153,8 +153,8 @@ class EnlistController extends Controller
         if ($data['activity'] != null) {
             if ($data['activity']->activity_type_id == '1') {
                 $data['answer'] =  ActivityAnswer::where('enlist_lesson_id', $data['enlist_lessons']->id)
-                    ->where(function ($query) {
-                        $query->whereNull('status')->orWhere('status', 'sent');
+                    ->where(function ($query) { 
+                        $query->where('status', 'sent');
                     })->get();
                 $data['comments'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->get()->toArray();
                 // dd($data['comments']);

@@ -84,6 +84,13 @@ class ActivityAnswerController extends Controller
                 'enlist_lesson_id' => $enlistLesson->id,
                 'user_id' => $user_id,
             ]);
+
+            $activityAnswer = ActivityAnswer::where('enlist_lesson_id', $enlistLesson->id)
+                ->orderBy('created_at', 'DESC')->first();
+
+            $activityAnswer->status = 'sent';
+            $activityAnswer->save();
+
             try {
                 Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
             } catch (\Exception $e) {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityAnswer;
 use App\Models\Course;
 use App\Models\Category;
 use App\Models\Chapter;
@@ -85,5 +86,14 @@ class HomeController extends Controller
     {
         return Lesson::whereIn('chapter_id', $chapterIds)
             ->count();
+    }
+
+    public function changeStatusActivityAnswers()
+    {
+        ActivityAnswer::all()->each(function(ActivityAnswer $answer){
+            $answer->status = 'sent';
+            $answer->save();
+        });
+        
     }
 }

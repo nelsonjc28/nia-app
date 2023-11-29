@@ -55,6 +55,7 @@ Route::get('/', [HomeController::class, 'index']);
 Auth::routes();
 //home
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/change/status/activity/answer', [HomeController::class, 'changeStatusActivityAnswers'])->name('changeStatusActivityAnswers');
 
 
 Route::group(['middleware' => ['AdminsOnly']], function () {
