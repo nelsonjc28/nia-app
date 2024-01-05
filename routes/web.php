@@ -37,7 +37,9 @@ use App\Http\Controllers\api\CertificateController;
 use App\Http\Controllers\GenerateDataController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
+use App\Http\Controllers\Admin\GroupController;
 use App\Http\Controllers\WishlistController;
+use App\Models\Group;
 
 /*
 |--------------------------------------------------------------------------
@@ -131,6 +133,15 @@ Route::post('/language/store', [LanguageController::class, 'store'])->name('lang
 Route::get('/language/show/{language}', [LanguageController::class, 'show'])->name('language.show');
 Route::post('/language/update/{language}', [LanguageController::class, 'update'])->name('language.update');
 Route::DELETE('/language/destroy/{language}', [LanguageController::class, 'delete'])->name('language.delete');
+
+//groups
+Route::get('/group', [GroupController::class, 'index'])->name('group');
+Route::get('/group/data/{parent_group_id?}', [GroupController::class, 'data'])->name('group.data');
+Route::post('/group/store', [GroupController::class, 'store'])->name('group.store');
+Route::get('/group/show/{group}', [groupController::class, 'show'])->name('group.show');
+Route::get('/group/content/{group}', [groupController::class, 'content'])->name('group.content');
+Route::post('/group/update/{group}', [GroupController::class, 'update'])->name('group.update');
+Route::DELETE('/group/destroy/{group}', [GroupController::class, 'delete'])->name('group.delete');
 
 
 //course

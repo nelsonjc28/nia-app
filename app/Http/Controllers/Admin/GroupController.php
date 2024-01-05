@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Group;
+use Illuminate\Http\Request;
+
+class GroupController extends Controller
+{
+    public function data($parent_group_id)
+    {
+        $groups = Group::query()/* where('role_id', self::INSTRUCTOR) */;
+        if ($parent_group_id != 'null') {
+            $groups = $groups->where('parent_group_id', $parent_group_id);
+        } else {
+            $groups = $groups->whereNull('parent_group_id');
+        }
+
+        $groups = $groups->get();
+        // return response()->json($categories);
+
+        return response()->json($groups);
+    }
+    public function index()
+    {
+        return response()->view('admin.group.index');
+    }
+
+    public function store(Request $request)
+    {
+
+        $request->validate([
+            'name' => 'required|string:250',
+        ]);
+
+        $group = Group::create([
+            'name' => $request->name,
+            'parent_group_id' => $request->parent_group_id,
+            'password' => $request->password,
+        ]);
+
+        return response()->json($group);
+    }
+
+    public function show(Group $group)
+    {
+        return response()->json($group);
+    }
+    public function update(Request $request, Group $group)
+    {
+
+        $request->validate([
+            'name' => 'required|string:250',
+        ]);
+        $group->update([
+            'name' => $request->name,
+            'parent_group_id' => $request->parent_group_id,
+            'password' => $request->password ? $request->password : $group->password,
+        ]);
+
+        return response()->json($group);
+    }
+
+    public function content(Group $group)
+    {
+        $parents = collect([]);
+
+        $parent = $group->parent;
+
+        while (!is_null($parent)) {
+            $parents->push($parent);
+            $parent = $parent->parent;
+        }
+        $parents = $parents->sortBy('id');
+        return response()->view('admin.group.content', compact('group', 'parents'));
+    }
+
+    public function delete(Group $group)
+    {
+        $group->delete();
+
+        return response()->json($group);
+    }
+}
