@@ -33,7 +33,7 @@
             </div>
             <!-- Search and select END -->
         </div>
-        @if(session('success'))
+        @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
             </div>
@@ -46,10 +46,10 @@
                 // dd($data);
             @endphp
             @if (array_key_exists('user', $data))
-            <h3>{{ $data['user']->fullname . ' - ' . $data['course']->title}}</h3>
+                <h3>{{ $data['user']->fullname . ' - ' . $data['course']->title }}</h3>
             @endif
         </div>
-        
+
         <div class="card-body">
             <!-- Course table START -->
             <div class="table-responsive border-0 rounded-3">
@@ -68,8 +68,45 @@
                     <!-- Table body START -->
                     <tbody>
 
+                        @php
+                            $chapterName = '';
+                        @endphp
                         <!-- Table row -->
                         @foreach ($data['enlist_all'] as $key => $lesson)
+                            @if ($chapterName != $lesson->lesson->chapter->name)
+                                @php
+                                    $chapterName = $lesson->lesson->chapter->name;
+                                @endphp
+                                <tr>
+                                    <!-- Table data -->
+                                    <td>
+                                        <div class="d-flex align-items-center position-relative">
+                                            <!-- Title -->
+                                            <h6 class="table-responsive-title mb-0 ms-2">
+                                                <a href="#" class="stretched-link"></a>
+                                            </h6>
+                                        </div>
+                                    </td>
+                                    <!-- Table data -->
+                                    <td>
+                                        <div class="d-flex align-items-center mb-3">
+                                            <!-- Avatar -->
+                                            <!-- Info -->
+                                            <div class="ms-2">
+                                                <h6 class="mb-0 fw-light">{{ $chapterName }}</h6>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <!-- Table data -->
+                                    <td>
+                                    </td>
+                                    <!-- Table data -->
+                                    <td>
+
+                                    </td>
+
+                                </tr>
+                            @endif
                             <tr>
                                 <!-- Table data -->
                                 <td>
@@ -91,36 +128,37 @@
                                     </div>
                                 </td>
                                 <!-- Table data -->
-                                <td> 
+                                <td>
                                     @php
-                                    if ($lesson->statusLesson->id == '1') {
-                                        $color = 'success';
-                                    }
-                                    if ($lesson->statusLesson->id == '2') {
-                                        $color = 'dark';
-                                    }
-                                    if ($lesson->statusLesson->id == '3') {
-                                        $color = 'warning';
-                                    }
-                                    if ($lesson->statusLesson->id == '4') {
-                                        $color = 'danger';
-                                    }
-                                    @endphp    
-                                    <span class="badge bg-{{ $color }} bg-opacity-15 text-{{ $color }}">{{ $lesson->statusLesson->name == 'Aprobado' && $lesson->pdf != null ? 'Realizado' : $lesson->statusLesson->name }}</span>
+                                        if ($lesson->statusLesson->id == '1') {
+                                            $color = 'success';
+                                        }
+                                        if ($lesson->statusLesson->id == '2') {
+                                            $color = 'dark';
+                                        }
+                                        if ($lesson->statusLesson->id == '3') {
+                                            $color = 'warning';
+                                        }
+                                        if ($lesson->statusLesson->id == '4') {
+                                            $color = 'danger';
+                                        }
+                                    @endphp
+                                    <span
+                                        class="badge bg-{{ $color }} bg-opacity-15 text-{{ $color }}">{{ $lesson->statusLesson->name == 'Aprobado' && $lesson->pdf != null ? 'Realizado' : $lesson->statusLesson->name }}</span>
                                 </td>
                                 <!-- Table data -->
                                 <td>
                                     <div class="row">
                                         <div class="col-md-3">
-                                            @if ($lesson->lesson->activity != null)    
-                                            <a href="{{ route('enlist_lesson.evaluar', $lesson->id) }}"
-                                                class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
-                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Evaluar">
-                                                <i class="fas fa-pencil-ruler"></i>
-                                            </a>
+                                            @if ($lesson->lesson->activity != null)
+                                                <a href="{{ route('enlist_lesson.evaluar', $lesson->id) }}"
+                                                    class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Evaluar">
+                                                    <i class="fas fa-pencil-ruler"></i>
+                                                </a>
                                             @endif
                                         </div>
-                                        
+
                                     </div>
                                 </td>
 
@@ -161,10 +199,10 @@
 
             })
 
-            
+
             setTimeout(function() {
-            $('.alert-success').fadeOut('fast');
-            }, 5000); 
+                $('.alert-success').fadeOut('fast');
+            }, 5000);
         })
     </script>
 @endsection
