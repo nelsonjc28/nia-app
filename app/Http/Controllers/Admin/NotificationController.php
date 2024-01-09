@@ -52,7 +52,7 @@ class NotificationController extends Controller
                 'class' => $notification->read ? 'read' : 'unread',
                 'email' => $notification->email,
                 'subject' => 'Respondio una actividad',
-                'time' => Carbon::parse($notification->created_at)->format('g:i A'),
+                'time' => Carbon::parse($notification->created_at)->format('d-m-Y g:i A'),
             ];
         })->toArray();
         return response()->json([
