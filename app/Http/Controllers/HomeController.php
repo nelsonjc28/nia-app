@@ -49,6 +49,7 @@ class HomeController extends Controller
                 'title' => $courseFront->course->title,
                 'sub_short_detail' => $courseFront->course->sub_short_detail,
                 'category' => $courseFront->course->category->name,
+                'category_id' => $courseFront->course->category->id,
                 'image' => $courseFront->course->image->image,
                 'listedUser' => $ListedUser,
                 'totalLessons' => $this->getTotalLessons($chapterIds),
@@ -64,6 +65,7 @@ class HomeController extends Controller
                     'title' => $courseFront->title,
                     'sub_short_detail' => $courseFront->sub_short_detail,
                     'category' => $courseFront->category->name,
+                    'category_id' => $courseFront->category->id,
                     'image' => $courseFront->image->image,
                     'totalLessons' => $this->getTotalLessons($chapterIds),
 
@@ -71,7 +73,13 @@ class HomeController extends Controller
             });
             // dd($coursesSearch);
         }
-        $categories = Category::select(['id', 'icon', 'name'])->get();
+        $categories = Category::select(['id', 'icon', 'name']);
+        if (Auth::check()) {
+            if (Auth::user()->category_id != null) {
+                $categories->where('id', Auth::user()->category_id);
+            }
+        }
+        $categories = $categories->get();
 
         return view('home', compact('courses', 'categories', 'search', 'coursesSearch'));
     }
@@ -90,10 +98,9 @@ class HomeController extends Controller
 
     public function changeStatusActivityAnswers()
     {
-        ActivityAnswer::all()->each(function(ActivityAnswer $answer){
+        ActivityAnswer::all()->each(function (ActivityAnswer $answer) {
             $answer->status = 'sent';
             $answer->save();
         });
-        
     }
 }
