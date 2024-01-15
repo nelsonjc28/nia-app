@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Providers\RouteServiceProvider;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
@@ -44,6 +45,12 @@ class RegisterController extends Controller
         $this->middleware('guest');
     }
 
+    public function showRegistrationForm()
+    {
+        $categories = Category::select(['id','name'])->get();
+        return view('auth.register', compact('categories'));
+    }
+
     /**
      * Get a validator for an incoming registration request.
      *
@@ -57,6 +64,7 @@ class RegisterController extends Controller
             'last_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'category_id' => ['required'],
         ]);
     }
 
@@ -75,6 +83,7 @@ class RegisterController extends Controller
             'state_id' => self::ACTIVO,
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
+            'category_id' => $data['category_id'],
         ]);
     }
 }

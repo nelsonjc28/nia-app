@@ -7,7 +7,7 @@
 
 @section('content')
     <!-- =======================
-                    Page Banner START -->
+                            Page Banner START -->
     <section class="pt-0">
         <div class="container-fluid px-0">
             <div class="card bg-blue h-100px h-md-200px rounded-0"
@@ -69,10 +69,10 @@
         </div>
     </section>
     <!-- =======================
-                    Page Banner END -->
+                            Page Banner END -->
 
     <!-- =======================
-                    Page content START -->
+                            Page content START -->
     <section class="pt-0">
         <div class="container">
             <div class="row">
@@ -136,7 +136,7 @@
                     <div class="card bg-transparent border rounded-3">
                         <!-- Card header -->
                         <div class="card-header bg-transparent border-bottom">
-                            <h3 class="card-header-title mb-0">Edit Profile</h3>
+                            <h3 class="card-header-title mb-0">Editar Perfil</h3>
                         </div>
                         <!-- Card body START -->
                         <div class="card-body">
@@ -146,10 +146,9 @@
                                 @csrf
                                 <!-- Profile picture -->
                                 <div class="col-12 justify-content-center align-items-center">
-                                    <label class="form-label">Profile picture</label>
+                                    <label class="form-label">Foto</label>
                                     <div class="d-flex align-items-center">
-                                        <label class="position-relative me-4" for="uploadfile-1"
-                                            title="Replace this pic">
+                                        <label class="position-relative me-4" for="uploadfile-1" title="Replace this pic">
                                             <!-- Avatar place holder -->
                                             <span class="avatar avatar-xl">
                                                 <img id="uploadfile-1-preview"
@@ -158,7 +157,7 @@
                                             </span>
                                         </label>
                                         <!-- Upload button -->
-                                        <label class="btn btn-primary-soft mb-0" for="uploadfile-1">Change</label>
+                                        <label class="btn btn-primary-soft mb-0" for="uploadfile-1">Canbiar</label>
                                         <input id="uploadfile-1" class="form-control d-none" type="file"
                                             name="img_profile">
                                     </div>
@@ -166,14 +165,14 @@
 
                                 <!-- Full name -->
                                 <div class="col-md-6">
-                                    <label class="form-label">Name</label>
+                                    <label class="form-label">Nombree</label>
                                     <div class="input-group">
                                         <input type="text" class="form-control" value="{{ $user->name }}"
                                             placeholder="First name" name="name">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Last Name</label>
+                                    <label class="form-label">Apellido</label>
                                     <input type="text" class="form-control" value="{{ $user->last_name }}"
                                         placeholder="Last name" name="last_name">
                                 </div>
@@ -184,19 +183,21 @@
                                         placeholder="Email" name="email">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Change Password</label>
+                                    <label class="form-label">Password</label>
                                     <input class="form-control" type="password" value="" name="password">
                                 </div>
 
+                                
+
                                 <!-- Phone number -->
-                                <div class="col-md-6">
+                                {{-- <div class="col-md-6">
                                     <label class="form-label">Phone number</label>
                                     <input type="text" class="form-control" value="{{ $user->cell_phone }}"
                                         placeholder="Phone number" name="phone_number">
-                                </div>
+                                </div> --}}
                                 <!-- Save button -->
                                 <div class="d-sm-flex justify-content-end">
-                                    <button type="submit" class="btn btn-primary mb-0">Save changes</button>
+                                    <button type="submit" class="btn btn-primary mb-0">Guardar</button>
                                 </div>
                             </form>
                         </div>
@@ -208,7 +209,7 @@
         </div>
     </section>
     <!-- =======================
-                    Page content END -->
+                            Page content END -->
 @endsection
 
 @section('script')

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
@@ -57,7 +58,8 @@ class ProfileController extends Controller
                 $data['completed_courses'][] = 0;
             }
         }
-        // dd($data['total_completed_lessons']);
+        
+        $data['categories'] = Category::select('id','name')->get();
 
         return view('student.profile.edit', $data);
         

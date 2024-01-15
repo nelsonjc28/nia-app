@@ -64,7 +64,6 @@ class CourseController extends Controller
             $courses = $courses->where('user_id', $instructor_id);
             $coursesActive = Course::select(['id', 'state_id'])->where('state_id', self::ACTIVE)->where('user_id', $instructor_id)->count();
             $totalCourses = Course::select(['id'])->where('user_id', $instructor_id)->count();
-
         }
 
         $search = '';
@@ -73,7 +72,8 @@ class CourseController extends Controller
             $courses = $courses->where('title', 'LIKE', '%' . $search . '%');
         }
         $courses = $courses->select(['id', 'user_id', 'title', 'created_at', 'state_id'])->orderBy('state_id', 'asc')->with('enlists')->get();
-        // dd($courses);
+        
+        
 
 
         return response()->view('admin.course.index', compact('coursesActive', 'totalCourses', 'courses', 'search'));

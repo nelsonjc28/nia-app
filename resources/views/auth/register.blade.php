@@ -98,6 +98,20 @@
                                 id="password_confirmation">
                         </div>
                     </div>
+                    <div class="mb-4">
+                        <label for="category_id" class="form-label">Categoria *</label>
+                        <div class="input-group input-group-lg">
+                            <select name="category_id" id="category_id" class="form-control border-0 bg-light rounded-end ps-1">
+                                <option value="">Seleccione</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                            {{-- <input type="password" name="password_confirmation"
+                                class="form-control border-0 bg-light rounded-end ps-1" placeholder="*********"
+                                id="password_confirmation"> --}}
+                        </div>
+                    </div>
                     <!-- Check box -->
                     <div class="mb-4">
                         <div class="form-check">

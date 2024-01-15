@@ -64,6 +64,23 @@
 
         <!-- Card body START -->
         <div class="card-body px-0">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Categorias</label>
+                    <select name="category_id" id="filter_category_id" class="form-control">
+                        <option value="">Seleccione</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-2 mt-4">
+                    <button class="btn btn-secondary mt-1" id="clear_category_id">Limpiar</button>
+                </div>
+
+            </div>
+
+
             <!-- Tabs content START -->
             <div class="tab-content" id="content">
 
@@ -215,6 +232,15 @@
                                 <input type="password" name="password" class="form-control" placeholder="*********"
                                     id="password" required>
                             </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Categorias</label>
+                                <select name="category_id" id="category_id" class="form-control">
+                                    <option value="">Seleccione</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
                             <div class="col-md-12 mb-3">
                                 <input type="file" name="image" class="form-control-file" id="image">
@@ -281,6 +307,16 @@
                                     id="edit_password">
                             </div>
 
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Categorias</label>
+                                <select name="category_id" id="edit_category_id" class="form-control">
+                                    <option value="">Seleccione</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
                             <div class="col-md-12 mb-3">
                                 <input type="file" name="image" class="form-control-file" id="edit_image">
                             </div>
@@ -302,6 +338,18 @@
     <script>
         $(document).ready(function() {
 
+            $('#clear_category_id').click(function() {
+                $('#filter_category_id').val('');
+                getContent();
+
+            });
+
+
+            $('#filter_category_id').change(function(){
+                getContent();
+            });
+
+
             $('.table').DataTable({
                 language: {
                     emptyTable: "No hay datos disponibles en la tabla"
@@ -309,7 +357,7 @@
             });
 
             function getContent() {
-                let query = $('#search').val();
+                let query = $('#filter_category_id').val();
                 $.get({
                     url: window.location.origin + "/student/data/" + query,
                     success: function(data) {
@@ -331,7 +379,7 @@
                     }
                 })
             }
-            
+
 
             $("#state_id").select2({
                 placeholder: 'Seleccione',
@@ -384,6 +432,7 @@
                 $('#createStudent #image').val('');
                 $('#createStudent #state_id').val('').trigger("change");
                 $('#createStudent #gender_id').val('').trigger("change");
+                $('#createStudent #category_id').val('');
             });
 
             $('#createStudent #createStudentForm').on('submit', function(e) {
@@ -601,6 +650,7 @@
                 $('#editStudent #edit_image').val('');
                 $('#editStudent #edit_state_id').val('').trigger("change");
                 $('#editStudent #edit_gender_id').val('').trigger("change");
+                $('#editStudent #edit_category_id').val('');
             });
 
 
@@ -617,8 +667,14 @@
                         modal.find('#edit_cell_phone').val(data[0].cell_phone);
                         modal.find('#edit_state_id').append('<option value="' + data[1].id + '">' +
                             data[1].name + '</option>').trigger('change');
-                        modal.find('#edit_gender_id').append('<option value="' + data[2].id + '">' +
-                            data[2].name + '</option>').trigger('change');
+                        if (data[2] != null) {
+                            modal.find('#edit_gender_id').append('<option value="' + data[2].id +
+                                '">' +
+                                data[2].name + '</option>').trigger('change');
+                        }
+
+                        modal.find('#edit_category_id').val(data[0].category_id);
+
 
                     }
                 })

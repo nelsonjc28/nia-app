@@ -7,6 +7,7 @@ use App\Models\Enlist;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use Img;
 use App\Models\Image;
 use Illuminate\Support\Facades\Auth;
@@ -21,12 +22,11 @@ class StudentController extends Controller
     }
 
 
-    public function data($query = null)
+    public function data($category_id = null)
     {
         $students = User::where('role_id', self::STUDENT);
-        if ($query) {
-            $students = $students->where('name', 'LIKE', '%' . $query . '%')
-                ->orWhere('last_name', 'LIKE', '%' . $query . '%');
+        if ($category_id) {
+            $students = $students->where('category_id', $category_id);
         }
 
         if (Auth::user()->role_id == self::INSTRUCTOR) {
@@ -63,8 +63,9 @@ class StudentController extends Controller
         foreach ($students as $key => $student) {
             $student->total_enlists = count(Enlist::where('user_id', $student->id)->get());
         }
+        $categories = Category::select('id','name')->get();
 
-        return response()->view('admin.student.index', compact('students'));
+        return response()->view('admin.student.index', compact('students','categories'));
     }
 
     public function getCourses()
@@ -187,6 +188,7 @@ class StudentController extends Controller
             'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
             'email' => $request->email,
             'password' => $request->password ? bcrypt($request->password) : $user->password,
+            'category_id' => $request->category_id,
         ]);
 
         $imgstudent = $this->saveImg($request, $user);

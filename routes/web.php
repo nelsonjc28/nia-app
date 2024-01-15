@@ -87,7 +87,7 @@ Route::get('/gender', [GenderController::class, 'getGenders'])->name('getGender'
 
 //student
 Route::get('/student', [StudentController::class, 'index'])->name('student');
-Route::get('/student/data/{query?}', [StudentController::class, 'data'])->name('student.data');
+Route::get('/student/data/{category_id?}', [StudentController::class, 'data'])->name('student.data');
 Route::post('/student/store', [StudentController::class, 'store'])->name('student.store');
 Route::get('/student/show/{user}', [StudentController::class, 'show'])->name('student.show');
 Route::post('/student/update/{user}', [StudentController::class, 'update'])->name('student.update');
