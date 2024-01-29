@@ -24,5 +24,10 @@ class Group extends Model
         return Group::where('id', $this->parent_group_id)->first();
     }
 
+    public function groupImages(){
+        return $this->hasMany(GroupImage::class);
+        
+    }
+
     
 }

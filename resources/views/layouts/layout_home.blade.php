@@ -30,6 +30,9 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('css/fontawesome/all.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/fontawesome/all.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/fontawesome-iconpicker.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.css"
+        integrity="sha512-oe8OpYjBaDWPt2VmSFR+qYOdnTjeV9QPLJUeqZyprDEQvQLJ9C5PCFclxwNuvb/GQgQngdCXzKSFltuHD3eCxA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Theme CSS -->
     <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
@@ -143,6 +146,12 @@
                                 </div>
                                 <!-- Notification dropdown menu END -->
                             </div>
+                            <div class="nav-item me-3 dropdown" id="notificationCart">
+                                <a class="btn btn-light btn-round mb-0 me-2"
+                                    href="{{ route('shoppingcart.index') }}">
+                                    <i class="bi bi-cart fa-fw"></i>
+                                </a>
+                            </div>
                         @endif
                     </ul>
                     <!-- Nav Main menu END -->
@@ -190,6 +199,14 @@
                                     href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 ? route('dashboard') : route('dashboard.student') }}"><i
                                         class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
                             <li>
+                                <a class="dropdown-item" href="{{ route('my_image') }}">
+
+                                    <i class="fas fa-camera"></i>
+                                    {{-- <i class="fas  {{ $category->icon }}  fs-6 pr-2"></i> --}}
+                                    Mis fotos
+                                </a>
+
+                            </li>
                             <li><a class="dropdown-item"
                                     href="{{ Auth::user()->role_id == '3' ? route('student.profile', [Auth::user()->id]) : route('edit.profile', [Auth::user()->id]) }}"><i
                                         class="bi bi-person fa-fw me-2"></i>Editar
@@ -235,6 +252,15 @@
 
                     </li>
                 @endforeach
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a href="{{ route('image_front') }}">
+
+                        <i class="fas fa-camera"></i>
+                        {{-- <i class="fas  {{ $category->icon }}  fs-6 pr-2"></i> --}}
+                        Fotos
+                    </a>
+
+                </li>
                 {{-- <li class="breadcrumb-item active" aria-current="page">
                     <a href="">
                         <i class="fas fa-heart fs-6 pr-2"></i>
@@ -493,15 +519,44 @@ Footer END -->
     <!-- Template Functions -->
     <script src="{{ asset('js/functions.js') }}"></script>
 
+    <script src="https://js.stripe.com/v3/"></script>
+
     <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
         crossorigin="anonymous"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"
+        integrity="sha512-lbwH47l/tPXJYG9AcFNoJaTMhGvYWhVM9YI43CT+uteTRRaiLCui8snIgyAN8XWgNjNhCqlAUdzZptso6OCoFQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
 
     @yield('script')
     <script>
         $(document).ready(function() {
+
+            function getTotalItems() {
+                $.get({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: window.location.origin + "/shoppingcart/total/cart",
+                    success: function(data) {
+                        console.log(data)
+                        if (data > 0) {
+                            $('#notificationCart').append(`
+    <span class="notif-badge animation-blink"></span>
+    `);
+                        }
+
+
+                    },
+                    error: function(errors) {
+
+
+                    }
+                })
+            }
 
             function getNotification() {
                 $.get({
@@ -606,6 +661,7 @@ Footer END -->
             }
 
             getNotification();
+            getTotalItems();
         })
     </script>
 

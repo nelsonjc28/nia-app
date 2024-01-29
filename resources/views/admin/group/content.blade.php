@@ -7,20 +7,24 @@
     <div class="row">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{route('group')}}">Grupos</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('group') }}">Grupos</a></li>
                 @foreach ($parents as $parent)
-                <li class="breadcrumb-item"><a href="{{route('group.content',$parent->id)}}">{{$parent->name}}</a></li>                    
+                    <li class="breadcrumb-item"><a href="{{ route('group.content', $parent->id) }}">{{ $parent->name }}</a>
+                    </li>
                 @endforeach
-                <li class="breadcrumb-item active" aria-current="page">{{$group->name}}</li>
+                <li class="breadcrumb-item active" aria-current="page">{{ $group->name }}</li>
             </ol>
         </nav>
         <div class="col-12 row">
-            <div class="col-md-10">
+            <div class="col-md-9">
                 <h1 class="h3 mb-2 mb-sm-0">Grupos</h1>
             </div>
-            <div class="col-md-2 d-flex justify-content-end">
+            <div class="col-md-3 d-flex justify-content-end">
+                <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#createImage">Subir
+                    imagen</button>
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                     data-bs-target="#createGroup">Crear</button>
+
             </div>
         </div>
     </div>
@@ -55,7 +59,7 @@
             <!-- Tabs content START -->
             <div class="row" id="content">
 
-                
+
             </div>
             {{-- <div class="tab-content" id="content">
 
@@ -72,10 +76,104 @@
         <!-- Card footer END -->
     </div>
 
+    <div class="modal fade" id="createImage" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="createImageForm">
+                <input type="hidden" name="group_id" id="groupp_id" value="{{ $group->id }}">
+
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Subir imagen</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <!-- nombre -->
+                            <div class="mb-3">
+                                <label for="formFileSm" class="form-label">Imagen de muestra</label>
+                                <input name="withWatermark" id="withWatermark" class="form-control form-control-sm" required
+                                    type="file">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="formFileSm" class="form-label">Original</label>
+                                <input name="original" id="original" class="form-control form-control-sm" required
+                                    type="file">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="formFileSm" class="form-label">Precio</label>
+                                <input type="number" step="any" min="1" name="price" id="price"
+                                    class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editImage" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="editImageForm">
+                <input type="hidden" name="group_id" id="edit_groupp_id" value="{{ $group->id }}">
+                <input type="hidden" name="groupImage_id" id="groupImage_id">
+
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Editar imagen</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <!-- nombre -->
+                            <div class="mb-3">
+                                <label for="formFileSm" class="form-label">Archivo guardado</label>
+                                <input name="oldWithWatermark" id="oldWithWatermark" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="formFileSm" class="form-label">Imagen de muestra</label>
+                                <input name="withWatermark" id="edit_withWatermark" class="form-control form-control-sm"
+                                    required type="file">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="formFileSm" class="form-label">Archivo guardado</label>
+                                <input name="oldOriginal" id="oldOriginal" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="formFileSm" class="form-label">Original</label>
+                                <input name="original" id="edit_original" class="form-control form-control-sm" required
+                                    type="file">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="formFileSm" class="form-label">Precio</label>
+                                <input type="number" step="any" min="1" name="price" id="edit_price"
+                                    class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div class="modal fade" id="createGroup" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <form id="createGroupForm">
-                <input type="hidden" name="parent_group_id" id="parent_group_id" value="{{$group->id}}">
+                <input type="hidden" name="parent_group_id" id="parent_group_id" value="{{ $group->id }}">
 
                 <div class="modal-content">
                     <div class="modal-header">
@@ -110,7 +208,7 @@
     <div class="modal fade" id="editGroup" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <form id="editGroupForm">
-                <input type="hidden" name="parent_group_id" id="parent_group_id" value="{{$group->id}}">
+                <input type="hidden" name="parent_group_id" id="parent_group_id" value="{{ $group->id }}">
                 <input type="hidden" name="id" id="group_id">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -170,7 +268,7 @@
                     success: function(data) {
                         $('#content').empty();
                         $('#pagination').empty();
-                        $.each(data, function(i, item) {
+                        $.each(data[0], function(i, item) {
                             $('#content').append(
                                 `
                             <div class="col-3" id="${item.id}">
@@ -201,6 +299,35 @@
                             )
                         });
 
+                        $.each(data[1], function(i, item) {
+                            $('#content').append(
+                                `<div class="card col-3" >
+                                    <div class="row d-flex justify-content-end">
+                        <div class="col-2"><i class="fa fa-plus" aria-hidden="true" onclick="showOptions(${item.id})"></i></div>
+                    </div>
+                    <div class="group-btn-${item.id}" style="display:none">
+                            <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
+                                data-bs-placement="top" title="Editar" onclick="editGroupImage(${item.id})">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                            <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
+                                data-bs-placement="top" title="Delete" onclick="deleteGroupImage(${item.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+  <img class="card-img-top" src="${window.location.origin +
+                            '/groups/image/' + item.image.image}" alt="Card image cap">
+  <div class="card-body">
+    <p class="card-text"><strong>Precio:</strong>${item.price}</p>
+    
+  </div>
+</div>
+                            `
+                            )
+                        });
+
+                        /* window.location.origin +
+                            '/profile/' + item[2][1].image */
                         /*  $('#pagination').append(data[1]) */
 
                         $('#content #categoryTable').DataTable({
@@ -234,7 +361,10 @@
             $('#createGroup').on('shown.bs.modal', function() {
                 $('#createGroup #name').val('');
                 $('#createGroup #password').val('');
+
             });
+
+
 
             $('#createGroup #createGroupForm').on('submit', function(e) {
                 e.preventDefault();
@@ -270,7 +400,6 @@
 
             });
 
-            /* editando instructores */
 
             $('#editGroup').on('hide.bs.modal', function() {
                 $('#editGroup #group_id').val('');
@@ -360,6 +489,170 @@
                                 toastr.success(
                                     'El registro a sido eliminado exitosamente.',
                                     'Exito!')
+                            }
+                        })
+                    }
+                })
+
+            }
+
+            //crud de imagenes
+            $('#createImage').on('shown.bs.modal', function() {
+                $('#createImage #withWatermark').val('');
+                $('#createImage #original').val('');
+                $('#createImage #price').val('');
+            });
+
+            $('#createImage #createImageForm').on('submit', function(e) {
+                e.preventDefault();
+                let form = $(this)[0];
+                var data = new FormData(form);
+
+                $('#createImage').modal('hide');
+
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: window.location.origin + "/img/group/store",
+                    type: 'POST',
+                    data: data,
+                    enctype: 'multipart/form-data',
+                    processData: false,
+                    contentType: false,
+                    success: function(data) {
+
+                        getContent();
+
+
+                        toastr.success(
+                            'El registro se a completado exitosamente.',
+                            'Exito!');
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+
+            });
+
+
+            $('#editGroupImage').on('hide.bs.modal', function() {
+                $('#editGroupImage #edit_groupp_id').val('');
+                $('#editGroupImage #oldWithWatermark').val('');
+                $('#editGroupImage #withWatermark').val('');
+                $('#editGroupImage #oldOriginal').val('');
+                $('#editGroupImage #original').val('');
+                $('#editGroupImage #price').val('');
+            });
+
+            editGroupImage = function(id) {
+                $.get({
+                    url: window.location.origin + "/img/group/show/" + id,
+                    success: function(data) {
+                        let modal = $('#editImage').modal('show');
+                        modal.find('#groupImage_id').val(data[0].id);
+                        modal.find('#edit_groupp_id').val(data[0].group_id);
+                        if (data[1][0].type == 'withWatermark') {
+                            modal.find('#oldWithWatermark').val(data[1][0].image);
+                            modal.find('#oldOriginal').val(data[1][1].image);
+                        } else {
+                            modal.find('#oldWithWatermark').val(data[1][1].image);
+                            modal.find('#oldOriginal').val(data[1][0].image);
+                        }
+                        modal.find('#edit_price').val(data[0].price);
+
+
+
+                    }
+                })
+
+            };
+
+
+            $('#editImage #editImageForm').on('submit', function(e) {
+                e.preventDefault();
+                let form = $(this)[0];
+                var data = new FormData(form);
+
+                let id = $('#editImage #groupImage_id').val();
+                $('#editGroup').modal('hide');
+
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: window.location.origin + "/img/group/update/" + id,
+                    type: 'POST',
+                    data: data,
+                    enctype: 'multipart/form-data',
+                    processData: false,
+                    contentType: false,
+                    success: function(data) {
+                        getContent();
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+
+            });
+
+            deleteGroupImage = function(id) {
+
+                Swal.fire({
+                    title: 'Esta seguro que desea eliminar?',
+                    text: "No podra revertir esta accion!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Si, borrar!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        let url = window.location.origin + "/img/group/destroy/" + id;
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url,
+                            type: 'delete',
+                            data: {
+                                'id': id
+                            },
+                            success: function(data) {
+                                getContent();
+                                /* 1705448041.png
+                                1705448041.png */
+                                Swal.fire(
+                                    'Borrado!',
+                                    'El registro a sido eliminado exitosamente.',
+                                    'success'
+                                )
+
+                                toastr.success(
+                                    'El registro a sido eliminado exitosamente.',
+                                    'Exito!')
+                            },
+                            error: function(errors) {
+
+                                $.each(errors.responseJSON.errors, function(i, item) {
+                                    toastr.error(
+                                        item[0],
+                                        'Error!')
+                                });
                             }
                         })
                     }

@@ -27,7 +27,8 @@ class User extends Authenticatable
         'cell_phone',
         'email',
         'password',
-        'category_id'
+        'category_id',
+        'stripe_client_id'
     ];
 
     protected $appends = [

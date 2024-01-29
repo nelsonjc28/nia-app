@@ -38,6 +38,12 @@ use App\Http\Controllers\GenerateDataController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 use App\Http\Controllers\Admin\GroupController;
+use App\Http\Controllers\Admin\ImageController;
+use App\Http\Controllers\Admin\PackageController;
+use App\Http\Controllers\Student\imageFrontController;
+use App\Http\Controllers\Student\MyImageController;
+use App\Http\Controllers\Student\PaymentController;
+use App\Http\Controllers\Student\ShoppingcartController;
 use App\Http\Controllers\WishlistController;
 use App\Models\Group;
 
@@ -143,6 +149,16 @@ Route::get('/group/content/{group}', [groupController::class, 'content'])->name(
 Route::post('/group/update/{group}', [GroupController::class, 'update'])->name('group.update');
 Route::DELETE('/group/destroy/{group}', [GroupController::class, 'delete'])->name('group.delete');
 
+//package
+Route::get('/package', [PackageController::class, 'index'])->name('package');
+Route::get('/package/create', [PackageController::class, 'create'])->name('package.create');
+Route::post('/package/store', [PackageController::class, 'store'])->name('package.store');
+Route::get('/package/edit/{package}', [PackageController::class, 'edit'])->name('package.edit');
+Route::get('/package/show/{group}', [PackageController::class, 'show'])->name('package.show');
+Route::post('/package/update/{package}', [PackageController::class, 'update'])->name('package.update');
+Route::DELETE('/package/destroy/{package}', [PackageController::class, 'delete'])->name('package.delete');
+
+
 
 //course
 Route::get('/course/create', [CourseController::class, 'create'])->name('course.create');
@@ -177,7 +193,7 @@ Route::DELETE('/resource/destroy/{resource}', [ResourceController::class, 'delet
 
 //course detail
 Route::get('/course/detail/{course}', [CourseDetailController::class, 'index'])->name('coursedetail');
-Route::match(['get', 'post'],'/course/detail/search/{course}', [CourseDetailController::class, 'detailSearch'])->name('coursedetailSearch');
+Route::match(['get', 'post'], '/course/detail/search/{course}', [CourseDetailController::class, 'detailSearch'])->name('coursedetailSearch');
 
 //coursePosition
 Route::get('/position/course', [CoursePositionController::class, 'index'])->name('coursePosition');
@@ -297,15 +313,44 @@ Route::delete('/notification/delete/many', [AdminNotificationController::class, 
 /*
 
 
+
 notification/mark/ssrd
  /notifications/getNotifications
  Route::get('/notification/mark/as/read/{activityNotification}', [AdminNotificationController::class, 'markAsRead'])->middleware('auth');
 Route::DELETE('/notification/destroy', [AdminNotificationController::class, 'delete'])->middleware('auth');
  */
 
+//imagegroup
+
+Route::post('/img/group/store', [ImageController::class, 'store'])->name('img_group.store');
+Route::get('/img/group/show/{groupImage}', [ImageController::class, 'show'])->name('img_group.show');
+Route::post('/img/group/update/{groupImage}', [ImageController::class, 'update'])->name('img_group.update');
+Route::DELETE('/img/group/destroy/{groupImage}', [ImageController::class, 'delete'])->name('img_group.delete');
+
+
 //wishlist
 Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist')->middleware('auth');
 Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store')->middleware('auth');
 
+//imageFront
+Route::get('/image/front/{parent_group_id?}', [ImageFrontController::class, 'index'])->name('image_front')->middleware('auth');
+Route::get('/image/front/package/{package}', [ImageFrontController::class, 'indexPackage'])->name('image_front.package')->middleware('auth');
+Route::post('/image/front/unlock/{group}', [ImageFrontController::class, 'unlock'])->name('image_front.unlock');
+Route::get('/image/front/unlocked/{group}', [ImageFrontController::class, 'unlocked'])->name('image_front.unlocked');
+
+//shoppingcart
+Route::get('/shoppingcart', [ShoppingcartController::class, 'index'])->name('shoppingcart.index')->middleware('auth');
+Route::get('/shoppingcart/total/cart', [ShoppingcartController::class, 'totalCart'])->name('shoppingcart.totalCart')->middleware('auth');
+Route::post('/shoppingcart/store', [ShoppingcartController::class, 'store'])->name('shoppingcart.store')->middleware('auth');
+Route::DELETE('/shoppingcart/destroy/{rowId}', [ShoppingcartController::class, 'delete'])->name('shoppingcart.delete');
+
+//payment
+
+Route::post('/payment/store', [PaymentController::class, 'store'])->name('payment.store')->middleware('auth');
+
+//myImage
+Route::get('/my/image', [MyImageController::class, 'index'])->name('my_image')->middleware('auth');
+Route::get('/my/image/package/content/{package}', [MyImageController::class, 'packageContent'])->name('my_image.packageContent')->middleware('auth');
+Route::get('/my/image/download/{image}', [MyImageController::class, 'downloadImage'])->name('my_image.downloadImage')->middleware('auth');
 
 Route::get('/g/d', [GenerateDataController::class, 'index'])->middleware('auth');

@@ -158,7 +158,7 @@
                         console.log(data)
                         $('#content').empty();
                         $('#pagination').empty();
-                        $.each(data, function(i, item) {
+                        $.each(data[0], function(i, item) {
                             $('#content').append(
                                 `
                             <div class="col-3" id="${item.id}">

@@ -53,9 +53,9 @@
                                 class="nav-link {{ url()->current() == route('course') ? 'active' : '' }}"
                                 href="{{ route('course') }}">Cursos</a></li>
                         <li class="nav-item"> <a
-                            class="nav-link {{ url()->current() == route('certificate.index') ? 'active' : '' }}"
-                            href="{{ route('certificate.index') }}">Consultar
-                            Certificados</a></li>
+                                class="nav-link {{ url()->current() == route('certificate.index') ? 'active' : '' }}"
+                                href="{{ route('certificate.index') }}">Consultar
+                                Certificados</a></li>
                         @if (Auth::user()->role_id == 1)
                             <li class="nav-item"> <a
                                     class="nav-link {{ url()->current() == route('multiple.lessons') ? 'active' : '' }}"
@@ -94,23 +94,25 @@
                         href="{{ route('enlist') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Clientes Subscritos en
                         cursos </a>
                 </li> --}}
-                
-                    <li class="nav-item"> <a
-                            class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
-                            href="{{ route('finalSurvey.index') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Encuesta
-                            Final del
-                            curso </a>
-                    </li>
-                
+
+                <li class="nav-item"> <a
+                        class="nav-link {{ url()->current() == route('finalSurvey.index') ? 'active' : '' }}"
+                        href="{{ route('finalSurvey.index') }}"><i class="fas fa-user-tie fa-fw me-2"></i>Encuesta
+                        Final del
+                        curso </a>
+                </li>
+
 
                 <li class="nav-item"> <a
                         class="nav-link {{ url()->current() == route('notification') ? 'active' : '' }}"
                         href="{{ route('notification') }}"><i class="fas fa-bell fa-fw me-2"></i>Notificaciones</a>
                 </li>
-                {{-- <li class="nav-item"> <a
-                    class="nav-link {{ url()->current() == route('group') ? 'active' : '' }}"
-                    href="{{ route('group') }}"><i class="fa fa-cubes" aria-hidden="true"></i> Grupos</a>
-            </li> --}}
+                <li class="nav-item"> <a class="nav-link {{ url()->current() == route('group') ? 'active' : '' }}"
+                        href="{{ route('group') }}"><i class="fa fa-cubes" aria-hidden="true"></i> Grupos</a>
+                </li>
+                <li class="nav-item"> <a class="nav-link {{ url()->current() == route('package') ? 'active' : '' }}"
+                        href="{{ route('package') }}"><i class="fa fa-gift" aria-hidden="true"></i> Paquetes</a>
+                </li>
                 
                 {{-- <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#collapseinstructors" role="button"

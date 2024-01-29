@@ -4,15 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Group;
+use App\Models\GroupImage;
 use Illuminate\Http\Request;
 
 class GroupController extends Controller
 {
     public function data($parent_group_id)
     {
+        $groupImages = null;
         $groups = Group::query()/* where('role_id', self::INSTRUCTOR) */;
         if ($parent_group_id != 'null') {
             $groups = $groups->where('parent_group_id', $parent_group_id);
+            $groupImages = GroupImage::where('group_id', $parent_group_id)->with('image')->get();
         } else {
             $groups = $groups->whereNull('parent_group_id');
         }
@@ -20,7 +23,10 @@ class GroupController extends Controller
         $groups = $groups->get();
         // return response()->json($categories);
 
-        return response()->json($groups);
+        return response()->json([
+            $groups,
+            $groupImages
+        ]);
     }
     public function index()
     {
