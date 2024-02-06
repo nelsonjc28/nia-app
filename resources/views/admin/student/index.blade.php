@@ -65,13 +65,20 @@
         <!-- Card body START -->
         <div class="card-body px-0">
             <div class="row">
-                <div class="col-md-6 mb-3">
+                <div class="col-md-3 mb-3">
                     <label class="form-label">Categorias</label>
                     <select name="category_id" id="filter_category_id" class="form-control">
                         <option value="">Seleccione</option>
                         @foreach ($categories as $category)
                             <option value="{{ $category->id }}">{{ $category->name }}</option>
                         @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Subcategorias</label>
+                    <select name="category_id" id="filter_subcategory_id" class="form-control">
+                        <option value="">Seleccione</option>
+
                     </select>
                 </div>
                 <div class="col-md-2 mt-4">
@@ -241,6 +248,15 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Subcategorias</label>
+                                <select name="subcategory_id" id="subcategory_id" class="form-control">
+                                    <option value="">Seleccione</option>
+                                    {{-- @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @endforeach --}}
+                                </select>
+                            </div>
 
                             <div class="col-md-12 mb-3">
                                 <input type="file" name="image" class="form-control-file" id="image">
@@ -316,6 +332,15 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Subcategorias</label>
+                                <select name="subcategory_id" id="edit_subcategory_id" class="form-control">
+                                    <option value="">Seleccione</option>
+                                    {{-- @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @endforeach --}}
+                                </select>
+                            </div>
 
                             <div class="col-md-12 mb-3">
                                 <input type="file" name="image" class="form-control-file" id="edit_image">
@@ -336,16 +361,64 @@
 
 @section('script')
     <script>
+        let subcategory_id = document.querySelector('#subcategory_id');
+        let choices = new Choices(subcategory_id);
+
+        let editSubcategory_id = document.querySelector('#edit_subcategory_id');
+        let editChoices = new Choices(editSubcategory_id);
+
+        let filter_subcategory_id = document.querySelector('#filter_subcategory_id');
+        let choices_filter_subcategory_id = new Choices(filter_subcategory_id);
+
         $(document).ready(function() {
 
             $('#clear_category_id').click(function() {
                 $('#filter_category_id').val('');
+                $('#filter_subcategory_id').val('');
                 getContent();
 
             });
 
 
-            $('#filter_category_id').change(function(){
+            $('#filter_category_id').change(function() {
+                let category_id = $('#filter_category_id').val();
+                $.get({
+                    url: window.location.origin + "/subcategory/get/" + category_id,
+                    success: function(data) {
+
+                        let options = [{
+                            value: '',
+                            label: 'Seleccione',
+                            selected: true,
+                            disabled: false
+                        }];
+                        $.each(data, function(i, item) {
+
+                            options.push({
+                                value: item.id,
+                                label: item.name,
+                                disabled: false
+                            });
+
+                        });
+                        choices_filter_subcategory_id.clearChoices();
+                        choices_filter_subcategory_id.setChoices(options);
+
+
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+                getContent();
+            });
+
+            $('#filter_subcategory_id').change(function() {
                 getContent();
             });
 
@@ -357,9 +430,18 @@
             });
 
             function getContent() {
-                let query = $('#filter_category_id').val();
+                let query = 0;
+                let subcategory_id = 0;
+                if ($('#filter_category_id').val() != '') {
+
+                    query = $('#filter_category_id').val();
+                }
+                console.log($('#filter_subcategory_id').val());
+                if ($('#filter_subcategory_id').val() != '' && $('#filter_subcategory_id').val() != null) {
+                    subcategory_id = $('#filter_subcategory_id').val();
+                }
                 $.get({
-                    url: window.location.origin + "/student/data/" + query,
+                    url: window.location.origin + "/student/data/" + query + '/' + subcategory_id,
                     success: function(data) {
                         $('#content').empty();
                         $('#pagination').empty();
@@ -368,6 +450,14 @@
                         /* toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!'); */
+                            $('#content #studentTable').DataTable({
+                            ordering: true,
+                            /* responsive: true, */
+                            language: {
+                                emptyTable: "No hay datos disponibles en la tabla"
+                            }
+
+                        });
                     },
                     error: function(errors) {
 
@@ -378,6 +468,15 @@
                         });
                     }
                 })
+                /* $('#studentTable').DataTable().destroy();
+               let tavle = $('#studentTable').DataTable({
+                searching: true,
+                    language: {
+                        emptyTable: "No hay datos disponibles en la tabla"
+                    }
+                }); */
+
+                /* console.log(tavle); */
             }
 
 
@@ -422,6 +521,80 @@
                     },
                 }
             });
+
+            $('#category_id').on('change', function() {
+                let category_id = $(this).val();
+                $.get({
+                    url: window.location.origin + "/subcategory/get/" + category_id,
+                    success: function(data) {
+
+                        let options = [{
+                            value: '',
+                            label: 'Seleccione',
+                            selected: true,
+                            disabled: false
+                        }];
+                        $.each(data, function(i, item) {
+
+                            options.push({
+                                value: item.id,
+                                label: item.name,
+                                disabled: false
+                            });
+
+                        });
+                        choices.clearChoices();
+                        choices.setChoices(options);
+
+
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+            })
+
+            $('#edit_category_id').on('change', function() {
+                let category_id = $(this).val();
+                $.get({
+                    url: window.location.origin + "/subcategory/get/" + category_id,
+                    success: function(data) {
+
+                        let options = [{
+                            value: '',
+                            label: 'Seleccione',
+                            selected: true,
+                            disabled: false
+                        }];
+                        $.each(data, function(i, item) {
+
+                            options.push({
+                                value: item.id,
+                                label: item.name,
+                                disabled: false
+                            });
+
+                        });
+                        editChoices.clearChoices();
+                        editChoices.setChoices(options);
+
+
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+            })
 
             $('#createStudent').on('shown.bs.modal', function() {
                 $('#createStudent #name').val('');
@@ -674,6 +847,44 @@
                         }
 
                         modal.find('#edit_category_id').val(data[0].category_id);
+                        let category_id = data[0].category_id;
+                        let subcategory_id = data[0].subcategory_id;
+
+                        $.get({
+                            url: window.location.origin + "/subcategory/get/" + category_id,
+                            success: function(data) {
+
+                                let options = [{
+                                    value: '',
+                                    label: 'Seleccione',
+                                    selected: false,
+                                    disabled: false
+                                }];
+                                $.each(data, function(i, item) {
+
+                                    options.push({
+                                        value: item.id,
+                                        label: item.name,
+                                        disabled: false,
+                                        selected: subcategory_id == item
+                                            .id ? true : false,
+                                    });
+
+                                });
+                                editChoices.clearChoices();
+                                editChoices.setChoices(options);
+
+
+                            },
+                            error: function(errors) {
+
+                                $.each(errors.responseJSON.errors, function(i, item) {
+                                    toastr.error(
+                                        item[0],
+                                        'Error!')
+                                });
+                            }
+                        })
 
 
                     }

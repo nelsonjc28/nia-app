@@ -28,6 +28,7 @@ class User extends Authenticatable
         'email',
         'password',
         'category_id',
+        'subcategory_id',
         'stripe_client_id'
     ];
 

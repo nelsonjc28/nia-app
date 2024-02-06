@@ -22,11 +22,15 @@ class StudentController extends Controller
     }
 
 
-    public function data($category_id = null)
+    public function data($category_id = null,$subcategory_id = null)
     {
         $students = User::where('role_id', self::STUDENT);
         if ($category_id) {
             $students = $students->where('category_id', $category_id);
+        }
+
+        if ($subcategory_id) {
+            $students = $students->where('subcategory_id', $subcategory_id);
         }
 
         if (Auth::user()->role_id == self::INSTRUCTOR) {
@@ -92,6 +96,8 @@ class StudentController extends Controller
             'last_name' => 'required|string|max:250',
             'state_id' => 'required|integer',
             'gender_id' => 'required|integer',
+            'category_id' => 'required|integer',
+            'subcategory_id' => 'required|integer',
             'email' => 'required|string|unique:users',
             'password' => 'required|string|unique:users',
         ]);
@@ -102,6 +108,8 @@ class StudentController extends Controller
             'role_id' => self::STUDENT,
             'state_id' => $request->state_id,
             'gender_id' => $request->gender_id,
+            'category_id' => $request->category_id,
+            'subcategory_id' => $request->subcategory_id,
             'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
             'email' => $request->email,
             'password' => bcrypt($request->password),
@@ -177,6 +185,8 @@ class StudentController extends Controller
             'last_name' => 'required|string|max:250',
             'state_id' => 'required|integer',
             'gender_id' => 'required|integer',
+            'category_id' => 'required|integer',
+            'subcategory_id' => 'required|integer',
             'email' => 'required|string',
         ]);
 
@@ -189,6 +199,7 @@ class StudentController extends Controller
             'email' => $request->email,
             'password' => $request->password ? bcrypt($request->password) : $user->password,
             'category_id' => $request->category_id,
+            'subcategory_id' => $request->category_id,
         ]);
 
         $imgstudent = $this->saveImg($request, $user);
