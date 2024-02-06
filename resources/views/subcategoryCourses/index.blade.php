@@ -17,7 +17,7 @@
                             <ol class="breadcrumb breadcrumb-dark breadcrumb-dots mb-0">
                                 <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
                                 <li class="breadcrumb-item"><a
-                                        href="{{ route('categoryCourses', $subcategory->category->id) }}">{{ $subcategory->category->name }}</a>
+                                        href="#{{-- {{ route('categoryCourses', $subcategory->category->id) }} --}}">{{ $subcategory->category->name }}</a>
                                 </li>
                                 <li class="breadcrumb-item active" aria-current="page">Cursos</li>
                             </ol>
@@ -208,7 +208,7 @@
                                         <!-- Price item -->
                                         {{-- @foreach ($subcategory->categories as $sub) --}}
                                         <li class="list-inline-item">
-                                            <a href="{{ route('categoryCourses', $subcategory->category->id) }}"
+                                            <a href="{{-- {{ route('categoryCourses', $subcategory->category->id) }} --}}"
                                                 class="btn btn-light btn-primary-soft-check" for="option1"><i
                                                     class="fa fas {{ $subcategory->category->icon }} fs-6 pr-2"></i>
                                                 {{ $subcategory->category->name }}</a>

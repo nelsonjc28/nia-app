@@ -73,7 +73,7 @@ class HomeController extends Controller
             });
             // dd($coursesSearch);
         }
-        $categories = Category::select(['id', 'icon', 'name']);
+        $categories = Category::select(['id', 'icon', 'name', 'password']);
         if (Auth::check()) {
             if (Auth::user()->category_id != null) {
                 $categories->where('id', Auth::user()->category_id);

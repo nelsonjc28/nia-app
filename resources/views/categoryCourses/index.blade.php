@@ -81,14 +81,15 @@
             </div>
         @endif
         @if (session()->has('error'))
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <strong>Error!</strong> {{ session()->get('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>Error!</strong> {{ session()->get('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         @endif
         <!-- Title and select END -->
         @if ($category->password && $password == null)
             <form action="{{ route('categoryCourses.unlock', $category->id) }}" method="post">
+                <input type="hidden" name="subcategory_id" value="{{ $subcategory->id }}">
                 @csrf
                 <h3 class="fs-3">Esta categoria es privada, por favor ingresar clave para poder visualizar su
                     contenido </h3>

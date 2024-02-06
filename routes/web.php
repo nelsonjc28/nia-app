@@ -114,7 +114,7 @@ Route::post('/category-courses/{id}', [CategoryController::class, 'savePositionC
 
 
 //categoryCourses
-Route::get('/category/courses/{category}', [CategoryCoursesController::class, 'index'])->name('categoryCourses');
+Route::get('/category/courses/{category}/{subcategory}', [CategoryCoursesController::class, 'index'])->name('categoryCourses');
 Route::post('/category/unlock/{category}', [CategoryCoursesController::class, 'unlock'])->name('categoryCourses.unlock');
 Route::get('/category/unlocked/{category}', [CategoryCoursesController::class, 'unlocked'])->name('categoryCourses.unlocked');
 

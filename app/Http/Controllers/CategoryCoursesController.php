@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Course;
+use App\Models\Subcategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Session;
@@ -16,14 +17,14 @@ class CategoryCoursesController extends Controller
         $this->middleware('auth');
     } */
 
-    public function index(Category $category)
+    public function index(Category $category, Subcategory $subcategory)
     {
         $password = null;
         $categories = Category::select(['id', 'icon', 'name'])->get();
         $courses = Course::where('category_id', $category->id)->where('state_id', self::ACTIVE)
             ->orderBy('position', 'asc')->paginate(20);
 
-        return view('categoryCourses.index', compact('category', 'categories', 'courses', 'password'));
+        return view('categoryCourses.index', compact('category', 'categories', 'subcategory', 'courses', 'password'));
     }
 
     public function unlock(Request $request, Category $category)
@@ -35,7 +36,7 @@ class CategoryCoursesController extends Controller
             return redirect()->back()->with('error','Clave incorrecta');
         }
 
-        return redirect()->route('categoryCourses.unlocked', $category->id);
+        return redirect()->route('subcategoryCourses', $request->subcategory_id);
     }
 
     public function unlocked(Request $request, Category $category)

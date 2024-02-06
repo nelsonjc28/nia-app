@@ -243,12 +243,21 @@
         <nav aria-label="breadcrumb" class="border-top">
             <ol class="breadcrumb mb-0 container">
                 @foreach ($categories as $category)
-                    <li class="breadcrumb-item active" aria-current="page">
-                        <a href="{{ route('categoryCourses', $category->id) }}">
+                    <li class="breadcrumb-item" aria-current="page">
+                        <a class="dropdown-toggle" href="{{-- {{ route('categoryCourses', $category->id) }} --}}#" data-bs-toggle="dropdown"
+                            aria-expanded="false" onclick="event.preventDefault()"
+                            id="category-{{ $category->id }}">
 
                             <i class="fas {{ $category->icon }} fs-6 pr-2"></i>
                             {{ $category->name }}
                         </a>
+                        <div class="dropdown-menu" aria-labelledby="category-{{ $category->id }}">
+
+                            @foreach ($category->subcategories as $subcategory)
+                                <a class="dropdown-item"
+                                    href="{{ $category->password == null ? route('subcategoryCourses', $subcategory->id) : route('categoryCourses', ['category' => $category->id, 'subcategory' => $subcategory->id]) }}">{{ $subcategory->name }}</a>
+                            @endforeach
+                        </div>
 
                     </li>
                 @endforeach
