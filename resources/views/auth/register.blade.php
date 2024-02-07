@@ -101,7 +101,8 @@
                     <div class="mb-4">
                         <label for="category_id" class="form-label">Categoria *</label>
                         <div class="input-group input-group-lg">
-                            <select name="category_id" id="category_id" class="form-control border-0 bg-light rounded-end ps-1">
+                            <select name="category_id" id="category_id"
+                                class="form-control border-0 bg-light rounded-end ps-1">
                                 <option value="">Seleccione</option>
                                 @foreach ($categories as $category)
                                     <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -111,6 +112,17 @@
                                 class="form-control border-0 bg-light rounded-end ps-1" placeholder="*********"
                                 id="password_confirmation"> --}}
                         </div>
+                    </div>
+                    <div class="col-md-12 mb-4">
+                        <label class="form-label">Subcategoria</label>
+                        <select name="subcategory_id" id="subcategory_id"
+                            class="form-select border-0 z-index-9 bg-transparent" aria-label=".form-select-sm" required>
+                            <option>Seleccione</option>
+                            {{-- @foreach ($subcategories as $subcategory)
+                                <option value="{{ $subcategory->id }}">{{ $subcategory->name }}
+                                </option>
+                            @endforeach --}}
+                        </select>
                     </div>
                     <!-- Check box -->
                     <div class="mb-4">
@@ -210,4 +222,50 @@
         </div>
     </div>
 </div> --}}
+@endsection
+@section('scripts')
+    <script>
+        let subcategory_id = document.querySelector('#subcategory_id');
+        let choices = new Choices(subcategory_id);
+        $(document).ready(function() {
+
+            $('#category_id').change(function() {
+                let category_id = $('#category_id').val();
+                $.get({
+                    url: window.location.origin + "/subcategory/get/" + category_id,
+                    success: function(data) {
+
+                        let options = [{
+                            value: '',
+                            label: 'Seleccione',
+                            selected: true,
+                            disabled: false
+                        }];
+                        $.each(data, function(i, item) {
+
+                            options.push({
+                                value: item.id,
+                                label: item.name,
+                                disabled: false
+                            });
+
+                        });
+                        choices.clearChoices();
+                        choices.setChoices(options);
+
+
+                    },
+                    error: function(errors) {
+
+                        $.each(errors.responseJSON.errors, function(i, item) {
+                            toastr.error(
+                                item[0],
+                                'Error!')
+                        });
+                    }
+                })
+            });
+
+        })
+    </script>
 @endsection

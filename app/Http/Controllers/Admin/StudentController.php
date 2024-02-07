@@ -199,7 +199,7 @@ class StudentController extends Controller
             'email' => $request->email,
             'password' => $request->password ? bcrypt($request->password) : $user->password,
             'category_id' => $request->category_id,
-            'subcategory_id' => $request->category_id,
+            'subcategory_id' => $request->subcategory_id,
         ]);
 
         $imgstudent = $this->saveImg($request, $user);

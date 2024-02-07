@@ -142,7 +142,7 @@
                                             </div>
                                         </td> --}}
                                         <!-- Table data -->
-                                        <td>
+                                        <td class="td-state">
                                             @if ($student->state_id == '1')
                                                 <span class="badge bg-success bg-opacity-15 text-success">Activo</span>
                                             @else
@@ -436,7 +436,6 @@
 
                     query = $('#filter_category_id').val();
                 }
-                console.log($('#filter_subcategory_id').val());
                 if ($('#filter_subcategory_id').val() != '' && $('#filter_subcategory_id').val() != null) {
                     subcategory_id = $('#filter_subcategory_id').val();
                 }
@@ -450,7 +449,7 @@
                         /* toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!'); */
-                            $('#content #studentTable').DataTable({
+                        $('#content #studentTable').DataTable({
                             ordering: true,
                             /* responsive: true, */
                             language: {
@@ -469,12 +468,12 @@
                     }
                 })
                 /* $('#studentTable').DataTable().destroy();
-               let tavle = $('#studentTable').DataTable({
-                searching: true,
-                    language: {
-                        emptyTable: "No hay datos disponibles en la tabla"
-                    }
-                }); */
+                   let tavle = $('#studentTable').DataTable({
+                    searching: true,
+                        language: {
+                            emptyTable: "No hay datos disponibles en la tabla"
+                        }
+                    }); */
 
                 /* console.log(tavle); */
             }
@@ -842,14 +841,13 @@
                             data[1].name + '</option>').trigger('change');
                         if (data[2] != null) {
                             modal.find('#edit_gender_id').append('<option value="' + data[2].id +
-                                '">' +
+                                '" selected="selected">' +
                                 data[2].name + '</option>').trigger('change');
                         }
 
                         modal.find('#edit_category_id').val(data[0].category_id);
                         let category_id = data[0].category_id;
                         let subcategory_id = data[0].subcategory_id;
-
                         $.get({
                             url: window.location.origin + "/subcategory/get/" + category_id,
                             success: function(data) {
@@ -861,6 +859,8 @@
                                     disabled: false
                                 }];
                                 $.each(data, function(i, item) {
+                                    console.log(subcategory_id, item
+                                            .id );
 
                                     options.push({
                                         value: item.id,
@@ -919,6 +919,8 @@
                         /* .attr('src', srcVideo) */
                         let img = row.find('.imgStudent');
                         let name = row.find('.nameStudent');
+                        let state = row.find('.td-state');
+
 
                         let imgCard = rowCard.find('.imgStudent');
                         let nameCard = rowCard.find('.nameStudent');
@@ -931,6 +933,17 @@
                                 .image);
                             imgCard.attr('src', window.location.origin + "/profile/" + data[3]
                                 .image);
+                        }
+                        if (data[0].state_id == 1) {
+                            state.html(
+                                '<span class="badge bg-success bg-opacity-15 text-success"> Activo</span>'
+                            );
+
+                        } else {
+                            state.html(
+                                '<span class="badge bg-danger bg-opacity-15 text-danger">Inactivo</span>'
+                            );
+
                         }
 
 

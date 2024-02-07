@@ -47,7 +47,7 @@ class RegisterController extends Controller
 
     public function showRegistrationForm()
     {
-        $categories = Category::select(['id','name'])->get();
+        $categories = Category::select(['id', 'name'])->get();
         return view('auth.register', compact('categories'));
     }
 
@@ -65,6 +65,7 @@ class RegisterController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'category_id' => ['required'],
+            'subcategory_id' => ['required'],
         ]);
     }
 
@@ -84,6 +85,7 @@ class RegisterController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
             'category_id' => $data['category_id'],
+            'subcategory_id' => $data['subcategory_id'],
         ]);
     }
 }
