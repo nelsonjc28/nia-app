@@ -151,10 +151,10 @@ Route::DELETE('/group/destroy/{group}', [GroupController::class, 'delete'])->nam
 
 //package
 Route::get('/package', [PackageController::class, 'index'])->name('package');
+Route::get('/package/data/{query?}', [PackageController::class, 'data'])->name('package.data');
 Route::get('/package/create', [PackageController::class, 'create'])->name('package.create');
 Route::post('/package/store', [PackageController::class, 'store'])->name('package.store');
-Route::get('/package/edit/{package}', [PackageController::class, 'edit'])->name('package.edit');
-Route::get('/package/show/{group}', [PackageController::class, 'show'])->name('package.show');
+Route::get('/package/show/{package}', [PackageController::class, 'show'])->name('package.show');
 Route::post('/package/update/{package}', [PackageController::class, 'update'])->name('package.update');
 Route::DELETE('/package/destroy/{package}', [PackageController::class, 'delete'])->name('package.delete');
 

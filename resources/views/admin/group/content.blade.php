@@ -1,6 +1,7 @@
 @extends('layouts.admin.app')
 @section('title')
     <title>Cursos Nia - Grupos</title>
+    <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
 @endsection
 @section('content')
     <!-- Title -->
@@ -57,6 +58,10 @@
         <!-- Card body START -->
         <div class="card-body px-0">
             <!-- Tabs content START -->
+            {{-- <div class="dropzone" id="my-dropzone"></div> --}}
+            {{-- <form action="{{-- {{ route('upload.images') }} --" class="dropzone" id="my-dropzone">
+                @csrf
+            </form> --}}
             <div class="row" id="content">
 
 
@@ -78,42 +83,22 @@
 
     <div class="modal fade" id="createImage" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
-            <form id="createImageForm">
-                <input type="hidden" name="group_id" id="groupp_id" value="{{ $group->id }}">
-
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampleModalLabel">Subir imagen</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row">
-                            <!-- nombre -->
-                            <div class="mb-3">
-                                <label for="formFileSm" class="form-label">Imagen de muestra</label>
-                                <input name="withWatermark" id="withWatermark" class="form-control form-control-sm" required
-                                    type="file">
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="formFileSm" class="form-label">Original</label>
-                                <input name="original" id="original" class="form-control form-control-sm" required
-                                    type="file">
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="formFileSm" class="form-label">Precio</label>
-                                <input type="number" step="any" min="1" name="price" id="price"
-                                    class="form-control" required>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="submit" class="btn btn-primary">Guardar</button>
-                    </div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Subir imagen</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-            </form>
+                <div class="modal-body">
+
+                    <form class="dropzone" id="createImageForm">
+                        <input type="hidden" name="group_id" id="groupp_id" value="{{ $group->id }}">
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="saveImage">Guardar</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -244,7 +229,33 @@
 @endsection
 
 @section('script')
+    <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
+
+
     <script>
+        Dropzone.autoDiscover = false;
+        /* $("#createImageForm").dropzone( */
+
+        var myDropzone = new Dropzone("#createImageForm", {
+            addRemoveLinks: true,
+            url: "/fake/location",
+            autoProcessQueue: false,
+            paramName: "file",
+            maxFilesize: 5, // Tamaño máximo en MB
+            acceptedFiles: ".jpeg,.jpg,.png,.gif", // Tipos de archivo permitidos
+            dictDefaultMessage: "Arrastra archivos aquí o haz clic para seleccionar",
+            dictFallbackMessage: "Tu navegador no soporta la carga de archivos por arrastrar y soltar.",
+            dictInvalidFileType: "Tipo de archivo no válido.",
+            dictFileTooBig: "El archivo es demasiado grande ( MB). Tamaño máximo permitido:  MB.",
+            dictResponseError: "Se produjo un error al subir el archivo.",
+            dictCancelUpload: "Cancelar subida",
+            dictCancelUploadConfirmation: "¿Seguro que quieres cancelar esta subida?",
+            dictRemoveFile: "Eliminar archivo",
+            dictMaxFilesExceeded: "Has alcanzado el límite máximo de archivos que puedes cargar.",
+        });
+
+        /*  console.log(dropzone); */
+
         function showOptions(id) {
             if ($('.group-btn-' + id).is(":visible")) {
                 $('.group-btn-' + id).hide();
@@ -306,10 +317,7 @@
                         <div class="col-2"><i class="fa fa-plus" aria-hidden="true" onclick="showOptions(${item.id})"></i></div>
                     </div>
                     <div class="group-btn-${item.id}" style="display:none">
-                            <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Editar" onclick="editGroupImage(${item.id})">
-                                <i class="bi bi-pencil-square"></i>
-                            </button>
+                            
                             <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
                                 data-bs-placement="top" title="Delete" onclick="deleteGroupImage(${item.id})">
                                 <i class="bi bi-trash"></i>
@@ -503,10 +511,19 @@
                 $('#createImage #price').val('');
             });
 
+            $('#saveImage').click(function() {
+                $('#createImage #createImageForm').submit();
+            })
+
             $('#createImage #createImageForm').on('submit', function(e) {
                 e.preventDefault();
                 let form = $(this)[0];
                 var data = new FormData(form);
+                var files = myDropzone.getFilesWithStatus(Dropzone.QUEUED);
+                $.each(files, function(index, file) {
+                    data.append('file[]',
+                        file); // 'file[]' es el nombre del campo que espera el servidor
+                });
 
                 $('#createImage').modal('hide');
 
@@ -521,6 +538,8 @@
                     processData: false,
                     contentType: false,
                     success: function(data) {
+
+                        myDropzone.removeAllFiles();
 
                         getContent();
 

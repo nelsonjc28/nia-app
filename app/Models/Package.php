@@ -10,13 +10,14 @@ class Package extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
+        'from',
         'price',
+        'to',
+
     ];
 
-    public function packageImages(){
+    public function packageImages()
+    {
         return $this->hasMany(PackageImage::class);
-        
     }
 }
-

@@ -14,6 +14,22 @@ use PHPUnit\TextUI\XmlConfiguration\Groups;
 
 class PackageController extends Controller
 {
+    public function data($query = null)
+    {
+        $packages = Package::query()/* where('role_id', self::INSTRUCTOR) */;
+        if ($query != 'null') {
+            $packages = $packages->where('name', 'LIKE', '%' . $query . '%');
+        }
+
+        $packages = $packages->groupBy('id')->paginate(20);
+        // return response()->json($categories);
+
+        return response()->json([
+            view('admin.package.section.tcontent', compact('packages'))->render(),
+            view('admin.package.section.pagination', compact('packages'))->render(),
+        ]);
+    }
+
     public function index()
     {
         $packages = Package::all();
@@ -29,18 +45,35 @@ class PackageController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string:250',
+            'from' => 'required',
             'price' => 'required',
-            'groupImage' => 'required',
+            'to' => 'required',
         ]);
 
         $package = Package::create([
-            'name' => $request->name,
+            'from' => $request->from,
             'price' => $request->price,
+            'to' => $request->to,
         ]);
 
-        $this->createPackageImage($package, $request->groupImage);
-        return redirect()->route('package')->with('success', 'Paquete creado con exito!');
+        return response()->json($package);
+    }
+
+    public function update(Request $request, Package $package)
+    {
+        $request->validate([
+            'from' => 'required',
+            'price' => 'required',
+            'to' => 'required',
+        ]);
+
+        $package->update([
+            'from' => $request->from,
+            'price' => $request->price,
+            'to' => $request->to,
+        ]);
+
+        return response()->json($package);
     }
 
     public function createPackageImage(Package $package, $arrGroupImage)
@@ -62,24 +95,6 @@ class PackageController extends Controller
         return response()->view('admin.package.edit', compact('package', 'groups', 'packageImages'));
     }
 
-    public function update(Request $request, Package $package)
-    {
-        $request->validate([
-            'name' => 'required|string:250',
-            'price' => 'required',
-            'groupImage' => 'required',
-        ]);
-
-        $package->update([
-            'name' => $request->name,
-            'price' => $request->price,
-        ]);
-
-        $this->deletePackageImage($package);
-        $this->createPackageImage($package, $request->groupImage);
-        return redirect()->route('package')->with('success', 'Paquete actualizado con exito!');
-    }
-
     public function deletePackageImage(Package $package)
     {
         PackageImage::where('package_id', $package->id)->get()->each(function (PackageImage $packageImage) {
@@ -87,9 +102,14 @@ class PackageController extends Controller
         });
     }
 
+    public function show(Package $package)
+    {
+        return response()->json($package);
+    }
+
     public function delete(Package $package)
     {
         $package->delete();
-        return redirect()->route('package')->with('success', 'Paquete actualizado con exito!');
+        return response()->json($package);
     }
 }

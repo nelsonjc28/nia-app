@@ -2,6 +2,33 @@
 @section('title')
     <title>
         Fotos</title>
+    <link rel="stylesheet" href="{{ asset('css/lightgallery.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/lg-thumbnail.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/lg-zoom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/lightgallery-bundle.css') }}">
+    <style>
+        /* Estilos para la marca de agua */
+        .lg-item img.watermarked {
+            position: relative;
+        }
+
+        .lg-item:after {
+            content: url({{ asset('images/logo/logo-nia.png') }});
+            /* URL de la imagen de marca de agua */
+            position: absolute;
+            bottom: 570px;
+            /* Tamaño específico de la marca de agua */
+            /* Ajustar según sea necesario */
+            left: 50px;
+            /* Ajustar según sea necesario */
+            opacity: 0.5;
+            /* Opacidad de la marca de agua */
+            width: 10px;
+            height: 20px;
+            pointer-events: none;
+            /* Evitar que la marca de agua sea seleccionable */
+        }
+    </style>
 @endsection
 @section('content')
     <section class="bg-dark align-items-center d-flex"
@@ -147,68 +174,71 @@
                                     </div>
                                 </div>
                             @endforeach
-                            @foreach ($groupImages as $image)
-                                @php
-                                    $img = App\Models\Image::where('imageable_type', get_class($image))
-                                        ->where('imageable_id', $image->id)
-                                        ->where('type', 'withWatermark')
-                                        ->first();
-                                @endphp
-                                <div class="card col-3">
-                                    <img class="card-img-top" src="{{ asset('/groups/image/' . $img->image) }}"
-                                        alt="Card image cap">
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-7">
-                                                <h5 class="card-title mt-2">Precio:{{ $image->price }}</h5>
-                                            </div>
-                                            <div class="col-5">
-                                                @php
-                                                    $idPaiments = App\Models\Payment::where('user_id', Auth::user()->id)->pluck('id');
+                            <div class="col-md-12 row" id="gallery">
 
-                                                    $isSold = App\Models\PurchaseImage::whereIn('payment_id', $idPaiments)
-                                                        ->where('group_image_id', $image->id)
-                                                        ->count();
-                                                @endphp
-                                                @if ($isSold == 0)
-                                                    <button class="btn btn-primary btn-sm"
-                                                        onclick="addItem({{ $image->id }})"><i
-                                                            class="fa fa-shopping-cart" aria-hidden="true"></i>
-                                                    </button>
-                                                @endif
+                                @foreach ($groupImages as $image)
+                                    @php
+                                        $img = App\Models\Image::where('imageable_type', get_class($image))
+                                            ->where('imageable_id', $image->id)
+                                            ->where('type', 'original')
+                                            ->first();
+                                    @endphp
+                                    <div class="card col-3 watermarked"
+                                        data-src="{{ asset('/groups/image/' . $img->image) }}">
+                                        <img class="card-img-top" src="{{ asset('/groups/image/' . $img->image) }}">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-7">
+                                                    <h5 class="card-title mt-2">Precio:{{ $image->price }}</h5>
+                                                </div>
+                                                <div class="col-5">
+                                                    @php
+                                                        $idPaiments = App\Models\Payment::where('user_id', Auth::user()->id)->pluck('id');
 
+                                                        $isSold = App\Models\PurchaseImage::whereIn('payment_id', $idPaiments)
+                                                            ->where('group_image_id', $image->id)
+                                                            ->count();
+                                                    @endphp
+                                                    @if ($isSold == 0)
+                                                        <button class="btn btn-primary btn-sm"
+                                                            onclick="addItem({{ $image->id }})"><i
+                                                                class="fa fa-shopping-cart" aria-hidden="true"></i>
+                                                        </button>
+                                                    @endif
+
+                                                </div>
                                             </div>
+
                                         </div>
-
                                     </div>
-                                </div>
-                            @endforeach
+                                @endforeach
 
 
 
-                            <!-- Card list END -->
+                                <!-- Card list END -->
+                            </div>
                         </div>
-                        <div class="row g-4">
+                        {{-- <div class="row g-4">
                             <!-- Card list START -->
-                            @foreach ($packages as $package)
-                                <div class="col-2" id="{{ $package->id }}">
+                                @foreach ($packages as $package)
+                                    <div class="col-2" id="{{ $package->id }}" >
 
-                                    <div class="row ">
+                                        <div class="row ">
 
-                                        <div class="col-12 d-flex justify-content-center">
-                                            <a href="{{ route('image_front.package', $package->id) }}"><i
-                                                    class="fa fa-folder fa-5x" aria-hidden="true"></i></a>
-                                        </div>
-                                        <div class="col-12 d-flex justify-content-center">
-                                            <a href="{{ route('image_front.package', $package->id) }}">
-                                                <h5>{{ $package->name }}</h5>
-                                            </a>
+                                            <div class="col-12 d-flex justify-content-center">
+                                                <a href="{{ route('image_front.package', $package->id) }}"><i
+                                                        class="fa fa-folder fa-5x" aria-hidden="true"></i></a>
+                                            </div>
+                                            <div class="col-12 d-flex justify-content-center">
+                                                <a href="{{ route('image_front.package', $package->id) }}">
+                                                    <h5>{{ $package->name }}</h5>
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            @endforeach
-                            <!-- Card list END -->
-                        </div>
+                                @endforeach
+                                <!-- Card list END -->
+                        </div> --}}
                         <!-- Course list END -->
 
                         <!-- Pagination START -->
@@ -262,7 +292,22 @@
 @endsection
 
 @section('script')
+    <script src="{{ asset('js/lightgallery.min.js') }}"></script>
+
+
     <script>
+        /* var noPrint = true;
+                                                                        var noCopy = true;
+                                                                        var noScreenshot = true;
+                                                                        var autoBlur = true; */
+
+        /* $('#gallery').lightGallery(); */
+
+        lightGallery(document.getElementById('gallery'), {
+            thumbnail: true,
+            download: false
+        });
+
         function getTotalItems() {
             $.get({
                 headers: {
@@ -284,6 +329,7 @@
         }
 
         function addItem(id) {
+            event.stopPropagation();
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -319,4 +365,6 @@
 
         })
     </script>
+
+    <script type="text/javascript" src="https://pdfanticopy.com/noprint.js"></script>
 @endsection

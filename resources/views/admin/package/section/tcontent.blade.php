@@ -5,44 +5,40 @@
             <!-- Table head -->
             <thead>
                 <tr>
-                    <th scope="col" class="border-0 rounded-start">Nombre</th>
-                    <th scope="col" class="border-0">Icono</th>
-                    <th scope="col" class="border-0">Estatus</th>
+                    <th scope="col" class="border-0 rounded-start">Desde</th>
+                    <th scope="col" class="border-0">Hasta</th>
+                    <th scope="col" class="border-0">Precio</th>
                     <th scope="col" class="border-0 rounded-end">Acciones</th>
                 </tr>
             </thead>
 
             <!-- Table body START -->
             <tbody>
-                @foreach ($categories as $category)
-                    <tr id="category_{{ $category->id }}">
+                @foreach ($packages as $package)
+                    <tr id="package_{{ $package->id }}">
                         <!-- Table data -->
                         <td>
                             <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                                <h6 class="mb-0"><a href="#"
-                                        class=" nameCategory">{{ $category->name }}</a></h6>
+                                <h6 class="mb-0"><a href="#" class=" fromPackage">{{ $package->from }}</a></h6>
                             </div>
                         </td>
 
                         <!-- Table data -->
-                        <td><i class="iconCategory fas {{ $category->icon }}"></i></td>
+                        <td class="toPackage">{{ $package->to }}</td>
 
                         <!-- Table data -->
-                        <td class="stateCategory">{{ $category->state->name }}</td>
+                        <td class="pricePackage">{{ $package->price }}</td>
 
                         <!-- Table data -->
                         <td>
-                            
-                            <a class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Posiciones" href="{{ route('category.courses', [$category->id]) }}">
-                                <i class="fas fa-list"></i>
-                            </a>
+
+
                             <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Editar" onclick="editCategory({{ $category->id }})">
+                                data-bs-placement="top" title="Editar" onclick="editPackage({{ $package->id }})">
                                 <i class="bi bi-pencil-square"></i>
                             </button>
                             <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Delete" onclick="deleteCategory({{ $category->id }})">
+                                data-bs-placement="top" title="Delete" onclick="deletePackage({{ $package->id }})">
                                 <i class="bi bi-trash"></i>
                             </button>
                         </td>

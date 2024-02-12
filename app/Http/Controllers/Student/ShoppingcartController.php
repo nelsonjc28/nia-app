@@ -24,9 +24,16 @@ class ShoppingcartController extends Controller
         $categories = Category::select(['id', 'icon', 'name'])->get();
 
         $cart = Cart::content();
-        $total = Cart::subtotal();
+        /* $total = Cart::subtotal(); */
         $totalItems = Cart::count();
 
+        /* dd($totalItems); */
+        $amount = Package::where('from', '<=', $totalItems)
+            ->where('to', '>=', $totalItems)->first();
+
+        if ($amount != null) {
+            $total = $amount->price;
+        }
 
         return view('student.photo.index', compact('categories', 'cart', 'total', 'totalItems'));
     }
@@ -36,15 +43,22 @@ class ShoppingcartController extends Controller
 
         if (count($this->itsInTheCart($request->id, $request->title)) != 1) {
 
-            if ($request->title == 'imagen') {
+            $totalItems = Cart::count();
+
+            $amount = Package::where('from', '<=', $totalItems)
+                ->where('to', '>=', $totalItems)->first();
+
+            if ($amount != null) {
                 $groupImage = GroupImage::find($request->id);
                 $this->addItem($groupImage, $request->title);
                 return $groupImage;
-            } else {
-                $package = Package::find($request->id);
-                $this->addItem($package, $request->title);
-                return $package;
             }
+            return response()->json(
+                [
+                    'errors' => ["Se alcanzo el maximo de items permitidos en el carrito"],
+                ],
+                422
+            );
         }
 
         return response()->json(

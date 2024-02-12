@@ -10,7 +10,8 @@
                 <h1 class="h3 mb-2 mb-sm-0">Paquetes</h1>
             </div>
             <div class="col-md-2 d-flex justify-content-end">
-                <a type="button" class="btn btn-primary" href="{{ route('package.create') }}">Crear</a>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                    data-bs-target="#createPackage">Crear</button>
             </div>
         </div>
     </div>
@@ -57,46 +58,16 @@
                 @endforeach
             @endif
             <!-- Tabs content START -->
-            <div class="row" id="content">
-                @foreach ($packages as $package)
-                    <div class="col-2" id="{{ $package->id }}">
-                        <div class="row d-flex justify-content-end">
-                            <div class="col-2"><i class="fa fa-plus" aria-hidden="true"
-                                    onclick="showOptions({{ $package->id }})"></i></div>
-                        </div>
-
-                        <div class="row ">
-                            <div class="group-btn-{{ $package->id }}" style="display:none">
-                                <form method="post" action="{{ route('package.delete', $package->id) }}"
-                                    class="form-horizontal form-label-left">
-                                    @csrf
-                                    {{ method_field('DELETE') }}
-                                    <button type="button" class="btn btn-danger-soft btn-round mb-0 btn-delete"
-                                        data-bs-toggle="tooltip" data-bs-placement="top" title="Borrar"><i
-                                            class="bi bi-trash"></i></button>
-                                </form>
-
-                            </div>
-                            <div class="col-12 d-flex justify-content-center">
-                                <a href="{{ route('package.edit', $package->id) }}"><i class="fa fa-folder fa-5x"
-                                        aria-hidden="true"></i></a>
-                            </div>
-                            <div class="col-12 d-flex justify-content-center">
-                                <a href="{{ route('package.edit', $package->id) }}">
-                                    <h5>{{ $package->name }}</h5>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
+            {{-- <div class="row" id="content">
 
 
-
-            </div>
-            {{-- <div class="tab-content" id="content">
 
 
             </div> --}}
+            <div class="tab-content" id="content">
+
+
+            </div>
             <!-- Tabs content END -->
         </div>
         <!-- Card body END -->
@@ -109,66 +80,103 @@
     </div>
 
 
+    <div class="modal fade" id="createPackage" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="createPackageForm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Crear paquete</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <!-- nombre -->
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Desde *</label>
+                                <input type="number" min="1" name="from" step="any" class="form-control"
+                                    id="from" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Hasta *</label>
+                                <input type="number" min="1" name="to" step="any" class="form-control"
+                                    id="to" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Precio</label>
+                                <input type="number" min="1" name="price" class="form-control" id="price"
+                                    required>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editPackage" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="editPackageForm">
+                <input type="hidden" name="package_id" id="package_id">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Editar paquete</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <!-- nombre -->
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Desde *</label>
+                                <input type="number" min="1" name="from" step="any" class="form-control"
+                                    id="edit_from" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Hasta *</label>
+                                <input type="number" min="1" name="to" step="any" class="form-control"
+                                    id="edit_to" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Precio</label>
+                                <input type="number" min="1" name="price" class="form-control"
+                                    id="edit_price" required>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
 
     <!-- Card END -->
 @endsection
 
 @section('script')
     <script>
-        function showOptions(id) {
-            if ($('.group-btn-' + id).is(":visible")) {
-                $('.group-btn-' + id).hide();
-                $('.group-btn-' + id).removeClass('d-flex justify-content-center');
-
-            } else {
-                $('.group-btn-' + id).show();
-                $('.group-btn-' + id).addClass('d-flex justify-content-center');
-
-            }
-        }
         $(document).ready(function() {
 
-
+            getContent();
 
             function getContent() {
                 let query = null;
                 $.get({
-                    url: window.location.origin + "/group/data/" + query,
+                    url: window.location.origin + "/package/data/" + query,
                     success: function(data) {
-                        console.log(data)
                         $('#content').empty();
                         $('#pagination').empty();
-                        $.each(data[0], function(i, item) {
-                            $('#content').append(
-                                `
-                            <div class="col-3" id="${item.id}">
-                    <div class="row d-flex justify-content-end">
-                        <div class="col-2"><i class="fa fa-plus" aria-hidden="true" onclick="showOptions(${item.id})"></i></div>
-                    </div>
-                    <div class="row ">
-                        <div class="group-btn-${item.id}" style="display:none">
-                            <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Editar" onclick="editGroup(${item.id})">
-                                <i class="bi bi-pencil-square"></i>
-                            </button>
-                            <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Delete" onclick="deleteGroup(${item.id})">
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </div>
-
-                        <div class="col-12 d-flex justify-content-center">
-                            <a href="${window.location.origin}/group/content/${item.id}"><i class="fa fa-folder fa-5x" aria-hidden="true"></i></a>
-                        </div>
-                        <div class="col-12 d-flex justify-content-center">
-                            <a href="${window.location.origin}/group/content/${item.id}"><h5>${item.name}</h5></a>
-                        </div>
-                    </div>
-                </div>
-                            `
-                            )
-                        });
-
+                        $('#content').append(data[0]);
                         /*  $('#pagination').append(data[1]) */
 
                         $('#content #categoryTable').DataTable({
@@ -179,7 +187,6 @@
                             }
 
                         });
-
                     },
                     error: function(errors) {
 
@@ -190,31 +197,25 @@
                         });
                     }
                 })
-            }
+            };
 
-            /* getContent(); */
-
-            $('#searchForm').on('submit', function(e) {
-                e.preventDefault()
-                getContent();
+            $('#createPackage').on('shown.bs.modal', function() {
+                $('#createPackage #from').val('');
+                $('#createPackage #to').val('');
+                $('#createPackage #price').val('');
             });
 
-            $('#createGroup').on('shown.bs.modal', function() {
-                $('#createGroup #name').val('');
-                $('#createGroup #password').val('');
-            });
-
-            $('#createGroup #createGroupForm').on('submit', function(e) {
+            $('#createPackage #createPackageForm').on('submit', function(e) {
                 e.preventDefault();
                 let data = $(this).serialize();
 
-                $('#createGroup').modal('hide');
+                $('#createPackage').modal('hide');
 
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: window.location.origin + "/group/store",
+                    url: window.location.origin + "/package/store",
                     type: 'POST',
                     data: data,
                     success: function(data) {
@@ -237,47 +238,48 @@
                 })
 
             });
-
-            /* editando instructores */
-
-            $('#editGroup').on('hide.bs.modal', function() {
-                $('#editGroup #group_id').val('');
-                $('#editGroup #edit_name').val('');
-                $('#editGroup #edit_icon').val('');
-                $('#editGroup #edit_state_id').val('').trigger("change");
+            $('#editPackage').on('hide.bs.modal', function() {
+                $('#editPackage #package_id').val('');
+                $('#editPackage #edit_from').val('');
+                $('#editPackage #edit_to').val('');
+                $('#editPackage #edit_price').val('');
             });
 
-            editGroup = function(id) {
+            editPackage = function(id) {
                 $.get({
-                    url: window.location.origin + "/group/show/" + id,
+                    url: window.location.origin + "/package/show/" + id,
                     success: function(data) {
-                        let modal = $('#editGroup').modal('show');
+                        let modal = $('#editPackage').modal('show');
 
-                        modal.find('#group_id').val(data.id);
-                        modal.find('#edit_name').val(data.name);
-                        modal.find('#edit_password').val(data.password);
-
+                        modal.find('#package_id').val(data.id);
+                        modal.find('#edit_from').val(data.from);
+                        modal.find('#edit_to').val(data.to);
+                        modal.find('#edit_price').val(data.price);
                     }
                 })
 
             };
 
 
-            $('#editGroup #editGroupForm').on('submit', function(e) {
+            $('#editPackage #editPackageForm').on('submit', function(e) {
                 e.preventDefault();
                 let data = $(this).serialize();
-                let id = $('#editGroup #group_id').val();
-                $('#editGroup').modal('hide');
+                let id = $('#editPackage #package_id').val();
+                $('#editPackage').modal('hide');
 
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: window.location.origin + "/group/update/" + id,
+                    url: window.location.origin + "/package/update/" + id,
                     type: 'POST',
                     data: data,
                     success: function(data) {
+
                         getContent();
+                        toastr.success(
+                            'El registro se a completado exitosamente.',
+                            'Exito!');
                     },
                     error: function(errors) {
 
@@ -291,8 +293,8 @@
 
             });
 
-            $('.btn-delete').on('click', function() {
-                btn = $(this);
+            deletePackage = function(id) {
+
                 Swal.fire({
                     title: 'Esta seguro que desea eliminar?',
                     text: "No podra revertir esta accion!",
@@ -304,12 +306,36 @@
                     confirmButtonText: 'Si, borrar!'
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        btn.closest('form').submit();
+                        let url = window.location.origin + "/package/destroy/" + id;
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url,
+                            type: 'delete',
+                            data: {
+                                'id': id
+                            },
+                            success: function(data) {
+
+                                $('#content #categoryTable tbody #package_' + data.id)
+                                    .remove();
+
+                                Swal.fire(
+                                    'Borrado!',
+                                    'El registro a sido eliminado exitosamente.',
+                                    'success'
+                                )
+
+                                toastr.success(
+                                    'El registro a sido eliminado exitosamente.',
+                                    'Exito!')
+                            }
+                        })
                     }
                 })
 
-            })
-
+            }
 
 
         })

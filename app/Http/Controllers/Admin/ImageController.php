@@ -14,22 +14,22 @@ class ImageController extends Controller
 {
     public function store(Request $request)
     {
+        /* dd($request->all()); */
         $request->validate([
             'group_id' => 'required|integer',
-            'withWatermark' => 'required',
-            'original' => 'required',
-            'price' => 'required',
+            'file' => 'required',
         ]);
+        foreach ($request->file('file') as $key => $file) {
 
-        $groupImg = GroupImage::create([
-            'group_id' => $request->group_id,
-            'price' => $request->price
+            $groupImg = GroupImage::create([
+                'group_id' => $request->group_id,
+                'price' => 0
 
-        ]);
-
-        $this->createImageWithWatermark($groupImg, $request);
-        $this->createImage($groupImg, $request);
-        return response()->json($groupImg);
+            ]);
+            /* dd($file); */
+            $this->createImage($groupImg, $file, $key);
+        }
+        return response()->json($request);
     }
 
     public function saveStorege($file, $path)
@@ -42,7 +42,7 @@ class ImageController extends Controller
         return $fileName;
     }
 
-    public function createImageWithWatermark($groupImg, $request)
+    public function createImageWithWatermark($groupImg, $request, $key)
     {
         $fileName = '';
 
@@ -64,19 +64,20 @@ class ImageController extends Controller
         ]);
     }
 
-    public function createImage($groupImg, $request)
+    public function createImage($groupImg, $request, $key)
     {
         $fileName = '';
 
-        if ($request->hasFile('original')) {
-            $image = $request->file('original');
-            $fileName = time() . '.' . $image->getClientOriginalExtension();
-            $destinationPath = public_path('groups/image/');
-            $thumbnailImage = Img::make($image);
-            $thumbnailImage->save($destinationPath . $fileName);
-            $thumbnailImage->resize(400, 400);
-            $thumbnailImage->save();
-        }
+        /*  dd($request); */
+        /* if ($request->hasFile('file')) { */
+        $image = $request;
+        $fileName = time() .'-'.$key. '.' . $image->getClientOriginalExtension();
+        $destinationPath = public_path('groups/image/');
+        $thumbnailImage = Img::make($image);
+        $thumbnailImage->save($destinationPath . $fileName);
+        /* $thumbnailImage->resize(400, 400); */
+        $thumbnailImage->save();
+        /* } */
 
         Image::create([
             'type' => 'original',
