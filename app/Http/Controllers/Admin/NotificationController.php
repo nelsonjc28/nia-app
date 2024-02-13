@@ -45,7 +45,7 @@ class NotificationController extends Controller
             $notifications = $notifications->where('activity_notifications.user_id', Auth::user()->id);
         }
 
-        $notifications = $notifications->groupBy('activity_notifications.id')->get()->map(function ($notification) use (&$notificationsCount, $request) {
+        $notifications = $notifications->groupBy('activity_notifications.id')->orderBy('activity_notifications.id','DESC')->get()->map(function ($notification) use (&$notificationsCount, $request) {
             $notificationsCount += 1;
             return [
                 'id' => $notification->id,
