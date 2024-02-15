@@ -54,6 +54,7 @@
                             </ol>
                         </nav>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -63,16 +64,23 @@
     <section class="pb-0 py-sm-5">
         <div class="container">
             <!-- Title and select START -->
-            <div class="row g-3 align-items-center mb-4">
+            <div class="row g-3 align-items-center mb-1">
                 <!-- Content -->
                 {{--  <div class="col-md-4">
                     <h4 class="mb-0">Showing 1-7 of 32 result</h4>
                 </div> --}}
 
                 <!-- Select option -->
-                <div class="col-md-8">
+                <div class="col-md-12">
                     <div class="row g-3 align-items-center justify-content-md-end me-auto">
 
+                        <div class="alert alert-success" role="alert">
+                            <h4 class="alert-heading">Paquetes!</h4>
+                            @foreach ($packages as $package)
+                                <p>Desde <strong>{{ $package->from }}</strong> fotos hasta <strong>{{ $package->to }}</strong> ${{ $package->price }} </p>
+                            @endforeach
+
+                        </div>
                         <!-- List and Grid icon -->
                         {{-- <div class="col-sm-4 col-xl-6 text-md-end d-none d-md-block">
                             <ul class="list-inline mb-0">
@@ -297,9 +305,9 @@
 
     <script>
         /* var noPrint = true;
-                                                                        var noCopy = true;
-                                                                        var noScreenshot = true;
-                                                                        var autoBlur = true; */
+                                                                                        var noCopy = true;
+                                                                                        var noScreenshot = true;
+                                                                                        var autoBlur = true; */
 
         /* $('#gallery').lightGallery(); */
 

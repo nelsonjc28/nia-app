@@ -31,15 +31,14 @@ class imageFrontController extends Controller
         $parents = $parents->sortBy('id');
 
         $categories = Category::select(['id', 'icon', 'name'])->get();
+        $packages = Package::all();
         $groupImages = [];
-        $packages = [];
         $groups = Group::query()/* where('role_id', self::INSTRUCTOR) */;
         if ($parent_group_id != null) {
             $groups = $groups->where('parent_group_id', $parent_group_id);
             $groupImages = GroupImage::where('group_id', $parent_group_id)->with('image')->get();
         } else {
             $groups = $groups->whereNull('parent_group_id');
-            $packages = Package::all();
         }
         $groups = $groups->get();
 
@@ -78,7 +77,7 @@ class imageFrontController extends Controller
     public function unlocked(Request $request, Group $group)
     {
         $groupImages = [];
-        $packages = [];
+        $packages = Package::all();
         $password = 1;
         $parents = collect([]);
 
