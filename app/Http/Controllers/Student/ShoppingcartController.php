@@ -21,10 +21,11 @@ class ShoppingcartController extends Controller
 
     public function index()
     {
+        /* Cart::destroy(); */
         $categories = Category::select(['id', 'icon', 'name'])->get();
 
         $cart = Cart::content();
-        /* $total = Cart::subtotal(); */
+        $total = 0;
         $totalItems = Cart::count();
 
         /* dd($totalItems); */
@@ -44,6 +45,10 @@ class ShoppingcartController extends Controller
         if (count($this->itsInTheCart($request->id, $request->title)) != 1) {
 
             $totalItems = Cart::count();
+
+            if ($totalItems == 0) {
+                $totalItems = 1;
+            }
 
             $amount = Package::where('from', '<=', $totalItems)
                 ->where('to', '>=', $totalItems)->first();
