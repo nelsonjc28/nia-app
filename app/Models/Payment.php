@@ -25,4 +25,9 @@ class Payment extends Model
     {
         return $this->hasMany(PurchasePackage::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

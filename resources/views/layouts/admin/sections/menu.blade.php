@@ -104,8 +104,9 @@
 
 
                 <li class="nav-item"> <a
-                        class="nav-link {{ url()->current() == route('notification') ? 'active' : '' }}"
-                        href="{{ route('notification') }}"><i class="fas fa-bell fa-fw me-2"></i>Notificaciones</a>
+                        class="nav-link {{ url()->current() == route('payment') ? 'active' : '' }}"
+                        href="{{ route('payment') }}"><i class="fa fa-money"
+                            aria-hidden="true"></i> Pagos</a>
                 </li>
                 <li class="nav-item"> <a class="nav-link {{ url()->current() == route('group') ? 'active' : '' }}"
                         href="{{ route('group') }}"><i class="fa fa-cubes" aria-hidden="true"></i> Grupos</a>
@@ -113,7 +114,11 @@
                 <li class="nav-item"> <a class="nav-link {{ url()->current() == route('package') ? 'active' : '' }}"
                         href="{{ route('package') }}"><i class="fa fa-gift" aria-hidden="true"></i> Paquetes</a>
                 </li>
-                
+                <li class="nav-item"> <a
+                        class="nav-link {{ url()->current() == route('notification') ? 'active' : '' }}"
+                        href="{{ route('notification') }}"><i class="fas fa-bell fa-fw me-2"></i>Notificaciones</a>
+                </li>
+
                 {{-- <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#collapseinstructors" role="button"
                         aria-expanded="false" aria-controls="collapseinstructors">

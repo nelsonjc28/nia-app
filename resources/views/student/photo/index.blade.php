@@ -98,11 +98,11 @@
                                                             <h5 class="fw-normal mb-0">1</h5>
                                                         </div>
                                                         <div style="width: 80px;">
-                                                            @if ($GroupImage != null)
+                                                            {{-- @if ($GroupImage != null)
                                                                 <h5 class="mb-0">${{ $GroupImage->price }}</h5>
                                                             @else
                                                                 <h5 class="mb-0">${{ $package->price }}</h5>
-                                                            @endif
+                                                            @endif --}}
                                                         </div>
                                                         <form method="post"
                                                             action="{{ route('shoppingcart.delete', $item->rowId) }}"

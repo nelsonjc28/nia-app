@@ -77,7 +77,8 @@
                         <div class="alert alert-success" role="alert">
                             <h4 class="alert-heading">Paquetes!</h4>
                             @foreach ($packages as $package)
-                                <p>Desde <strong>{{ $package->from }}</strong> fotos hasta <strong>{{ $package->to }}</strong> ${{ $package->price }} </p>
+                                <p>Desde <strong>{{ $package->from }}</strong> fotos hasta
+                                    <strong>{{ $package->to }}</strong> ${{ $package->price }} </p>
                             @endforeach
 
                         </div>
@@ -191,15 +192,13 @@
                                             ->where('type', 'original')
                                             ->first();
                                     @endphp
-                                    <div class="card col-3 watermarked"
+                                    <div class="card col-3 watermarked mb-3"
                                         data-src="{{ asset('/groups/image/' . $img->image) }}">
                                         <img class="card-img-top" src="{{ asset('/groups/image/' . $img->image) }}">
                                         <div class="card-body">
                                             <div class="row">
-                                                <div class="col-7">
-                                                    <h5 class="card-title mt-2">Precio:{{ $image->price }}</h5>
-                                                </div>
-                                                <div class="col-5">
+
+                                                <div class="col-12 d-grid">
                                                     @php
                                                         $idPaiments = App\Models\Payment::where('user_id', Auth::user()->id)->pluck('id');
 
@@ -208,7 +207,7 @@
                                                             ->count();
                                                     @endphp
                                                     @if ($isSold == 0)
-                                                        <button class="btn btn-primary btn-sm"
+                                                        <button class="btn btn-primary"
                                                             onclick="addItem({{ $image->id }})"><i
                                                                 class="fa fa-shopping-cart" aria-hidden="true"></i>
                                                         </button>
@@ -305,9 +304,9 @@
 
     <script>
         /* var noPrint = true;
-                                                                                        var noCopy = true;
-                                                                                        var noScreenshot = true;
-                                                                                        var autoBlur = true; */
+                                                                                            var noCopy = true;
+                                                                                            var noScreenshot = true;
+                                                                                            var autoBlur = true; */
 
         /* $('#gallery').lightGallery(); */
 

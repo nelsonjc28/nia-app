@@ -43,6 +43,7 @@ use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Student\imageFrontController;
 use App\Http\Controllers\Student\MyImageController;
 use App\Http\Controllers\Student\PaymentController;
+use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Student\ShoppingcartController;
 use App\Http\Controllers\WishlistController;
 use App\Models\Group;
@@ -111,6 +112,12 @@ Route::post('/category/update/{category}', [CategoryController::class, 'update']
 Route::DELETE('/category/destroy/{category}', [CategoryController::class, 'delete'])->name('category.delete');
 Route::get('/category-courses/{id}', [CategoryController::class, 'categoryCourses'])->name('category.courses');
 Route::post('/category-courses/{id}', [CategoryController::class, 'savePositionCourses'])->name('save.position');
+
+
+//payments
+Route::get('/payment', [AdminPaymentController::class, 'index'])->name('payment');
+Route::get('/payment/data/{query?}', [AdminPaymentController::class, 'data'])->name('payment.data');
+Route::get('/payment/show/{category}', [AdminPaymentController::class, 'show'])->name('payment.show');
 
 
 //categoryCourses

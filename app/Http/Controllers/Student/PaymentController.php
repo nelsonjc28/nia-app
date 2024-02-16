@@ -67,7 +67,7 @@ class PaymentController extends Controller
         }
 
 
-        return redirect()->route('image_front')->with('success', 'Compra realizada con exito');
+        return redirect()->route('my_image')->with('success', 'Compra realizada con exito');
     }
 
     function createPayment($stripe_payment_id, Request $request)
