@@ -9,6 +9,7 @@
                     <th scope="col" class="border-0">Nombre</th>
                     <th scope="col" class="border-0">Id stripe</th>
                     <th scope="col" class="border-0">Monto</th>
+                    <th scope="col" class="border-0">Cant fotos</th>
                     <th scope="col" class="border-0">Fecha de pago</th>
                     {{-- <th scope="col" class="border-0 rounded-end">Acciones</th> --}}
                 </tr>
@@ -33,6 +34,7 @@
 
                         <!-- Table data -->
                         <td class="stateCategory">{{ $payment->amount }}</td>
+                        <td class="stateCategory">{{ $payment->total_images }}</td>
                         <td class="date">{{ \Carbon\Carbon::parse($payment->created_at)->format('d-m-Y') }}</td>
 
                         <!-- Table data -->

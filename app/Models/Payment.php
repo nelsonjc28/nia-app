@@ -16,14 +16,18 @@ class Payment extends Model
         'user_id',
     ];
 
+    protected $appends = [
+        'total_images',
+    ];
+
+    public function getTotalImagesAttribute()
+    {
+        return PurchaseImage::where('payment_id', $this->id)->count();
+    }
+
     public function purchaseImages()
     {
         return $this->hasMany(PurchaseImage::class);
-    }
-
-    public function purchasePackages()
-    {
-        return $this->hasMany(PurchasePackage::class);
     }
 
     public function user()

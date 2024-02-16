@@ -27,14 +27,14 @@ class MyImageController extends Controller
                 });
             });
 
-        $myPackages = Payment::where('user_id', Auth::user()->id)
+        $myPackages = []; /* Payment::where('user_id', Auth::user()->id)
             ->get()->map(function (Payment $payment) {
                 if ($payment->purchasePackages->count() > 0) {
                     return $payment->purchasePackages->map(function (PurchasePackage $purchasePackage) {
                         return $purchasePackage->package;
                     });
                 }
-            })->filter();
+            })->filter(); */
 
         $categories = Category::select(['id', 'icon', 'name'])->get();
         $groupImages = null;
