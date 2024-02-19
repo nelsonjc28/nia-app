@@ -152,14 +152,14 @@
                                                     <div class="d-sm-flex justify-content-sm-between align-items-center">
                                                         <!-- Avatar -->
                                                         <div class="d-flex align-items-center">
-                                                            <div class="avatar">
+                                                            {{-- <div class="avatar">
                                                                 <img class="avatar-img rounded-circle"
                                                                     src="{{ $course->user->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
                                                                     alt="avatar">
                                                             </div>
                                                             <p class="mb-0 ms-2"><a href="#"
                                                                     class="h6 fw-light">{{ $course->user->fullname }}</a>
-                                                            </p>
+                                                            </p> --}}
                                                         </div>
                                                         <!-- Price -->
                                                         <div class="mt-3 mt-sm-0">

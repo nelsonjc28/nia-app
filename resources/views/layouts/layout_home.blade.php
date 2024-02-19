@@ -253,10 +253,27 @@
                         </a>
                         <div class="dropdown-menu" aria-labelledby="category-{{ $category->id }}">
 
-                            @foreach ($category->subcategories as $subcategory)
-                                <a class="dropdown-item"
-                                    href="{{ $category->password == null ? route('subcategoryCourses', $subcategory->id) : route('categoryCourses', ['category' => $category->id, 'subcategory' => $subcategory->id]) }}">{{ $subcategory->name }}</a>
-                            @endforeach
+                            @if ($category->id == 4)
+                                @foreach ($category->subcategories as $subcategory)
+                                    @if ($subcategory->name == 'Cursos introductorios')
+                                        <a class="dropdown-item"
+                                            href="{{ $category->password == null ? route('subcategoryCourses', $subcategory->id) : route('categoryCourses', ['category' => $category->id, 'subcategory' => $subcategory->id]) }}">{{ $subcategory->name }}</a>
+                                    @endif
+                                @endforeach
+                                @foreach ($category->subcategories as $subcategory)
+                                    @if ($subcategory->name != 'Cursos introductorios')
+                                        <a class="dropdown-item"
+                                            href="{{ $category->password == null ? route('subcategoryCourses', $subcategory->id) : route('categoryCourses', ['category' => $category->id, 'subcategory' => $subcategory->id]) }}">{{ $subcategory->name }}</a>
+                                    @endif
+                                @endforeach
+                            @else
+                                @foreach ($category->subcategories as $subcategory)
+                                    <a class="dropdown-item"
+                                        href="{{ $category->password == null ? route('subcategoryCourses', $subcategory->id) : route('categoryCourses', ['category' => $category->id, 'subcategory' => $subcategory->id]) }}">{{ $subcategory->name }}</a>
+                                @endforeach
+                            @endif
+
+
                         </div>
 
                     </li>
