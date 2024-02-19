@@ -28,6 +28,17 @@
             pointer-events: none;
             /* Evitar que la marca de agua sea seleccionable */
         }
+
+        .marca-de-agua {
+            position: absolute;
+            top: 90px;
+            /* Distancia desde el borde inferior */
+            right: 45px;
+            /* Distancia desde el borde derecho */
+            opacity: 0.5;
+            /* Opacidad para que la marca de agua no sea muy intrusiva */
+            width: 180px;
+        }
     </style>
 @endsection
 @section('content')
@@ -78,7 +89,8 @@
                             <h4 class="alert-heading">Paquetes!</h4>
                             @foreach ($packages as $package)
                                 <p>Desde <strong>{{ $package->from }}</strong> fotos hasta
-                                    <strong>{{ $package->to }}</strong> ${{ $package->price }} </p>
+                                    <strong>{{ $package->to }}</strong> ${{ $package->price }}
+                                </p>
                             @endforeach
 
                         </div>
@@ -195,6 +207,8 @@
                                     <div class="card col-3 watermarked mb-3"
                                         data-src="{{ asset('/groups/image/' . $img->image) }}">
                                         <img class="card-img-top" src="{{ asset('/groups/image/' . $img->image) }}">
+                                        <img class="marca-de-agua" src="{{ asset('images/logo/logo-nia.png') }}">
+                                        
                                         <div class="card-body">
                                             <div class="row">
 
@@ -304,9 +318,9 @@
 
     <script>
         /* var noPrint = true;
-                                                                                            var noCopy = true;
-                                                                                            var noScreenshot = true;
-                                                                                            var autoBlur = true; */
+                                                                                                var noCopy = true;
+                                                                                                var noScreenshot = true;
+                                                                                                var autoBlur = true; */
 
         /* $('#gallery').lightGallery(); */
 

@@ -102,18 +102,43 @@
                         curso </a>
                 </li>
 
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#collapsepage2" role="button"
+                        aria-expanded="false" aria-controls="collapsepage">
+                        <i class="fa fa-camera me-2" aria-hidden="true"></i>Fotos
+                    </a>
+                    <!-- Submenu -->
+                    <ul class="nav collapse flex-column 
+                    {{ url()->current() == route('payment') ||
+                    url()->current() == route('group') ||
+                    url()->current() == route('package')
+                        ? 'show'
+                        : '' }}"
+                        id="collapsepage2" data-bs-parent="#navbar-sidebar">
+                        @if (Auth::user()->role_id == 1)
+                            <li class="nav-item">
+                                <a class="nav-link {{ url()->current() == route('payment') ? 'active' : '' }}"
+                                    href="{{ route('payment') }}"><i class="fa fa-money" aria-hidden="true"></i>
+                                    Pagos</a>
+                            </li>
+                            <li class="nav-item"> <a
+                                    class="nav-link {{ url()->current() == route('group') ? 'active' : '' }}"
+                                    href="{{ route('group') }}"><i class="fa fa-cubes" aria-hidden="true"></i>
+                                    Grupos</a>
+                            </li>
+                            <li class="nav-item"> <a
+                                    class="nav-link {{ url()->current() == route('package') ? 'active' : '' }}"
+                                    href="{{ route('package') }}"><i class="fa fa-gift" aria-hidden="true"></i>
+                                    Paquetes</a>
+                            </li>
+                        @endif
 
-                <li class="nav-item"> <a
-                        class="nav-link {{ url()->current() == route('payment') ? 'active' : '' }}"
-                        href="{{ route('payment') }}"><i class="fa fa-money"
-                            aria-hidden="true"></i> Pagos</a>
+                    </ul>
                 </li>
-                <li class="nav-item"> <a class="nav-link {{ url()->current() == route('group') ? 'active' : '' }}"
-                        href="{{ route('group') }}"><i class="fa fa-cubes" aria-hidden="true"></i> Grupos</a>
-                </li>
-                <li class="nav-item"> <a class="nav-link {{ url()->current() == route('package') ? 'active' : '' }}"
-                        href="{{ route('package') }}"><i class="fa fa-gift" aria-hidden="true"></i> Paquetes</a>
-                </li>
+                {{-- <li class="nav-item"> <a class="nav-link {{ url()->current() == route('payment') ? 'active' : '' }}"
+                        href="{{ route('payment') }}"><i class="fa fa-money" aria-hidden="true"></i> Pagos</a>
+                </li> --}}
+
                 <li class="nav-item"> <a
                         class="nav-link {{ url()->current() == route('notification') ? 'active' : '' }}"
                         href="{{ route('notification') }}"><i class="fas fa-bell fa-fw me-2"></i>Notificaciones</a>
@@ -189,8 +214,8 @@
                         data-bs-placement="top" title="Home">
                         <i class="bi bi-globe"></i>
                     </a>
-                    <a class="h5 mb-0 text-body" href="sign-in.html" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Cerra sesion"
+                    <a class="h5 mb-0 text-body" href="sign-in.html" data-bs-toggle="tooltip"
+                        data-bs-placement="top" title="Cerra sesion"
                         onclick="event.preventDefault();
                         document.getElementById('logout-form').submit();">
                         <i class="bi bi-power"></i>
