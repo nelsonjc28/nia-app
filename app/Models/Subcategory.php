@@ -15,6 +15,7 @@ class Subcategory extends Model
         'icon',
         'state_id',
         'category_id',
+        'password',
     ];
 
     public function state()

@@ -326,7 +326,7 @@
   <img class="card-img-top" src="${window.location.origin +
                             '/groups/image/' + item.image.image}" alt="Card image cap">
   <div class="card-body">
-    <p class="card-text"><strong>Precio:</strong>${item.price}</p>
+   
     
   </div>
 </div>

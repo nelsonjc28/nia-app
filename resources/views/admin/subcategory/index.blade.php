@@ -76,6 +76,11 @@
                                     id="name" required>
                             </div>
                             <div class="col-md-6 mb-3">
+                                <label for="edit_password" class="form-label">Clave </label>
+                                <input type="text" name="password" class="form-control" placeholder="*********"
+                                    id="password">
+                            </div>
+                            <div class="col-md-6 mb-3">
                                 <label for="icon">Icono</label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
@@ -124,6 +129,11 @@
                                 <label for="edit_name" class="form-label">Nombre *</label>
                                 <input type="text" name="name" class="form-control" placeholder="Nombre"
                                     id="edit_name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="edit_password" class="form-label">Clave </label>
+                                <input type="text" name="password" class="form-control" placeholder="*********"
+                                    id="edit_password">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="icon">Icono</label>
@@ -3041,6 +3051,7 @@
             $('#createSubcategory').on('shown.bs.modal', function() {
                 $('#createSubcategory #name').val('');
                 $('#createSubcategory #icon').val('');
+                $('#createSubcategory #password').val('');
                 $('#createSubcategory #state_id').val('').trigger("change");
                 $('#createSubcategory #category_id').val('').trigger("change");
             });
@@ -3166,6 +3177,7 @@
                         modal.find('#subcategory_id').val(data[0].id);
                         modal.find('#edit_name').val(data[0].name);
                         modal.find('#edit_icon').val(data[0].icon);
+                        modal.find('#edit_password').val(data[0].password);
                         edit_iconpicker.set('')
                         edit_iconpicker.set(data[0].icon) // Reset with a value
                         modal.find('#edit_state_id').append('<option value="' + data[1].id + '">' +

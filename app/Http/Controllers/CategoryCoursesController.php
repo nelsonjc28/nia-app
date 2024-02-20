@@ -27,10 +27,10 @@ class CategoryCoursesController extends Controller
         return view('categoryCourses.index', compact('category', 'categories', 'subcategory', 'courses', 'password'));
     }
 
-    public function unlock(Request $request, Category $category)
+    public function unlock(Request $request, Subcategory $subcategory)
     {
         $password = null;
-        if ($request->password == $category->password) {
+        if ($request->password == $subcategory->password) {
             $password = 1;
         } else {
             return redirect()->back()->with('error','Clave incorrecta');

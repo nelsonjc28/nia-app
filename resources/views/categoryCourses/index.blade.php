@@ -87,11 +87,11 @@
             </div>
         @endif
         <!-- Title and select END -->
-        @if ($category->password && $password == null)
-            <form action="{{ route('categoryCourses.unlock', $category->id) }}" method="post">
+        @if ($subcategory->password && $password == null)
+            <form action="{{ route('categoryCourses.unlock', $subcategory->id) }}" method="post">
                 <input type="hidden" name="subcategory_id" value="{{ $subcategory->id }}">
                 @csrf
-                <h3 class="fs-3">Esta categoria es privada, por favor ingresar clave para poder visualizar su
+                <h3 class="fs-3">Esta subcategoria es privada, por favor ingresar clave para poder visualizar su
                     contenido </h3>
                 <div class="mb-3">
                     <label for="exampleInputPassword1" class="form-label">Password</label>

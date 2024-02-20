@@ -61,6 +61,7 @@ class SubcategoryController extends Controller
             'icon' => $request->icon,
             'state_id' => $request->state_id,
             'category_id' => $request->category_id,
+            'password' => $request->password,
         ]);
 
         return response()->json([
@@ -115,6 +116,7 @@ class SubcategoryController extends Controller
             'icon' => $request->icon,
             'state_id' => $request->state_id,
             'category_id' => $request->category_id,
+            'password' => $request->password ? $request->password : $subcategory->password,
         ]);
 
         return response()->json([
