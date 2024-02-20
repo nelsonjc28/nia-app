@@ -21,14 +21,13 @@ class ShoppingcartController extends Controller
 
     public function index()
     {
-        /* Cart::destroy(); */
         $categories = Category::select(['id', 'icon', 'name'])->get();
 
         $cart = Cart::content();
+
         $total = 0;
         $totalItems = Cart::count();
 
-        /* dd($totalItems); */
         $amount = Package::where('from', '<=', $totalItems)
             ->where('to', '>=', $totalItems)->first();
 

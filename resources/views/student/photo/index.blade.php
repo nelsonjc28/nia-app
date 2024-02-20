@@ -63,7 +63,7 @@
                                                 $GroupImage = App\Models\GroupImage::find($item->id);
                                                 $img = App\Models\Image::where('imageable_type', get_class($GroupImage))
                                                     ->where('imageable_id', $GroupImage->id)
-                                                    ->where('type', 'withWatermark')
+                                                    ->where('type', 'original')
                                                     ->first();
                                             } else {
                                                 $package = App\Models\Package::find($item->id);

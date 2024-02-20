@@ -122,7 +122,7 @@ Route::get('/payment/show/{category}', [AdminPaymentController::class, 'show'])-
 
 //categoryCourses
 Route::get('/category/courses/{category}/{subcategory}', [CategoryCoursesController::class, 'index'])->name('categoryCourses');
-Route::post('/category/unlock/{category}', [CategoryCoursesController::class, 'unlock'])->name('categoryCourses.unlock');
+Route::post('/category/unlock/{subcategory}', [CategoryCoursesController::class, 'unlock'])->name('categoryCourses.unlock');
 Route::get('/category/unlocked/{category}', [CategoryCoursesController::class, 'unlocked'])->name('categoryCourses.unlocked');
 
 
