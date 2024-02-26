@@ -68,7 +68,7 @@ class imageFrontController extends Controller
         if ($request->password == $group->password) {
             $password = 1;
         } else {
-            return redirect()->back()->with('error', 'Clave incorrecta');
+            return redirect()->back()->withErrors(['error' => 'Clave incorrecta']);
         }
 
         return redirect()->route('image_front.unlocked', $group->id);

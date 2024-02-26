@@ -128,16 +128,23 @@
                                     <div class="card bg-primary text-white rounded-3">
                                         <div class="card-body">
                                             <div class="d-flex justify-content-between align-items-center mb-4">
-                                                <h5 class="mb-0">Detalles de la tarjeta </h5>
+                                                @if ($total != 0)
+                                                    <h5 class="mb-0">Detalles de la tarjeta </h5>
+                                                @else
+                                                    <h5 class="mb-0">Detalles</h5>
+                                                @endif
                                             </div>
 
                                             <form action="{{ route('payment.store') }}" method="POST" id="payment-form"
                                                 class="mt-4">
                                                 @csrf
-
-                                                <div id="payment-element">
-                                                    <!--Stripe.js injects the Payment Element-->
-                                                </div>
+                                                @if ($total != 0)
+                                                    <div id="payment-element">
+                                                        <!--Stripe.js injects the Payment Element-->
+                                                    </div>
+                                                @else
+                                                    <input type="hidden" name="stripeToken" value="ddvdgs">
+                                                @endif
                                                 <input type="hidden" name="amount" value="{{ $total }}">
                                                 {{-- <div class="form-outline form-white mb-4">
                                                     <input type="text" id="typeName"
@@ -180,13 +187,21 @@
                                                     <p class="mb-2">Total</p>
                                                     <p class="mb-2">${{ $total }}</p>
                                                 </div>
-
-                                                <button type="submit" class="btn btn-info btn-block btn-lg">
-                                                    <div class="d-flex justify-content-between">
-                                                        <span>Pagar <i class="fas fa-long-arrow-alt-right ms-2"></i></span>
-                                                        <span>${{ $total }}</span>
-                                                    </div>
-                                                </button>
+                                                @if ($total != 0)
+                                                    <button type="submit" class="btn btn-info btn-block btn-lg">
+                                                        <div class="d-flex justify-content-between">
+                                                            <span>Pagar <i
+                                                                    class="fas fa-long-arrow-alt-right ms-2"></i></span>
+                                                            <span>${{ $total }}</span>
+                                                        </div>
+                                                    </button>
+                                                @else
+                                                    <button type="submit" class="btn btn-info btn-block btn-lg">
+                                                        <div class="d-flex justify-content-between">
+                                                            <span>Agregar a mis fotos</span>
+                                                        </div>
+                                                    </button>
+                                                @endif
 
                                             </form>
 

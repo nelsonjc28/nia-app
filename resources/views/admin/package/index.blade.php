@@ -104,7 +104,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label for="name" class="form-label">Precio</label>
-                                <input type="number" min="1" name="price" class="form-control" id="price"
+                                <input type="number" min="0" name="price" class="form-control" id="price"
                                     required>
                             </div>
 
@@ -144,7 +144,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label for="name" class="form-label">Precio</label>
-                                <input type="number" min="1" name="price" class="form-control"
+                                <input type="number" min="0" name="price" class="form-control"
                                     id="edit_price" required>
                             </div>
 

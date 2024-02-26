@@ -26,37 +26,41 @@ class PaymentController extends Controller
         ]);
 
         $cart = Cart::content();
+        if ($request->amount !=  0) {
 
-        if (auth()->user()->stripe_client_id) {
-            $client = $this->getStripeClient(auth()->user()->stripe_client_id);
-        } else {
-            $client = $this->createStripeClient(auth()->user()->fullname);
-            $this->updateStripeClientId($client);
+            if (auth()->user()->stripe_client_id) {
+                $client = $this->getStripeClient(auth()->user()->stripe_client_id);
+            } else {
+                $client = $this->createStripeClient(auth()->user()->fullname);
+                $this->updateStripeClientId($client);
+            }
         }
-
         $charge = '';
         try {
+            $stripe_id = null;
 
-            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
-            $paymentMethod = \Stripe\PaymentMethod::create([
-                'type' => 'card',
-                'card' => ['token' => $request->stripeToken],
-            ]);
+            if ($request->amount !=  0) {
+                \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
+                $paymentMethod = \Stripe\PaymentMethod::create([
+                    'type' => 'card',
+                    'card' => ['token' => $request->stripeToken],
+                ]);
 
-            \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
-            $stripePay = \Stripe\PaymentIntent::create([
-                'amount' => $request->amount * 100,
-                'currency' => 'mxn',
-                'customer' => $client->id,
-                'automatic_payment_methods' => [
-                    'enabled' => true,
-                    'allow_redirects' => 'never'
-                ],
-                'payment_method' => $paymentMethod->id,
-                'confirm' => true,
-            ]);
-
-            $payment = $this->createPayment($stripePay->id, $request);
+                \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
+                $stripePay = \Stripe\PaymentIntent::create([
+                    'amount' => $request->amount * 100,
+                    'currency' => 'mxn',
+                    'customer' => $client->id,
+                    'automatic_payment_methods' => [
+                        'enabled' => true,
+                        'allow_redirects' => 'never'
+                    ],
+                    'payment_method' => $paymentMethod->id,
+                    'confirm' => true,
+                ]);
+                $stripe_id = $stripePay->id;
+            }
+            $payment = $this->createPayment($stripe_id, $request);
 
             $cart->each(function ($cart) use ($payment) {
                 $this->createPurchaseImage($cart, $payment);

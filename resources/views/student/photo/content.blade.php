@@ -140,10 +140,13 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
+                @php
+                    /* dd($errors); */
+                @endphp
                 @if ($errors->any())
                     @foreach ($errors->all() as $error)
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <strong>Exito!</strong> {{ $error }}
+                            <strong>Error!</strong> {{ $error }}
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     @endforeach
@@ -208,7 +211,7 @@
                                         data-src="{{ asset('/groups/image/' . $img->image) }}">
                                         <img class="card-img-top" src="{{ asset('/groups/image/' . $img->image) }}">
                                         <img class="marca-de-agua" src="{{ asset('images/logo/logo-nia.png') }}">
-                                        
+
                                         <div class="card-body">
                                             <div class="row">
 
@@ -318,9 +321,9 @@
 
     <script>
         /* var noPrint = true;
-                                                                                                var noCopy = true;
-                                                                                                var noScreenshot = true;
-                                                                                                var autoBlur = true; */
+                                                                                                    var noCopy = true;
+                                                                                                    var noScreenshot = true;
+                                                                                                    var autoBlur = true; */
 
         /* $('#gallery').lightGallery(); */
 

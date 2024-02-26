@@ -33,7 +33,7 @@ class CategoryCoursesController extends Controller
         if ($request->password == $subcategory->password) {
             $password = 1;
         } else {
-            return redirect()->back()->with('error','Clave incorrecta');
+            return redirect()->back()->withErrors(['error' => 'Clave incorrecta']);;
         }
 
         return redirect()->route('subcategoryCourses', $request->subcategory_id);
