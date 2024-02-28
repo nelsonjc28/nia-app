@@ -47,7 +47,7 @@
         <!-- Main banner background image -->
         <div class="container">
             <div class="row">
-                <div class="col-12">
+                <div class="col-10">
                     <!-- Title -->
                     <h1 class="text-white">Fotos</h1>
                     <!-- Breadcrumb -->
@@ -66,6 +66,13 @@
                         </nav>
                     </div>
 
+                </div>
+                <div class="col-2">
+                    <a class="btn btn-primary mt-4" href="{{ route('my_image') }}">
+                        <i class="fas fa-camera"></i>
+                        {{-- <i class="fas  {{ $category->icon }}  fs-6 pr-2"></i> --}}
+                        Mis fotos
+                    </a>
                 </div>
             </div>
         </div>
@@ -130,6 +137,7 @@
 
                     </div>
                 </div>
+
             </div>
             <!-- Title and select END -->
 
@@ -321,9 +329,9 @@
 
     <script>
         /* var noPrint = true;
-                                                                                                    var noCopy = true;
-                                                                                                    var noScreenshot = true;
-                                                                                                    var autoBlur = true; */
+                                                                                                                var noCopy = true;
+                                                                                                                var noScreenshot = true;
+                                                                                                                var autoBlur = true; */
 
         /* $('#gallery').lightGallery(); */
 

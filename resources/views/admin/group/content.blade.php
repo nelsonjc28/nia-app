@@ -1,9 +1,14 @@
 @extends('layouts.admin.app')
 @section('title')
     <title>Cursos Nia - Grupos</title>
-    <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
+    <link href="{{asset('css/dropzone.css')}}" rel="stylesheet" type="text/css" />
 @endsection
 @section('content')
+    <style>
+        .dz-progress {
+            display: none !important;
+        }
+    </style>
     <!-- Title -->
     <div class="row">
         <nav aria-label="breadcrumb">
