@@ -6,7 +6,7 @@
             <thead>
                 <tr>
                     <th scope="col" class="border-0 rounded-start">Nombre</th>
-                    <th scope="col" class="border-0 rounded-start">Categoria</th>
+                    <th scope="col" class="border-0">Categoria</th>
                     <th scope="col" class="border-0">Icono</th>
                     <th scope="col" class="border-0">Estatus</th>
                     <th scope="col" class="border-0 rounded-end">Acciones</th>
@@ -40,6 +40,10 @@
 
                         <!-- Table data -->
                         <td>
+                            <a class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
+                                data-bs-placement="top" title="Posiciones" href="{{ route('category.courses', [$subcategory->id]) }}">
+                                <i class="fas fa-list"></i>
+                            </a>
                             <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
                                 data-bs-placement="top" title="Editar" onclick="editSubcategory({{ $subcategory->id }})">
                                 <i class="bi bi-pencil-square"></i>

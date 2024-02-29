@@ -56,11 +56,12 @@ class CategoryController extends Controller
         return response()->view('admin.category.index');
     }
 
-    public function categoryCourses($id)
+    public function subcategoryCourses($id)
     {
-        $courses = Course::where('category_id', $id)->where('state_id', '1')->orderBy('position', 'asc')->get();
+        $courses = Course::where('subcategory_id', $id)->where('state_id', '1')->orderBy('position', 'asc')->get();
         return view('admin.category.courses', compact('courses', 'id'));
     }
+
     public function savePositionCourses(Request $request, $id)
     {
         if ($request->order != null) {
@@ -68,14 +69,14 @@ class CategoryController extends Controller
             $count = count($order);
 
             foreach ($order as $key => $course) {
-                Course::where('category_id', $id)->where('id', $course)->update([
+                Course::where('subcategory_id', $id)->where('id', $course)->update([
                     'position' => $key + 1
                 ]);
             }
 
         }
         
-        return redirect('/category-courses' . '/' . $id)->with('message', 'Posiciones Actualizadas');
+        return redirect('/subcategory-courses' . '/' . $id)->with('message', 'Posiciones Actualizadas');
     }
 
     /**

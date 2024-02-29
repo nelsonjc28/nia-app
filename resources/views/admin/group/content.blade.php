@@ -1,7 +1,7 @@
 @extends('layouts.admin.app')
 @section('title')
     <title>Cursos Nia - Grupos</title>
-    <link href="{{asset('css/dropzone.css')}}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('css/dropzone.css') }}" rel="stylesheet" type="text/css" />
 @endsection
 @section('content')
     <style>
@@ -240,6 +240,15 @@
     <script>
         Dropzone.autoDiscover = false;
         /* $("#createImageForm").dropzone( */
+
+        function runWaitMe(effect) {
+            $('#createImage').waitMe({
+                effect: effect,
+                text: 'Por favor espere...',
+                bg: 'rgba(255, 255, 255, 0.7)',
+                color: '#000'
+            });
+        }
 
         var myDropzone = new Dropzone("#createImageForm", {
             addRemoveLinks: true,
@@ -522,6 +531,7 @@
 
             $('#createImage #createImageForm').on('submit', function(e) {
                 e.preventDefault();
+                runWaitMe('stretch');
                 let form = $(this)[0];
                 var data = new FormData(form);
                 var files = myDropzone.getFilesWithStatus(Dropzone.QUEUED);
@@ -530,7 +540,6 @@
                         file); // 'file[]' es el nombre del campo que espera el servidor
                 });
 
-                $('#createImage').modal('hide');
 
                 $.ajax({
                     headers: {
@@ -543,17 +552,18 @@
                     processData: false,
                     contentType: false,
                     success: function(data) {
+                        $('#createImage').modal('hide');
 
+                        /* $('#createImage').waitMe("hide"); */
                         myDropzone.removeAllFiles();
-
                         getContent();
-
-
                         toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!');
                     },
                     error: function(errors) {
+
+                        $('#createImage').waitMe("hide");
 
                         $.each(errors.responseJSON.errors, function(i, item) {
                             toastr.error(

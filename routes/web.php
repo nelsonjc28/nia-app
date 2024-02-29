@@ -110,7 +110,7 @@ Route::post('/category/store', [CategoryController::class, 'store'])->name('cate
 Route::get('/category/show/{category}', [CategoryController::class, 'show'])->name('category.show');
 Route::post('/category/update/{category}', [CategoryController::class, 'update'])->name('category.update');
 Route::DELETE('/category/destroy/{category}', [CategoryController::class, 'delete'])->name('category.delete');
-Route::get('/category-courses/{id}', [CategoryController::class, 'categoryCourses'])->name('category.courses');
+Route::get('/subcategory-courses/{id}', [CategoryController::class, 'subcategoryCourses'])->name('category.courses');
 Route::post('/category-courses/{id}', [CategoryController::class, 'savePositionCourses'])->name('save.position');
 
 
