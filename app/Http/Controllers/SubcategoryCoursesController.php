@@ -13,7 +13,7 @@ class SubcategoryCoursesController extends Controller
 
     public function index(Subcategory $subcategory)
     {
-        $courses = Course::where('subcategory_id', $subcategory->id)->where('state_id')->orderBy('position', 'ASC')->paginate(20);
+        $courses = Course::where('subcategory_id', $subcategory->id)->where('state_id', self::ACTIVE)->orderBy('position', 'ASC')->paginate(20);
         $categories = Category::all();
 
         return view('subcategoryCourses.index', compact('subcategory', 'courses', 'categories'));
