@@ -17,6 +17,13 @@ use Stripe\Payout;
 class PaymentController extends Controller
 {
 
+    function totalImage()
+    {
+        $payments_id = Payment::where('user_id', Auth::user()->id)->pluck('id');
+        $purchaseImageCount = PurchaseImage::whereIn('payment_id', $payments_id)->count();
+        return $purchaseImageCount;
+    }
+
     public function store(Request $request)
     {
 

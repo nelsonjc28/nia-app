@@ -100,7 +100,10 @@
                                 </p>
                             @endforeach
 
+                            <h5>Las fotos son acumulativas</h5>
+
                         </div>
+
                         <!-- List and Grid icon -->
                         {{-- <div class="col-sm-4 col-xl-6 text-md-end d-none d-md-block">
                             <ul class="list-inline mb-0">
@@ -225,9 +228,15 @@
 
                                                 <div class="col-12 d-grid">
                                                     @php
-                                                        $idPaiments = App\Models\Payment::where('user_id', Auth::user()->id)->pluck('id');
+                                                        $idPaiments = App\Models\Payment::where(
+                                                            'user_id',
+                                                            Auth::user()->id,
+                                                        )->pluck('id');
 
-                                                        $isSold = App\Models\PurchaseImage::whereIn('payment_id', $idPaiments)
+                                                        $isSold = App\Models\PurchaseImage::whereIn(
+                                                            'payment_id',
+                                                            $idPaiments,
+                                                        )
                                                             ->where('group_image_id', $image->id)
                                                             ->count();
                                                     @endphp
@@ -329,9 +338,9 @@
 
     <script>
         /* var noPrint = true;
-                                                                                                                var noCopy = true;
-                                                                                                                var noScreenshot = true;
-                                                                                                                var autoBlur = true; */
+                                                                                                                        var noCopy = true;
+                                                                                                                        var noScreenshot = true;
+                                                                                                                        var autoBlur = true; */
 
         /* $('#gallery').lightGallery(); */
 

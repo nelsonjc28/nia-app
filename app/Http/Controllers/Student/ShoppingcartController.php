@@ -8,15 +8,29 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\GroupImage;
 use App\Models\Package;
+use App\Models\Payment;
+use App\Models\PurchaseImage;
 use FontLib\Table\Type\name;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class ShoppingcartController extends Controller
 {
 
     public function totalCart()
     {
-        return Cart::count();
+        $cartCount = Cart::count();
+        if ($cartCount > 0) {
+            return Cart::count() + $this->totalImage();
+        }
+        return 0;
+    }
+
+    function totalImage()
+    {
+        $payments_id = Payment::where('user_id', Auth::user()->id)->pluck('id');
+        $purchaseImageCount = PurchaseImage::whereIn('payment_id', $payments_id)->count();
+        return $purchaseImageCount;
     }
 
     public function index()
@@ -26,8 +40,11 @@ class ShoppingcartController extends Controller
         $cart = Cart::content();
 
         $total = 0;
-        $totalItems = Cart::count();
-
+        $totalItems = 0;
+        $cartCount = Cart::count();
+        if ($cartCount > 0) {
+            $totalItems = Cart::count() + $this->totalImage();
+        }
         $amount = Package::where('from', '<=', $totalItems)
             ->where('to', '>=', $totalItems)->first();
 
@@ -43,7 +60,8 @@ class ShoppingcartController extends Controller
 
         if (count($this->itsInTheCart($request->id, $request->title)) != 1) {
 
-            $totalItems = Cart::count();
+            //el + 1 es para no meter un item de mas al carrito
+            $totalItems = Cart::count() + $this->totalImage() + 1;
 
             if ($totalItems == 0) {
                 $totalItems = 1;
