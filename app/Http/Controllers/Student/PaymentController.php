@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Mail\InvoiceMail;
 use App\Models\Package;
 use App\Models\Payment;
 use App\Models\PurchaseImage;
@@ -12,6 +13,7 @@ use Carbon\Carbon;
 use Dompdf\FrameDecorator\Page;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Stripe\Payout;
 
 class PaymentController extends Controller
@@ -72,13 +74,19 @@ class PaymentController extends Controller
             $cart->each(function ($cart) use ($payment) {
                 $this->createPurchaseImage($cart, $payment);
             });
+
+            try {
+                Mail::to(Auth::user())->send(new InvoiceMail($payment));
+            } catch (\Exception $e) {
+            }
+
             Cart::destroy();
         } catch (\Exception $e) {
             return back()->withErrors(['error' => $e->getMessage()]);
         }
 
 
-        return redirect()->route('my_image')->with('success', 'Compra realizada con exito');
+        return  redirect()->route('my_image')->with('success', 'Compra realizada con exito');
     }
 
     function createPayment($stripe_payment_id, Request $request)
