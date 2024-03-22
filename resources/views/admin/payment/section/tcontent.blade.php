@@ -7,7 +7,7 @@
                 <tr>
                     <th scope="col" class="border-0 rounded-start">#</th>
                     <th scope="col" class="border-0">Nombre</th>
-                    <th scope="col" class="border-0">Id stripe</th>
+                    {{-- <th scope="col" class="border-0">Id stripe</th> --}}
                     <th scope="col" class="border-0">Monto</th>
                     <th scope="col" class="border-0">Cant fotos</th>
                     <th scope="col" class="border-0">Fecha de pago</th>
@@ -30,8 +30,8 @@
                         </td>
 
                         <!-- Table data -->
-                        <td>{{ $payment->stripe_id }}</td>
-
+                       {{--  <td>{{ $payment->stripe_id }}</td>
+ --}}
                         <!-- Table data -->
                         <td class="stateCategory">{{ $payment->amount }}</td>
                         <td class="stateCategory">{{ $payment->total_images }}</td>

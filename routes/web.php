@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Student\DashboardController as DashboardStudentController;
 use App\Http\Controllers\Student\ProfileController as ProfileStudentController;
 use App\Http\Controllers\Admin\InstructorController;
+use App\Http\Controllers\Admin\PhotographerController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\GenderController;
 use Illuminate\Support\Facades\Route;
@@ -76,6 +77,14 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::get('/instructor/show/{user}', [InstructorController::class, 'show'])->name('instructor.show');
     Route::post('/instructor/update/{user}', [InstructorController::class, 'update'])->name('instructor.update');
     Route::DELETE('/instructor/destroy/{user}', [InstructorController::class, 'delete'])->name('instructor.delete');
+
+    //photographer
+    Route::get('/photographer', [PhotographerController::class, 'index'])->name('photographer');
+    Route::get('/photographer/data/{query?}', [PhotographerController::class, 'data'])->name('photographer.data');
+    Route::post('/photographer/store', [PhotographerController::class, 'store'])->name('photographer.store');
+    Route::get('/photographer/show/{user}', [PhotographerController::class, 'show'])->name('photographer.show');
+    Route::post('/photographer/update/{user}', [PhotographerController::class, 'update'])->name('photographer.update');
+    Route::DELETE('/photographer/destroy/{user}', [PhotographerController::class, 'delete'])->name('photographer.delete');
 });
 //dashboard
 Route::get('/dashboard/student/{certificates?}', [DashboardStudentController::class, 'index'])->name('dashboard.student');

@@ -58,6 +58,9 @@ class DashboardController extends Controller
             $lastCourses = Course::where('state_id', self::ACTIVE)
                 ->where('created_at', '>=', now()->subDays(30))
                 ->where('user_id', Auth::user()->id)->get();
+        } else {
+            $lastEnlists = [];
+            $lastCourses = [];
         }
         return response()->view('admin.dashboard.index', compact('students', 'categories', 'courses', 'enlists', 'instructors', 'lastUsers', 'lastEnlists', 'lastCourses'));
     }

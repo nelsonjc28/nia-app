@@ -10,6 +10,7 @@ class AdminsOnly
 {
     protected const ADMIN = 1;
     protected const INSTRUCTOR = 2;
+    protected const PHOTOGRAPHER = 4;
     /**
      * Handle an incoming request.
      *
@@ -19,7 +20,7 @@ class AdminsOnly
      */
     public function handle(Request $request, Closure $next)
     {
-        if (Auth::user()->role_id == self::ADMIN || Auth::user()->role_id == self::INSTRUCTOR) {
+        if (Auth::user()->role_id == self::ADMIN || Auth::user()->role_id == self::INSTRUCTOR || Auth::user()->role_id == self::PHOTOGRAPHER) {
             return $next($request);
         }
         return redirect()->back()->with('message', 'Unauthorized');

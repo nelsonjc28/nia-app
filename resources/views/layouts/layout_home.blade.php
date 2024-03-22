@@ -196,7 +196,7 @@
                             </li>
                             <!-- Links -->
                             <li> <a class="dropdown-item"
-                                    href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 ? route('dashboard') : route('dashboard.student') }}"><i
+                                    href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 4 ? route('dashboard') : route('dashboard.student') }}"><i
                                         class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
                             <li>
                                 <a class="dropdown-item" href="{{ route('my_image') }}">
