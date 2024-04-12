@@ -185,6 +185,7 @@ class ImageController extends Controller
                 foreach ($files as $file) {
                     dump($file->getFilename());
                     $countImg = Image::where('image', $file->getFilename())->count();
+                    dump($countImg);
 
                     if ($countImg == 0) {
                         $groupImg = GroupImage::create([
