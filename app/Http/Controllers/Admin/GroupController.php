@@ -15,7 +15,7 @@ class GroupController extends Controller
         $groups = Group::query()/* where('role_id', self::INSTRUCTOR) */;
         if ($parent_group_id != 'null') {
             $groups = $groups->where('parent_group_id', $parent_group_id);
-            $groupImages = GroupImage::where('group_id', $parent_group_id)->with('image')->get();
+            $groupImages = GroupImage::where('group_id', $parent_group_id)->with(['image','group'])->get();
         } else {
             $groups = $groups->whereNull('parent_group_id');
         }

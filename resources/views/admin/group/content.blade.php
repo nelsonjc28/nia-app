@@ -338,7 +338,7 @@
                             </button>
                         </div>
   <img class="card-img-top" src="${window.location.origin +
-                            '/groups/image/' + item.image.image}" alt="Card image cap">
+                            '/groups/' + item.group.name+'/' + item.image.image}" alt="Card image cap">
   <div class="card-body">
    
     

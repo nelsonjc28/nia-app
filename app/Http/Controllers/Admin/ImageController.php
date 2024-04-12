@@ -173,9 +173,33 @@ class ImageController extends Controller
                         'imageable_type' => get_class($groupImg),
                     ]);
                 }
+            } else {
+
+                $group = Group::where('name', $directory)->first();
+
+                $files = File::files($rutaCarpetaPublica . '/' . $directory);
+
+                foreach ($files as $file) {
+                    $countImg = Image::where('image', $file->getFilename())->count();
+
+                    if ($countImg == 0) {
+                        $groupImg = GroupImage::create([
+                            'group_id' => $group->id,
+                            'price' => 0
+
+                        ]);
+
+                        Image::create([
+                            'type' => 'original',
+                            'image' => $file->getFilename(),
+                            'imageable_id' => $groupImg->id,
+                            'imageable_type' => get_class($groupImg),
+                        ]);
+                    }
+                }
             }
         }
-        return redirect()->route('group');
+         return redirect()->route('group');
     }
 
     public function consultGroups(string $groupName)
