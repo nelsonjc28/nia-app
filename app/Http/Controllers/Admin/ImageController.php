@@ -188,7 +188,6 @@ class ImageController extends Controller
                             'price' => 0
 
                         ]);
-
                         Image::create([
                             'type' => 'original',
                             'image' => $file->getFilename(),
