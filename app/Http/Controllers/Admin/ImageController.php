@@ -176,16 +176,10 @@ class ImageController extends Controller
             } else {
 
                 $group = Group::where('name', $directory)->first();
-
-                dump($directory);
-                dump($group);
-
                 $files = File::files($rutaCarpetaPublica . '/' . $directory);
 
                 foreach ($files as $file) {
-                    dump($file->getFilename());
                     $countImg = Image::where('image', $file->getFilename())->count();
-                    dump($countImg);
 
                     if ($countImg == 0) {
                         $groupImg = GroupImage::create([
@@ -203,7 +197,7 @@ class ImageController extends Controller
                 }
             }
         }
-        /* return redirect()->route('group'); */
+        return redirect()->route('group');
     }
 
     public function consultGroups(string $groupName)
