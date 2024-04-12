@@ -15,7 +15,7 @@ class GroupController extends Controller
         $groups = Group::query()/* where('role_id', self::INSTRUCTOR) */;
         if ($parent_group_id != 'null') {
             $groups = $groups->where('parent_group_id', $parent_group_id);
-            $groupImages = GroupImage::where('group_id', $parent_group_id)->with(['image','group'])->get();
+            $groupImages = GroupImage::where('group_id', $parent_group_id)->with(['image', 'group'])->get();
         } else {
             $groups = $groups->whereNull('parent_group_id');
         }
@@ -39,14 +39,29 @@ class GroupController extends Controller
         $request->validate([
             'name' => 'required|string:250',
         ]);
+        if (!file_exists(public_path() . '/groups/' . $request->name)) {
 
-        $group = Group::create([
-            'name' => $request->name,
-            'parent_group_id' => $request->parent_group_id,
-            'password' => $request->password,
-        ]);
+            $group = Group::create([
+                'name' => $request->name,
+                'parent_group_id' => $request->parent_group_id,
+                'password' => $request->password,
+            ]);
+            $this->createFolder($group->name);
+        } else {
+            return response()->json([
+                'message' => "La carpeta '.$request->name.˝' ya existe."
+            ], 500);
+        }
+
 
         return response()->json($group);
+    }
+
+    public function createFolder($groupName)
+    {
+        $publicPath = public_path();
+        $nuevaCarpeta = $publicPath . '/groups/' . $groupName;
+        mkdir($nuevaCarpeta, 0777, true);
     }
 
     public function show(Group $group)
@@ -59,6 +74,14 @@ class GroupController extends Controller
         $request->validate([
             'name' => 'required|string:250',
         ]);
+
+        /* if ($request->name != $group->name) {
+            if (!file_exists(public_path() . '/groups/' . $group->name)) {
+                rename(public_path() . '/groups/' . $group->name, public_path() . '/groups/' . $request->name);
+                dd('/Users/macbook/Desktop/carpeta sin título');
+            }
+        } */
+
         $group->update([
             'name' => $request->name,
             'parent_group_id' => $request->parent_group_id,
@@ -84,8 +107,39 @@ class GroupController extends Controller
 
     public function delete(Group $group)
     {
+        $publicPath = public_path();
+
+
+        $rutaCarpeta = $publicPath . '/groups/' . $group->name;
+
+        if (is_dir($rutaCarpeta)) {
+            $archivos = glob($rutaCarpeta . '/*');
+
+            foreach ($archivos as $archivo) {
+                if (is_dir($archivo)) {
+                    $this->eliminarDirectorio($archivo);
+                } else {
+                    unlink($archivo);
+                }
+            }
+        }
+        rmdir($rutaCarpeta);
+
         $group->delete();
 
         return response()->json($group);
+    }
+
+    public function eliminarDirectorio($ruta)
+    {
+        $archivos = glob($ruta . '/*');
+        foreach ($archivos as $archivo) {
+            if (is_dir($archivo)) {
+                $this->eliminarDirectorio($archivo);
+            } else {
+                unlink($archivo);
+            }
+        }
+        rmdir($ruta);
     }
 }

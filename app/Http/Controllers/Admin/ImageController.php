@@ -16,7 +16,6 @@ class ImageController extends Controller
 {
     public function store(Request $request)
     {
-        /* dd($request->all()); */
         $request->validate([
             'group_id' => 'required|integer',
             'file' => 'required',
@@ -28,7 +27,6 @@ class ImageController extends Controller
                 'price' => 0
 
             ]);
-            /* dd($file); */
             $this->createImage($groupImg, $file, $key);
         }
         return response()->json($request);
@@ -177,14 +175,11 @@ class ImageController extends Controller
 
                 $group = Group::where('name', $directory)->first();
                 $arrGroupImg = GroupImage::where('group_id', $group->id)->pluck('id');
-                dump($directory);
 
                 $files = File::files($rutaCarpetaPublica . '/' . $directory);
 
                 foreach ($files as $file) {
-                    dump($file->getFilename());
                     $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->count();
-                    dump($countImg);
 
                     if ($countImg == 0) {
                         $groupImg = GroupImage::create([
@@ -202,7 +197,7 @@ class ImageController extends Controller
                 }
             }
         }
-        /* return redirect()->route('group'); */
+        return redirect()->route('group');
     }
 
     public function consultGroups(string $groupName)
