@@ -8,6 +8,8 @@ use App\Models\Group;
 use App\Models\GroupImage;
 use App\Models\Image;
 use Img;
+use Illuminate\Support\Facades\File;
+
 
 
 class ImageController extends Controller
@@ -71,7 +73,7 @@ class ImageController extends Controller
         /*  dd($request); */
         /* if ($request->hasFile('file')) { */
         $image = $request;
-        $fileName = time() .'-'.$key. '.' . $image->getClientOriginalExtension();
+        $fileName = time() . '-' . $key . '.' . $image->getClientOriginalExtension();
         $destinationPath = public_path('groups/image/');
         $thumbnailImage = Img::make($image);
         $thumbnailImage->save($destinationPath . $fileName);
@@ -137,4 +139,58 @@ class ImageController extends Controller
 
         return response()->json($groupImage);
     }
+
+    public function files()
+    {
+        $rutaCarpetaPublica = public_path() . '/groups';
+
+        $archivos = File::directories($rutaCarpetaPublica);
+
+        foreach ($archivos as $archivo) {
+            $directoryArr = explode('/', $archivo);
+            $directory = end($directoryArr);
+                /* echo  end($directory) . "<br>"*/;
+            if ($this->consultGroups($directory) == 0) {
+
+                $group = Group::create([
+                    'name' => $directory,
+                ]);
+
+                $files = File::files($rutaCarpetaPublica . '/' . $directory);
+
+                foreach ($files as $file) {
+
+                    $groupImg = GroupImage::create([
+                        'group_id' => $group->id,
+                        'price' => 0
+
+                    ]);
+
+                    Image::create([
+                        'type' => 'original',
+                        'image' => $file->getFilename(),
+                        'imageable_id' => $groupImg->id,
+                        'imageable_type' => get_class($groupImg),
+                    ]);
+                }
+            }
+        }
+        return redirect()->route('group');
+    }
+
+    public function consultGroups(string $groupName)
+    {
+        return Group::where('name', $groupName)->count();
+    }
+
+    /* public function files()
+    {
+        $rutaCarpetaPublica = public_path();
+
+        $archivos = File::files($rutaCarpetaPublica);
+
+        foreach ($archivos as $archivo) {
+            echo $archivo->getFilename() . "<br>";
+        }
+    } */
 }

@@ -342,6 +342,7 @@ Route::post('/img/group/store', [ImageController::class, 'store'])->name('img_gr
 Route::get('/img/group/show/{groupImage}', [ImageController::class, 'show'])->name('img_group.show');
 Route::post('/img/group/update/{groupImage}', [ImageController::class, 'update'])->name('img_group.update');
 Route::DELETE('/img/group/destroy/{groupImage}', [ImageController::class, 'delete'])->name('img_group.delete');
+Route::get('/img/group/files', [ImageController::class, 'files'])->name('img_group.files');
 
 
 //wishlist

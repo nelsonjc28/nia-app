@@ -220,7 +220,7 @@
                                     @endphp
                                     <div class="card col-3 watermarked mb-3"
                                         data-src="{{ asset('/groups/image/' . $img->image) }}">
-                                        <img class="card-img-top" src="{{ asset('/groups/image/' . $img->image) }}">
+                                        <img class="card-img-top" src="{{ asset('/groups/'.$thisGroup->name.'/' . $img->image) }}">
                                         <img class="marca-de-agua" src="{{ asset('images/logo/logo-nia.png') }}">
 
                                         <div class="card-body">

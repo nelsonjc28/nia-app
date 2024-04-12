@@ -144,8 +144,12 @@
 
                         @foreach ($myImages as $item)
                             @foreach ($item as $img)
+                                @php
+                                  $group = App\Models\GroupImage::where('id', $img->imageable_id)->first()->group->name;
+
+                                @endphp
                                 <div class="card col-3">
-                                    <img class="card-img-top" src="{{ asset('/groups/image/' . $img->image) }}"
+                                    <img class="card-img-top" src="{{ asset('/groups/'.$group.'/' . $img->image) }}"
                                         alt="Card image cap">
                                     <div class="card-body">
                                         <div class="row">

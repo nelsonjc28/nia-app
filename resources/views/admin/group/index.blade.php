@@ -6,12 +6,13 @@
     <!-- Title -->
     <div class="row">
         <div class="col-12 row">
-            <div class="col-md-10">
+            <div class="col-md-9">
                 <h1 class="h3 mb-2 mb-sm-0">Grupos</h1>
             </div>
-            <div class="col-md-2 d-flex justify-content-end">
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+            <div class="col-md-3{{--  d-flex justify-content-end --}}" >
+                <button type="button" class="btn btn-primary ml-4" data-bs-toggle="modal"
                     data-bs-target="#createGroup">Crear</button>
+                <a class="btn btn-success" href="{{ route('img_group.files') }}">Actualizar</a>
             </div>
         </div>
     </div>
@@ -46,7 +47,7 @@
             <!-- Tabs content START -->
             <div class="row" id="content">
 
-                
+
             </div>
             {{-- <div class="tab-content" id="content">
 

@@ -18,4 +18,8 @@ class GroupImage extends Model
     {
         return $this->morphOne(Image::class, 'imageable');
     }
+    public function group()
+    {
+        return $this->belongsTo(Group::class);
+    }
 }
