@@ -176,14 +176,14 @@ class ImageController extends Controller
             } else {
 
                 $group = Group::where('name', $directory)->first();
-
+                $arrGroupImg = GroupImage::where('group_id', $group->id)->pluck('id');
                 dump($directory);
 
                 $files = File::files($rutaCarpetaPublica . '/' . $directory);
 
                 foreach ($files as $file) {
                     dump($file->getFilename());
-                    $countImg = Image::where('image', $file->getFilename())->count();
+                    $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->count();
                     dump($countImg);
 
                     if ($countImg == 0) {
