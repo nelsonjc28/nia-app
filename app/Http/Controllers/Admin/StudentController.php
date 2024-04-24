@@ -112,6 +112,7 @@ class StudentController extends Controller
             'subcategory_id' => $request->subcategory_id,
             'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
             'email' => $request->email,
+            'can_download' => $request->can_download ? 1 : 0,
             'password' => bcrypt($request->password),
         ]);
 
@@ -197,6 +198,7 @@ class StudentController extends Controller
             'gender_id' => $request->gender_id,
             'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
             'email' => $request->email,
+            'can_download' => $request->can_download ? 1 : 0,
             'password' => $request->password ? bcrypt($request->password) : $user->password,
             'category_id' => $request->category_id,
             'subcategory_id' => $request->subcategory_id,

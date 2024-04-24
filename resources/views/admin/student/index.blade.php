@@ -258,6 +258,12 @@
                                 </select>
                             </div>
 
+                            <div class="col-md-4 mb-3">
+                                <label for="inp-url" class="">¿Puede descargar? </label>
+                                <input name="can_download" id="can_download" class="form-check-input"
+                                    type="checkbox">
+                            </div>
+
                             <div class="col-md-12 mb-3">
                                 <input type="file" name="image" class="form-control-file" id="image">
                             </div>
@@ -342,6 +348,12 @@
                                 </select>
                             </div>
 
+                            <div class="col-md-4 mb-3">
+                                <label for="inp-url" class="">¿Puede descargar? </label>
+                                <input name="can_download" id="edit_can_download" class="form-check-input"
+                                    type="checkbox">
+                            </div>
+
                             <div class="col-md-12 mb-3">
                                 <input type="file" name="image" class="form-control-file" id="edit_image">
                             </div>
@@ -371,6 +383,8 @@
         let choices_filter_subcategory_id = new Choices(filter_subcategory_id);
 
         $(document).ready(function() {
+
+            $.switcher();
 
             $('#clear_category_id').click(function() {
                 $('#filter_category_id').val('');
@@ -605,6 +619,8 @@
                 $('#createStudent #state_id').val('').trigger("change");
                 $('#createStudent #gender_id').val('').trigger("change");
                 $('#createStudent #category_id').val('');
+                $('#createStudent .ui-switcher').attr('aria-checked', false);
+                $('#createStudent #can_download').prop('checked', false);
             });
 
             $('#createStudent #createStudentForm').on('submit', function(e) {
@@ -823,6 +839,8 @@
                 $('#editStudent #edit_state_id').val('').trigger("change");
                 $('#editStudent #edit_gender_id').val('').trigger("change");
                 $('#editStudent #edit_category_id').val('');
+                $('#editStudent #edit_can_download').attr('checked', true);
+                $('#editStudent .ui-switcher').prop('aria-checked', false);
             });
 
 
@@ -845,6 +863,15 @@
                                 data[2].name + '</option>').trigger('change');
                         }
 
+                        if (data[0].can_download == 1) {
+
+                            modal.find('.ui-switcher').attr('aria-checked', true);
+                            modal.find('#edit_can_download').attr('checked', true);
+                        } else {
+                            modal.find('.ui-switcher').prop('aria-checked', false);
+                            modal.find('#edit_can_download').prop('checked', false);
+                        }
+
                         modal.find('#edit_category_id').val(data[0].category_id);
                         let category_id = data[0].category_id;
                         let subcategory_id = data[0].subcategory_id;
@@ -860,7 +887,7 @@
                                 }];
                                 $.each(data, function(i, item) {
                                     console.log(subcategory_id, item
-                                            .id );
+                                        .id);
 
                                     options.push({
                                         value: item.id,

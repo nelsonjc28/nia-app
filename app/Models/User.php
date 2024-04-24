@@ -29,7 +29,8 @@ class User extends Authenticatable
         'password',
         'category_id',
         'subcategory_id',
-        'stripe_client_id'
+        'stripe_client_id',
+        'can_download'
     ];
 
     protected $appends = [

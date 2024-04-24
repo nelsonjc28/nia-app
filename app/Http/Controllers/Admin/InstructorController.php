@@ -52,7 +52,6 @@ class InstructorController extends Controller
      */
     public function store(Request $request)
     {
-
         $request->validate([
             'name' => 'required|string:250',
             'last_name' => 'required|string|max:250',
@@ -70,6 +69,7 @@ class InstructorController extends Controller
             'gender_id' => $request->gender_id,
             'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
             'email' => $request->email,
+            'can_download' => $request->can_download ? 1 : 0,
             'password' => bcrypt($request->password),
         ]);
 
@@ -154,6 +154,7 @@ class InstructorController extends Controller
             'gender_id' => $request->gender_id,
             'cell_phone' => $request->cell_phone ? $request->cell_phone : null,
             'email' => $request->email,
+            'can_download' => $request->can_download ? 1 : 0,
             'password' => $request->password ? bcrypt($request->password) : $user->password,
         ]);
 

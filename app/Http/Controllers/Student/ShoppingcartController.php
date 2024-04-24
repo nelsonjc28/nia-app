@@ -45,11 +45,15 @@ class ShoppingcartController extends Controller
         if ($cartCount > 0) {
             $totalItems = Cart::count() + $this->totalImage();
         }
-        $amount = Package::where('from', '<=', $totalItems)
-            ->where('to', '>=', $totalItems)->first();
+        if (Auth()->user()->can_download == 0 || Auth()->user()->can_download == null) {
+            $amount = Package::where('from', '<=', $totalItems)
+                ->where('to', '>=', $totalItems)->first();
 
-        if ($amount != null) {
-            $total = $amount->price;
+            if ($amount != null) {
+                $total = $amount->price;
+            }
+        } else {
+            $total = 0;
         }
 
         return view('student.photo.index', compact('categories', 'cart', 'total', 'totalItems'));
@@ -60,21 +64,38 @@ class ShoppingcartController extends Controller
 
         if (count($this->itsInTheCart($request->id, $request->title)) != 1) {
 
-            //el + 1 es para no meter un item de mas al carrito
-            $totalItems = Cart::count() + $this->totalImage() + 1;
+            if (Auth()->user()->can_download == 0 || Auth()->user()->can_download == null) {
+                //el + 1 es para no meter un item de mas al carrito
+                $totalItems = Cart::count() + $this->totalImage() + 1;
 
-            if ($totalItems == 0) {
-                $totalItems = 1;
-            }
+                if ($totalItems == 0) {
+                    $totalItems = 1;
+                }
 
-            $amount = Package::where('from', '<=', $totalItems)
-                ->where('to', '>=', $totalItems)->first();
+                $amount = Package::where('from', '<=', $totalItems)
+                    ->where('to', '>=', $totalItems)->first();
 
-            if ($amount != null) {
+
+                if ($amount != null) {
+                    $groupImage = GroupImage::find($request->id);
+                    $this->addItem($groupImage, $request->title);
+                    return $groupImage;
+                }
+            } else {
+                //el + 1 es para no meter un item de mas al carrito
+                $totalItems = Cart::count() + $this->totalImage() + 1;
+
+                if ($totalItems == 0) {
+                    $totalItems = 1;
+                }
+
+                $amount = 0;
+
                 $groupImage = GroupImage::find($request->id);
                 $this->addItem($groupImage, $request->title);
                 return $groupImage;
             }
+
             return response()->json(
                 [
                     'errors' => ["Se alcanzo el maximo de items permitidos en el carrito"],

@@ -36,6 +36,7 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('css/fontawesome/all.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/fontawesome/all.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/fontawesome-iconpicker.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/switcher.css') }}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.css"
         integrity="sha512-oe8OpYjBaDWPt2VmSFR+qYOdnTjeV9QPLJUeqZyprDEQvQLJ9C5PCFclxwNuvb/GQgQngdCXzKSFltuHD3eCxA=="
@@ -433,6 +434,7 @@
     <script src="{{ asset('vendor/glightbox/js/glightbox.js') }}"></script>
     <script src="{{ asset('vendor/quill/js/quill.min.js') }}"></script>
     <script src="{{ asset('vendor/stepper/js/bs-stepper.min.js') }}"></script>
+    <script src="{{ asset('js/jquery.switcher.min.js') }}"></script>
 
     <!-- Template Functions -->
     <script src="{{ asset('js/functions.js') }}"></script>

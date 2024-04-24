@@ -128,6 +128,10 @@
                                 <input type="password" name="password" class="form-control" placeholder="*********"
                                     id="password" required>
                             </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="inp-url" class="">¿Puede descargar? </label>
+                                <input name="can_download" id="can_download" class="form-check-input " type="checkbox">
+                            </div>
 
                             <div class="col-md-12 mb-3">
                                 <input type="file" name="image" class="form-control-file" id="image">
@@ -194,6 +198,12 @@
                                     id="edit_password">
                             </div>
 
+                            <div class="col-md-4 mb-3">
+                                <label for="inp-url" class="">¿Puede descargar? </label>
+                                <input name="can_download" id="edit_can_download" class="form-check-input"
+                                    type="checkbox">
+                            </div>
+
                             <div class="col-md-12 mb-3">
                                 <input type="file" name="image" class="form-control-file" id="edit_image">
                             </div>
@@ -216,7 +226,8 @@
     <script>
         $(document).ready(function() {
 
-            
+
+            $.switcher();
 
             function getContent() {
                 let query = null;
@@ -230,7 +241,7 @@
                         /* toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!'); */
-                            $('#content #instructorTable').DataTable({
+                        $('#content #instructorTable').DataTable({
                             ordering: true,
                             responsive: true,
                             language: {
@@ -527,6 +538,8 @@
                 $('#editInstructor #edit_image').val('');
                 $('#editInstructor #edit_state_id').val('').trigger("change");
                 $('#editInstructor #edit_gender_id').val('').trigger("change");
+                $('#editInstructor .ui-switcher').attr('aria-checked', false);
+                $('#editInstructor #edit_can_download').attr('checked', false);
             });
 
 
@@ -546,11 +559,21 @@
                         modal.find('#edit_gender_id').append('<option value="' + data[2].id + '">' +
                             data[2].name + '</option>').trigger('change');
 
+                        if (data[0].can_download == 1) {
+
+                            modal.find('.ui-switcher').attr('aria-checked', true);
+                            modal.find('#edit_can_download').attr('checked', true);
+                        } else {
+                            modal.find('.ui-switcher').prop('aria-checked', false);
+                            modal.find('#edit_can_download').prop('checked', false);
+                        }
+
+
                     }
                 })
 
             };
-            
+
             $('#editInstructor #editInstructorForm').on('submit', function(e) {
                 e.preventDefault();
                 let form = $(this)[0];
