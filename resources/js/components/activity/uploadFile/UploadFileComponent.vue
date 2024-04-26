@@ -114,6 +114,7 @@ export default {
 
             axios.get(`${window.location.origin}/api/lesson/get/response/file/${enlist_id}`)
                 .then((response) => {
+                    console.log(response.data.hasOwnProperty('url'));
                     if (response.data.hasOwnProperty('url')) {
                         this.uploadedFileUrl = window.location.origin + '/download/activity/file/' + enlist_id;
                         this.isUpploadFile = true;

@@ -5785,6 +5785,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var _this = this;
       var enlist_id = this.$store.state.currentLesson.enlist.id;
       axios.get("".concat(window.location.origin, "/api/lesson/get/response/file/").concat(enlist_id)).then(function (response) {
+        console.log(response.data.hasOwnProperty('url'));
         if (response.data.hasOwnProperty('url')) {
           _this.uploadedFileUrl = window.location.origin + '/download/activity/file/' + enlist_id;
           _this.isUpploadFile = true;
