@@ -40,6 +40,7 @@ Route::get('/get/previous/lesson/{enlist}/{position}', [CurrentLessonController:
 Route::get('/get/last/lesson/{enlist}', [CurrentLessonController::class, 'lastLesson'])->middleware('auth','cors');
 Route::get('/load/lesson/{enlistLesson}', [CurrentLessonController::class, 'getLesson'])->middleware('auth','cors');
 Route::get('/lesson/get/response/test/{enlistLesson}', [CurrentLessonController::class, 'getResponseTest'])->middleware('auth','cors');
+Route::get('/lesson/get/response/file/{enlistLesson}', [CurrentLessonController::class, 'getResponseFile'])->middleware('auth','cors');
 Route::get('/lesson/get/response/multiple/{enlistLesson}', [CurrentLessonController::class, 'getResponseMultiple'])->middleware('auth','cors');
 Route::get('/lesson/get/course/{enlist}', [CurrentLessonController::class, 'getCourse'])->middleware('auth','cors');
 Route::get('/lesson/get/observation/{enlistLesson}', [CurrentLessonController::class, 'getObservation'])->middleware('auth','cors');
@@ -50,6 +51,7 @@ Route::post('/activity/answer/save/test/{enlistLesson}', [ActivityAnswerControll
 Route::post('/activity/answer/send/{enlistLesson}', [ActivityAnswerController::class, 'send'])->middleware('auth','cors');
 Route::post('/activity/answer/save/multiple/{enlistLesson}', [ActivityAnswerController::class, 'saveMultiple'])->middleware('auth','cors');
 Route::post('/activity/answer/save/file/{enlistLesson}', [ActivityAnswerController::class, 'saveFile'])->middleware('auth','cors');
+Route::post('/activity/answer/send/file/{enlistLesson}', [ActivityAnswerController::class, 'sendFile'])->middleware('auth','cors');
 Route::post('/activity/answer/final/survey/{enlistLesson}', [ActivityAnswerController::class, 'saveFinalSurvey'])->middleware('auth','cors');
 /* Route::get('/course/content/{enlist}', [CourseContentController::class, 'index']); */
 
@@ -91,6 +93,7 @@ Route::get('/get/student/view/previous/lesson/{course}/{position}', [StudenViewC
 Route::get('/get/student/view/last/lesson/{course}', [StudenViewCurrentLessonController::class, 'lastLesson'])->middleware('auth','cors');
 Route::get('/load/student/view/lesson/{lesson}', [StudenViewCurrentLessonController::class, 'getLesson'])->middleware('auth','cors');
 Route::get('student/view/lesson/get/response/test/{lesson}', [StudenViewCurrentLessonController::class, 'getResponseTest'])->middleware('auth','cors');
+Route::get('student/view/lesson/get/response/file/{lesson}', [StudenViewCurrentLessonController::class, 'getResponseFile'])->middleware('auth','cors');
 Route::get('/student/view/lesson/get/response/multiple/{lesson}', [StudenViewCurrentLessonController::class, 'getResponseMultiple'])->middleware('auth','cors');
 Route::get('/lesson/get/course/{enlist}', [StudenViewCurrentLessonController::class, 'getCourse'])->middleware('auth','cors');
 Route::get('/resource/lesson/get/observation/{lesson}', [StudenViewCurrentLessonController::class, 'getObservation'])->middleware('auth','cors');
