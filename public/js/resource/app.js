@@ -5378,7 +5378,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
     /*
       nextLesson(lesson_type_id) {
-            if (lesson_type_id) {
+           if (lesson_type_id) {
               this.$store.dispatch('approvedLesson');
           }
       } */
@@ -60145,7 +60145,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-24a5991e]:first-child {\r\n    border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-24a5991e] {\r\n    padding: 0.5rem 1rem;\r\n    margin-bottom: 0;\r\n    background-color: rgba(0, 0, 0, 0.03);\r\n    border-bottom: 1px px solid rgba(0, 0, 0, 0.125);\n}\n.fill[data-v-24a5991e] {\r\n    min-height: calc(100vh - 0px);\r\n    height: 100%;\n}\n.min-h-responsive[data-v-24a5991e] {\r\n    min-height: 40vh;\r\n    max-height: 100%;\r\n    overflow-y: auto;\n}\n@media (max-width: 767px) {\n.min-h-responsive[data-v-24a5991e] {\r\n        min-height: 40vh;\r\n        max-height: 50vh;\r\n        overflow-y: auto;\n}\n}\r\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-24a5991e]:first-child {\n    border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-24a5991e] {\n    padding: 0.5rem 1rem;\n    margin-bottom: 0;\n    background-color: rgba(0, 0, 0, 0.03);\n    border-bottom: 1px px solid rgba(0, 0, 0, 0.125);\n}\n.fill[data-v-24a5991e] {\n    min-height: calc(100vh - 0px);\n    height: 100%;\n}\n.min-h-responsive[data-v-24a5991e] {\n    min-height: 40vh;\n    max-height: 100%;\n    overflow-y: auto;\n}\n@media (max-width: 767px) {\n.min-h-responsive[data-v-24a5991e] {\n        min-height: 40vh;\n        max-height: 50vh;\n        overflow-y: auto;\n}\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 

@@ -148,6 +148,53 @@ class ActivityAnswerController extends Controller
             }
         }
 
+        return response()->json($enlistLesson);
+    }
+
+    public function sendFile(Request $request, EnlistLesson $enlistLesson)
+    {
+
+        $user_id = $enlistLesson->enlist->course->user_id;
+
+        $fileName = '';
+        if ($request->hasFile('file')) {
+            $file = $request->file('file');
+            $destinationPath = 'courses/student_file/';
+            $fileName = $this->saveStorege($file, $destinationPath);
+
+            $extencion = $file->getClientOriginalExtension();
+
+            if ($extencion == 'zip' || $extencion == 'ZIP' || $extencion == 'rar' || $extencion == 'RAR') {
+                Compressed::create([
+                    'type' => 'Zip',
+                    'url' => $fileName,
+                    'compressedable_id' => $enlistLesson->id,
+                    'compressedable_type' => get_class($enlistLesson),
+                ]);
+            } else if ($extencion == 'jpg' || $extencion == 'JPG' || $extencion == 'jpeg' || $extencion == 'JPEG' || $extencion == 'png' || $extencion == 'PNG') {
+                Image::create([
+                    'type' => 'image',
+                    'image' => $fileName,
+                    'imageable_id' => $enlistLesson->id,
+                    'imageable_type' => get_class($enlistLesson),
+                ]);
+            } else if ($extencion == 'pdf' || $extencion == 'PDF') {
+
+                Pdf::create([
+                    'type' => 'pdf',
+                    'url' => $fileName,
+                    'pdfable_id' => $enlistLesson->id,
+                    'pdfable_type' => get_class($enlistLesson),
+                ]);
+            } else {
+                AnotherFile::create([
+                    'url' => $fileName,
+                    'another_fileable_id' => $enlistLesson->id,
+                    'another_fileable_type' => get_class($enlistLesson),
+                ]);
+            }
+        }
+
         $enlistLesson->status_lesson_id = self::SIN_REVISAR;
         $enlistLesson->save();
 

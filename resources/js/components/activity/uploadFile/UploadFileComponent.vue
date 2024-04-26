@@ -8,11 +8,28 @@
                     <input class="form-control" type="file" id="formFile" ref="uploadFile" @change="uploadFile">
                 </div>
             </div>
-        </div>
-        <div class="d-flex justify-content-center">
-            <button class="btn btn-primary mt-3" @click="submitFile()">Guardar</button>
+            <div class="col-md-1" v-if="isUpploadFile">
+                <a :href="uploadedFileUrl" class="btn btn-success next-btn mb-0" style="margin: 30px;"><i
+                        class="fas fa-download"></i></a>
+            </div>
 
         </div>
+        <div class="d-flex justify-content-center row">
+            <div class="col-md-2 me-4">
+                <button class="btn btn-primary mt-3" @click="submitFile()"
+                    :disabled="currentLesson.enlist.status_lesson_id == 3 || currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Guardar</button>
+
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-success mt-3" @click="sendFile()"
+                    :disabled="currentLesson.enlist.status_lesson_id == 3 || currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Enviar</button>
+            </div>
+
+        </div>
+        <!-- <div class="d-flex justify-content-center">
+            <button class="btn btn-primary mt-3" @click="submitFile()">Guardar</button>
+
+        </div> -->
     </div>
 
 </template>
@@ -31,12 +48,15 @@ export default {
     data() {
         return {
             file: [],
+            isUpploadFile: false,
+            uploadedFileUrl: '',
             attempts: [],
             hit: [],
         };
     },
     mounted() {
         this.loadResponse();
+        this.loadFile();
     },
     methods: {
         ...mapMutations(["setCurrentLessons"]),
@@ -45,13 +65,39 @@ export default {
         },
         submitFile() {
             const formData = new FormData();
-            formData.append('file', this.file);
-            this.$store.dispatch('submitFile', {
-                file: formData,
-                toast: this.$notify
-            });
-        },
+            if (this.file.length == 0) {
+                this.$notify({
+                    group: "foo",
+                    title: "Error!",
+                    text: "Debes adjuntar un archivo dentro del campo",
+                    type: "error",
+                });
+            } else {
+                formData.append('file', this.file);
+                this.$store.dispatch('submitFile', {
+                    file: formData,
+                    toast: this.$notify
+                });
+            }
 
+        },
+        sendFile() {
+            const formData = new FormData();
+            if (this.file.length == 0 && this.uploadedFileUrl == '') {
+                this.$notify({
+                    group: "foo",
+                    title: "Error!",
+                    text: "Debes adjuntar un archivo dentro del campo",
+                    type: "error",
+                });
+            } else {
+                formData.append('file', this.file);
+                this.$store.dispatch('sendFile', {
+                    file: formData,
+                    toast: this.$notify
+                });
+            }
+        },
         loadResponse() {
             let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
             let enlist_id = this.$store.state.currentLesson.enlist.id;
@@ -61,6 +107,24 @@ export default {
             } else {
                 this.$store.commit('setIsDisabledButtonNext', false);
             }
+        },
+        loadFile() {
+            let enlist_id = this.$store.state.currentLesson.enlist.id;
+
+            axios.get(`${window.location.origin}/api/lesson/get/response/file/${enlist_id}`)
+                .then((response) => {
+                    if (response.data.hasOwnProperty('url')) {
+                        this.uploadedFileUrl = window.location.origin + '/download/activity/file/' + enlist_id;
+                        this.isUpploadFile = true;
+                    }
+
+                })
+
+            /* if (status_lesson_id == 2) {
+                this.$store.commit('setIsDisabledButtonNext', true);
+            } else {
+                this.$store.commit('setIsDisabledButtonNext', false);
+            } */
         }
     },
     computed: {

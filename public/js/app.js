@@ -5378,7 +5378,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
     /*
       nextLesson(lesson_type_id) {
-            if (lesson_type_id) {
+           if (lesson_type_id) {
               this.$store.dispatch('approvedLesson');
           }
       } */
@@ -5724,12 +5724,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     return {
       file: [],
+      isUpploadFile: false,
+      uploadedFileUrl: '',
       attempts: [],
       hit: []
     };
   },
   mounted: function mounted() {
     this.loadResponse();
+    this.loadFile();
   },
   methods: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapMutations)(["setCurrentLessons"])), {}, {
     uploadFile: function uploadFile() {
@@ -5737,11 +5740,37 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     submitFile: function submitFile() {
       var formData = new FormData();
-      formData.append('file', this.file);
-      this.$store.dispatch('submitFile', {
-        file: formData,
-        toast: this.$notify
-      });
+      if (this.file.length == 0) {
+        this.$notify({
+          group: "foo",
+          title: "Error!",
+          text: "Debes adjuntar un archivo dentro del campo",
+          type: "error"
+        });
+      } else {
+        formData.append('file', this.file);
+        this.$store.dispatch('submitFile', {
+          file: formData,
+          toast: this.$notify
+        });
+      }
+    },
+    sendFile: function sendFile() {
+      var formData = new FormData();
+      if (this.file.length == 0 && this.uploadedFileUrl == '') {
+        this.$notify({
+          group: "foo",
+          title: "Error!",
+          text: "Debes adjuntar un archivo dentro del campo",
+          type: "error"
+        });
+      } else {
+        formData.append('file', this.file);
+        this.$store.dispatch('sendFile', {
+          file: formData,
+          toast: this.$notify
+        });
+      }
     },
     loadResponse: function loadResponse() {
       var status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
@@ -5751,8 +5780,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       } else {
         this.$store.commit('setIsDisabledButtonNext', false);
       }
+    },
+    loadFile: function loadFile() {
+      var _this = this;
+      var enlist_id = this.$store.state.currentLesson.enlist.id;
+      axios.get("".concat(window.location.origin, "/api/lesson/get/response/file/").concat(enlist_id)).then(function (response) {
+        if (response.data.hasOwnProperty('url')) {
+          _this.uploadedFileUrl = window.location.origin + '/download/activity/file/' + enlist_id;
+          _this.isUpploadFile = true;
+        }
+      });
+
+      /* if (status_lesson_id == 2) {
+          this.$store.commit('setIsDisabledButtonNext', true);
+      } else {
+          this.$store.commit('setIsDisabledButtonNext', false);
+      } */
     }
   }),
+
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapState)(["position", "currentLesson"]))
 });
 
@@ -6611,16 +6657,45 @@ var render = function render() {
     on: {
       change: _vm.uploadFile
     }
-  })])])]), _vm._v(" "), _c("div", {
-    staticClass: "d-flex justify-content-center"
+  })])]), _vm._v(" "), _vm.isUpploadFile ? _c("div", {
+    staticClass: "col-md-1"
+  }, [_c("a", {
+    staticClass: "btn btn-success next-btn mb-0",
+    staticStyle: {
+      margin: "30px"
+    },
+    attrs: {
+      href: _vm.uploadedFileUrl
+    }
+  }, [_c("i", {
+    staticClass: "fas fa-download"
+  })])]) : _vm._e()]), _vm._v(" "), _c("div", {
+    staticClass: "d-flex justify-content-center row"
+  }, [_c("div", {
+    staticClass: "col-md-2 me-4"
   }, [_c("button", {
     staticClass: "btn btn-primary mt-3",
+    attrs: {
+      disabled: _vm.currentLesson.enlist.status_lesson_id == 3 || _vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4 ? false : true
+    },
     on: {
       click: function click($event) {
         return _vm.submitFile();
       }
     }
-  }, [_vm._v("Guardar")])])]);
+  }, [_vm._v("Guardar")])]), _vm._v(" "), _c("div", {
+    staticClass: "col-md-2"
+  }, [_c("button", {
+    staticClass: "btn btn-success mt-3",
+    attrs: {
+      disabled: _vm.currentLesson.enlist.status_lesson_id == 3 || _vm.currentLesson.enlist.status_lesson_id == 2 || _vm.currentLesson.enlist.status_lesson_id == 4 ? false : true
+    },
+    on: {
+      click: function click($event) {
+        return _vm.sendFile();
+      }
+    }
+  }, [_vm._v("Enviar")])])])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -7805,11 +7880,11 @@ var render = function render() {
     }],
     staticClass: "form-control",
     attrs: {
+      required: "",
       placeholder: "Escribe tu respuesta",
       name: "q7_explanation",
       cols: "3",
-      rows: "3",
-      required: ""
+      rows: "3"
     },
     domProps: {
       value: _vm.finalSurvey.q7_explanation
@@ -7825,7 +7900,7 @@ var render = function render() {
   }, [_vm._v("\n                                    Debes completar este campo\n                                ")])])])]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("div", {
     staticClass: "col-md-12 mt-2 mb-4"
   }, [_c("div", {
-    staticClass: "row"
+    staticClass: "row has-validation"
   }, [_vm._m(7), _vm._v(" "), _c("div", {
     staticClass: "col-3 col-md-3"
   }, [_c("input", {
@@ -7946,7 +8021,7 @@ var render = function render() {
     attrs: {
       "for": "q81"
     }
-  }, [_vm._v("No")]), _vm._v(" "), _c("div", {
+  }, [_vm._v("No\n                                ")]), _vm._v(" "), _c("div", {
     staticClass: "invalid-feedback"
   }, [_vm._v("\n                                    Debes completar este campo\n                                ")])]), _vm._v(" "), _c("textarea", {
     directives: [{
@@ -8922,10 +8997,10 @@ vue__WEBPACK_IMPORTED_MODULE_0__["default"].use(vuex__WEBPACK_IMPORTED_MODULE_1_
 var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
   state: {
     currentLesson: {
-      enlist: '',
+      enlist: "",
       lesson: {
-        lessonContent: '',
-        lessonResource: '',
+        lessonContent: "",
+        lessonResource: "",
         selectMultiple: null,
         lesson_type_id: 0,
         urlFile: null
@@ -8943,7 +9018,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
     last_position: null,
     menuLessons: [],
     progress: 0,
-    chapter_id: '',
+    chapter_id: "",
     enlist_lesson_id: document.getElementById("enlist_lesson_id").value,
     enlist_id: document.getElementById("enlist_id").value
   },
@@ -9006,90 +9081,90 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
     },
     getMenuLessons: function getMenuLessons(context) {
       axios.get("".concat(window.location.origin, "/api/menu/data/").concat(this.state.enlist_id)).then(function (response) {
-        context.commit('setMenuLessons', response.data);
+        context.commit("setMenuLessons", response.data);
       });
     },
     getClientProgress: function getClientProgress(context) {
       axios.get("".concat(window.location.origin, "/api/menu/client/progress/").concat(this.state.enlist_id)).then(function (response) {
-        context.commit('setClientProgress', response.data);
+        context.commit("setClientProgress", response.data);
       });
     },
     getCurrentLessons: function getCurrentLessons(_ref, nextPosition) {
       var context = _ref.context,
         commit = _ref.commit;
       console.log(nextPosition);
-      var url = '';
+      var url = "";
       if (this.state.enlist_lesson_id != null && nextPosition == null) {
         url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id, "/").concat(this.state.enlist_lesson_id);
-        commit('setEnlistLessonId');
+        commit("setEnlistLessonId");
       } else if (nextPosition != null) {
         url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id, "/0/").concat(nextPosition);
       } else {
         url = "".concat(window.location.origin, "/api/get/lesson/").concat(this.state.enlist_id);
       }
       axios.get(url).then(function (response) {
-        commit('setCurrentLesson', response.data);
+        commit("setCurrentLesson", response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
         var booleanVal = true;
         if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
           booleanVal = false;
         }
-        commit('setIsDisabledButtonNext', booleanVal);
-        commit('setIsLoading', false);
+        commit("setIsDisabledButtonNext", booleanVal);
+        commit("setIsLoading", false);
       });
     },
     getPreviousLesson: function getPreviousLesson(_ref2, position) {
       var context = _ref2.context,
         commit = _ref2.commit;
-      commit('setIsLoading', true);
+      commit("setIsLoading", true);
       axios.get("".concat(window.location.origin, "/api/get/previous/lesson/").concat(this.state.enlist_id, "/").concat(position)).then(function (response) {
-        commit('setCurrentLesson', response.data);
+        commit("setCurrentLesson", response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
         var booleanVal = true;
         if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
           booleanVal = false;
         }
-        commit('setIsDisabledButtonNext', booleanVal);
-        commit('setIsLoading', false);
+        commit("setIsDisabledButtonNext", booleanVal);
+        commit("setIsLoading", false);
       });
     },
     getLastLesson: function getLastLesson(context) {
       axios.get("".concat(window.location.origin, "/api/get/last/lesson/").concat(this.state.enlist_id)).then(function (response) {
-        context.commit('setLastLesson', response.data);
+        context.commit("setLastLesson", response.data);
       });
     },
     getCertificate: function getCertificate(context) {
       axios.get("".concat(window.location.origin, "/api/get/certificate/").concat(this.state.enlist_id)).then(function (response) {
-        context.commit('setCertificate', response.data);
+        context.commit("setCertificate", response.data);
       });
     },
     approvedLesson: function approvedLesson(_ref3, toast) {
       var context = _ref3.context,
         dispatch = _ref3.dispatch,
         commit = _ref3.commit;
-      this.commit('setIsLoading', true);
+      this.commit("setIsLoading", true);
       var lesson_type_id = this.state.currentLesson.lesson.lessonContent.lesson_type_id;
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/approved/lesson/").concat(this.state.currentLesson.enlist.id)).then(function (response) {
         if (currentPosition != last_position) {
-          dispatch('getCurrentLessons', currentPosition);
+          dispatch("getCurrentLessons", currentPosition);
         }
-        dispatch('getClientProgress');
-        dispatch('getMenuLessons');
+        dispatch("getClientProgress");
+        dispatch("getMenuLessons");
         if (lesson_type_id != 4) {
           toast({
-            group: 'foo',
-            title: 'Exito!',
-            text: 'Clase aprobada',
-            type: 'success'
+            group: "foo",
+            title: "Exito!",
+            text: "Clase aprobada",
+            type: "success"
           });
         } else {
           toast({
-            group: 'foo',
-            title: 'Exito!',
-            text: 'Realizado',
-            type: 'info'
+            group: "foo",
+            title: "Exito!",
+            text: "Realizado",
+            type: "info"
           });
         }
       });
@@ -9098,130 +9173,158 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       var context = _ref4.context,
         dispatch = _ref4.dispatch,
         commit = _ref4.commit;
-      this.commit('setIsLoading', true);
+      this.commit("setIsLoading", true);
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/test/").concat(this.state.currentLesson.enlist.id), {
         response: responseActivity.response
       }).then(function (response) {
         responseActivity.toast({
-          group: 'foo',
-          title: 'Exito!',
-          text: 'La clase se a guardado',
-          type: 'info'
+          group: "foo",
+          title: "Exito!",
+          text: "La clase se a guardado",
+          type: "info"
         });
-        dispatch('getCurrentLessons', currentPosition);
-        dispatch('getMenuLessons');
-        commit('setIsLoading', false);
+        dispatch("getCurrentLessons", currentPosition);
+        dispatch("getMenuLessons");
+        commit("setIsLoading", false);
       });
     },
     send: function send(_ref5, responseActivity) {
       var context = _ref5.context,
         dispatch = _ref5.dispatch,
         commit = _ref5.commit;
-      this.commit('setIsLoading', true);
+      this.commit("setIsLoading", true);
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/send/").concat(this.state.currentLesson.enlist.id), {
         response: responseActivity.response
       }).then(function (response) {
         responseActivity.toast({
-          group: 'foo',
-          title: 'Exito!',
-          text: 'La clase se encuentra en revision',
-          type: 'info'
+          group: "foo",
+          title: "Exito!",
+          text: "La clase se encuentra en revision",
+          type: "info"
         });
         if (currentPosition != last_position) {
-          dispatch('getCurrentLessons', currentPosition);
+          dispatch("getCurrentLessons", currentPosition);
         } else {
-          commit('setLessonStatus', response.data.status_lesson_id);
+          commit("setLessonStatus", response.data.status_lesson_id);
         }
-        dispatch('getMenuLessons');
-        commit('setIsLoading', false);
+        dispatch("getMenuLessons");
+        commit("setIsLoading", false);
       });
     },
     saveMultiple: function saveMultiple(_ref6, responseActivity) {
       var context = _ref6.context,
         dispatch = _ref6.dispatch,
         commit = _ref6.commit;
-      this.commit('setIsLoading', true);
+      this.commit("setIsLoading", true);
       var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
       var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/multiple/").concat(this.state.currentLesson.enlist.id), {
         response: responseActivity.response
       }).then(function (response) {
         responseActivity.toast({
-          group: 'foo',
-          title: 'Exito!',
-          text: 'La clase se encuentra en revision',
-          type: 'info'
+          group: "foo",
+          title: "Exito!",
+          text: "La clase se encuentra en revision",
+          type: "info"
         });
         if (currentPosition != last_position) {
-          dispatch('getCurrentLessons', currentPosition);
+          dispatch("getCurrentLessons", currentPosition);
         } else {
-          commit('setLessonStatus', response.data.status_lesson_id);
+          commit("setLessonStatus", response.data.status_lesson_id);
         }
-        dispatch('getMenuLessons');
-        commit('setIsLoading', false);
+        dispatch("getMenuLessons");
+        commit("setIsLoading", false);
       });
     },
     saveFinalSurvey: function saveFinalSurvey(_ref7, finalSurvey) {
       var context = _ref7.context,
         dispatch = _ref7.dispatch,
         commit = _ref7.commit;
-      this.commit('setIsLoading', true);
+      this.commit("setIsLoading", true);
       axios.post("".concat(window.location.origin, "/api/activity/answer/final/survey/").concat(this.state.currentLesson.enlist.id), {
         response: finalSurvey.response
       }).then(function (response) {
         finalSurvey.toast({
-          group: 'foo',
-          title: 'Exito!',
-          text: 'Encuesta completada',
-          type: 'info'
+          group: "foo",
+          title: "Exito!",
+          text: "Encuesta completada",
+          type: "info"
         });
-        dispatch('getCurrentLessons');
-        dispatch('getMenuLessons');
-        commit('setIsLoading', false);
+        dispatch("getCurrentLessons");
+        dispatch("getMenuLessons");
+        commit("setIsLoading", false);
       });
     },
     submitFile: function submitFile(_ref8, fileData) {
       var context = _ref8.context,
         dispatch = _ref8.dispatch,
         commit = _ref8.commit;
-      this.commit('setIsLoading', true);
-      var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
+      this.commit("setIsLoading", true);
+      var currentPosition = this.state.currentLesson.lesson.lessonContent.position;
       var last_position = this.state.last_position;
       axios.post("".concat(window.location.origin, "/api/activity/answer/save/file/").concat(this.state.currentLesson.enlist.id), fileData.file, {
         headers: {
-          'Content-Type': 'multipart/form-data',
-          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+          "Content-Type": "multipart/form-data",
+          "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
         }
       }).then(function (response) {
         fileData.toast({
-          group: 'foo',
-          title: 'Exito!',
-          text: 'La clase se encuentra en revision',
-          type: 'info'
+          group: "foo",
+          title: "Exito!",
+          text: "La clase se encuentra en revision",
+          type: "info"
         });
         if (currentPosition != last_position) {
-          dispatch('getCurrentLessons', currentPosition);
+          dispatch("getCurrentLessons", currentPosition);
         } else {
-          commit('setLessonStatus', response.data.status_lesson_id);
+          commit("setLessonStatus", response.data.status_lesson_id);
         }
-        dispatch('getMenuLessons');
-        commit('setIsLoading', false);
+        dispatch("getMenuLessons");
+        commit("setIsLoading", false);
+      });
+    },
+    sendFile: function sendFile(_ref9, fileData) {
+      var context = _ref9.context,
+        dispatch = _ref9.dispatch,
+        commit = _ref9.commit;
+      this.commit("setIsLoading", true);
+      var currentPosition = this.state.currentLesson.lesson.lessonContent.position + 1;
+      var last_position = this.state.last_position;
+      axios.post("".concat(window.location.origin, "/api/activity/answer/send/file/").concat(this.state.currentLesson.enlist.id), fileData.file, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
+        }
+      }).then(function (response) {
+        fileData.toast({
+          group: "foo",
+          title: "Exito!",
+          text: "La clase se encuentra en revision",
+          type: "info"
+        });
+        if (currentPosition != last_position) {
+          dispatch("getCurrentLessons", currentPosition);
+        } else {
+          commit("setLessonStatus", response.data.status_lesson_id);
+        }
+        dispatch("getMenuLessons");
+        commit("setIsLoading", false);
       });
     },
     loadLesson: function loadLesson(context, enlist_lesson_id) {
-      context.commit('setIsLoading', true);
+      context.commit("setIsLoading", true);
       axios.get("".concat(window.location.origin, "/api/load/lesson/").concat(enlist_lesson_id)).then(function (response) {
-        context.commit('setCurrentLesson', response.data);
+        context.commit("setCurrentLesson", response.data);
         var lesson_type_id = response.data.lesson.lesson_type_id;
         var booleanVal = true;
         if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 3 || lesson_type_id == 4 || lesson_type_id == 6) {
           booleanVal = false;
         }
-        context.commit('setIsLoading', false);
-        context.commit('setIsDisabledButtonNext', booleanVal);
+        context.commit("setIsLoading", false);
+        context.commit("setIsDisabledButtonNext", booleanVal);
       });
     }
   }
@@ -60487,7 +60590,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-640f1fda]:first-child {\r\n    border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-640f1fda] {\r\n    padding: 0.5rem 1rem;\r\n    margin-bottom: 0;\r\n    background-color: rgba(0, 0, 0, 0.03);\r\n    border-bottom: 1px px solid rgba(0, 0, 0, 0.125);\n}\n.fill[data-v-640f1fda] {\r\n    min-height: calc(100vh - 0px);\r\n    height: 100%;\n}\n.min-h-responsive[data-v-640f1fda] {\r\n    min-height: 40vh;\r\n    max-height: 100%;\r\n    overflow-y: auto;\n}\n@media (max-width: 767px) {\n.min-h-responsive[data-v-640f1fda] {\r\n        min-height: 40vh;\r\n        max-height: 50vh;\r\n        overflow-y: auto;\n}\n}\r\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.card-header-2[data-v-640f1fda]:first-child {\n    border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;\n}\n.card-header-2[data-v-640f1fda] {\n    padding: 0.5rem 1rem;\n    margin-bottom: 0;\n    background-color: rgba(0, 0, 0, 0.03);\n    border-bottom: 1px px solid rgba(0, 0, 0, 0.125);\n}\n.fill[data-v-640f1fda] {\n    min-height: calc(100vh - 0px);\n    height: 100%;\n}\n.min-h-responsive[data-v-640f1fda] {\n    min-height: 40vh;\n    max-height: 100%;\n    overflow-y: auto;\n}\n@media (max-width: 767px) {\n.min-h-responsive[data-v-640f1fda] {\n        min-height: 40vh;\n        max-height: 50vh;\n        overflow-y: auto;\n}\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 

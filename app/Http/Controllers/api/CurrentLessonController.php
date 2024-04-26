@@ -11,8 +11,11 @@ use App\Models\Pdf;
 use App\Models\Response;
 use App\Models\ActivityAnswer;
 use App\Models\ActivityResponse;
+use App\Models\AnotherFile;
 use App\Models\Chapter;
 use App\Models\Comment;
+use App\Models\Compressed;
+use App\Models\Image;
 use Illuminate\Support\Facades\Auth;
 
 class CurrentLessonController extends Controller
@@ -141,6 +144,39 @@ class CurrentLessonController extends Controller
             ->orderBy('created_at', 'DESC')->first();
 
         return response()->json($activityAnswer);
+    }
+
+    public function getResponseFile(EnlistLesson $enlistLesson)
+    {
+        return response()->json($this->getFile($enlistLesson));
+    }
+
+    public function getFile($enlistLesson)
+    {
+
+        $file = Compressed::where('compressedable_id', $enlistLesson->id)
+            ->where('compressedable_type', get_class($enlistLesson))->orderBy('id', 'DESC')->first();
+
+        if ($file == null) {
+            $image = Image::where('imageable_id', $enlistLesson->id)
+                ->where('imageable_type', get_class($enlistLesson))->orderBy('id', 'DESC')->first();
+
+            if ($image == null) {
+                $pdf = Pdf::where('pdfable_id', $enlistLesson->id)
+                    ->where('pdfable_type', get_class($enlistLesson))->orderBy('id', 'DESC')->first();
+                if ($pdf == null) {
+                    $anotherFile = AnotherFile::where('another_fileable_id', $enlistLesson->id)
+                        ->where('another_fileable_type', get_class($enlistLesson))->orderBy('id', 'DESC')->first();
+                    return $anotherFile;
+                } else {
+                    return $pdf;
+                }
+            } else {
+                return $image;
+            }
+        } else {
+            return $file;
+        }
     }
 
     public function getObservation(EnlistLesson $enlistLesson)

@@ -117,6 +117,14 @@ class CurrentLessonResourceController extends Controller
         return response()->json($activityAnswer);
     }
 
+    public function getResponseTest(EnlistLessonResource $enlistLessonResource)
+    {
+        $activityAnswer = ResourceActivityAnswer::where('enlist_lesson_resource_id', $enlistLessonResource->id)
+            ->orderBy('created_at', 'DESC')->first();
+
+        return response()->json($activityAnswer);
+    }
+
     public function getObservation(EnlistLessonResource $enlistLessonResource)
     {
         $comment = ResourceComment::where('activity_id', $enlistLessonResource->lesson->activity->id)
