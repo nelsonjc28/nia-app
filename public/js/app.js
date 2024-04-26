@@ -5790,15 +5790,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           _this.isUpploadFile = true;
         }
       });
-
-      /* if (status_lesson_id == 2) {
-          this.$store.commit('setIsDisabledButtonNext', true);
-      } else {
-          this.$store.commit('setIsDisabledButtonNext', false);
-      } */
     }
   }),
-
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapState)(["position", "currentLesson"]))
 });
 

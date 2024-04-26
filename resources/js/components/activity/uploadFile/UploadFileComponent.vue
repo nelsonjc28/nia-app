@@ -82,6 +82,7 @@ export default {
 
         },
         sendFile() {
+
             const formData = new FormData();
             if (this.file.length == 0 && this.uploadedFileUrl == '') {
                 this.$notify({
@@ -119,12 +120,6 @@ export default {
                     }
 
                 })
-
-            /* if (status_lesson_id == 2) {
-                this.$store.commit('setIsDisabledButtonNext', true);
-            } else {
-                this.$store.commit('setIsDisabledButtonNext', false);
-            } */
         }
     },
     computed: {
