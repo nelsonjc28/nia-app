@@ -123,7 +123,9 @@ class GroupController extends Controller
                 }
             }
         }
-        rmdir($rutaCarpeta);
+        if(file_exists($rutaCarpeta)){
+            rmdir($rutaCarpeta);
+        }
 
         $group->delete();
 
@@ -140,6 +142,8 @@ class GroupController extends Controller
                 unlink($archivo);
             }
         }
-        rmdir($ruta);
+        if(file_exists($ruta)){
+            rmdir($ruta);
+        }
     }
 }
