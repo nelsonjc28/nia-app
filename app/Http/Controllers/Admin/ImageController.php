@@ -145,7 +145,9 @@ class ImageController extends Controller
         $archivos = File::directories($rutaCarpetaPublica);
 
         foreach ($archivos as $archivo) {
-            $directoryArr = explode('/', $archivo);
+              
+              $directoryArr = explode('/', $archivo);
+              $directoryArr = explode('\\',end($directoryArr));
             $directory = end($directoryArr);
                 /* echo  end($directory) . "<br>"*/;
             if ($this->consultGroups($directory) == 0) {
@@ -176,6 +178,7 @@ class ImageController extends Controller
                 $group = Group::where('name', $directory)->first();
                 $arrGroupImg = GroupImage::where('group_id', $group->id)->pluck('id');
 
+            
                 $files = File::files($rutaCarpetaPublica . '/' . $directory);
 
                 foreach ($files as $file) {
