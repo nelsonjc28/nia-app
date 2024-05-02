@@ -177,7 +177,10 @@ class ImageController extends Controller
             } else {
 
                 $group = Group::where('name', $directory)->first();
-            dump($group);
+                if($group->name == 'NIDO'){
+                    dump($group);
+
+                }
 
                 $arrGroupImg = GroupImage::where('group_id', $group->id)->pluck('id');
 
@@ -185,8 +188,11 @@ class ImageController extends Controller
                 $files = File::files($rutaCarpetaPublica . '/' . $directory);
 
                 foreach ($files as $file) {
-                    $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->count();
-                    dump($countImg);
+                    $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->whereIn('imageable_type', GroupImage::class)->count();
+                    if($group->name == 'NIDO'){
+                        dump($countImg);
+                    }
+                    
 
                     if ($countImg == 0) {
                         $groupImg = GroupImage::create([
