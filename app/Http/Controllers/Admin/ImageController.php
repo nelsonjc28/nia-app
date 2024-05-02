@@ -204,7 +204,7 @@ class ImageController extends Controller
                 }
             }
         }
-        return redirect()->route('group');
+       /*  return redirect()->route('group') */;
     }
 
     public function consultGroups(string $groupName)
