@@ -194,7 +194,7 @@ class ImageController extends Controller
                     }
                     
 
-                    if ($countImg == 0) {
+                    if ($countImg == null) {
                         $groupImg = GroupImage::create([
                             'group_id' => $group->id,
                             'price' => 0
