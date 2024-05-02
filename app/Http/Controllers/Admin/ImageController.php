@@ -149,7 +149,6 @@ class ImageController extends Controller
               $directoryArr = explode('/', $archivo);
               $directoryArr = explode('\\',end($directoryArr));
             $directory = end($directoryArr);
-            dump($directory);
                 /* echo  end($directory) . "<br>"*/;
             if ($this->consultGroups($directory) == 0) {
 
