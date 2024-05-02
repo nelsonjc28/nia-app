@@ -188,7 +188,7 @@ class ImageController extends Controller
                 $files = File::files($rutaCarpetaPublica . '/' . $directory);
 
                 foreach ($files as $file) {
-                    $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->whereIn('imageable_type', GroupImage::class)->count();
+                    $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->where('imageable_type', GroupImage::class)->count();
                     if($group->name == 'NIDO'){
                         dump($countImg);
                     }
