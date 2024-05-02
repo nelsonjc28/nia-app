@@ -149,6 +149,7 @@ class ImageController extends Controller
               $directoryArr = explode('/', $archivo);
               $directoryArr = explode('\\',end($directoryArr));
             $directory = end($directoryArr);
+            dump($directory);
                 /* echo  end($directory) . "<br>"*/;
             if ($this->consultGroups($directory) == 0) {
 
@@ -176,6 +177,8 @@ class ImageController extends Controller
             } else {
 
                 $group = Group::where('name', $directory)->first();
+            dump($group);
+
                 $arrGroupImg = GroupImage::where('group_id', $group->id)->pluck('id');
 
             
@@ -183,6 +186,7 @@ class ImageController extends Controller
 
                 foreach ($files as $file) {
                     $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->count();
+                    dump($countImg);
 
                     if ($countImg == 0) {
                         $groupImg = GroupImage::create([
