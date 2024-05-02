@@ -177,24 +177,13 @@ class ImageController extends Controller
             } else {
 
                 $group = Group::where('name', $directory)->first();
-                if($group->name == 'NIDO'){
-                    dump($group);
-
-                }
-
                 $arrGroupImg = GroupImage::where('group_id', $group->id)->pluck('id');
-
-            
                 $files = File::files($rutaCarpetaPublica . '/' . $directory);
 
                 foreach ($files as $file) {
-                    $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->where('imageable_type', GroupImage::class)->first();
-                    if($group->name == 'NIDO'){
-                        dump($countImg);
-                    }
-                    
+                    $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->where('imageable_type', GroupImage::class)->count();
 
-                    if ($countImg == null) {
+                    if ($countImg == 0) {
                         $groupImg = GroupImage::create([
                             'group_id' => $group->id,
                             'price' => 0
@@ -210,7 +199,7 @@ class ImageController extends Controller
                 }
             }
         }
-       /*  return redirect()->route('group') */;
+         return redirect()->route('group') ;
     }
 
     public function consultGroups(string $groupName)
