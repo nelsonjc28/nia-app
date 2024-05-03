@@ -10,6 +10,7 @@ use App\Models\Package;
 use App\Models\PackageImage;
 use App\Models\Payment;
 use App\Models\PurchaseImage;
+use App\Models\GroupImage;
 use App\Models\PurchasePackage;
 use Illuminate\Support\Facades\Auth;
 
