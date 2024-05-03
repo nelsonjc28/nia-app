@@ -119,10 +119,13 @@ class ImageController extends Controller
 
     function deleteImg(GroupImage $groupImage)
     {
+        
         Image::where('imageable_type', get_class($groupImage))
-            ->where('imageable_id', $groupImage->id)->get()->each(function (Image $image) {
-                $file_path = public_path('group/image/' . $image->image);
-                if (file_exists($file_path)) {
+            ->where('imageable_id', $groupImage->id)->get()->each(function (Image $image) use($groupImage) {
+
+                $file_path = public_path('groups/'.$groupImage->group->name.'/' . $image->image);
+
+                if (file_exists($file_path)) {  
                     unlink($file_path);
                 }
                 $image->delete();
@@ -131,10 +134,9 @@ class ImageController extends Controller
 
     public function delete(GroupImage $groupImage)
     {
-        $groupImage->delete();
-
         $this->deleteImg($groupImage);
 
+        $groupImage->delete();
         return response()->json($groupImage);
     }
 
