@@ -240,13 +240,24 @@
                                                             ->where('group_image_id', $image->id)
                                                             ->count();
                                                     @endphp
+                                                    <div class="row">
                                                     @if ($isSold == 0)
+                                                    <div class="col-6 d-grid gap-2">
                                                         <button class="btn btn-primary"
-                                                            onclick="addItem({{ $image->id }})"><i
-                                                                class="fa fa-shopping-cart" aria-hidden="true"></i>
-                                                        </button>
+                                                        onclick="addItem({{ $image->id }})"><i
+                                                            class="fa fa-shopping-cart" aria-hidden="true"></i>
+                                                    </button>
+                                                    </div>
+                                                     
                                                     @endif
-
+                                                    @if(Auth::user()->can_download == 1)
+                                                    <div class="col-6 d-grid gap-2">
+                                                    <a href="{{ route('my_image.downloadImage', $image->id) }}"
+                                                    class="btn btn-primary btn-block download"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                    </div>
+                                                    
+                                                    @endif
+                                                </div>
                                                 </div>
                                             </div>
 
@@ -368,6 +379,12 @@
                 }
             })
         }
+
+        $('.download').click(function(){
+            event.stopPropagation();
+            
+        }) 
+
 
         function addItem(id) {
             event.stopPropagation();
