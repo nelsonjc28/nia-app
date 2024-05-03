@@ -72,7 +72,7 @@ class ImageController extends Controller
         /* if ($request->hasFile('file')) { */
         $image = $request;
         $fileName = time() . '-' . $key . '.' . $image->getClientOriginalExtension();
-        $destinationPath = public_path('groups/image/');
+        $destinationPath = public_path('groups/'.$groupImg->group->name.'/');
         $thumbnailImage = Img::make($image);
         $thumbnailImage->save($destinationPath . $fileName);
         /* $thumbnailImage->resize(400, 400); */
