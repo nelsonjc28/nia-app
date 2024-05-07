@@ -71,7 +71,7 @@
                     </div>
                     <div class="mb-4 d-flex justify-content-center my-4">
                         <div class="text-primary-hover">
-                            <a href="forgot-password.html" class="text-secondary">
+                            <a href="{{ route('password.request') }}" class="text-secondary">
                                 <u>Se te olvidó tu contraseña?</u>
                             </a>
                         </div>
