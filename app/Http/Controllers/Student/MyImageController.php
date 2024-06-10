@@ -79,6 +79,7 @@ class MyImageController extends Controller
     public function downloadImage(Image $image)
     {
         $groupImage = GroupImage::find($image->imageable_id);
+        dd($groupImage->group);
         $file_path = public_path('groups/'.$groupImage->group->name.'/' . $image->image);
         return response()->download($file_path);
     }
