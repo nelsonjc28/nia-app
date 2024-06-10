@@ -252,7 +252,7 @@
                                                     @endif
                                                     @if(Auth::user()->can_download == 1)
                                                     <div class="col-6 d-grid gap-2">
-                                                    <a href="{{ route('my_image.downloadImage', $image->id) }}"
+                                                    <a href="{{ route('my_image.downloadImage', $img->id) }}"
                                                     class="btn btn-primary btn-block download"><i class="fa fa-download" aria-hidden="true"></i></a>
                                                     </div>
                                                     
