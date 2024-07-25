@@ -49,7 +49,7 @@ class GroupController extends Controller
             $this->createFolder($group->name);
         } else {
             return response()->json([
-                'message' => "La carpeta '.$request->name.˝' ya existe."
+                'errors' => "La carpeta '.$request->name.˝' ya existe."
             ], 500);
         }
 
