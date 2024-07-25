@@ -127,10 +127,48 @@ class GroupController extends Controller
             rmdir($rutaCarpeta);
         }
 
+        $this->deleteSubgroups($group);
+
         $group->delete();
 
         return response()->json($group);
     }
+
+    public function deleteSubgroups(Group $group)
+    {
+        Group::where('parent_group_id',$group->id)->get()->each(function(Group $gp){
+            $publicPath = public_path();
+
+            $rutaCarpeta = $publicPath . '/groups/' . $gp->name;
+    
+            if (is_dir($rutaCarpeta)) {
+                $archivos = glob($rutaCarpeta . '/*');
+    
+                foreach ($archivos as $archivo) {
+                    if (is_dir($archivo)) {
+                        $this->eliminarDirectorio($archivo);
+                    } else {
+                        unlink($archivo);
+                    }
+                }
+            }
+            if(file_exists($rutaCarpeta)){
+                rmdir($rutaCarpeta);
+            }
+
+            if(Group::where('parent_group_id',$gp->id)->count() != 0){
+                $this->deleteSubgroups($gp);
+            }
+    
+            $gp->delete();
+        });
+
+        return response()->json($group);
+    }
+
+
+    
+    
 
     public function eliminarDirectorio($ruta)
     {
