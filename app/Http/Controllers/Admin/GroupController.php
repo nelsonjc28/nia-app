@@ -50,7 +50,7 @@ class GroupController extends Controller
         } else {
             return response()->json([
                 'errors' => "La carpeta '.$request->name.˝' ya existe."
-            ], 500);
+            ], 422);
         }
 
 
