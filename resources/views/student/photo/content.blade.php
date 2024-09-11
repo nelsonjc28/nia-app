@@ -217,6 +217,8 @@
                                             ->where('imageable_id', $image->id)
                                             ->where('type', 'original')
                                             ->first();
+
+                                            dd($image,$img)
                                     @endphp
                                     <div class="card col-3 watermarked mb-3"
                                         data-src="{{ asset('/groups/image/' . $img->image) }}">
