@@ -92,7 +92,11 @@
                                 <td>
                                     <div class="overflow-hidden">
                                         @php
-                                            $percentege = number_format((count($completed_lessons[$key]) / $total_completed_lessons[$key]) * 100, 2);
+                                            $percentege = number_format(
+                                                (count($completed_lessons[$key]) / $total_completed_lessons[$key]) *
+                                                    100,
+                                                2,
+                                            );
                                             // $percentege = 100;
                                         @endphp
                                         <h6 class="mb-0 text-end">{{ floor($percentege) . '%' }}</h6>
@@ -165,7 +169,7 @@
 
             });
 
-            $('.table').on('click', '.btn-delete').on('click', function() {
+            $('.table').on('click', '.btn-delete', function() {
                 btn = $(this);
                 Swal.fire({
                     title: 'Esta seguro que desea eliminar?',
