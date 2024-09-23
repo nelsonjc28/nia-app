@@ -85,6 +85,133 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::get('/photographer/show/{user}', [PhotographerController::class, 'show'])->name('photographer.show');
     Route::post('/photographer/update/{user}', [PhotographerController::class, 'update'])->name('photographer.update');
     Route::DELETE('/photographer/destroy/{user}', [PhotographerController::class, 'delete'])->name('photographer.delete');
+
+
+    //student
+    Route::get('/student', [StudentController::class, 'index'])->name('student');
+    Route::get('/student/data/{category_id?}/{subcategory_id?}', [StudentController::class, 'data'])->name('student.data');
+    Route::post('/student/store', [StudentController::class, 'store'])->name('student.store');
+    Route::get('/student/show/{user}', [StudentController::class, 'show'])->name('student.show');
+    Route::post('/student/update/{user}', [StudentController::class, 'update'])->name('student.update');
+    Route::DELETE('/student/destroy/{user}', [StudentController::class, 'delete'])->name('student.delete');
+
+
+
+    //category
+    Route::get('/category', [CategoryController::class, 'index'])->name('category');
+    Route::get('/category/data/{query?}', [CategoryController::class, 'data'])->name('category.data');
+    Route::get('/category/get/categories', [CategoryController::class, 'getCategories'])->name('category.getCategories');
+    Route::post('/category/store', [CategoryController::class, 'store'])->name('category.store');
+    Route::get('/category/show/{category}', [CategoryController::class, 'show'])->name('category.show');
+    Route::post('/category/update/{category}', [CategoryController::class, 'update'])->name('category.update');
+    Route::DELETE('/category/destroy/{category}', [CategoryController::class, 'delete'])->name('category.delete');
+    Route::get('/subcategory-courses/{id}', [CategoryController::class, 'subcategoryCourses'])->name('category.courses');
+    Route::post('/category-courses/{id}', [CategoryController::class, 'savePositionCourses'])->name('save.position');
+
+    //subcategory
+    Route::get('/subcategory', [SubcategoryController::class, 'index'])->name('subcategory');
+    Route::get('/subcategory/data/{query?}', [SubcategoryController::class, 'data'])->name('subcategory.data');
+    Route::post('/subcategory/store', [SubcategoryController::class, 'store'])->name('subcategory.store');
+    Route::get('/subcategory/show/{subcategory}', [SubcategoryController::class, 'show'])->name('subcategory.show');
+    Route::get('/subcategory/get/{category_id}', [SubcategoryController::class, 'get'])->name('subcategory.get');
+    Route::post('/subcategory/update/{subcategory}', [SubcategoryController::class, 'update'])->name('subcategory.update');
+    Route::DELETE('/subcategory/destroy/{subcategory}', [SubcategoryController::class, 'delete'])->name('subcategory.delete');
+
+
+    //language
+    Route::get('/language', [LanguageController::class, 'index'])->name('language');
+    Route::get('/language/data/{query?}', [LanguageController::class, 'data'])->name('language.data');
+    Route::post('/language/store', [LanguageController::class, 'store'])->name('language.store');
+    Route::get('/language/show/{language}', [LanguageController::class, 'show'])->name('language.show');
+    Route::post('/language/update/{language}', [LanguageController::class, 'update'])->name('language.update');
+    Route::DELETE('/language/destroy/{language}', [LanguageController::class, 'delete'])->name('language.delete');
+
+
+    //course
+    Route::get('/course/create', [CourseController::class, 'create'])->name('course.create');
+    Route::get('/course/{instructor?}', [CourseController::class, 'index'])->name('course');
+    Route::post('/course/store', [CourseController::class, 'store'])->name('course.store');
+    Route::get('/course/edit/{course}', [CourseController::class, 'edit'])->name('course.edit');
+    Route::get('/courses/all', [CourseController::class, 'coursesAll'])->name('course.all');
+    Route::get('/course/show/{course}', [CourseController::class, 'show'])->name('course.show');
+    Route::post('/course/update/{course}', [CourseController::class, 'update'])->name('course.update');
+    Route::get('/course/copy/{course}', [CourseController::class, 'copy'])->name('course.copy');
+    Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->name('course.delete');
+    Route::get('/suscritos/{id}', [CourseController::class, 'suscritos'])->name('suscritos');
+    Route::get('/change-course-status/{id}', [CourseController::class, 'changeStatus'])->name('change.status');
+
+    //chapter
+    Route::get('/chapter/get/chapters/{course_id}', [ChapterController::class, 'getChapters'])->name('chapter.getChaters');
+    Route::get('/chapter/data/{course_id}/{query?}', [ChapterController::class, 'data'])->name('chapter.data');
+    Route::post('/chapter/store', [ChapterController::class, 'store'])->name('chapter.store');
+    Route::get('/chapter/edit/{chapter}', [ChapterController::class, 'edit'])->name('chapter.edit');
+    Route::get('/chapter/show/{chapter}', [ChapterController::class, 'show'])->name('chapter.show');
+    Route::post('/chapter/update/{chapter}', [ChapterController::class, 'update'])->name('chapter.update');
+    Route::DELETE('/chapter/destroy/{chapter}', [ChapterController::class, 'delete'])->name('chapter.delete');
+
+
+    //lesson
+    Route::get('/lesson/data/{course_id}/{query?}', [LessonController::class, 'data'])->name('lesson.data');
+    Route::post('/lesson/store', [LessonController::class, 'store'])->name('lesson.store');
+    Route::post('/lesson/response/store', [LessonController::class, 'storeResponse'])->name('lesson.storeResponse');
+    Route::get('/lesson/edit/{lesson}', [LessonController::class, 'edit'])->name('lesson.edit');
+    Route::get('/lesson/show/{lesson}', [LessonController::class, 'show'])->name('lesson.show');
+    Route::get('/lesson/response/show/{response}', [LessonController::class, 'showResponse'])->name('lesson.showResponse');
+    Route::post('/lesson/final/class/{course}', [LessonController::class, 'finalClass'])->name('lesson.finalClass');
+    Route::post('/lesson/update/{lesson}', [LessonController::class, 'update'])->name('lesson.update');
+    Route::post('/lesson/response/update/{response}', [LessonController::class, 'updateResponse'])->name('lesson.updateResponse');
+    Route::DELETE('/lesson/destroy/{lesson}', [LessonController::class, 'delete'])->name('lesson.delete');
+    Route::DELETE('/lesson/response/destroy/{response}', [LessonController::class, 'deleteResponse'])->name('lesson.deleteResponse');
+    Route::get('/multiple-lessons', [LessonController::class, 'multipleLessons'])->name('multiple.lessons');
+    Route::get('/multiple-lesson/{id}', [LessonController::class, 'editMultipleLesson'])->name('editmultiple.lesson');
+    Route::post('/update/multiple-lesson/{id}', [LessonController::class, 'updateMultiple'])->name('updatemultiple.lesson');
+
+    //chapter
+    Route::get('/activity/type/get/types', [ActivityTypeController::class, 'getTypes'])->name('chapter.getTypes');
+
+
+    //selectMultiple
+    Route::get('/select/multiple/{lesson}', [SelectMultipleController::class, 'index'])->name('select_multiple');
+    Route::get('/select/multiple/data/{query?}', [SelectMultipleController::class, 'data'])->name('select_multiple.data');
+    Route::post('/select/multiple/store', [SelectMultipleController::class, 'store'])->name('select_multiple.store');
+    Route::get('/select/multiple/edit/{lesson}', [SelectMultipleController::class, 'edit'])->name('select_multiple.edit');
+    Route::get('/select/multiple/show/{lesson}', [SelectMultipleController::class, 'show'])->name('select_multiple.show');
+    Route::post('/select/multiple/update/{lesson}', [SelectMultipleController::class, 'update'])->name('select_multiple.update');
+    Route::DELETE('/select/multiple/destroy/{lesson}', [SelectMultipleController::class, 'delete'])->name('select_multiple.delete');
+
+
+    //EnlistAdmin
+    Route::get('/enlists/data/{query?}', [EnlistAdminController::class, 'data'])->name('enlist.data');
+    Route::get('/enlists/{id}', [EnlistAdminController::class, 'index'])->name('enlist');
+    Route::DELETE('/enlists/destroy/{id}', [EnlistAdminController::class, 'delete'])->name('enlist.delete');
+    Route::get('/enlists/show/{id}', [EnlistAdminController::class, 'show'])->name('enlist.show');
+    Route::DELETE('/enlists-lesson/destroy/{id}', [EnlistAdminController::class, 'deleteLesson'])->name('enlist_lesson.delete');
+    Route::get('/enlists-lesson/evaluar/{id}', [EnlistAdminController::class, 'evaluarEnlistLesson'])->name('enlist_lesson.evaluar');
+    Route::post('/save/evaluar/{id}', [EnlistAdminController::class, 'saveEvaluar'])->name('save.evaluar');
+    Route::get('/download/activity/file/{id}', [EnlistAdminController::class, 'downloadActivityFile'])->name('download.activityfile');
+
+    //resourse
+    Route::get('/resource', [ResourceController::class, 'index'])->name('resource');
+    Route::get('/resource/data/{query?}', [ResourceController::class, 'data'])->name('resource.data');
+    Route::get('/resource/create', [ResourceController::class, 'create'])->name('resource.create');
+    Route::post('/resource/store', [ResourceController::class, 'store'])->name('resource.store');
+    Route::get('/resource/edit/{course}', [ResourceController::class, 'edit'])->name('resource.edit');
+    Route::get('/resource/show/{resource}', [ResourceController::class, 'show'])->name('resource.show');
+    Route::get('/resource/users/all', [ResourceController::class, 'usersAll'])->name('resource.usersAll');
+    Route::get('/resource/courses/all', [ResourceController::class, 'coursesAll'])->name('resource.coursesAll');
+    Route::post('/resource/update/{resource}', [ResourceController::class, 'update'])->name('resource.update');
+    Route::get('/resourse/show/qr/{resource}', [ResourceController::class, 'showQr'])->name('resource.showQr');
+    Route::DELETE('/resource/destroy/{resource}', [ResourceController::class, 'delete'])->name('resource.delete');
+
+    //finalsurvey
+    Route::get('finalSurvey/data/{course_id?}', [FinalSurveyController::class, 'data'])->name('finalSurvey.data');
+    Route::post('finalSurvey/generateExcel', [FinalSurveyController::class, 'generateExcel'])->name('finalSurvey.generateExcel');
+    Route::post('finalSurvey/generate/multiple/choice/Excel', [FinalSurveyController::class, 'generateMultipleChoiceExcel'])->name('finalSurvey.generateMultipleChoiceExcel');
+
+    Route::get('finalSurvey', [FinalSurveyController::class, 'index'])->name('finalSurvey.index')->middleware('auth');
+    Route::get('finalSurvey/create/{enlist}', [FinalSurveyController::class, 'create'])->name('finalSurvey.create')->middleware('auth');
+    Route::post('finalSurvey/store/{enlist}', [FinalSurveyController::class, 'store'])->name('finalSurvey.store')->middleware('auth');
+    Route::get('finalSurvey/show/{enlist}', [FinalSurveyController::class, 'show'])->name('finalSurvey.show')->middleware('auth');
 });
 //dashboard
 Route::get('/dashboard/student/{certificates?}', [DashboardStudentController::class, 'index'])->name('dashboard.student');
@@ -101,27 +228,6 @@ Route::get('/gender', [GenderController::class, 'getGenders'])->name('getGender'
 
 
 
-//student
-Route::get('/student', [StudentController::class, 'index'])->name('student');
-Route::get('/student/data/{category_id?}/{subcategory_id?}', [StudentController::class, 'data'])->name('student.data');
-Route::post('/student/store', [StudentController::class, 'store'])->name('student.store');
-Route::get('/student/show/{user}', [StudentController::class, 'show'])->name('student.show');
-Route::post('/student/update/{user}', [StudentController::class, 'update'])->name('student.update');
-Route::DELETE('/student/destroy/{user}', [StudentController::class, 'delete'])->name('student.delete');
-
-
-
-//category
-Route::get('/category', [CategoryController::class, 'index'])->name('category');
-Route::get('/category/data/{query?}', [CategoryController::class, 'data'])->name('category.data');
-Route::get('/category/get/categories', [CategoryController::class, 'getCategories'])->name('category.getCategories');
-Route::post('/category/store', [CategoryController::class, 'store'])->name('category.store');
-Route::get('/category/show/{category}', [CategoryController::class, 'show'])->name('category.show');
-Route::post('/category/update/{category}', [CategoryController::class, 'update'])->name('category.update');
-Route::DELETE('/category/destroy/{category}', [CategoryController::class, 'delete'])->name('category.delete');
-Route::get('/subcategory-courses/{id}', [CategoryController::class, 'subcategoryCourses'])->name('category.courses');
-Route::post('/category-courses/{id}', [CategoryController::class, 'savePositionCourses'])->name('save.position');
-
 
 //payments
 Route::get('/payment', [AdminPaymentController::class, 'index'])->name('payment');
@@ -135,26 +241,11 @@ Route::post('/category/unlock/{subcategory}', [CategoryCoursesController::class,
 Route::get('/category/unlocked/{category}', [CategoryCoursesController::class, 'unlocked'])->name('categoryCourses.unlocked');
 
 
-//subcategory
-Route::get('/subcategory', [SubcategoryController::class, 'index'])->name('subcategory');
-Route::get('/subcategory/data/{query?}', [SubcategoryController::class, 'data'])->name('subcategory.data');
-Route::post('/subcategory/store', [SubcategoryController::class, 'store'])->name('subcategory.store');
-Route::get('/subcategory/show/{subcategory}', [SubcategoryController::class, 'show'])->name('subcategory.show');
-Route::get('/subcategory/get/{category_id}', [SubcategoryController::class, 'get'])->name('subcategory.get');
-Route::post('/subcategory/update/{subcategory}', [SubcategoryController::class, 'update'])->name('subcategory.update');
-Route::DELETE('/subcategory/destroy/{subcategory}', [SubcategoryController::class, 'delete'])->name('subcategory.delete');
 
 //subcategoryCourses
 Route::get('/subcategory/courses/{subcategory}', [SubcategoryCoursesController::class, 'index'])->name('subcategoryCourses');
 
 
-//language
-Route::get('/language', [LanguageController::class, 'index'])->name('language');
-Route::get('/language/data/{query?}', [LanguageController::class, 'data'])->name('language.data');
-Route::post('/language/store', [LanguageController::class, 'store'])->name('language.store');
-Route::get('/language/show/{language}', [LanguageController::class, 'show'])->name('language.show');
-Route::post('/language/update/{language}', [LanguageController::class, 'update'])->name('language.update');
-Route::DELETE('/language/destroy/{language}', [LanguageController::class, 'delete'])->name('language.delete');
 
 //groups
 Route::get('/group', [GroupController::class, 'index'])->name('group');
@@ -176,37 +267,6 @@ Route::DELETE('/package/destroy/{package}', [PackageController::class, 'delete']
 
 
 
-//course
-Route::get('/course/create', [CourseController::class, 'create'])->name('course.create');
-Route::get('/course/{instructor?}', [CourseController::class, 'index'])->name('course');
-Route::post('/course/store', [CourseController::class, 'store'])->name('course.store');
-Route::get('/course/edit/{course}', [CourseController::class, 'edit'])->name('course.edit');
-Route::get('/courses/all', [CourseController::class, 'coursesAll'])->name('course.all');
-Route::get('/course/show/{course}', [CourseController::class, 'show'])->name('course.show');
-Route::post('/course/update/{course}', [CourseController::class, 'update'])->name('course.update');
-Route::get('/course/copy/{course}', [CourseController::class, 'copy'])->name('course.copy');
-Route::DELETE('/course/destroy/{course}', [CourseController::class, 'delete'])->name('course.delete');
-Route::get('/suscritos/{id}', [CourseController::class, 'suscritos'])->name('suscritos');
-Route::get('/change-course-status/{id}', [CourseController::class, 'changeStatus'])->name('change.status');
-
-
-
-
-//resourse
-Route::get('/resource', [ResourceController::class, 'index'])->name('resource');
-Route::get('/resource/data/{query?}', [ResourceController::class, 'data'])->name('resource.data');
-Route::get('/resource/create', [ResourceController::class, 'create'])->name('resource.create');
-Route::post('/resource/store', [ResourceController::class, 'store'])->name('resource.store');
-Route::get('/resource/edit/{course}', [ResourceController::class, 'edit'])->name('resource.edit');
-Route::get('/resource/show/{resource}', [ResourceController::class, 'show'])->name('resource.show');
-Route::get('/resource/users/all', [ResourceController::class, 'usersAll'])->name('resource.usersAll');
-Route::get('/resource/courses/all', [ResourceController::class, 'coursesAll'])->name('resource.coursesAll');
-Route::post('/resource/update/{resource}', [ResourceController::class, 'update'])->name('resource.update');
-Route::get('/resourse/show/qr/{resource}', [ResourceController::class, 'showQr'])->name('resource.showQr');
-Route::DELETE('/resource/destroy/{resource}', [ResourceController::class, 'delete'])->name('resource.delete');
-
-
-
 //course detail
 Route::get('/course/detail/{course}', [CourseDetailController::class, 'index'])->name('coursedetail');
 Route::match(['get', 'post'], '/course/detail/search/{course}', [CourseDetailController::class, 'detailSearch'])->name('coursedetailSearch');
@@ -222,15 +282,7 @@ Route::post('/course/enlist/{course?}', [EnlistController::class, 'store'])->nam
 Route::get('/course/enlist/qr/{course?}', [EnlistController::class, 'storeQr'])->name('enlist.storeQr');
 Route::post('/resource/enlist/{course?}', [EnlistResourceController::class, 'store'])->name('enlistResource.store');
 
-//EnlistAdmin
-Route::get('/enlists/data/{query?}', [EnlistAdminController::class, 'data'])->name('enlist.data');
-Route::get('/enlists/{id}', [EnlistAdminController::class, 'index'])->name('enlist');
-Route::DELETE('/enlists/destroy/{id}', [EnlistAdminController::class, 'delete'])->name('enlist.delete');
-Route::get('/enlists/show/{id}', [EnlistAdminController::class, 'show'])->name('enlist.show');
-Route::DELETE('/enlists-lesson/destroy/{id}', [EnlistAdminController::class, 'deleteLesson'])->name('enlist_lesson.delete');
-Route::get('/enlists-lesson/evaluar/{id}', [EnlistAdminController::class, 'evaluarEnlistLesson'])->name('enlist_lesson.evaluar');
-Route::post('/save/evaluar/{id}', [EnlistAdminController::class, 'saveEvaluar'])->name('save.evaluar');
-Route::get('/download/activity/file/{id}', [EnlistAdminController::class, 'downloadActivityFile'])->name('download.activityfile');
+
 //CertificateAdmin
 Route::get('/certificates', [CertificateAdminController::class, 'index'])->name('certificate.index');
 Route::DELETE('/certificates/destroy/{id}', [CertificateAdminController::class, 'destroy'])->name('certificate.delete');
@@ -251,46 +303,6 @@ Route::get('/student/view/content/{course}', [StudentViewController::class, 'ind
 Route::get('/resource/content/{enlistResource}/{enlist_lesson_resource_id?}', [ResourceContentController::class, 'index'])->name('resourceContent');
 
 
-//chapter
-Route::get('/chapter/get/chapters/{course_id}', [ChapterController::class, 'getChapters'])->name('chapter.getChaters');
-Route::get('/chapter/data/{course_id}/{query?}', [ChapterController::class, 'data'])->name('chapter.data');
-Route::post('/chapter/store', [ChapterController::class, 'store'])->name('chapter.store');
-Route::get('/chapter/edit/{chapter}', [ChapterController::class, 'edit'])->name('chapter.edit');
-Route::get('/chapter/show/{chapter}', [ChapterController::class, 'show'])->name('chapter.show');
-Route::post('/chapter/update/{chapter}', [ChapterController::class, 'update'])->name('chapter.update');
-Route::DELETE('/chapter/destroy/{chapter}', [ChapterController::class, 'delete'])->name('chapter.delete');
-
-
-//lesson
-Route::get('/lesson/data/{course_id}/{query?}', [LessonController::class, 'data'])->name('lesson.data');
-Route::post('/lesson/store', [LessonController::class, 'store'])->name('lesson.store');
-Route::post('/lesson/response/store', [LessonController::class, 'storeResponse'])->name('lesson.storeResponse');
-Route::get('/lesson/edit/{lesson}', [LessonController::class, 'edit'])->name('lesson.edit');
-Route::get('/lesson/show/{lesson}', [LessonController::class, 'show'])->name('lesson.show');
-Route::get('/lesson/response/show/{response}', [LessonController::class, 'showResponse'])->name('lesson.showResponse');
-Route::post('/lesson/final/class/{course}', [LessonController::class, 'finalClass'])->name('lesson.finalClass');
-Route::post('/lesson/update/{lesson}', [LessonController::class, 'update'])->name('lesson.update');
-Route::post('/lesson/response/update/{response}', [LessonController::class, 'updateResponse'])->name('lesson.updateResponse');
-Route::DELETE('/lesson/destroy/{lesson}', [LessonController::class, 'delete'])->name('lesson.delete');
-Route::DELETE('/lesson/response/destroy/{response}', [LessonController::class, 'deleteResponse'])->name('lesson.deleteResponse');
-Route::get('/multiple-lessons', [LessonController::class, 'multipleLessons'])->name('multiple.lessons');
-Route::get('/multiple-lesson/{id}', [LessonController::class, 'editMultipleLesson'])->name('editmultiple.lesson');
-Route::post('/update/multiple-lesson/{id}', [LessonController::class, 'updateMultiple'])->name('updatemultiple.lesson');
-
-//chapter
-Route::get('/activity/type/get/types', [ActivityTypeController::class, 'getTypes'])->name('chapter.getTypes');
-
-
-//selectMultiple
-Route::get('/select/multiple/{lesson}', [SelectMultipleController::class, 'index'])->name('select_multiple');
-Route::get('/select/multiple/data/{query?}', [SelectMultipleController::class, 'data'])->name('select_multiple.data');
-Route::post('/select/multiple/store', [SelectMultipleController::class, 'store'])->name('select_multiple.store');
-Route::get('/select/multiple/edit/{lesson}', [SelectMultipleController::class, 'edit'])->name('select_multiple.edit');
-Route::get('/select/multiple/show/{lesson}', [SelectMultipleController::class, 'show'])->name('select_multiple.show');
-Route::post('/select/multiple/update/{lesson}', [SelectMultipleController::class, 'update'])->name('select_multiple.update');
-Route::DELETE('/select/multiple/destroy/{lesson}', [SelectMultipleController::class, 'delete'])->name('select_multiple.delete');
-
-
 //myCourses
 Route::get('/my/courses', [CourseController::class, 'myCourses'])->name('myCourses');
 
@@ -302,16 +314,6 @@ Route::get('/my/resources/courses/{resource}', [ResourceFrontController::class, 
 //download
 Route::get('/download/compressed/{file}', [DownloadFileController::class, 'compressed'])->name('download.compressed');
 
-
-//finalsurvey
-Route::get('finalSurvey/data/{course_id?}', [FinalSurveyController::class, 'data'])->name('finalSurvey.data');
-Route::post('finalSurvey/generateExcel', [FinalSurveyController::class, 'generateExcel'])->name('finalSurvey.generateExcel');
-Route::post('finalSurvey/generate/multiple/choice/Excel', [FinalSurveyController::class, 'generateMultipleChoiceExcel'])->name('finalSurvey.generateMultipleChoiceExcel');
-
-Route::get('finalSurvey', [FinalSurveyController::class, 'index'])->name('finalSurvey.index')->middleware('auth');
-Route::get('finalSurvey/create/{enlist}', [FinalSurveyController::class, 'create'])->name('finalSurvey.create')->middleware('auth');
-Route::post('finalSurvey/store/{enlist}', [FinalSurveyController::class, 'store'])->name('finalSurvey.store')->middleware('auth');
-Route::get('finalSurvey/show/{enlist}', [FinalSurveyController::class, 'show'])->name('finalSurvey.show')->middleware('auth');
 
 //downloadCertificate
 Route::get('/certificate/download/{enlist}', [CertificateController::class, 'pdfDownload'])->middleware('auth');
