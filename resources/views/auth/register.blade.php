@@ -14,7 +14,7 @@
                 <p class="lead mb-4">¡Me alegro de verte! Regístrese con su cuenta.</p>
 
                 <!-- Form START -->
-                <form method="POST" action="{{ route('register') }}">
+                <form method="POST" action="{{ route('register') }}" id="register">
                     @csrf
                     <!-- nombre -->
                     <div class="mb-4">
@@ -116,7 +116,7 @@
                     <div class="col-md-12 mb-4">
                         <label class="form-label">Subcategoria</label>
                         <select name="subcategory_id" id="subcategory_id"
-                            class="form-select border-0 z-index-9 bg-transparent" aria-label=".form-select-sm" required>
+                            class="form-select border-0 z-index-9 bg-transparent" aria-label=".form-select-sm">
                             <option>Seleccione</option>
                             {{-- @foreach ($subcategories as $subcategory)
                                 <option value="{{ $subcategory->id }}">{{ $subcategory->name }}
@@ -228,6 +228,17 @@
         let subcategory_id = document.querySelector('#subcategory_id');
         let choices = new Choices(subcategory_id);
         $(document).ready(function() {
+
+            $('#register').on('submit', function(e) {
+                console.log($('#subcategory_id').val());
+                if ($('#subcategory_id').val() == '') {
+                    e.preventDefault();
+
+                    toastr.error('Debe seleccionar una subcategoria',
+                        'Error!')
+
+                }
+            })
 
             $('#category_id').change(function() {
                 let category_id = $('#category_id').val();

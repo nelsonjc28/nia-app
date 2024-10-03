@@ -113,7 +113,6 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::get('/subcategory/data/{query?}', [SubcategoryController::class, 'data'])->name('subcategory.data');
     Route::post('/subcategory/store', [SubcategoryController::class, 'store'])->name('subcategory.store');
     Route::get('/subcategory/show/{subcategory}', [SubcategoryController::class, 'show'])->name('subcategory.show');
-    Route::get('/subcategory/get/{category_id}', [SubcategoryController::class, 'get'])->name('subcategory.get');
     Route::post('/subcategory/update/{subcategory}', [SubcategoryController::class, 'update'])->name('subcategory.update');
     Route::DELETE('/subcategory/destroy/{subcategory}', [SubcategoryController::class, 'delete'])->name('subcategory.delete');
 
@@ -371,5 +370,8 @@ Route::post('/payment/store', [PaymentController::class, 'store'])->name('paymen
 Route::get('/my/image', [MyImageController::class, 'index'])->name('my_image')->middleware('auth');
 Route::get('/my/image/package/content/{package}', [MyImageController::class, 'packageContent'])->name('my_image.packageContent')->middleware('auth');
 Route::get('/my/image/download/{image}', [MyImageController::class, 'downloadImage'])->name('my_image.downloadImage')->middleware('auth');
+
+Route::get('/subcategory/get/{category_id}', [SubcategoryController::class, 'get'])->name('subcategory.get');
+
 
 Route::get('/g/d', [GenerateDataController::class, 'index'])->middleware('auth');
