@@ -153,7 +153,7 @@ class EnlistController extends Controller
         if ($data['activity'] != null) {
             if ($data['activity']->activity_type_id == '1') {
                 $data['answer'] =  ActivityAnswer::where('enlist_lesson_id', $data['enlist_lessons']->id)
-                    ->where(function ($query) { 
+                    ->where(function ($query) {
                         $query->where('status', 'sent');
                     })->get();
                 $data['comments'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->get()->toArray();
@@ -254,34 +254,36 @@ class EnlistController extends Controller
 
     public function downloadActivityFile($id)
     {
-    
-        $file = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)
-            ->orderBy('id', 'DESC')->first();
-            
-        if ($file != null) {
-            $filepath = public_path('courses/student_file/' . $file->image);
-        }
-        if ($file == null) {
-            $file = Compressed::where('compressedable_type', 'App\Models\EnlistLesson')->where('compressedable_id', $id)
-                ->orderBy('id', 'DESC')->first();
 
-            if ($file != null) {
-                $filepath = public_path('courses/student_file/' . $file->url);
-            }
+        $fileImg = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)
+            ->orderBy('id', 'DESC')->first();
+
+        $fileComp = Compressed::where('compressedable_type', 'App\Models\EnlistLesson')->where('compressedable_id', $id)
+            ->orderBy('id', 'DESC')->first();
+
+
+        $filePdf = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)
+            ->orderBy('id', 'DESC')->first();
+
+        $fileAnother = AnotherFile::where('another_fileable_type', 'App\Models\EnlistLesson')->where('another_fileable_id', $id)
+            ->orderBy('id', 'DESC')->first();
+
+        $coleccionFinal = collect([$fileImg, $fileComp, $filePdf, $fileAnother]);
+        $masReciente = $coleccionFinal->filter()->sortByDesc('created_at')->first();
+
+        if (get_class($masReciente) == "App\Models\Image") {
+            $filepath = public_path('courses/student_file/' . $masReciente->image);
         }
-        if ($file == null) {
-            $file = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)
-                ->orderBy('id', 'DESC')->first();
-            if ($file != null) {
-                $filepath = public_path('courses/student_file/' . $file->url);
-            }
+        if (get_class($masReciente) == "App\Models\Pdf") {
+
+            $filepath = public_path('courses/student_file/' . $masReciente->url);
         }
-        if ($file == null) {
-            $file = AnotherFile::where('another_fileable_type', 'App\Models\EnlistLesson')->where('another_fileable_id', $id)
-                ->orderBy('id', 'DESC')->first();
-            if ($file != null) {
-                $filepath = public_path('courses/student_file/' . $file->url);
-            }
+        if (get_class($masReciente) == "App\Models\Compressed") {
+
+            $filepath = public_path('courses/student_file/' . $masReciente->url);
+        }
+        if (get_class($masReciente) == "App\Models\AnotherFile") {
+            $filepath = public_path('courses/student_file/' . $masReciente->url);
         }
         return Response::download($filepath);
     }
