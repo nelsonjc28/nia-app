@@ -188,7 +188,7 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::DELETE('/enlists-lesson/destroy/{id}', [EnlistAdminController::class, 'deleteLesson'])->name('enlist_lesson.delete');
     Route::get('/enlists-lesson/evaluar/{id}', [EnlistAdminController::class, 'evaluarEnlistLesson'])->name('enlist_lesson.evaluar');
     Route::post('/save/evaluar/{id}', [EnlistAdminController::class, 'saveEvaluar'])->name('save.evaluar');
-    Route::get('/download/activity/file/{id}', [EnlistAdminController::class, 'downloadActivityFile'])->name('download.activityfile');
+    Route::get('/enlist/download/activity/file/{id}', [EnlistAdminController::class, 'downloadActivityFile'])->name('download.activityfile');
 
     //resourse
     Route::get('/resource', [ResourceController::class, 'index'])->name('resource');
