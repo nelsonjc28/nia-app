@@ -256,7 +256,7 @@ class EnlistController extends Controller
     {
         
         $file = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)
-            ->orderBy('id', 'DESC')->first();
+            ->orderBy('id', 'DESC')->get();
         if ($file != null) {
             $filepath = public_path('courses/student_file/' . $file->image);
         }
