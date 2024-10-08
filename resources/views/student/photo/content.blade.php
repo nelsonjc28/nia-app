@@ -219,53 +219,55 @@
                                             ->first();
                                     @endphp
                                     @if ($img != null)
-                                        <div class="card col-3 watermarked mb-3"
-                                            data-src="{{ asset('/groups/image/' . $img->image) }}">
-                                            <img class="card-img-top"
-                                                src="{{ asset('/groups/' . $thisGroup->name . '/' . $img->image) }}">
-                                            <img class="marca-de-agua" src="{{ asset('images/logo/logo-nia.png') }}">
+                                        @if (file_exists(asset('/groups/image/' . $img->image)))
+                                            <div class="card col-3 watermarked mb-3"
+                                                data-src="{{ asset('/groups/image/' . $img->image) }}">
+                                                <img class="card-img-top"
+                                                    src="{{ asset('/groups/' . $thisGroup->name . '/' . $img->image) }}">
+                                                <img class="marca-de-agua" src="{{ asset('images/logo/logo-nia.png') }}">
 
-                                            <div class="card-body">
-                                                <div class="row">
+                                                <div class="card-body">
+                                                    <div class="row">
 
-                                                    <div class="col-12 d-grid">
-                                                        @php
-                                                            $idPaiments = App\Models\Payment::where(
-                                                                'user_id',
-                                                                Auth::user()->id,
-                                                            )->pluck('id');
+                                                        <div class="col-12 d-grid">
+                                                            @php
+                                                                $idPaiments = App\Models\Payment::where(
+                                                                    'user_id',
+                                                                    Auth::user()->id,
+                                                                )->pluck('id');
 
-                                                            $isSold = App\Models\PurchaseImage::whereIn(
-                                                                'payment_id',
-                                                                $idPaiments,
-                                                            )
-                                                                ->where('group_image_id', $image->id)
-                                                                ->count();
-                                                        @endphp
-                                                        <div class="row">
-                                                            @if ($isSold == 0)
-                                                                <div class="col-6 d-grid gap-2">
-                                                                    <button class="btn btn-primary"
-                                                                        onclick="addItem({{ $image->id }})"><i
-                                                                            class="fa fa-shopping-cart"
-                                                                            aria-hidden="true"></i>
-                                                                    </button>
-                                                                </div>
-                                                            @endif
-                                                            @if (Auth::user()->can_download == 1)
-                                                                <div class="col-6 d-grid gap-2">
-                                                                    <a href="{{ route('my_image.downloadImage', $img->id) }}"
-                                                                        class="btn btn-primary btn-block download"><i
-                                                                            class="fa fa-download"
-                                                                            aria-hidden="true"></i></a>
-                                                                </div>
-                                                            @endif
+                                                                $isSold = App\Models\PurchaseImage::whereIn(
+                                                                    'payment_id',
+                                                                    $idPaiments,
+                                                                )
+                                                                    ->where('group_image_id', $image->id)
+                                                                    ->count();
+                                                            @endphp
+                                                            <div class="row">
+                                                                @if ($isSold == 0)
+                                                                    <div class="col-6 d-grid gap-2">
+                                                                        <button class="btn btn-primary"
+                                                                            onclick="addItem({{ $image->id }})"><i
+                                                                                class="fa fa-shopping-cart"
+                                                                                aria-hidden="true"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                @endif
+                                                                @if (Auth::user()->can_download == 1)
+                                                                    <div class="col-6 d-grid gap-2">
+                                                                        <a href="{{ route('my_image.downloadImage', $img->id) }}"
+                                                                            class="btn btn-primary btn-block download"><i
+                                                                                class="fa fa-download"
+                                                                                aria-hidden="true"></i></a>
+                                                                    </div>
+                                                                @endif
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
 
+                                                </div>
                                             </div>
-                                        </div>
+                                        @endif
                                     @endif
                                 @endforeach
 
@@ -353,9 +355,9 @@
 
     <script>
         /* var noPrint = true;
-                                                                                                                                var noCopy = true;
-                                                                                                                                var noScreenshot = true;
-                                                                                                                                var autoBlur = true; */
+                                                                                                                                        var noCopy = true;
+                                                                                                                                        var noScreenshot = true;
+                                                                                                                                        var autoBlur = true; */
 
         /* $('#gallery').lightGallery(); */
 
