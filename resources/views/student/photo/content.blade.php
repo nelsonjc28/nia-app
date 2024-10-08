@@ -219,7 +219,7 @@
                                             ->first();
                                     @endphp
                                     @if ($img != null)
-                                        @if (file_exists(asset('/groups/image/' . $img->image)))
+                                        @if (file_exists(asset('/groups/' . $thisGroup->name . '/' . $img->image)))
                                             <div class="card col-3 watermarked mb-3"
                                                 data-src="{{ asset('/groups/image/' . $img->image) }}">
                                                 <img class="card-img-top"
