@@ -217,10 +217,13 @@
                                             ->where('imageable_id', $image->id)
                                             ->where('type', 'original')
                                             ->first();
-
-                                        $filePath = public_path('/groups/' . $thisGroup->name . '/' . $img->image);
+                                        if ($img != null) {
+                                            $filePath = public_path('/groups/' . $thisGroup->name . '/' . $img->image);
+                                        } else {
+                                            $filePath = '';
+                                        }
                                     @endphp
-                                    @if ($img != null)
+                                    @if ($filePath != '')
                                         @if (file_exists($filePath))
                                             <div class="card col-3 watermarked mb-3"
                                                 data-src="{{ asset('/groups/image/' . $img->image) }}">
@@ -357,9 +360,9 @@
 
     <script>
         /* var noPrint = true;
-                                                                                                                                                var noCopy = true;
-                                                                                                                                                var noScreenshot = true;
-                                                                                                                                                var autoBlur = true; */
+                                                                                                                                                        var noCopy = true;
+                                                                                                                                                        var noScreenshot = true;
+                                                                                                                                                        var autoBlur = true; */
 
         /* $('#gallery').lightGallery(); */
 
