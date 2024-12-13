@@ -435,7 +435,8 @@
                                 <select name="state_id" class="form-control" id="stateLesson_id">
                                     <option>Seleccione</option>
                                     @foreach ($states as $state)
-                                        <option value="{{ $state->id }}">{{ $state->name }}
+                                        <option value="{{ $state->id }}" {{ $state->id == 1 ? 'selected' : '' }}>
+                                            {{ $state->name }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -1592,7 +1593,7 @@
 
                 $('#createLesson #instructionLesson').val('');
                 choiceslessonType.setChoiceByValue('Seleccione');
-                choicesStateLesson.setChoiceByValue('Seleccione');
+                choicesStateLesson.setChoiceByValue();
                 choicesActivityTypeLesson.setChoiceByValue('Seleccione');
 
                 $('#createLesson .selectMultipleDiv').hide();
@@ -1606,6 +1607,242 @@
                 $('#createLesson #option_c').val('');
                 $('#createLesson #option_d').prop('required', false);
                 $('#createLesson #option_d').val('');
+
+                $.get({
+                    url: window.location.origin + "/lesson/last/lesson/" + course_id,
+                    success: function(data) {
+                        if (Object.keys(data).length != 0) {
+                            choicesChapterlesson.setChoiceByValue(data.chapter_id)
+
+                            choiceslessonType.setChoiceByValue(data.lesson_type_id
+                                .toString());
+
+                            let type = data.lesson_type_id
+                                .toString();
+
+                            if (type == 1) {
+                                $('#createLesson #videoDiv').show();
+                                $('#createLesson #inputVideoUrl').show();
+                                $('#createLesson #inputVideo').hide();
+                                $('#createLesson #video_url').attr('required', true);
+                                $('#createLesson #video_url').val('');
+                                $('#createLesson #video').prop('required', false);
+                                $('#createLesson #video').val('');
+                                $('input[name="checkVideo"][value="url"]').prop('checked',
+                                    true);
+
+                                //image hiiden
+                                $('#createLesson #imageDiv').hide();
+                                $('#createLesson #imageUrl').prop('required', false);
+                                $('#createLesson #image').prop('required', false);
+
+                                //zip hiiden
+                                $('#createLesson #zipDiv').hide();
+                                $('#createLesson #zipUrl').prop('required', false);
+                                $('#createLesson #zip').prop('required', false);
+
+                                //pdf hiiden
+                                $('#createLesson #pdfDiv').hide();
+                                $('#createLesson #pdfUrl').prop('required', false);
+                                $('#createLesson #pdf').prop('required', false);
+
+                                //lecture hiiden
+                                $('#createLesson #readDiv').hide();
+
+                                //activity
+                                $('#createLesson #activityDiv').hide();
+                                $('#createLesson #activity_name').prop('required', false);
+                                $('#createLesson #activity_description').prop('required',
+                                    false);
+                                $('#createLesson #instructionLesson').prop('required', false);
+                            } else if (type == 2) {
+                                $('#createLesson #imageDiv').show();
+                                $('#createLesson #inputImageUrl').show();
+                                $('#createLesson #inputImage').hide();
+                                $('#createLesson #imageUrl').attr('required', true);
+                                $('#createLesson #imageUrl').val('');
+                                $('#createLesson #image').prop('required', false);
+                                $('#createLesson #image').val('');
+                                $('input[name="checkImage"][value="url"]').prop('checked',
+                                    true);
+
+                                //video hidde
+                                $('#createLesson #videoDiv').hide();
+                                $('#createLesson #video_url').prop('required', false);
+                                $('#createLesson #video').prop('required', false);
+
+                                //zip hiiden
+                                $('#createLesson #zipDiv').hide();
+                                $('#createLesson #zipUrl').prop('required', false);
+                                $('#createLesson #zip').prop('required', false);
+
+                                //pdf hiiden
+                                $('#createLesson #pdfDiv').hide();
+                                $('#createLesson #pdfUrl').prop('required', false);
+                                $('#createLesson #pdf').prop('required', false);
+
+                                //lecture hiiden
+                                $('#createLesson #readDiv').hide();
+
+                                //activity
+                                $('#createLesson #activityDiv').hide();
+                                $('#createLesson #activity_name').prop('required', false);
+                                $('#createLesson #activity_description').prop('required',
+                                    false);
+                                $('#createLesson #instructionLesson').prop('required', false);
+
+                            } else if (type == 3) {
+                                $('#createLesson #zipDiv').show();
+                                $('#createLesson #inputZipUrl').show();
+                                $('#createLesson #inputZip').hide();
+                                $('#createLesson #zipUrl').attr('required', true);
+                                $('#createLesson #zipUrl').val('');
+                                $('#createLesson #zip').prop('required', false);
+                                $('#createLesson #zip').val('');
+                                $('input[name="checkZip"][value="url"]').prop('checked', true);
+
+                                //image hiiden
+                                $('#createLesson #imageDiv').hide();
+                                $('#createLesson #imageUrl').prop('required', false);
+                                $('#createLesson #image').prop('required', false);
+
+                                //video hidde
+                                $('#createLesson #videoDiv').hide();
+                                $('#createLesson #video_url').prop('required', false);
+                                $('#createLesson #video').prop('required', false);
+
+                                //pdf hiiden
+                                $('#createLesson #pdfDiv').hide();
+                                $('#createLesson #pdfUrl').prop('required', false);
+                                $('#createLesson #pdf').prop('required', false);
+
+                                //lecture hiiden
+                                $('#createLesson #readDiv').hide();
+
+                                //activity
+                                $('#createLesson #activityDiv').hide();
+                                $('#createLesson #activity_name').prop('required', false);
+                                $('#createLesson #activity_description').prop('required',
+                                    false);
+                                $('#createLesson #instructionLesson').prop('required', false);
+
+                                //read 
+                                $('#createLesson #read_content').prop('required', false);
+                                $('#createLesson #read_content').val('');
+                            } else if (type == 4) {
+                                $('#createLesson #pdfDiv').show();
+                                $('#createLesson #inputPdfUrl').show();
+                                $('#createLesson #inputPdf').hide();
+                                $('#createLesson #PdfUrl').attr('required', true);
+                                $('#createLesson #PdfUrl').val('');
+                                $('#createLesson #pdf').prop('required', false);
+                                $('#createLesson #pdf').val('');
+                                $('input[name="checkPdf"][value="url"]').prop('checked', true);
+
+                                //image hiiden
+                                $('#createLesson #imageDiv').hide();
+                                $('#createLesson #imageUrl').prop('required', false);
+                                $('#createLesson #image').prop('required', false);
+
+                                //video hidde
+                                $('#createLesson #videoDiv').hide();
+                                $('#createLesson #video_url').prop('required', false);
+                                $('#createLesson #video').prop('required', false);
+
+                                //zip hiiden
+                                $('#createLesson #zipDiv').hide();
+                                $('#createLesson #zipUrl').prop('required', false);
+                                $('#createLesson #zip').prop('required', false);
+
+
+                                //lecture hiiden
+                                $('#createLesson #readDiv').hide();
+
+                                //activity
+                                $('#createLesson #activityDiv').hide();
+                                $('#createLesson #activity_name').prop('required', false);
+                                $('#createLesson #activity_description').prop('required',
+                                    false);
+                                $('#createLesson #instructionLesson').prop('required', false);
+
+                            } else if (type == 5) {
+                                $('#createLesson #activityDiv').show();
+                                $('#createLesson #activity_name').attr('required', true);
+                                $('#createLesson #activity_name').val('');
+                                $('#createLesson #activity_description').attr('required', true);
+                                $('#createLesson #activity_description').val('');
+                                $('#createLesson #instructionLesson').attr('required', true);
+                                $('#createLesson #instructionLesson').val('');
+                                choicesActivityTypeLesson.setChoiceByValue('Seleccione');
+
+
+                                //image hiiden
+                                $('#createLesson #imageDiv').hide();
+                                $('#createLesson #imageUrl').prop('required', false);
+                                $('#createLesson #image').prop('required', false);
+
+                                //lecture hiiden
+                                $('#createLesson #readDiv').hide();
+
+                                //video hidde
+                                $('#createLesson #videoDiv').hide();
+                                $('#createLesson #video_url').prop('required', false);
+                                $('#createLesson #video').prop('required', false);
+
+                                //zip hiiden
+                                $('#createLesson #zipDiv').hide();
+                                $('#createLesson #zipUrl').prop('required', false);
+                                $('#createLesson #zip').prop('required', false);
+
+                                //pdf hiiden
+                                $('#createLesson #pdfDiv').hide();
+                                $('#createLesson #pdfUrl').prop('required', false);
+                                $('#createLesson #pdf').prop('required', false);
+
+                            } else if (type == 6) {
+                                $('#createLesson #readDiv').show();
+                                $('#createLesson #read_content').attr('required', true);
+                                $('#createLesson #read_content').val('');
+                                /*  $('#createLesson #activity_description').attr('required', true);
+                                 $('#createLesson #activity_description').val('');
+                                 $('#createLesson #instructionLesson').attr('required', true);
+                                 $('#createLesson #instructionLesson').val('');
+                                  */
+
+                                //image hiiden
+                                $('#createLesson #imageDiv').hide();
+                                $('#createLesson #imageUrl').prop('required', false);
+                                $('#createLesson #image').prop('required', false);
+
+                                //video hidde
+                                $('#createLesson #videoDiv').hide();
+                                $('#createLesson #video_url').prop('required', false);
+                                $('#createLesson #video').prop('required', false);
+
+                                //activity
+                                $('#createLesson #activityDiv').hide();
+                                $('#createLesson #activity_name').prop('required', false);
+                                $('#createLesson #activity_description').prop('required',
+                                    false);
+                                $('#createLesson #instructionLesson').prop('required', false);
+
+                                //zip hiiden
+                                $('#createLesson #zipDiv').hide();
+                                $('#createLesson #zipUrl').prop('required', false);
+                                $('#createLesson #zip').prop('required', false);
+
+                                //pdf hiiden
+                                $('#createLesson #pdfDiv').hide();
+                                $('#createLesson #pdfUrl').prop('required', false);
+                                $('#createLesson #pdf').prop('required', false);
+
+                            }
+                        }
+
+                    }
+                })
+
+
             });
 
             $('#createLesson #lesson_type_id').on('change', function() {

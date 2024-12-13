@@ -155,6 +155,7 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::post('/lesson/response/store', [LessonController::class, 'storeResponse'])->name('lesson.storeResponse');
     Route::get('/lesson/edit/{lesson}', [LessonController::class, 'edit'])->name('lesson.edit');
     Route::get('/lesson/show/{lesson}', [LessonController::class, 'show'])->name('lesson.show');
+    Route::get('/lesson/last/lesson/{course}', [LessonController::class, 'lastLesson'])->name('lesson.show');
     Route::get('/lesson/response/show/{response}', [LessonController::class, 'showResponse'])->name('lesson.showResponse');
     Route::post('/lesson/final/class/{course}', [LessonController::class, 'finalClass'])->name('lesson.finalClass');
     Route::post('/lesson/update/{lesson}', [LessonController::class, 'update'])->name('lesson.update');

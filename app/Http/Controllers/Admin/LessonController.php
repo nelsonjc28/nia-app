@@ -327,6 +327,28 @@ class LessonController extends Controller
         ]);
     }
 
+    public function lastLesson(Course $course)
+    {
+        $lastChapter = $this->lastChapter($course->id);
+        if ($lastChapter != null) {
+            $lastlesson = $this->lastClassOfChapter($lastChapter->id);
+            if ($lastlesson == null) {
+                $chapter = Chapter::where('position', '<', $lastChapter->position)
+                    ->where('course_id', $course->id)
+                    ->orderBy('position', 'DESC')->first();
+                return response()->json($this->lastClassOfChapter($chapter->id));
+            } else {
+                return response()->json($lastlesson);
+            }
+        }
+    }
+
+    function lastChapter($course_id)
+    {
+        return Chapter::where('course_id', $course_id)
+            ->where('name', '!=', 'Finalizacion')->orderBy('position', 'DESC')->first();
+    }
+
     public function showResponse(Response $response)
     {
         return response()->json($response);
@@ -804,7 +826,7 @@ class LessonController extends Controller
         $data['courses'] = Course::all();
         $data['lessonsSearch'] = Lesson::query();
         $data['coursesSearch'] = null;
-        
+
         $search = '';
         if ($request->search) {
             $search = $request->search;
