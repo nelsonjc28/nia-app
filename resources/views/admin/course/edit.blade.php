@@ -1373,10 +1373,11 @@
                         $('.table-lesson').append(data[0])
                         $('.pagination-lesson').append(data[1])
 
-                        $('#lessonTable').DataTable({
+                        var lesson_table = $('#lessonTable').DataTable({
                             language: {
                                 emptyTable: "No hay datos disponibles en la tabla"
                             },
+                            "stateSave": true,
                             "pageLength": 100,
                             "order": [
                                 [0, 'asc']
@@ -1847,7 +1848,6 @@
 
             $('#createLesson #lesson_type_id').on('change', function() {
                 let type = $(this).val();
-                console.log(type);
                 if (type == 1) {
                     $('#createLesson #videoDiv').show();
                     $('#createLesson #inputVideoUrl').show();
@@ -2124,6 +2124,7 @@
             $('#createLesson #activity_type_id').on('change', function() {
                 let activity_type_id = $(this).val();
                 if (activity_type_id == 2) {
+
                     $('#createLesson .selectMultipleDiv').show();
                     $('#createLesson #question').attr('required', true);
                     $('#createLesson #option_a').attr('required', true);
@@ -2421,6 +2422,8 @@
 
 
 
+                            }else{
+                                $('#edit_Lesson .edit_selectMultipleDiv').hide();
                             }
 
                         } else if (data[0].lesson_type_id == 6) {
@@ -2963,7 +2966,7 @@
             $('#edit_Lesson #edit_activity_type_id').on('change', function() {
                 let activity_type_id = $(this).val();
                 if (activity_type_id == 2) {
-                    $('#edit_Lesson .selectMultipleDiv').show();
+                    $('#edit_Lesson .edit_selectMultipleDiv').show();
                     $('#edit_Lesson #edit_question').attr('required', true);
                     $('#edit_Lesson #edit_option_a').attr('required', true);
                     $('#edit_Lesson #edit_option_b').attr('required', true);
@@ -2971,7 +2974,7 @@
                     $('#edit_Lesson #edit_option_d').attr('required', true);
                     choicesResponse_type_id.setChoiceByValue('Seleccione');
                 } else {
-                    $('#edit_Lesson .selectMultipleDiv').hide();
+                    $('#edit_Lesson .edit_selectMultipleDiv').hide();
                     $('#edit_Lesson #edit_question').prop('required', false);
                     $('#edit_Lesson #edit_option_a').prop('required', false);
                     $('#edit_Lesson #edit_option_b').prop('required', false);
@@ -2987,6 +2990,8 @@
                 let form = $(this)[0];
                 var data = new FormData(form);
                 let id = $('#edit_Lesson #lesson_id').val();
+                //let paginaActual = lesson_table.page();
+
                 let activityIsVisible = $('#edit_Lesson #edit_activityDiv').is(":visible");
                 if ($('#edit_Lesson #edit_chapterLesson_id').val() == '' || $(
                         '#edit_Lesson #edit_lesson_type_id').val() == 'Seleccione' || $(
@@ -3017,6 +3022,7 @@
                         contentType: false,
                         success: function(data) {
                             getLessonContent();
+                            //lesson_table.page(paginaActual).draw('page');
                             $('#edit_Lesson').modal('hide');
                             $('#edit_Lesson').waitMe('hide');
                             toastr.success(
@@ -3045,6 +3051,7 @@
 
             deleteLesson = function(id) {
 
+               // let paginaActual = lesson_table.page();
 
 
                 Swal.fire({
@@ -3072,6 +3079,8 @@
                             success: function(data) {
 
                                 getLessonContent();
+                                lesson_table.page(paginaActual).draw('page');
+
                                 Swal.fire(
                                     'Borrado!',
                                     'El registro a sido eliminado exitosamente.',
@@ -3091,6 +3100,7 @@
 
                 let course_id = $('#editChapter #course_id').val();
 
+                let paginaActual = lesson_table.page();
 
                 let url = window.location.origin + "/lesson/final/class/" + course_id;
                 $.ajax({
@@ -3104,6 +3114,8 @@
 
                         getChapterContent();
                         getLessonContent();
+                        lesson_table.page(paginaActual).draw('page');
+
 
                         toastr.success(
                             'Clase final creada con exito.',

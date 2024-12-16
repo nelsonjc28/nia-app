@@ -732,7 +732,7 @@ class LessonController extends Controller
     public function updateActivity(Lesson $lesson, Request $request)
     {
         $activity = $lesson->activity;
-        $activity->title = $request->title;
+        $activity->title = $request->activity_name;
         $activity->description = $request->activity_description;
         $activity->activity_type_id = $request->activity_type_id;
         $activity->save();
