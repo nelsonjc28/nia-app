@@ -2163,27 +2163,25 @@
                 e.preventDefault();
                 let form = $(this)[0];
                 var data = new FormData(form);
+                runWaitMe('stretch');
                 let activityIsVisible = $('#createLesson #activityDiv').is(":visible");
                 if ($('#createLesson #chapterLesson_id').val() == '' || $(
                         '#createLesson #lesson_type_id').val() == 'Seleccione' || $(
                         '#createLesson #stateLesson_id').val() == 'Seleccione') {
                     e.preventDefault();
+                    $('#createLesson').waitMe('hide');
+
                     toastr.error(
                         'Debe llenar todos los campos.',
                         'error!');
                 } else if (activityIsVisible && $('#createLesson #activity_type_id').val() ==
                     '') {
+                    $('#createLesson').waitMe('hide');
+
                     toastr.error(
                         'Debe llenar todos los campos.',
                         'error!');
                 } else {
-                    if ($('#createLesson #lesson_type_id').val() == 1 || $('#createLesson #lesson_type_id')
-                        .val() == 4) {
-                        runWaitMe('stretch');
-                    } else {
-                        $('#createLesson').modal('hide');
-
-                    }
                     $.ajax({
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -2422,7 +2420,7 @@
 
 
 
-                            }else{
+                            } else {
                                 $('#edit_Lesson .edit_selectMultipleDiv').hide();
                             }
 
@@ -2991,25 +2989,27 @@
                 var data = new FormData(form);
                 let id = $('#edit_Lesson #lesson_id').val();
                 //let paginaActual = lesson_table.page();
+                runWaitMeEdit('stretch');
 
-                let activityIsVisible = $('#edit_Lesson #edit_activityDiv').is(":visible");
+
                 if ($('#edit_Lesson #edit_chapterLesson_id').val() == '' || $(
                         '#edit_Lesson #edit_lesson_type_id').val() == 'Seleccione' || $(
                         '#edit_Lesson #edit_stateLesson_id').val() == 'Seleccione') {
                     e.preventDefault();
+                    $('#edit_Lesson').waitMe('hide');
                     toastr.error(
                         'Debe llenar todos los campos.',
                         'error!');
                 } else if (activityIsVisible && $('#edit_Lesson #edit_activity_type_id').val() ==
                     '') {
+                    $('#edit_Lesson').waitMe('hide');
+
                     toastr.error(
                         'Debe llenar todos los campos.',
                         'error!');
+
                 } else {
-                    if ($('#edit_Lesson #edit_lesson_type_id').val() == 1 || $(
-                            '#edit_Lesson #edit_lesson_type_id').val() == 4) {
-                        runWaitMeEdit('stretch');
-                    }
+
                     $.ajax({
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -3051,7 +3051,7 @@
 
             deleteLesson = function(id) {
 
-               // let paginaActual = lesson_table.page();
+                // let paginaActual = lesson_table.page();
 
 
                 Swal.fire({
