@@ -2991,6 +2991,7 @@
                 //let paginaActual = lesson_table.page();
                 runWaitMeEdit('stretch');
 
+                let activityIsVisible = $('#edit_Lesson #edit_activityDiv').is(":visible");
 
                 if ($('#edit_Lesson #edit_chapterLesson_id').val() == '' || $(
                         '#edit_Lesson #edit_lesson_type_id').val() == 'Seleccione' || $(
