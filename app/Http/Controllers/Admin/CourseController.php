@@ -232,7 +232,7 @@ class CourseController extends Controller
             if ($haveImg != 0) {
                 $img = Image::where('imageable_id', $course->id)->where('imageable_type', $className)->first();
 
-                if (file_exists(public_path('courses/coverImg/' . $img->image)) {
+                if (file_exists(public_path('courses/coverImg/' . $img->image))) {
                     unlink(public_path('courses/coverImg/' . $img->image));
                     $img->delete();
                 } 
