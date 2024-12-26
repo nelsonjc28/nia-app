@@ -3080,8 +3080,7 @@
                             success: function(data) {
 
                                 getLessonContent();
-                                lesson_table.page(paginaActual).draw('page');
-
+                              
                                 Swal.fire(
                                     'Borrado!',
                                     'El registro a sido eliminado exitosamente.',
@@ -3101,8 +3100,7 @@
 
                 let course_id = $('#editChapter #course_id').val();
 
-                let paginaActual = lesson_table.page();
-
+                
                 let url = window.location.origin + "/lesson/final/class/" + course_id;
                 $.ajax({
                     headers: {
@@ -3115,8 +3113,7 @@
 
                         getChapterContent();
                         getLessonContent();
-                        lesson_table.page(paginaActual).draw('page');
-
+                       
 
                         toastr.success(
                             'Clase final creada con exito.',
