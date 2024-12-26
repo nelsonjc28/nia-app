@@ -101,8 +101,12 @@
                                     <div class="d-flex align-items-center position-relative">
                                         <!-- Image -->
                                         <div class="w-60px">
-                                            @if ($course->image)
-                                                <img src="{{ asset('courses/coverImg/' . $course->image->image) }}"
+                                            @php
+                                             $img = Image::where('imageable_id', $course->id)->where('imageable_type', get_class($course))->orderBy('id','DESC')->first();
+
+                                            @endphp
+                                            @if ($img)
+                                                <img src="{{ asset('courses/coverImg/' . $img->image) }}"
                                                     class="rounded" alt="">
                                             @endif
                                         </div>
