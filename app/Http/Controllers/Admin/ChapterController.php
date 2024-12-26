@@ -127,7 +127,9 @@ class ChapterController extends Controller
 
             //total de clases para saber cuanto se les deben restar
             $totalCLass = $this->getTotalCLass($chapter->id);
-            $this->updateclassUp($chapter, $newPositionClass + 1, $lastClassOfThisChapter->position, $totalCLass);
+            if($totalClass != 0){
+                $this->updateclassUp($chapter, $newPositionClass + 1, $lastClassOfThisChapter->position, $totalCLass);
+            }
             //vuelvo a hacer la consulta para partir de la ultima posicion actualizada
             if ($previousChapter) {
                 $lastCLass = $this->getLastCLass($previousChapter->id);
