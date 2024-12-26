@@ -102,7 +102,7 @@
                                         <!-- Image -->
                                         <div class="w-60px">
                                             @php
-                                             $img = Image::where('imageable_id', $course->id)->where('imageable_type', get_class($course))->orderBy('id','DESC')->first();
+                                             $img =  App\Models\Image::where('imageable_id', $course->id)->where('imageable_type', get_class($course))->orderBy('id','DESC')->first();
 
                                             @endphp
                                             @if ($img)
