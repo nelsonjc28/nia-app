@@ -110,7 +110,9 @@ class ChapterController extends Controller
             $lastClassOfThisChapter = $this->getLastCLass($chapter->id);
             //total de clases para saber cuanto se les deben sumar
             $totalCLass = $this->getTotalCLass($chapter->id);
-            $this->updateclassDown($chapter, $lastClassOfThisChapter->position, $newPositionClass, $totalCLass);
+            if($totalCLass !=0){
+                $this->updateclassDown($chapter, $lastClassOfThisChapter->position, $newPositionClass, $totalCLass);
+            }
             //refrescamos la info de la ultima clase del capitulo previo
             $lastCLass = $lastCLass->refresh();
             $newPositionClass = $lastCLass->position;
