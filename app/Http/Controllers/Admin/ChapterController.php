@@ -18,7 +18,7 @@ class ChapterController extends Controller
 
     public function getChapters($course_id)
     {
-        $chapters = Chapter::select(['id', 'name', 'state_id', 'course_id'])
+        $chapters = Chapter::select(['id','position', 'name', 'state_id', 'course_id'])
             ->where('course_id', $course_id)->where('state_id', self::ACTIVE)->get();
         return response()->json($chapters);
     }
