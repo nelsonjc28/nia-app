@@ -983,7 +983,7 @@
 
         //lessons
         let chapter_id = document.querySelector('#createLesson #chapterLesson_id');
-        let choicesChapterlesson = new Choices(chapter_id);
+        let choicesChapterlesson = new Choices(chapter_id,{ shouldSort: false,});
 
         let lessonType = document.querySelector('#createLesson #lesson_type_id');
         let choiceslessonType = new Choices(lessonType);
@@ -999,7 +999,7 @@
 
         //edit lesson
         let edit_chapter_id = document.querySelector('#edit_Lesson #edit_chapterLesson_id');
-        let edit_choicesChapterlesson = new Choices(edit_chapter_id);
+        let edit_choicesChapterlesson = new Choices(edit_chapter_id,{ shouldSort: false,});
 
         let edit_lessonType = document.querySelector('#edit_Lesson #edit_lesson_type_id');
         let edit_choiceslessonType = new Choices(edit_lessonType);
@@ -1403,6 +1403,7 @@
                 $.get({
                     url: window.location.origin + "/chapter/get/chapters/" + course_id,
                     success: function(data) {
+                        data = data.sort((a, b) => a.position - b.position)
                         let options = [];
 
                         $.each(data, function(i, item) {
@@ -1515,6 +1516,7 @@
                     success: function(data) {
                         let options = [];
                         let name = '';
+                        data = data.sort((a, b) => a.position - b.position)
 
                         $.each(data, function(i, item) {
 
