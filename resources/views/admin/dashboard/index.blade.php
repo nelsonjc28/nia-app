@@ -261,10 +261,17 @@
                         <div class="d-flex justify-content-between position-relative">
                             <div class="d-sm-flex">
                                 <!-- Avatar -->
-                                <div class="avatar avatar-md flex-shrink-0">
-                                    <img class="avatar-img rounded-circle"
-                                        src="{{ asset('courses/coverImg/' . $course->image->image) }}" alt="avatar">
-                                </div>
+                                @php
+                                             $img =  App\Models\Image::where('imageable_id', $course->id)->where('imageable_type', get_class($course))->orderBy('id','DESC')->first();
+
+                                            @endphp
+                                            @if ($img)
+                                            <div class="avatar avatar-md flex-shrink-0">
+                                                <img class="avatar-img rounded-circle"
+                                                    src="{{ asset('courses/coverImg/' . $img->image) }}" alt="avatar">
+                                            </div>
+                                            @endif
+                                
                                 <!-- Info -->
                                 <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
                                     <h6 class="mb-0"><a href="#" class="stretched-link">{{ $course->title }}</a>

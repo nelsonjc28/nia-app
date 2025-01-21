@@ -94,8 +94,13 @@
                                     <a href="{{ route('coursedetail', $course->id) }}">
                                         <div class="row g-0">
                                             <div class="col-md-5 overflow-hidden">
-                                                <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
+                                                @php
+                                                $img =  App\Models\Image::where('imageable_id', $course->id)->where('imageable_type', get_class($course))->orderBy('id','DESC')->first();
+   
+                                               @endphp
+                                               <img src="{{ $img? asset('courses/coverImg/' . $img->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
                                                     class="img-card-courses" alt="Card image">
+                                                
                                                 <!-- Ribbon -->
                                                 <div class="card-img-overlay">
                                                     <div class="ribbon"><span>Free</span></div>
