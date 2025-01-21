@@ -95,12 +95,19 @@
                                         <div class="col-sm-6 col-lg-4 col-xl-3">
                                             <a class="box-ancla" href="{{ route('coursedetailSearch', $course['id']) }}">
                                                 <div class="card shadow h-100">
+                                                    @php
+                                             $img =  App\Models\Image::where('imageable_id', $course["id"])->where('imageable_type', "App\Models\Course")->orderBy('id','DESC')->first();
+
+                                            @endphp
+                                            @if ($img)
+                                            <img class="img-card-courses card-img-top"
+                                            src="{{ asset('courses/coverImg/' . $img->image) }}"
+                                            alt="">
+                                            @endif
                                                     <!-- Image -->
                                                     {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
                             alt="course image" style="height: 160px"> --}}
-                                                    <img class="img-card-courses card-img-top"
-                                                        src="{{ asset('courses/coverImg/' . $course['image']) }}"
-                                                        alt="">
+                                                    
                                                     <!-- Card body -->
                                                     <div class="card-body pb-0">
                                                         <!-- Badge and favorite -->
@@ -153,9 +160,15 @@
                                                 <!-- Image -->
                                                 {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
                             alt="course image" style="height: 160px"> --}}
-                                                <img class="img-card-courses card-img-top"
-                                                    src="{{ asset('courses/coverImg/' . $course['image']) }}"
-                                                    alt="">
+                            @php
+                            $img =  App\Models\Image::where('imageable_id', $course["id"])->where('imageable_type', "App\Models\Course")->orderBy('id','DESC')->first();
+
+                           @endphp
+                           @if ($img)
+                           <img class="img-card-courses card-img-top"
+                           src="{{ asset('courses/coverImg/' . $img->image) }}"
+                           alt="">
+                           @endif
                                                 <!-- Card body -->
                                                 <div class="card-body pb-0">
                                                     <!-- Badge and favorite -->
@@ -210,9 +223,15 @@
                                                 <!-- Image -->
                                                 {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
                             alt="course image" style="height: 160px"> --}}
-                                                <img class="img-card-courses card-img-top"
-                                                    src="{{ asset('courses/coverImg/' . $course['image']) }}"
-                                                    alt="">
+                            @php
+                            $img =  App\Models\Image::where('imageable_id', $course["id"])->where('imageable_type', "App\Models\Course")->orderBy('id','DESC')->first();
+
+                           @endphp
+                           @if ($img)
+                           <img class="img-card-courses card-img-top"
+                           src="{{ asset('courses/coverImg/' . $img->image) }}"
+                           alt="">
+                           @endif
                                                 <!-- Card body -->
                                                 <div class="card-body pb-0">
                                                     <!-- Badge and favorite -->
@@ -265,9 +284,15 @@
                                                 <!-- Image -->
                                                 {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
                             alt="course image" style="height: 160px"> --}}
-                                                <img class="img-card-courses card-img-top"
-                                                    src="{{ asset('courses/coverImg/' . $course['image']) }}"
-                                                    alt="">
+                            @php
+                            $img =  App\Models\Image::where('imageable_id', $course["id"])->where('imageable_type', "App\Models\Course")->orderBy('id','DESC')->first();
+
+                           @endphp
+                           @if ($img)
+                           <img class="img-card-courses card-img-top"
+                           src="{{ asset('courses/coverImg/' . $img->image) }}"
+                           alt="">
+                           @endif
                                                 <!-- Card body -->
                                                 <div class="card-body pb-0">
                                                     <!-- Badge and favorite -->

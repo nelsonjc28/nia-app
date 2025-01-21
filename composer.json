@@ -17,7 +17,6 @@
         "laravel/ui": "^3.4",
         "laravolt/avatar": "*",
         "mindscms/laravelshoppingcart": "^2.1",
-        "phpoffice/phpspreadsheet": "^1.27",
         "simplesoftwareio/simple-qrcode": "^4.2",
         "spatie/laravel-translatable": "^4.6",
         "stripe/stripe-php": "^13.9"

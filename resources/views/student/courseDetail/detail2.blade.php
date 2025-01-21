@@ -1797,8 +1797,13 @@
                                 <!-- Video START -->
                                 <div class="card shadow p-2 mb-4 z-index-9">
                                     <div class="overflow-hidden rounded-3">
-                                        <img src="{{ $course->image ? asset('courses/coverImg/' . $course->image->image) : asset('images/courses/4by3/01.jpg') }}"
+                                        @php
+                                        $img =  App\Models\Image::where('imageable_id', $course->id)->where('imageable_type', get_class($course))->orderBy('id','DESC')->first();
+
+                                       @endphp
+                                       <img src="{{ $img ? asset('courses/coverImg/' . $img->image) : asset('images/courses/4by3/01.jpg') }}"
                                             class="card-img" alt="course image">
+                                        
                                         <!-- Overlay -->
                                         {{-- <div class="bg-overlay bg-dark opacity-6"></div> --}}
                                         {{-- <div class="card-img-overlay d-flex align-items-start flex-column p-3">

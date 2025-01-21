@@ -91,8 +91,15 @@
                                 <a href="{{ route('coursedetail', $wish->course_id) }}">
                                     <div class="card shadow h-100">
                                         <!-- Image -->
-                                        <img src="{{ $wish->course->image? asset('courses/coverImg/' . $wish->course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
+                                        @php
+                                        $img =  App\Models\Image::where('imageable_id', $wish->course->id)->where('imageable_type', get_class($wish->course))->orderBy('id','DESC')->first();
+
+                                       @endphp
+                                       <div class="avatar avatar-md flex-shrink-0">
+                                        <img src="{{ $img? asset('courses/coverImg/' . $img->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
                                             class="img-card-courses" alt="course image" >
+                                        
+                                        
                                         <!-- Card body -->
                                         <div class="card-body pb-0">
                                             <!-- Badge and favorite -->
