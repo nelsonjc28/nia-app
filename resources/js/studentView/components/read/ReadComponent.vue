@@ -24,7 +24,7 @@
             </div>
           </div>
           <div class="mr-2" v-else>
-            <div class="mr-2" v-html="currentLesson.lesson.lessonResource.content">
+            <div class="mr-2" v-html="sanitizedHtml">
 
               <h6>Estado de actividad</h6>
               
@@ -58,7 +58,7 @@
           </div>
         </div>
         <div class="mr-2" v-else>
-          <div class="mr-2" v-html="currentLesson.lesson.lessonResource.content">
+          <div class="mr-2" v-html="sanitizedHtml">
           </div>
         </div>
       </div>
@@ -101,6 +101,10 @@ export default {
   },
   computed: {
     ...mapState(["enlist_id", "currentLesson", "position", "last_position"]),
+    sanitizedHtml() {
+      // Eliminar las comillas extras si las hay
+      return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
+    }
   },
 };
 </script>

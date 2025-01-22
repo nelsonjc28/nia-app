@@ -593,9 +593,10 @@
                             <div id="readDiv">
                                 <div class="col-12 mb-3">
                                     <label class="form-label">Lectura</label>
-                                    <textarea name="content" class="form-control" id="read_content" cols="12" rows="3">
-
-                                    </textarea>
+                                        <div id="editor">
+                                        </div>
+                                    
+                                        <input type="hidden" name="content" id="read_content">
                                 </div>
 
                             </div>
@@ -877,9 +878,11 @@
                             <div id="edit_readDiv">
                                 <div class="col-12 mb-3">
                                     <label class="form-label">Lectura</label>
-                                    <textarea name="content" class="form-control" id="edit_read_content" cols="12" rows="3">
-
-                                    </textarea>
+                                    <div id="editor_edit">
+                                    </div>
+                                
+                                    <input type="hidden" name="content" id="edit_read_content">
+                                    
                                 </div>
 
                             </div>
@@ -962,14 +965,18 @@
 @endsection
 
 @section('script')
+<script src="https://unpkg.com/quill-delta-to-html/dist/quill-delta-to-html.min.js"></script>
+
+
     <script>
-        // START: 21 Quill Editor
-        /*  let quill = new Quill('#quilleditor', {
-             modules: {
-                 toolbar: '#quilltoolbar'
-             },
-             theme: 'snow'
-         }); */
+
+        let quill = new Quill('#editor', {
+            theme: 'snow'
+        });
+
+        let quill_edit = new Quill('#editor_edit', {
+            theme: 'snow'
+        });
 
         let subcategory_id = document.querySelector('#subcategory_id');
         let choices = new Choices(subcategory_id);
@@ -2184,6 +2191,8 @@
                         'Debe llenar todos los campos.',
                         'error!');
                 } else {
+                    $('#read_content').val(JSON.stringify(quill.root.innerHTML));
+
                     $.ajax({
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -2430,7 +2439,11 @@
                             //read hiiden
                             $('#edit_Lesson #edit_readDiv').show();
                             $('#edit_Lesson #edit_read_content').attr('required', true);
-                            $('#edit_Lesson #edit_read_content').val(data[5].content);
+                            try {
+                                quill_edit.root.innerHTML = JSON.parse(data[5].content);
+                            } catch (e) {
+                                quill.insertText(0, data[5].content);
+                            }
 
                         }
 
@@ -2987,6 +3000,7 @@
             $('#edit_Lesson #edit_LessonForm').on('submit', function(e) {
                 e.preventDefault();
                 e.preventDefault();
+                $('#edit_read_content').val(JSON.stringify(quill_edit.root.innerHTML));
                 let form = $(this)[0];
                 var data = new FormData(form);
                 let id = $('#edit_Lesson #lesson_id').val();
