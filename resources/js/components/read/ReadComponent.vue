@@ -132,7 +132,11 @@ export default {
     ...mapState(["enlist_id", "currentLesson", "position", "last_position", "progress"]),
     sanitizedHtml() {
       // Eliminar las comillas extras si las hay
-      return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
+      try {
+        return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
+      } catch (e) {
+        return this.$store.state.currentLesson.lesson.lessonResource.content; // Si ocurre un error, no es un JSON válido
+      }
     }
   }
 };

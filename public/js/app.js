@@ -6279,7 +6279,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   computed: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_2__.mapState)(["enlist_id", "currentLesson", "position", "last_position", "progress"])), {}, {
     sanitizedHtml: function sanitizedHtml() {
       // Eliminar las comillas extras si las hay
-      return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
+      try {
+        return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
+      } catch (e) {
+        return this.$store.state.currentLesson.lesson.lessonResource.content; // Si ocurre un error, no es un JSON válido
+      }
     }
   })
 });

@@ -27,7 +27,7 @@
             <div class="mr-2" v-html="sanitizedHtml">
 
               <h6>Estado de actividad</h6>
-              
+
               <p>
                 <i class="fas fa-check-circle"></i> Aprobada
               </p>
@@ -45,7 +45,7 @@
         <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
 
         <h6>Estado de actividad</h6>
-        
+
         <p>
           <i class="fas fa-check-circle"></i> Aprobada
         </p>
@@ -87,7 +87,7 @@ export default {
     ...mapMutations(["setCurrentLessons"]),
 
     loadCourse() {
-      
+
       /* if (status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position) {
 
         axios.get(`${window.location.origin}/api/lesson/get/course/${enlist_id}`)
@@ -102,8 +102,13 @@ export default {
   computed: {
     ...mapState(["enlist_id", "currentLesson", "position", "last_position"]),
     sanitizedHtml() {
+      try {
+        return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
+      } catch (e) {
+        return this.$store.state.currentLesson.lesson.lessonResource.content; // Si ocurre un error, no es un JSON válido
+      }
       // Eliminar las comillas extras si las hay
-      return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
+
     }
   },
 };
