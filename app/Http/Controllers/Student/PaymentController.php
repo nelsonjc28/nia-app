@@ -59,6 +59,7 @@ class PaymentController extends Controller
                 $stripePay = \Stripe\PaymentIntent::create([
                     'amount' => $request->amount * 100,
                     'currency' => 'mxn',
+                    'description' => 'Pago hecho por '.auth()->user()->fullname,
                     'customer' => $client->id,
                     'automatic_payment_methods' => [
                         'enabled' => true,
