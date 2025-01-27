@@ -2442,7 +2442,7 @@
                             try {
                                 quill_edit.root.innerHTML = JSON.parse(data[5].content);
                             } catch (e) {
-                                quill.insertText(0, data[5].content);
+                                quill_edit.insertText(0, data[5].content);
                             }
 
                         }
