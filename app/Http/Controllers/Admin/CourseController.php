@@ -224,7 +224,6 @@ class CourseController extends Controller
             $destinationPath = public_path('courses/coverImg/');
             $thumbnailImage = Img::make($image);
             $thumbnailImage->save($destinationPath . $fileName);
-            $thumbnailImage->resize(400, 400);
             $thumbnailImage->save();
             $className = get_class($course);
             $haveImg = Image::where('imageable_id', $course->id)->where('imageable_type', $className)->count();

@@ -1109,7 +1109,7 @@
                         'error!');
                 }
 
-                if (quill.getLength() == 1) {
+                /* if (quill.getLength() == 1) {
 
                     e.preventDefault();
                     toastr.error(
@@ -1117,7 +1117,7 @@
                         'error!');
                 } else {
                     $('#detailCourse').val(quill.container.innerHTML);
-                }
+                } */
 
             });
             // cierre funciones para editar los datos del curso
