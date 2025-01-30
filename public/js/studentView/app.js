@@ -6057,9 +6057,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       try {
         return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
       } catch (e) {
-        return this.$store.state.currentLesson.lesson.lessonResource.content; // Si ocurre un error, no es un JSON válido
+        return this.$store.state.currentLesson.lesson.lessonResource.content;
       }
-      // Eliminar las comillas extras si las hay
     }
   })
 });

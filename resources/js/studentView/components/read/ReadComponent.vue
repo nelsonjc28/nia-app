@@ -105,9 +105,8 @@ export default {
       try {
         return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
       } catch (e) {
-        return this.$store.state.currentLesson.lesson.lessonResource.content; // Si ocurre un error, no es un JSON válido
+        return this.$store.state.currentLesson.lesson.lessonResource.content;
       }
-      // Eliminar las comillas extras si las hay
 
     }
   },
