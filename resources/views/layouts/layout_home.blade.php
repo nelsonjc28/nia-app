@@ -111,7 +111,7 @@
                                 <a class="nav-link" href="{{ route('wishlist') }}">Favoritos</a>
                             </li>
 
-                            <div class="nav-item me-3 dropdown" id="notification">
+                            <div class="nav-item me-2 dropdown" id="notification">
                                 <!-- Notification button -->
                                 <a class="btn btn-light btn-round mb-0" href="#" role="button"
                                     data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
@@ -146,11 +146,30 @@
                                 </div>
                                 <!-- Notification dropdown menu END -->
                             </div>
-                            <div class="nav-item me-3 dropdown" id="notificationCart">
-                                <a class="btn btn-light btn-round mb-0 me-2"
-                                    href="{{ route('shoppingcart.index') }}">
+                            <div class="dropdown ms-1 ms-lg-0 mb-2" id="notificationCart">
+                                <a class="btn btn-light btn-round mb-0 me-2" href="#" id="shoppingcartDropdown"
+                                    role="button" data-bs-display="static" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
                                     <i class="bi bi-cart fa-fw"></i>
                                 </a>
+                                <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
+                                    aria-labelledby="shoppingcartDropdown">
+                                    
+                                    <!-- Links -->
+                                    <li> <a class="dropdown-item"
+                                            href="{{ route('shoppingcart.packages') }}">Paquetes</a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <!-- Links -->
+                                    <li> <a class="dropdown-item" href="{{ route('shoppingcart.index') }}">Carrito de
+                                            fotos</a>
+                                    </li>
+
+                                    <!-- Dark mode switch END -->
+                                </ul>
+
                             </div>
                         @endif
                     </ul>

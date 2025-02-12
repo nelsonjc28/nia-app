@@ -359,6 +359,7 @@ Route::get('/image/front/unlocked/{group}', [ImageFrontController::class, 'unloc
 
 //shoppingcart
 Route::get('/shoppingcart', [ShoppingcartController::class, 'index'])->name('shoppingcart.index')->middleware('auth');
+Route::get('/shoppingcart/packages', [ShoppingcartController::class, 'packages'])->name('shoppingcart.packages')->middleware('auth');
 Route::get('/shoppingcart/total/cart', [ShoppingcartController::class, 'totalCart'])->name('shoppingcart.totalCart')->middleware('auth');
 Route::post('/shoppingcart/store', [ShoppingcartController::class, 'store'])->name('shoppingcart.store')->middleware('auth');
 Route::DELETE('/shoppingcart/destroy/{rowId}', [ShoppingcartController::class, 'delete'])->name('shoppingcart.delete');
@@ -366,6 +367,8 @@ Route::DELETE('/shoppingcart/destroy/{rowId}', [ShoppingcartController::class, '
 //payment
 
 Route::post('/payment/store', [PaymentController::class, 'store'])->name('payment.store')->middleware('auth');
+Route::post('/payment/store/package', [PaymentController::class, 'storePackage'])->name('payment.storePackage')->middleware('auth');
+
 
 //myImage
 Route::get('/my/image', [MyImageController::class, 'index'])->name('my_image')->middleware('auth');

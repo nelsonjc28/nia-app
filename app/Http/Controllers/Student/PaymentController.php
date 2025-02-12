@@ -9,6 +9,7 @@ use App\Models\Package;
 use App\Models\Payment;
 use App\Models\PurchaseImage;
 use App\Models\PurchasePackage;
+use App\Models\AvailablePhotoCounter;
 use Carbon\Carbon;
 use Dompdf\FrameDecorator\Page;
 use Gloudemans\Shoppingcart\Facades\Cart;
@@ -35,51 +36,33 @@ class PaymentController extends Controller
         ]);
 
         $cart = Cart::content();
-        if ($request->amount !=  0) {
 
-            if (auth()->user()->stripe_client_id) {
-                $client = $this->getStripeClient(auth()->user()->stripe_client_id);
-            } else {
-                $client = $this->createStripeClient(auth()->user()->fullname);
-                $this->updateStripeClientId($client);
-            }
-        }
         $charge = '';
         try {
             $stripe_id = null;
 
-            if ($request->amount !=  0) {
-                \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
-                $paymentMethod = \Stripe\PaymentMethod::create([
-                    'type' => 'card',
-                    'card' => ['token' => $request->stripeToken],
-                ]);
-
-                \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
-                $stripePay = \Stripe\PaymentIntent::create([
-                    'amount' => $request->amount * 100,
-                    'currency' => 'mxn',
-                    'description' => 'Pago hecho por '.auth()->user()->fullname,
-                    'customer' => $client->id,
-                    'automatic_payment_methods' => [
-                        'enabled' => true,
-                        'allow_redirects' => 'never'
-                    ],
-                    'payment_method' => $paymentMethod->id,
-                    'confirm' => true,
-                ]);
-                $stripe_id = $stripePay->id;
-            }
             $payment = $this->createPayment($stripe_id, $request);
 
             $cart->each(function ($cart) use ($payment) {
-                $this->createPurchaseImage($cart, $payment);
+                $avPhCounter = AvailablePhotoCounter::where('user_id', Auth::user()->id)->where('is_active', 1)
+                    ->where('date_to', '>', Carbon::now())->first();
+                $package = Package::where('id', $avPhCounter->package_id)->first();
+                if ($package->to != $avPhCounter->numb_img) {
+                    
+                    $this->createPurchaseImage($cart, $payment);
+                    $avPhCounter->numb_img = $avPhCounter->numb_img + 1;
+                    
+                    if ($avPhCounter->numb_img == $package->to) {
+                        $avPhCounter->is_active = 0;
+                    }
+                    
+                    $avPhCounter->save();
+                } else {
+                    $avPhCounter->is_active = 0;
+                    $avPhCounter->save();
+                    
+                }
             });
-
-            try {
-                Mail::to(Auth::user())->send(new InvoiceMail($payment));
-            } catch (\Exception $e) {
-            }
 
             Cart::destroy();
         } catch (\Exception $e) {
@@ -145,5 +128,94 @@ class PaymentController extends Controller
             $client->id,
             $request->stripeToken,
         );
+    }
+
+    public function storePackage(Request $request)
+    {
+
+        $request->validate([
+            'amount' => 'required',
+            'stripeToken' => 'required|string',
+        ]);
+
+        $package = Package::where('id', $request->package_id)->first();
+        $hasPackage = AvailablePhotoCounter::where('package_id', $request->package_id)
+            ->where('user_id',  Auth::user()->id)->where('is_active', 1)->first();
+
+        if ($hasPackage != null) {
+            return back()->withErrors(['error' => 'Aun posee un paquete activo']);
+        } else {
+
+            if (
+                $package->price == 0 && AvailablePhotoCounter::where('package_id', $request->package_id)
+                ->where('user_id',  Auth::user()->id)->count() == 1
+            ) {
+                return back()->withErrors(['error' => 'El paquete de precio 0 solo esta disponible un vez']);
+            }
+
+
+            if ($request->amount !=  0) {
+
+                if (auth()->user()->stripe_client_id) {
+                    $client = $this->getStripeClient(auth()->user()->stripe_client_id);
+                } else {
+                    $client = $this->createStripeClient(auth()->user()->fullname);
+                    $this->updateStripeClientId($client);
+                }
+            }
+            $charge = '';
+            try {
+                $stripe_id = null;
+
+                if ($request->amount !=  0) {
+                    \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
+                    $paymentMethod = \Stripe\PaymentMethod::create([
+                        'type' => 'card',
+                        'card' => ['token' => $request->stripeToken],
+                    ]);
+
+                    \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
+                    $stripePay = \Stripe\PaymentIntent::create([
+                        'amount' => $request->amount * 100,
+                        'currency' => 'mxn',
+                        'description' => 'Pago hecho por ' . auth()->user()->fullname,
+                        'customer' => $client->id,
+                        'automatic_payment_methods' => [
+                            'enabled' => true,
+                            'allow_redirects' => 'never'
+                        ],
+                        'payment_method' => $paymentMethod->id,
+                        'confirm' => true,
+                    ]);
+                    $stripe_id = $stripePay->id;
+                }
+                $payment = $this->createPayment($stripe_id, $request);
+
+                $this->storeAvailablePhotoCounter($request);
+                try {
+                    Mail::to(Auth::user())->send(new InvoiceMail($payment));
+                } catch (\Exception $e) {
+                }
+            } catch (\Exception $e) {
+                return back()->withErrors(['error' => $e->getMessage()]);
+            }
+        }
+
+        return  redirect()->route('my_image')->with('success', 'Compra realizada con exito');
+    }
+
+    function storeAvailablePhotoCounter(Request $request)
+    {
+        $from = Carbon::now()->format('Y') - 1;
+        $to = Carbon::now()->format('Y');
+
+        AvailablePhotoCounter::create([
+            'user_id' => Auth::user()->id,
+            'package_id' => $request->package_id,
+            'numb_img' => 0,
+            'date_from' => $from . '-08-26',
+            'date_to' => $to . '-07-15',
+            'is_active' => 1,
+        ]);
     }
 }
