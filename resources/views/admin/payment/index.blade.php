@@ -9,10 +9,7 @@
             <div class="col-md-10">
                 <h1 class="h3 mb-2 mb-sm-0">Pagos</h1>
             </div>
-            {{-- <div class="col-md-2 d-flex justify-content-end">
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                    data-bs-target="#createCategory">Crear</button>
-            </div> --}}
+
         </div>
     </div>
 
@@ -24,18 +21,7 @@
             <!-- Search and select START -->
             <div class="row g-3 align-items-center justify-content-between">
 
-                <!-- Search bar -->
-                {{-- <div class="col-md-8">
-                    <form class="rounded position-relative" id="searchForm">
-                        <input class="form-control bg-transparent" type="search" placeholder="Search" aria-label="Search"
-                            id="search">
-                        <button
-                            class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
-                            type="submit">
-                            <i class="fas fa-search fs-6 "></i>
-                        </button>
-                    </form>
-                </div> --}}
+
             </div>
             <!-- Search and select END -->
         </div>
@@ -59,55 +45,9 @@
         <!-- Card footer END -->
     </div>
 
-    
 
-    <div class="modal fade" id="editCategory" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <form id="editCategoryForm">
-                <input type="hidden" name="id" id="category_id">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampleModalLabel">Editar categoria</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row">
-                            <!-- nombre -->
-                            <div class="col-md-6 mb-3">
-                                <label for="edit_name" class="form-label">Nombre *</label>
-                                <input type="text" name="name" class="form-control" placeholder="Nombre"
-                                    id="edit_name" required>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="icon">Icono</label>
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <button type="button" class="input-group-text h-100 selected-icon"
-                                            id="selected-icon" data-icon="bi bi-alarm" role="iconpicker"></button>
-                                    </div>
-                                    <input name="icon" id="edit_icon" type="text" class="form-control" required>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="edit_password" class="form-label">Clave </label>
-                                <input type="text" name="password" class="form-control" placeholder="*********"
-                                    id="edit_password">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="edit_state_id" class="form-label">Estatus *</label>
-                                <select name="state_id" class="form-control" id="edit_state_id" required>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="submit" class="btn btn-primary">Guardar</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
+
+
 
     <!-- Card END -->
 @endsection
@@ -124,7 +64,6 @@
                         $('#content').empty();
                         $('#pagination').empty();
                         $('#content').append(data[0])
-                        /*  $('#pagination').append(data[1]) */
 
                         $('#content #categoryTable').DataTable({
                             ordering: true,

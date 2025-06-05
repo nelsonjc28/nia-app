@@ -10,6 +10,7 @@ use App\Models\Payment;
 use App\Models\PurchaseImage;
 use App\Models\PurchasePackage;
 use App\Models\AvailablePhotoCounter;
+use App\Models\User;
 use Carbon\Carbon;
 use Dompdf\FrameDecorator\Page;
 use Gloudemans\Shoppingcart\Facades\Cart;
@@ -48,19 +49,18 @@ class PaymentController extends Controller
                     ->where('date_to', '>', Carbon::now())->first();
                 $package = Package::where('id', $avPhCounter->package_id)->first();
                 if ($package->to != $avPhCounter->numb_img) {
-                    
+
                     $this->createPurchaseImage($cart, $payment);
                     $avPhCounter->numb_img = $avPhCounter->numb_img + 1;
-                    
+
                     if ($avPhCounter->numb_img == $package->to) {
                         $avPhCounter->is_active = 0;
                     }
-                    
+
                     $avPhCounter->save();
                 } else {
                     $avPhCounter->is_active = 0;
                     $avPhCounter->save();
-                    
                 }
             });
 
@@ -217,5 +217,32 @@ class PaymentController extends Controller
             'date_to' => $to . '-07-15',
             'is_active' => 1,
         ]);
+    }
+
+
+    public function asignedPackge()
+    {
+
+        User::where('role_id', 3)->each(function (User $user) {
+
+            $package = Package::where('id', 1)->first();
+            $hasPackage = AvailablePhotoCounter::where('package_id', 1)
+                ->where('user_id',  $user->id)->first();
+
+            if ($hasPackage == null) {
+
+                $from = Carbon::now()->format('Y') - 1;
+                $to = Carbon::now()->format('Y');
+
+                AvailablePhotoCounter::create([
+                    'user_id' => $user->id,
+                    'package_id' => 1,
+                    'numb_img' => 0,
+                    'date_from' => $from . '-08-26',
+                    'date_to' => $to . '-07-15',
+                    'is_active' => 1,
+                ]);
+            }
+        });
     }
 }

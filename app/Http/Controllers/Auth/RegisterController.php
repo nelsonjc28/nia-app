@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Providers\RouteServiceProvider;
-use App\Models\User;
+use App\Models\{User, Package, AvailablePhotoCounter};
+use Carbon\Carbon;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -77,7 +78,7 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        return User::create([
+        $user =  User::create([
             'name' => $data['name'],
             'last_name' => $data['last_name'],
             'role_id' => self::ESTUDIANTE,
@@ -87,5 +88,19 @@ class RegisterController extends Controller
             'category_id' => $data['category_id'],
             'subcategory_id' => $data['subcategory_id'],
         ]);
+
+        $from = Carbon::now()->format('Y') - 1;
+        $to = Carbon::now()->format('Y');
+
+        AvailablePhotoCounter::create([
+            'user_id' => $user->id,
+            'package_id' => 1,
+            'numb_img' => 0,
+            'date_from' => $from . '-08-26',
+            'date_to' => $to . '-07-15',
+            'is_active' => 1,
+        ]);
+
+        return $user;
     }
 }

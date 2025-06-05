@@ -368,6 +368,7 @@ Route::DELETE('/shoppingcart/destroy/{rowId}', [ShoppingcartController::class, '
 
 Route::post('/payment/store', [PaymentController::class, 'store'])->name('payment.store')->middleware('auth');
 Route::post('/payment/store/package', [PaymentController::class, 'storePackage'])->name('payment.storePackage')->middleware('auth');
+Route::get('/payment/asignedPackge', [PaymentController::class, 'asignedPackge'])->name('payment.asignedPackge')->middleware('auth');
 
 
 //myImage
@@ -378,4 +379,4 @@ Route::get('/my/image/download/{image}', [MyImageController::class, 'downloadIma
 Route::get('/subcategory/get/{category_id}', [SubcategoryController::class, 'get'])->name('subcategory.get');
 
 
-Route::get('/g/d', [GenerateDataController::class, 'index'])->middleware('auth');
+//Route::get('/g/d', [GenerateDataController::class, 'index'])->middleware('auth');
