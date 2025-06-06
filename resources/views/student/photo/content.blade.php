@@ -211,6 +211,15 @@
                             @endforeach
                             <div class="col-md-12 row" id="gallery">
 
+                                @php
+                                    $avPhCounter = \App\Models\AvailablePhotoCounter::where('user_id', Auth::user()->id)
+                                        ->where('is_active', 1)
+                                        ->where('package_id', 1)
+                                        ->where('date_to', '>', \Carbon\Carbon::now())
+                                        ->count();
+
+                                @endphp
+
                                 @foreach ($groupImages as $image)
                                     @php
                                         $img = App\Models\Image::where('imageable_type', get_class($image))
@@ -258,7 +267,7 @@
                                                                         </button>
                                                                     </div>
                                                                 @endif
-                                                                @if (Auth::user()->can_download == 1)
+                                                                @if (Auth::user()->can_download == 1 || $avPhCounter > 0)
                                                                     <div class="col-6 d-grid gap-2">
                                                                         <a href="{{ route('my_image.downloadImage', $img->id) }}"
                                                                             class="btn btn-primary btn-block download"><i
@@ -360,9 +369,9 @@
 
     <script>
         /* var noPrint = true;
-                                                                                                                                                        var noCopy = true;
-                                                                                                                                                        var noScreenshot = true;
-                                                                                                                                                        var autoBlur = true; */
+                                                                                                                                                                                var noCopy = true;
+                                                                                                                                                                                var noScreenshot = true;
+                                                                                                                                                                                var autoBlur = true; */
 
         /* $('#gallery').lightGallery(); */
 

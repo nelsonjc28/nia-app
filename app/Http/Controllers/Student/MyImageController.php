@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\AvailablePhotoCounter;
 use App\Models\Category;
 use App\Models\Image;
 use App\Models\Package;
@@ -12,6 +13,7 @@ use App\Models\Payment;
 use App\Models\PurchaseImage;
 use App\Models\GroupImage;
 use App\Models\PurchasePackage;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class MyImageController extends Controller
@@ -76,10 +78,57 @@ class MyImageController extends Controller
         return response()->view('student.myImage.contentPackage', compact('myImages', 'package', 'categories'));
     }
 
+
+    function createPayment($stripe_payment_id, $amount)
+    {
+        return Payment::create([
+            'stripe_id' => $stripe_payment_id,
+            'user_id' => Auth::user()->id,
+            'payment_date' => Carbon::now()->format('Y-m-d'),
+            'amount' => $amount,
+        ]);
+    }
+
+    function createPurchaseImage($cartContent, $payment)
+    {
+        $payment = PurchaseImage::create([
+            'group_image_id' => $cartContent->id,
+            'payment_id' => $payment->id,
+        ]);
+    }
+
     public function downloadImage(Image $image)
     {
         $groupImage = GroupImage::find($image->imageable_id);
-        $file_path = public_path('groups/'.$groupImage->group->name.'/' . $image->image);
+        $file_path = public_path('groups/' . $groupImage->group->name . '/' . $image->image);
+
+        if (Auth::user()->role_id == 3) {
+
+            $arrPayment = Payment::where('user_id', Auth::user()->id)->pluck('id');
+            $havePurchaseImage = PurchaseImage::where('group_image_id', $groupImage->id)->whereIn('payment_id', $arrPayment)->count();
+
+            if ($havePurchaseImage == 0) {
+                $stripe_id = null;
+
+                $payment = $this->createPayment($stripe_id, 0);
+
+
+                $avPhCounter = AvailablePhotoCounter::where('user_id', Auth::user()->id)->where('is_active', 1)
+                    ->where('date_to', '>', Carbon::now())->first();
+                $package = Package::where('id', $avPhCounter->package_id)->first();
+
+                $this->createPurchaseImage($groupImage, $payment);
+                $avPhCounter->numb_img = $avPhCounter->numb_img + 1;
+
+                if ($avPhCounter->numb_img == $package->to) {
+                    $avPhCounter->is_active = 0;
+                }
+
+                $avPhCounter->save();
+            }
+        }
+
+
         return response()->download($file_path);
     }
 }
