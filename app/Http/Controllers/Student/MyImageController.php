@@ -102,7 +102,7 @@ class MyImageController extends Controller
         $groupImage = GroupImage::find($image->imageable_id);
         $file_path = public_path('groups/' . $groupImage->group->name . '/' . $image->image);
 
-        if (Auth::user()->role_id == 3) {
+        if (Auth::user()->role_id == 3 && Auth::user()->can_download == 0) {
 
             $arrPayment = Payment::where('user_id', Auth::user()->id)->pluck('id');
             $havePurchaseImage = PurchaseImage::where('group_image_id', $groupImage->id)->whereIn('payment_id', $arrPayment)->count();
