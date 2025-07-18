@@ -97,4 +97,5 @@ class User extends Authenticatable
     {
         return $this->hasMany(ActivityNotification::class);
     }
+    
 }

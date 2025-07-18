@@ -47,6 +47,11 @@ class PaymentController extends Controller
             $cart->each(function ($cart) use ($payment) {
                 $avPhCounter = AvailablePhotoCounter::where('user_id', Auth::user()->id)->where('is_active', 1)
                     ->where('date_to', '>', Carbon::now())->first();
+                
+                if (!$avPhCounter) {
+                    throw new \Exception('No posee un paquete de fotos activo');
+                }
+                
                 $package = Package::where('id', $avPhCounter->package_id)->first();
                 if ($package->to != $avPhCounter->numb_img) {
 

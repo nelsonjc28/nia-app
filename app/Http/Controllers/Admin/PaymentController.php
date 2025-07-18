@@ -19,11 +19,11 @@ class PaymentController extends Controller
     {
         $payments = Payment::query()/* where('role_id', self::INSTRUCTOR) */;
 
-        $payments = $payments->groupBy('id')->paginate(20);
+        $payments = $payments->orderBy('id','DESC')->get();
 
         return response()->json([
             view('admin.payment.section.tcontent', compact('payments'))->render(),
-            view('admin.payment.section.pagination', compact('payments'))->render(),
+            /* view('admin.payment.section.pagination', compact('payments'))->render(), */
         ]);
     }
 
