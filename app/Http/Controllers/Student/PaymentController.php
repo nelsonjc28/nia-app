@@ -70,9 +70,10 @@ class PaymentController extends Controller
             });
 
             Cart::destroy();
-        } catch (\Exception $e) {
-            return back()->withErrors(['error' => $e->getMessage()]);
-        }
+                    } catch (\Exception $e) {
+                $errorMessage = $this->translateStripeError($e->getMessage());
+                return back()->withErrors(['error' => $errorMessage]);
+            }
 
 
         return  redirect()->route('my_image')->with('success', 'Compra realizada con exito');
@@ -141,6 +142,8 @@ class PaymentController extends Controller
         $request->validate([
             'amount' => 'required',
             'stripeToken' => 'required|string',
+        ], [
+            'amount.required' => 'Debes seleccionar un paquete',
         ]);
 
         $package = Package::where('id', $request->package_id)->first();
@@ -202,7 +205,8 @@ class PaymentController extends Controller
                 } catch (\Exception $e) {
                 }
             } catch (\Exception $e) {
-                return back()->withErrors(['error' => $e->getMessage()]);
+                $errorMessage = $this->translateStripeError($e->getMessage());
+                return back()->withErrors(['error' => $errorMessage]);
             }
         }
 
@@ -213,6 +217,11 @@ class PaymentController extends Controller
     {
         $from = Carbon::now()->format('Y') - 1;
         $to = Carbon::now()->format('Y');
+
+        if(Carbon::now() > $to . '-07-15') {
+            $from = Carbon::now()->format('Y');
+            $to = Carbon::now()->format('Y') +  1;
+        }
 
         AvailablePhotoCounter::create([
             'user_id' => Auth::user()->id,
@@ -249,5 +258,23 @@ class PaymentController extends Controller
                 ]);
             }
         });
+    }
+
+    /**
+     * Traduce los errores de Stripe al español
+     */
+    private function translateStripeError($errorMessage)
+    {
+        $stripeErrors = config('stripe.errors', []);
+        
+        // Buscar el código de error específico de Stripe
+        foreach ($stripeErrors as $errorCode => $translation) {
+            if (strpos($errorMessage, $errorCode) !== false) {
+                return $translation;
+            }
+        }
+        
+        // Si no encuentra un error específico, devolver el mensaje original
+        return $errorMessage;
     }
 }

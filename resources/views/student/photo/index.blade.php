@@ -139,6 +139,7 @@
                                                 class="mt-4">
                                                 @csrf
                                                 @if ($total != 0)
+                                               
                                                     <div id="payment-element">
                                                         <!--Stripe.js injects the Payment Element-->
                                                     </div>

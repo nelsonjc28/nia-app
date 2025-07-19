@@ -11,6 +11,7 @@ use App\Models\GroupImage;
 use App\Models\Package;
 use App\Models\Payment;
 use App\Models\PurchaseImage;
+use Carbon\Carbon;
 use FontLib\Table\Type\name;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
@@ -46,7 +47,7 @@ class ShoppingcartController extends Controller
         if ($cartCount > 0) {
             $totalItems = Cart::count();
         }
-        if (Auth()->user()->can_download == 0 || Auth()->user()->can_download == null) {
+        /* if (Auth()->user()->can_download == 0 || Auth()->user()->can_download == null) {
             $amount = Package::where('from', '<=', $totalItems)
                 ->where('to', '>=', $totalItems)->first();
 
@@ -55,7 +56,7 @@ class ShoppingcartController extends Controller
             }
         } else {
             $total = 0;
-        }
+        } */
 
         return view('student.photo.index', compact('categories', 'cart', 'total', 'totalItems'));
     }
