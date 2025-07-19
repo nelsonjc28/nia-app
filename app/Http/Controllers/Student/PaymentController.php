@@ -45,13 +45,13 @@ class PaymentController extends Controller
             $payment = $this->createPayment($stripe_id, $request);
 
             $cart->each(function ($cart) use ($payment) {
-                $avPhCounter = AvailablePhotoCounter::where('user_id', Auth::user()->id)->where('is_active', 1)
-                    ->where('date_to', '>', Carbon::now())->first();
-                
+                $avPhCounter = AvailablePhotoCounter::where('user_id', Auth::user()->id)
+                    ->where('is_active', 1)->first();
+
                 if (!$avPhCounter) {
                     throw new \Exception('No posee un paquete de fotos activo');
                 }
-                
+
                 $package = Package::where('id', $avPhCounter->package_id)->first();
                 if ($package->to != $avPhCounter->numb_img) {
 
@@ -70,10 +70,10 @@ class PaymentController extends Controller
             });
 
             Cart::destroy();
-                    } catch (\Exception $e) {
-                $errorMessage = $this->translateStripeError($e->getMessage());
-                return back()->withErrors(['error' => $errorMessage]);
-            }
+        } catch (\Exception $e) {
+            $errorMessage = $this->translateStripeError($e->getMessage());
+            return back()->withErrors(['error' => $errorMessage]);
+        }
 
 
         return  redirect()->route('my_image')->with('success', 'Compra realizada con exito');
@@ -218,7 +218,7 @@ class PaymentController extends Controller
         $from = Carbon::now()->format('Y') - 1;
         $to = Carbon::now()->format('Y');
 
-        if(Carbon::now() > $to . '-07-15') {
+        if (Carbon::now() > $to . '-07-15') {
             $from = Carbon::now()->format('Y');
             $to = Carbon::now()->format('Y') +  1;
         }
@@ -266,14 +266,14 @@ class PaymentController extends Controller
     private function translateStripeError($errorMessage)
     {
         $stripeErrors = config('stripe.errors', []);
-        
+
         // Buscar el código de error específico de Stripe
         foreach ($stripeErrors as $errorCode => $translation) {
             if (strpos($errorMessage, $errorCode) !== false) {
                 return $translation;
             }
         }
-        
+
         // Si no encuentra un error específico, devolver el mensaje original
         return $errorMessage;
     }
