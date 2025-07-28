@@ -369,6 +369,7 @@ Route::DELETE('/shoppingcart/destroy/{rowId}', [ShoppingcartController::class, '
 Route::post('/payment/store', [PaymentController::class, 'store'])->name('payment.store')->middleware('auth');
 Route::post('/payment/store/package', [PaymentController::class, 'storePackage'])->name('payment.storePackage')->middleware('auth');
 Route::get('/payment/asignedPackge', [PaymentController::class, 'asignedPackge'])->name('payment.asignedPackge')->middleware('auth');
+Route::get('/payment/check-and-assign-packages', [PaymentController::class, 'checkAndAssignPackages'])->name('payment.checkAndAssignPackages');
 
 
 //myImage

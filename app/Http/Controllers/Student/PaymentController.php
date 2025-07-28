@@ -277,4 +277,62 @@ class PaymentController extends Controller
         // Si no encuentra un error específico, devolver el mensaje original
         return $errorMessage;
     }
+
+    /**
+     * Verifica cada 1 de septiembre si los usuarios tienen paquetes activos
+     * y les asigna el paquete de fotos con ID 1 si no tienen uno activo
+     */
+    public function checkAndAssignPackages()
+    {
+        // Verificar si es 1 de septiembre
+        $today = Carbon::now();
+        if ($today->format('m-d') !== '09-01') {
+            return response()->json([
+                'message' => 'Este método solo debe ejecutarse el 1 de septiembre',
+                'current_date' => $today->format('Y-m-d')
+            ]);
+        }
+
+        $assignedCount = 0;
+        $skippedCount = 0;
+
+        // Obtener todos los usuarios con role_id = 3 (estudiantes)
+        User::where('role_id', 3)->each(function (User $user) use (&$assignedCount, &$skippedCount) {
+            
+            // Verificar si el usuario ya tiene un paquete activo
+            $hasActivePackage = AvailablePhotoCounter::where('user_id', $user->id)
+                ->where('is_active', 1)
+                ->first();
+
+            if ($hasActivePackage) {
+                $skippedCount++;
+                return; // Saltar este usuario si ya tiene un paquete activo
+            }
+
+            // Calcular las fechas para el nuevo paquete
+            $currentYear = Carbon::now()->format('Y');
+            $from = $currentYear . '-08-26';
+            $to = ($currentYear + 1) . '-07-15';
+
+            // Crear el nuevo paquete de fotos con ID 1
+            AvailablePhotoCounter::create([
+                'user_id' => $user->id,
+                'package_id' => 1, // Paquete de fotos con ID 1
+                'numb_img' => 0,
+                'date_from' => $from,
+                'date_to' => $to,
+                'is_active' => 1,
+            ]);
+
+            $assignedCount++;
+        });
+
+        return response()->json([
+            'message' => 'Verificación de paquetes completada',
+            'assigned_packages' => $assignedCount,
+            'skipped_users' => $skippedCount,
+            'total_processed' => $assignedCount + $skippedCount,
+            'date' => $today->format('Y-m-d')
+        ]);
+    }
 }
