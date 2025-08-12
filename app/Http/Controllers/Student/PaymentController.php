@@ -279,8 +279,8 @@ class PaymentController extends Controller
     }
 
     /**
-     * Verifica cada 1 de septiembre si los usuarios tienen paquetes activos
-     * y les asigna el paquete de fotos con ID 1 si no tienen uno activo
+     * Verifica cada 1 de septiembre y asigna el paquete con ID 1 a todos los usuarios
+     * que tengan paquetes diferentes al paquete 1, pero solo si el paquete 1 no está activo
      */
     public function checkAndAssignPackages()
     {
@@ -299,14 +299,25 @@ class PaymentController extends Controller
         // Obtener todos los usuarios con role_id = 3 (estudiantes)
         User::where('role_id', 3)->each(function (User $user) use (&$assignedCount, &$skippedCount) {
             
-            // Verificar si el usuario ya tiene un paquete activo
-            $hasActivePackage = AvailablePhotoCounter::where('user_id', $user->id)
+            // Verificar si el usuario tiene paquetes diferentes al paquete 1
+            $hasOtherPackages = AvailablePhotoCounter::where('user_id', $user->id)
+                ->where('package_id', '!=', 1)
+                ->exists();
+
+            if (!$hasOtherPackages) {
+                $skippedCount++;
+                return; // Saltar este usuario si no tiene paquetes diferentes al 1
+            }
+
+            // Verificar si el usuario ya tiene el paquete 1 activo
+            $hasActivePackage1 = AvailablePhotoCounter::where('user_id', $user->id)
+                ->where('package_id', 1)
                 ->where('is_active', 1)
                 ->first();
 
-            if ($hasActivePackage) {
+            if ($hasActivePackage1) {
                 $skippedCount++;
-                return; // Saltar este usuario si ya tiene un paquete activo
+                return; // Saltar este usuario si ya tiene el paquete 1 activo
             }
 
             // Calcular las fechas para el nuevo paquete
@@ -317,7 +328,7 @@ class PaymentController extends Controller
             // Crear el nuevo paquete de fotos con ID 1
             AvailablePhotoCounter::create([
                 'user_id' => $user->id,
-                'package_id' => 1, // Paquete de fotos con ID 1
+                'package_id' => 1, // Paquete con ID 1
                 'numb_img' => 0,
                 'date_from' => $from,
                 'date_to' => $to,
