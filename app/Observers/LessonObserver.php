@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Models\Chapter;
 use App\Models\Lesson;
+use Illuminate\Support\Facades\Log;
 
 class LessonObserver
 {
@@ -17,6 +18,9 @@ class LessonObserver
     {
         $lesson->position = $this->createPosition($lesson->chapter_id, $lesson->chapter->course_id);
         $lesson->save();
+        
+        // Asignar automáticamente la nueva lección a todos los estudiantes del curso
+        $this->assignNewLessonToStudents($lesson);
     }
 
     /**
@@ -149,5 +153,46 @@ class LessonObserver
                 $lesson->position = $lesson->position - 1;
                 $lesson->save();
             });
+    }
+
+    /**
+     * Asigna automáticamente una nueva lección a todos los estudiantes del curso
+     */
+    private function assignNewLessonToStudents(Lesson $lesson)
+    {
+        try {
+            // Obtener el curso de la lección
+            $course = $lesson->chapter->course;
+            
+            // Obtener todos los estudiantes inscritos en el curso
+            $enlists = $course->enlists;
+            
+            $assignedCount = 0;
+            $skippedCount = 0;
+
+            foreach ($enlists as $enlist) {
+                // Verificar si el estudiante ya está afiliado a esta lección
+                $existingEnlistLesson = \App\Models\EnlistLesson::where('enlist_id', $enlist->id)
+                    ->where('lesson_id', $lesson->id)
+                    ->first();
+
+                if (!$existingEnlistLesson) {
+                    // Crear la afiliación del estudiante a la nueva lección
+                    \App\Models\EnlistLesson::create([
+                        'enlist_id' => $enlist->id,
+                        'lesson_id' => $lesson->id,
+                        'status_lesson_id' => 2, // SIN_REALIZAR
+                    ]);
+                    $assignedCount++;
+                } else {
+                    $skippedCount++;
+                }
+            }
+
+            Log::info("Nueva lección {$lesson->title} asignada automáticamente a {$assignedCount} estudiantes del curso {$course->title}");
+            
+        } catch (\Exception $e) {
+            Log::error("Error al asignar lección automáticamente: " . $e->getMessage());
+        }
     }
 }

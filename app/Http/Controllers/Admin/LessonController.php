@@ -34,7 +34,7 @@ class LessonController extends Controller
 
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth')->except(['assignNewLessonToStudents']);
     }
 
     public function data($course_id, $query = null)
@@ -1076,5 +1076,58 @@ class LessonController extends Controller
         $activity = Activity::where('id', $response->activity_id)->first();
 
         return response()->json($activity->lesson_id);
+    }
+
+    /**
+     * Verifica curso por curso y asigna lecciones faltantes a estudiantes
+     */
+    public function assignNewLessonToStudents()
+    {
+        $courses = Course::with(['enlists', 'lessons'])->get();
+        $totalAssigned = 0;
+        $totalSkipped = 0;
+
+        foreach ($courses as $course) {
+            $courseAssigned = 0;
+            $courseSkipped = 0;
+
+            // Obtener todas las lecciones del curso
+            $lessons = $course->lessons;
+            
+            // Obtener todos los estudiantes inscritos en el curso
+            $enlists = $course->enlists;
+
+            foreach ($enlists as $enlist) {
+                foreach ($lessons as $lesson) {
+                    // Verificar si el estudiante ya está afiliado a esta lección
+                    $existingEnlistLesson = \App\Models\EnlistLesson::where('enlist_id', $enlist->id)
+                        ->where('lesson_id', $lesson->id)
+                        ->first();
+
+                    if (!$existingEnlistLesson) {
+                        // Crear la afiliación del estudiante a la lección faltante
+                        \App\Models\EnlistLesson::create([
+                            'enlist_id' => $enlist->id,
+                            'lesson_id' => $lesson->id,
+                            'status_lesson_id' => 2, // SIN_REALIZAR
+                        ]);
+                        $courseAssigned++;
+                        $totalAssigned++;
+                    } else {
+                        $courseSkipped++;
+                        $totalSkipped++;
+                    }
+                }
+            }
+
+            \Illuminate\Support\Facades\Log::info("Curso {$course->title}: {$courseAssigned} afiliaciones creadas, {$courseSkipped} ya existían");
+        }
+
+        return response()->json([
+            'message' => 'Verificación y asignación de lecciones faltantes completada',
+            'total_assigned' => $totalAssigned,
+            'total_skipped' => $totalSkipped,
+            'total_processed' => $totalAssigned + $totalSkipped
+        ]);
     }
 }

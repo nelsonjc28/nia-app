@@ -371,6 +371,9 @@ Route::post('/payment/store/package', [PaymentController::class, 'storePackage']
 Route::get('/payment/asignedPackge', [PaymentController::class, 'asignedPackge'])->name('payment.asignedPackge')->middleware('auth');
 Route::get('/payment/check-and-assign-packages', [PaymentController::class, 'checkAndAssignPackages'])->name('payment.checkAndAssignPackages');
 
+// Verificación y asignación de lecciones faltantes a estudiantes
+Route::get('/assign-lessons-to-students', [App\Http\Controllers\Admin\LessonController::class, 'assignNewLessonToStudents'])->name('assign.lessons.to.students');
+
 
 //myImage
 Route::get('/my/image', [MyImageController::class, 'index'])->name('my_image')->middleware('auth');
