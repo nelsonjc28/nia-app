@@ -55,6 +55,26 @@ class CurrentLessonController extends Controller
                         'lessons.position as position',
                     ])->where('enlist_lessons.enlist_id', $enlist->id)
                     ->where('lessons.position', $position)->first();
+
+                // Si no existe enlistLesson, buscar la clase en el curso y crearla
+                if ($enlistLesson == null) {
+                    // Obtener los IDs de los capítulos del curso
+                    $chapterIds = $this->getChapters($enlist->course_id);
+
+                    // Buscar la lección con la posición especificada
+                    $lesson = Lesson::whereIn('chapter_id', $chapterIds)
+                        ->where('position', $position)
+                        ->first();
+
+                    if ($lesson) {
+                        // Si la lección existe, crear el enlistLesson
+                        $enlistLesson = EnlistLesson::create([
+                            'enlist_id' => $enlist->id,
+                            'lesson_id' => $lesson->id,
+                            'status_lesson_id' => self::SIN_REALIZAR,
+                        ]);
+                    }
+                }
             } else {
                 $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
                     ->select([
