@@ -93,7 +93,9 @@ class ActivityAnswerController extends Controller
             $activityAnswer->save();
 
             try {
-                Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
+                $studentName = $enlistLesson->enlist->user->name ?? 'Estudiante';
+                $activityName = $enlistLesson->lesson->activity->title ?? 'Actividad';
+                Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity($studentName, $activityName));
             } catch (\Exception $e) {
             }
         }
@@ -285,7 +287,9 @@ class ActivityAnswerController extends Controller
         ]);
 
         try {
-            Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity());
+            $studentName = $enlistLesson->enlist->user->name ?? 'Estudiante';
+            $activityName = $enlistLesson->lesson->activity->title ?? 'Actividad';
+            Notification::send($enlistLesson->enlist->course->user, new UserAnsweredActivity($studentName, $activityName));
         } catch (\Exception $e) {
         }
         return response()->json($enlistLesson);

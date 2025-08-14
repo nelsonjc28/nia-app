@@ -219,7 +219,10 @@ class EnlistController extends Controller
 
         $enlistLesson = EnlistLesson::where('id', $request->enlist_lesson_id)->first();
         try {
-            Notification::send($enlistLesson->enlist->user, new InstructorEvaluatedActivity());
+            $evaluationStatus = $request->status ?? null;
+            $comment = $request->observacion ?? null;
+            $activityName = $enlistLesson->lesson->activity->title ?? 'Actividad';
+            Notification::send($enlistLesson->enlist->user, new InstructorEvaluatedActivity($evaluationStatus, $comment, $activityName));
         } catch (\Exception $e) {
         }
 

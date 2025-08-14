@@ -11,14 +11,20 @@ class InstructorEvaluatedActivity extends Notification
 {
     use Queueable;
 
+    protected $evaluationStatus;
+    protected $comment;
+    protected $activityName;
+
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct($evaluationStatus = null, $comment = null, $activityName = null)
     {
-        //
+        $this->evaluationStatus = $evaluationStatus;
+        $this->comment = $comment;
+        $this->activityName = $activityName;
     }
 
     /**
@@ -40,10 +46,25 @@ class InstructorEvaluatedActivity extends Notification
      */
     public function toMail($notifiable)
     {
-        return (new MailMessage)
-                    ->line('Hola!, tu actividad acaba de ser evaluada')
-                    ->action('Ir a la pagina', url('/'))
-                    ->line('Gracias por usar nuestra aplicación!');
+        $message = (new MailMessage)
+            ->line('Hola!, tu actividad acaba de ser evaluada');
+
+        if ($this->activityName) {
+            $message->line("Actividad: {$this->activityName}");
+        }
+
+        if ($this->evaluationStatus) {
+            $statusText = $this->evaluationStatus == 1 ? 'APROBADA' : 'RECHAZADA';
+            $message->line("Estado: {$statusText}");
+        }
+
+        if ($this->comment) {
+            $message->line("Comentario del instructor: {$this->comment}");
+        }
+
+        return $message
+            ->action('Ir a la pagina', url('/'))
+            ->line('Gracias por usar nuestra aplicación!');
     }
 
     /**
@@ -55,7 +76,9 @@ class InstructorEvaluatedActivity extends Notification
     public function toArray($notifiable)
     {
         return [
-            //
+            'evaluation_status' => $this->evaluationStatus,
+            'comment' => $this->comment,
+            'activity_name' => $this->activityName,
         ];
     }
 }

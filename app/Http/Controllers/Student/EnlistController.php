@@ -103,7 +103,9 @@ class EnlistController extends Controller
         ]); */
         $user = User::find($user_id);
         try {
-            Notification::send($user, new UserAnsweredActivity());
+            $studentName = Auth::user()->name ?? 'Estudiante';
+            $activityName = 'Inscripción al curso';
+            Notification::send($user, new UserAnsweredActivity($studentName, $activityName));
         } catch (\Exception $e) {
         }
     }

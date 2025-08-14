@@ -11,13 +11,18 @@ class UserAnsweredActivity extends Notification
 {
     use Queueable;
 
+    protected $studentName;
+    protected $activityName;
+
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct($studentName = null, $activityName = null)
     {
+        $this->studentName = $studentName;
+        $this->activityName = $activityName;
     }
 
     /**
@@ -39,8 +44,18 @@ class UserAnsweredActivity extends Notification
      */
     public function toMail($notifiable)
     {
-        return (new MailMessage)
-            ->line('Hola!, un estudiante acaba de responder a una actividad')
+        $message = (new MailMessage)
+            ->line('Hola!, un estudiante acaba de responder a una actividad');
+
+        if ($this->studentName) {
+            $message->line("Estudiante: {$this->studentName}");
+        }
+
+        if ($this->activityName) {
+            $message->line("Actividad: {$this->activityName}");
+        }
+
+        return $message
             ->action('Ir a la pagina', url('/'))
             ->line('Gracias por usar nuestra aplicación!');
     }
@@ -54,7 +69,8 @@ class UserAnsweredActivity extends Notification
     public function toArray($notifiable)
     {
         return [
-            //
+            'student_name' => $this->studentName,
+            'activity_name' => $this->activityName,
         ];
     }
 }
