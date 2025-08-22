@@ -461,30 +461,30 @@ class NiaSyncController extends Controller
     }
 
     /**
-     * Obtiene la galería de un usuario por su ID
+     * Obtiene la galería de un usuario por su nia_external_id
      */
-    public function getUserGallery($userId)
+    public function getUserGallery($niaExternalId)
     {
         try {
-            // Buscar el usuario
-            $user = User::find($userId);
+            // Buscar el usuario por nia_external_id
+            $user = User::where('nia_external_id', $niaExternalId)->first();
             
             if (!$user) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Usuario no encontrado',
-                    'user_id' => $userId
+                    'message' => 'Usuario no encontrado con el ID externo de NIA',
+                    'nia_external_id' => $niaExternalId
                 ], 404);
             }
 
-            // Obtener pagos del usuario
-            $payments = Payment::where('user_id', $userId)->get();
+            // Obtener pagos del usuario usando la misma lógica que MyImageController
+            $payments = Payment::where('user_id', $user->id)->get();
             
             $gallery = [
                 'user_info' => [
                     'id' => $user->id,
                     'name' => $user->name,
-                    'lastname' => $user->last_name,
+                    'last_name' => $user->last_name,
                     'email' => $user->email,
                     'nia_external_id' => $user->nia_external_id
                 ],
@@ -497,51 +497,91 @@ class NiaSyncController extends Controller
                 ]
             ];
 
-            // Procesar imágenes compradas
+            // Procesar imágenes compradas usando la misma lógica que MyImageController
             foreach ($payments as $payment) {
-                // Imágenes individuales
-                foreach ($payment->purchaseImages as $purchaseImage) {
-                    $groupImage = $purchaseImage->groupImage;
-                    $image = Image::where('imageable_type', get_class($groupImage))
-                        ->where('imageable_id', $groupImage->id)
-                        ->where('type', 'original')
-                        ->first();
-                    
-                    if ($image) {
-                        $gallery['images'][] = [
-                            'id' => $image->id,
-                            'filename' => $image->image,
-                            'group_name' => $groupImage->group->name,
-                            'group_id' => $groupImage->group->id,
-                            'price' => $groupImage->price,
-                            'purchase_date' => $payment->payment_date,
-                            'image_url' => asset('/groups/' . $groupImage->group->name . '/' . $image->image),
-                            'thumbnail_url' => asset('/groups/' . $groupImage->group->name . '/' . $image->image)
-                        ];
-                        $gallery['summary']['total_images']++;
+                if ($payment->purchaseImages && $payment->purchaseImages->count() > 0) {
+                    foreach ($payment->purchaseImages as $purchaseImage) {
+                        if ($purchaseImage && $purchaseImage->groupImage) {
+                            $groupImage = $purchaseImage->groupImage;
+                            
+                            // Buscar la imagen usando la misma lógica que MyImageController
+                            $image = Image::where('imageable_type', get_class($groupImage))
+                                ->where('imageable_id', $groupImage->id)
+                                ->where('type', 'original')
+                                ->first();
+                            
+                            if ($image && $groupImage->group) {
+                                $gallery['images'][] = [
+                                    'id' => $image->id,
+                                    'filename' => $image->image,
+                                    'group_name' => $groupImage->group->name,
+                                    'group_id' => $groupImage->group->id,
+                                    'price' => $groupImage->price ?? 0,
+                                    'purchase_date' => $payment->payment_date,
+                                    'image_url' => asset('groups/' . $groupImage->group->name . '/' . $image->image),
+                                    'thumbnail_url' => asset('groups/' . $groupImage->group->name . '/' . $image->image),
+                                    'download_url' => url('my/image/download/' . $image->id)
+                                ];
+                                $gallery['summary']['total_images']++;
+                            }
+                        }
                     }
                 }
 
-                // Paquetes comprados
-                foreach ($payment->purchasePackages as $purchasePackage) {
-                    $package = $purchasePackage->package;
-                    $gallery['packages'][] = [
-                        'id' => $package->id,
-                        'name' => $package->name,
-                        'description' => $package->description ?? '',
-                        'from' => $package->from,
-                        'to' => $package->to,
-                        'price' => $package->price,
-                        'purchase_date' => $payment->payment_date,
-                        'package_images' => $this->getPackageImages($package->id)
-                    ];
-                    $gallery['summary']['total_packages']++;
+                // Procesar paquetes comprados
+                if ($payment->purchasePackages && $payment->purchasePackages->count() > 0) {
+                    foreach ($payment->purchasePackages as $purchasePackage) {
+                        if ($purchasePackage && $purchasePackage->package) {
+                            $package = $purchasePackage->package;
+                            
+                            // Obtener imágenes del paquete usando la misma lógica que packageContent
+                            $packageImages = [];
+                            if ($package->packageImages) {
+                                foreach ($package->packageImages as $packageImage) {
+                                    if ($packageImage && $packageImage->groupImage) {
+                                        $groupImage = $packageImage->groupImage;
+                                        $image = Image::where('imageable_type', get_class($groupImage))
+                                            ->where('imageable_id', $groupImage->id)
+                                            ->where('type', 'original')
+                                            ->first();
+                                        
+                                        if ($image && $groupImage->group) {
+                                            $packageImages[] = [
+                                                'id' => $image->id,
+                                                'filename' => $image->image,
+                                                'group_name' => $groupImage->group->name,
+                                                'group_id' => $groupImage->group->id,
+                                                'image_url' => asset('groups/' . $groupImage->group->name . '/' . $image->image),
+                                                'thumbnail_url' => asset('groups/' . $groupImage->group->name . '/' . $image->image),
+                                                'download_url' => url('my/image/download/' . $image->id)
+                                            ];
+                                        }
+                                    }
+                                }
+                            }
+                            
+                            $gallery['packages'][] = [
+                                'id' => $package->id,
+                                'name' => $package->name,
+                                'description' => $package->description ?? '',
+                                'from' => $package->from ?? 0,
+                                'to' => $package->to ?? 0,
+                                'price' => $package->price ?? 0,
+                                'purchase_date' => $payment->payment_date,
+                                'package_images' => $packageImages,
+                                'package_content_url' => url('my/image/package/content/' . $package->id)
+                            ];
+                            $gallery['summary']['total_packages']++;
+                        }
+                    }
                 }
             }
 
             // Log de la consulta
-            Log::info("Galería consultada para usuario ID: {$userId}", [
+            Log::info("Galería consultada para usuario con NIA ID: {$niaExternalId}", [
+                'user_id' => $user->id,
                 'user_name' => $user->name,
+                'nia_external_id' => $user->nia_external_id,
                 'total_images' => $gallery['summary']['total_images'],
                 'total_packages' => $gallery['summary']['total_packages']
             ]);
@@ -553,7 +593,7 @@ class NiaSyncController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            Log::error("Error al obtener galería del usuario ID: {$userId}", [
+            Log::error("Error al obtener galería del usuario con NIA ID: {$niaExternalId}", [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
@@ -563,42 +603,6 @@ class NiaSyncController extends Controller
                 'message' => 'Error al obtener la galería del usuario',
                 'error' => $e->getMessage()
             ], 500);
-        }
-    }
-
-    /**
-     * Obtiene las imágenes de un paquete específico
-     */
-    private function getPackageImages($packageId)
-    {
-        try {
-            $packageImages = \App\Models\PackageImage::where('package_id', $packageId)
-                ->with(['groupImage.group', 'groupImage.image'])
-                ->get();
-
-            $images = [];
-            foreach ($packageImages as $packageImage) {
-                $groupImage = $packageImage->groupImage;
-                $image = $groupImage->image;
-                
-                if ($image) {
-                    $images[] = [
-                        'id' => $image->id,
-                        'filename' => $image->image,
-                        'group_name' => $groupImage->group->name,
-                        'group_id' => $groupImage->group->id,
-                        'image_url' => asset('/groups/' . $groupImage->group->name . '/' . $image->image),
-                        'thumbnail_url' => asset('/groups/' . $groupImage->group->name . '/' . $image->image)
-                    ];
-                }
-            }
-
-            return $images;
-        } catch (\Exception $e) {
-            Log::warning("Error al obtener imágenes del paquete ID: {$packageId}", [
-                'error' => $e->getMessage()
-            ]);
-            return [];
         }
     }
 }

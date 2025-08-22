@@ -99,4 +99,4 @@ Route::get('/lesson/get/course/{enlist}', [StudenViewCurrentLessonController::cl
 Route::get('/resource/lesson/get/observation/{lesson}', [StudenViewCurrentLessonController::class, 'getObservation'])->middleware('auth','cors');
 
 // Galería de usuario por NIA
-Route::get('/nia/user/{userId}/gallery', [App\Http\Controllers\NiaSyncController::class, 'getUserGallery'])->middleware('cors');
+Route::get('/nia/user/{niaExternalId}/gallery', [App\Http\Controllers\NiaSyncController::class, 'getUserGallery'])->middleware('cors');
