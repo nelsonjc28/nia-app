@@ -384,3 +384,8 @@ Route::get('/subcategory/get/{category_id}', [SubcategoryController::class, 'get
 
 
 //Route::get('/g/d', [GenerateDataController::class, 'index'])->middleware('auth');
+
+// Sincronización con NIA (otra aplicación)
+Route::get('/nia/sync', [App\Http\Controllers\NiaSyncController::class, 'syncNiaExternalIds'])->name('nia.sync');
+Route::post('/nia/login', [App\Http\Controllers\NiaSyncController::class, 'loginByNiaExternalId'])->name('nia.login');
+Route::post('/nia/assign-id', [App\Http\Controllers\NiaSyncController::class, 'assignNiaExternalId'])->name('nia.assignId');

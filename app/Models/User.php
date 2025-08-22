@@ -30,7 +30,8 @@ class User extends Authenticatable
         'category_id',
         'subcategory_id',
         'stripe_client_id',
-        'can_download'
+        'can_download',
+        'nia_external_id'
     ];
 
     protected $appends = [
