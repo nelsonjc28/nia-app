@@ -481,13 +481,13 @@ class NiaSyncController extends Controller
             $payments = Payment::where('user_id', $user->id)->get();
             
             $gallery = [
-                'user_info' => [
+                /* 'user_info' => [
                     'id' => $user->id,
                     'name' => $user->name,
                     'last_name' => $user->last_name,
                     'email' => $user->email,
                     'nia_external_id' => $user->nia_external_id
-                ],
+                ], */
                 'images' => [],
                 'packages' => [],
                 'summary' => [
