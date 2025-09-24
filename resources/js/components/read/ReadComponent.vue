@@ -80,7 +80,7 @@
 
           </div>
           <div v-else>
-            <div v-if="certificate == 1"></div>
+            <div v-if="include_certificate == 1"></div>
             <certificate-component></certificate-component>
           </div>
         </div>

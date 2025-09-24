@@ -89,3 +89,55 @@
         transform: translateX(-4px) rotate(-1.2deg);
     }
 }
+
+/* Estilos para el menú de categorías */
+.breadcrumb .dropdown-menu {
+    display: none;
+    position: absolute;
+    z-index: 1000;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    min-width: 200px;
+}
+
+.breadcrumb .dropdown-menu.show {
+    display: block;
+}
+
+.breadcrumb .dropdown-toggle {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.breadcrumb .dropdown-toggle:hover {
+    color: #007bff;
+}
+
+.breadcrumb .dropdown-item {
+    padding: 8px 16px;
+    display: block;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+
+.breadcrumb .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #007bff;
+}
+
+.breadcrumb .dropdown-item:last-child {
+    border-bottom: none;
+}
+
+/* Asegurar que el breadcrumb tenga posición relativa para el dropdown */
+.breadcrumb {
+    position: relative;
+}
+
+.breadcrumb .breadcrumb-item {
+    position: relative;
+}

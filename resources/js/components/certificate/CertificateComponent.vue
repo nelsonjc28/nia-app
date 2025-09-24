@@ -1,7 +1,13 @@
 <template>
   <section id="cirtificate" class="course-cirtificate">
     <div class="container-fluid">
-      <div class="row">
+      <div v-if="isLoading" class="text-center p-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="sr-only">Cargando certificado...</span>
+        </div>
+        <p class="mt-3">Cargando certificado...</p>
+      </div>
+      <div v-else class="row">
         <div class="col-lg-12">
           <div class="logo-certificate">
             <img src="https://niacursos.789.com.mx/images/Logo_png_chico-02.png" style="width:25%; rigth:30%; "
@@ -16,7 +22,7 @@
           </div>
           <div class="body-certifcate" style="text-align:center;">
             <span style="font-size: 40px;text-align:center;color: #507DBE;font-family:'Mulish', sans-serif;">
-              <strong>{{ certificate.user.full_name }} </strong> </span>
+              <strong>{{ certificate && certificate.user ? certificate.user.full_name : 'Cargando...' }} </strong> </span>
             <br>
             <p style="font-size:21px;text-align:center;color: #507DBE;font-family:'Mulish', sans-serif;">
               ha
@@ -24,17 +30,18 @@
               certificado de: </p>
             <span
               style="font-size:28px;text-align:center;color: #4978BC;font-family:'Mulish', sans-serif;margin-left: 5%; margin-right: 5%;">
-              <strong v-if="typeof currentLesson.lesson.lessonContent.title === 'object'">{{
+              <strong v-if="certificate && certificate.course && typeof currentLesson.lesson.lessonContent.title === 'object'">{{
                 certificate.course.title.es
               }}</strong>
-              <strong v-else>{{ certificate.course.title }}</strong> <br></span>
+              <strong v-else-if="certificate && certificate.course">{{ certificate.course.title }}</strong>
+              <strong v-else>Cargando...</strong> <br></span>
           </div>
           <div class="footer-certificate" style="text-align:center;">
             <div class="row" style="margin-top:15%">
               <div class="col-md-12 d-flex justify-content-between">
 
                 <div class="col-4" style="margin-top: 39px; right: 20%;">
-                  <span style="right:40%;">{{ moment(certificate.certificate.created_at).format('L') }}</span>
+                  <span style="right:40%;">{{ certificate && certificate.certificate ? moment(certificate.certificate.created_at).format('L') : 'Cargando...' }}</span>
                   <p style="border-top:2px solid #507DBE;color: #507DBE;">Fecha</p>
                 </div>
                 <div class="col-4" style="left:60%">
@@ -46,7 +53,7 @@
               </div>
             </div>
             <div style="padding-top:5%;">
-              <p class="col-12" style="color:#507DBE;"> Cert- No.{{ certificate.certificate.id }}
+              <p class="col-12" style="color:#507DBE;"> Cert- No.{{ certificate && certificate.certificate ? certificate.certificate.id : 'Cargando...' }}
               </p>
             </div>
             <div class="row">
@@ -60,11 +67,11 @@
         </div>
       </div>
       <div class="d-flex justify-content-center">
-        <a class="btn btn-primary mt-3" :href="certificate.urlDownload" target="_blank">Descargar
+        <a v-if="certificate && certificate.urlDownload" class="btn btn-primary mt-3" :href="certificate.urlDownload" target="_blank">Descargar
           certificado</a>
-
+        <button v-else class="btn btn-secondary mt-3" disabled>Cargando certificado...</button>
       </div>
-
+      </div>
     </div>
   </section>
 </template>
@@ -108,8 +115,15 @@ export default {
     }
   },
   computed: {
-    ...mapState(["enlist_id", "currentLesson", "certificate"
-    ]),
+    ...mapState(["enlist_id", "currentLesson", "certificate"]),
+    
+    isLoading() {
+      return !this.certificate || !this.certificate.user || !this.certificate.course;
+    },
+    
+    certificateData() {
+      return this.certificate || { user: null, course: null, certificate: null };
+    }
   },
 };
 </script>

@@ -74,10 +74,11 @@ const store = new Vuex.Store({
             state.last_position = val;
         },
         setCertificate(state, certificate) {
-            state.certificate.certificate = certificate.certificate;
-            state.certificate.user = certificate.user;
-            state.certificate.course = certificate.course;
-            state.certificate.urlDownload = `${window.location.origin}/certificate/download/${this.state.enlist_id}`;
+            state.certificate.certificate = certificate.certificate || null;
+            state.certificate.user = certificate.user || null;
+            state.certificate.course = certificate.course || null;
+            state.certificate.urlDownload = certificate.certificate ? 
+                `${window.location.origin}/certificate/download/${this.state.enlist_id}` : null;
         },
         setClientProgress(state, progress) {
             state.progress = progress;
@@ -182,6 +183,15 @@ const store = new Vuex.Store({
                 )
                 .then(function (response) {
                     context.commit("setCertificate", response.data);
+                })
+                .catch(function (error) {
+                    console.error("Error al obtener el certificado:", error);
+                    // Set null certificate data when error occurs
+                    context.commit("setCertificate", {
+                        certificate: null,
+                        course: null,
+                        user: null
+                    });
                 });
         },
 

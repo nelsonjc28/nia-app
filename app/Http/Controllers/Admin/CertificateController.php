@@ -19,7 +19,6 @@ class CertificateController extends Controller
     public function index()
     {
         $certificates = Certificate::with('user', 'course')->get();
-        // dd($certificates);
         return view('admin.certificate.index', compact('certificates'));
     }
 

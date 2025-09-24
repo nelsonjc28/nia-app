@@ -8735,6 +8735,13 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
     getCertificate: function getCertificate(context) {
       axios.get("".concat(window.location.origin, "/api/get/certificate/").concat(this.state.enlist_id)).then(function (response) {
         context.commit('setCertificate', response.data);
+      })["catch"](function (error) {
+        console.error("Error al obtener el certificado:", error);
+        context.commit("setCertificate", {
+          certificate: null,
+          course: null,
+          user: null
+        });
       });
     },
     approvedLesson: function approvedLesson(_ref3, toast) {

@@ -5896,7 +5896,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     }
   }),
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(["enlist_id", "currentLesson", "certificate"]))
+  computed: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(["enlist_id", "currentLesson", "certificate"])), {}, {
+    isLoading: function isLoading() {
+      return !this.certificate || !this.certificate.user || !this.certificate.course;
+    },
+    certificateData: function certificateData() {
+      return this.certificate || {
+        user: null,
+        course: null,
+        certificate: null
+      };
+    }
+  })
 });
 
 /***/ }),
@@ -6779,11 +6790,15 @@ var render = function render() {
     }
   }, [_c("div", {
     staticClass: "container-fluid"
-  }, [_c("div", {
+  }, [_vm.isLoading ? _c("div", {
+    staticClass: "text-center p-5"
+  }, [_vm._m(0), _vm._v(" "), _c("p", {
+    staticClass: "mt-3"
+  }, [_vm._v("Cargando certificado...")])]) : _c("div", {
     staticClass: "row"
   }, [_c("div", {
     staticClass: "col-lg-12"
-  }, [_vm._m(0), _vm._v(" "), _vm._m(1), _vm._v(" "), _c("div", {
+  }, [_vm._m(1), _vm._v(" "), _vm._m(2), _vm._v(" "), _c("div", {
     staticClass: "body-certifcate",
     staticStyle: {
       "text-align": "center"
@@ -6795,7 +6810,7 @@ var render = function render() {
       color: "#507DBE",
       "font-family": "'Mulish', sans-serif"
     }
-  }, [_c("strong", [_vm._v(_vm._s(_vm.certificate.user.full_name) + " ")])]), _vm._v(" "), _c("br"), _vm._v(" "), _c("p", {
+  }, [_c("strong", [_vm._v(_vm._s(_vm.certificate && _vm.certificate.user ? _vm.certificate.user.full_name : "Cargando...") + " ")])]), _vm._v(" "), _c("br"), _vm._v(" "), _c("p", {
     staticStyle: {
       "font-size": "21px",
       "text-align": "center",
@@ -6811,7 +6826,7 @@ var render = function render() {
       "margin-left": "5%",
       "margin-right": "5%"
     }
-  }, [_typeof(_vm.currentLesson.lesson.lessonContent.title) === "object" ? _c("strong", [_vm._v(_vm._s(_vm.certificate.course.title.es))]) : _c("strong", [_vm._v(_vm._s(_vm.certificate.course.title))]), _vm._v(" "), _c("br")])]), _vm._v(" "), _c("div", {
+  }, [_vm.certificate && _vm.certificate.course && _typeof(_vm.currentLesson.lesson.lessonContent.title) === "object" ? _c("strong", [_vm._v(_vm._s(_vm.certificate.course.title.es))]) : _vm.certificate && _vm.certificate.course ? _c("strong", [_vm._v(_vm._s(_vm.certificate.course.title))]) : _c("strong", [_vm._v("Cargando...")]), _vm._v(" "), _c("br")])]), _vm._v(" "), _c("div", {
     staticClass: "footer-certificate",
     staticStyle: {
       "text-align": "center"
@@ -6833,7 +6848,7 @@ var render = function render() {
     staticStyle: {
       right: "40%"
     }
-  }, [_vm._v(_vm._s(_vm.moment(_vm.certificate.certificate.created_at).format("L")))]), _vm._v(" "), _c("p", {
+  }, [_vm._v(_vm._s(_vm.certificate && _vm.certificate.certificate ? _vm.moment(_vm.certificate.certificate.created_at).format("L") : "Cargando..."))]), _vm._v(" "), _c("p", {
     staticStyle: {
       "border-top": "2px solid #507DBE",
       color: "#507DBE"
@@ -6857,7 +6872,7 @@ var render = function render() {
       "border-top": "2px solid #507DBE",
       color: "#507DBE"
     }
-  }, [_vm._v("Coordinador de Certificación")]), _vm._v(" "), _vm._m(2)])])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("Coordinador de Certificación")]), _vm._v(" "), _vm._m(3)])])]), _vm._v(" "), _c("div", {
     staticStyle: {
       "padding-top": "5%"
     }
@@ -6866,17 +6881,33 @@ var render = function render() {
     staticStyle: {
       color: "#507DBE"
     }
-  }, [_vm._v(" Cert- No." + _vm._s(_vm.certificate.certificate.id) + "\n            ")])]), _vm._v(" "), _vm._m(3)])])]), _vm._v(" "), _c("div", {
+  }, [_vm._v(" Cert- No." + _vm._s(_vm.certificate && _vm.certificate.certificate ? _vm.certificate.certificate.id : "Cargando...") + "\n            ")])]), _vm._v(" "), _vm._m(4)])])]), _vm._v(" "), _c("div", {
     staticClass: "d-flex justify-content-center"
-  }, [_c("a", {
+  }, [_vm.certificate && _vm.certificate.urlDownload ? _c("a", {
     staticClass: "btn btn-primary mt-3",
     attrs: {
       href: _vm.certificate.urlDownload,
       target: "_blank"
     }
-  }, [_vm._v("Descargar\n        certificado")])])])]);
+  }, [_vm._v("Descargar\n        certificado")]) : _c("button", {
+    staticClass: "btn btn-secondary mt-3",
+    attrs: {
+      disabled: ""
+    }
+  }, [_vm._v("Cargando certificado...")])])])]);
 };
 var staticRenderFns = [function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", {
+    staticClass: "spinner-border text-primary",
+    attrs: {
+      role: "status"
+    }
+  }, [_c("span", {
+    staticClass: "sr-only"
+  }, [_vm._v("Cargando certificado...")])]);
+}, function () {
   var _vm = this,
     _c = _vm._self._c;
   return _c("div", {
@@ -8705,7 +8736,7 @@ var render = function render() {
     staticClass: "mr-2"
   }, [_vm._m(1), _vm._v(" "), _vm.progress != 100 ? _c("div", {
     staticClass: "col-9"
-  }, [_vm._m(2)]) : _vm._e(), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 2 ? _c("div", [_c("final-survey-component")], 1) : _c("div", [_vm.certificate == 1 ? _c("div") : _vm._e(), _vm._v(" "), _c("certificate-component")], 1)]) : _c("div", {
+  }, [_vm._m(2)]) : _vm._e(), _vm._v(" "), _vm.currentLesson.enlist.status_lesson_id == 2 ? _c("div", [_c("final-survey-component")], 1) : _c("div", [_vm.include_certificate == 1 ? _c("div") : _vm._e(), _vm._v(" "), _c("certificate-component")], 1)]) : _c("div", {
     staticClass: "mr-2"
   }, [_c("div", {
     staticClass: "mr-2",
@@ -9063,10 +9094,10 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
       state.last_position = val;
     },
     setCertificate: function setCertificate(state, certificate) {
-      state.certificate.certificate = certificate.certificate;
-      state.certificate.user = certificate.user;
-      state.certificate.course = certificate.course;
-      state.certificate.urlDownload = "".concat(window.location.origin, "/certificate/download/").concat(this.state.enlist_id);
+      state.certificate.certificate = certificate.certificate || null;
+      state.certificate.user = certificate.user || null;
+      state.certificate.course = certificate.course || null;
+      state.certificate.urlDownload = certificate.certificate ? "".concat(window.location.origin, "/certificate/download/").concat(this.state.enlist_id) : null;
     },
     setClientProgress: function setClientProgress(state, progress) {
       state.progress = progress;
@@ -9138,6 +9169,14 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
     getCertificate: function getCertificate(context) {
       axios.get("".concat(window.location.origin, "/api/get/certificate/").concat(this.state.enlist_id)).then(function (response) {
         context.commit("setCertificate", response.data);
+      })["catch"](function (error) {
+        console.error("Error al obtener el certificado:", error);
+        // Set null certificate data when error occurs
+        context.commit("setCertificate", {
+          certificate: null,
+          course: null,
+          user: null
+        });
       });
     },
     approvedLesson: function approvedLesson(_ref3, toast) {

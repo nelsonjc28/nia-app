@@ -143,6 +143,14 @@ const store = new Vuex.Store({
                 .then(function (response) {
                     context.commit('setCertificate', response.data)
                 })
+                .catch(function (error) {
+                    console.error("Error al obtener el certificado:", error);
+                    context.commit("setCertificate", {
+                        certificate: null,
+                        course: null,
+                        user: null
+                    });
+                });
         },
 
         approvedLesson({ context, dispatch, commit }, toast) {
