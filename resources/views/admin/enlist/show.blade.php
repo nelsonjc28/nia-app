@@ -38,6 +38,12 @@
                 {{ session('success') }}
             </div>
         @endif
+        
+        @if (session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
         <!-- Card header END -->
 
         <!-- Card body START -->
@@ -46,7 +52,28 @@
                 // dd($data);
             @endphp
             @if (array_key_exists('user', $data))
-                <h3>{{ $data['user']->fullname . ' - ' . $data['course']->title }}</h3>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3>{{ $data['user']->fullname . ' - ' . $data['course']->title }}</h3>
+                    
+                    @if ($data['can_approve_last_lesson'])
+                        <div class="alert alert-info d-flex align-items-center" style="margin-bottom: 0;">
+                            <div class="me-3">
+                                <i class="fas fa-graduation-cap me-2"></i>
+                                <strong>¡Solo falta la última lección!</strong><br>
+                                <small>{{ $data['can_approve_last_lesson']['lesson_title'] }}</small>
+                                @if ($data['can_approve_last_lesson']['includes_certificate'])
+                                    <br><small class="text-success"><i class="fas fa-certificate me-1"></i>Se generará certificado</small>
+                                @endif
+                            </div>
+                            <form method="POST" action="{{ route('enlist.approveLastLesson', request()->route('id')) }}" class="d-inline" id="approve-last-lesson-form">
+                                @csrf
+                                <button type="button" class="btn btn-success btn-sm btn-approve-last-lesson">
+                                    <i class="fas fa-check me-1"></i>Aprobar Última Lección
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+                </div>
             @endif
         </div>
 
@@ -203,6 +230,42 @@
             setTimeout(function() {
                 $('.alert-success').fadeOut('fast');
             }, 5000);
+
+            // SweetAlert para aprobar última lección
+            @if ($data['can_approve_last_lesson'])
+            $('.btn-approve-last-lesson').on('click', function() {
+                const form = $('#approve-last-lesson-form');
+                const lessonTitle = '{{ $data["can_approve_last_lesson"]["lesson_title"] }}';
+                const includesCertificate = {{ $data['can_approve_last_lesson']['includes_certificate'] ? 'true' : 'false' }};
+                
+                let confirmText = `¿Estás seguro de que deseas aprobar "${lessonTitle}"?`;
+                if (includesCertificate) {
+                    confirmText += '\n\n🎓 Se generará automáticamente el certificado.';
+                }
+
+                Swal.fire({
+                    title: '¡Aprobar Última Lección!',
+                    text: confirmText,
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#28a745',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: '<i class="fas fa-check me-1"></i>Sí, aprobar',
+                    cancelButtonText: '<i class="fas fa-times me-1"></i>Cancelar',
+                    reverseButtons: true,
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-secondary'
+                    },
+                    buttonsStyling: false
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Enviar formulario directamente sin loading adicional
+                        form.submit();
+                    }
+                });
+            });
+            @endif
         })
     </script>
 @endsection

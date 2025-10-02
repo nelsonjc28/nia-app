@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use App\Models\Enlist;
 use App\Models\EnlistLesson;
 use App\Models\Course;
@@ -18,15 +19,17 @@ use App\Models\Certificate;
 use App\Models\Lesson;
 use App\Models\ActivityNotification;
 use App\Models\AnotherFile;
+use App\Models\Category;
 use App\Models\Image;
 use App\Models\Compressed;
 use App\Models\Pdf;
-use App\Models\Response as Questions;
+use App\Models\Response as QuestionsResponse;
 use App\Notifications\InstructorEvaluatedActivity;
-use Response;
 use App\Notifications\UserAnsweredActivity;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 class EnlistController extends Controller
 {
@@ -123,6 +126,9 @@ class EnlistController extends Controller
 
     public function show($id)
     {
+        // Verificar si solo falta aprobar la última lección
+        $data['can_approve_last_lesson'] = $this->checkIfCanApproveLastLesson($id);
+
         $data['enlist_lessons_all'] = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get();
 
         $data['lessons'] = EnlistLesson::with('lesson', 'enlist', 'statusLesson', 'activityNotification')->where('enlist_id', $id)->get()->map(function ($item) {
@@ -161,7 +167,7 @@ class EnlistController extends Controller
             }
             if ($data['activity']->activity_type_id == '2') {
                 $data['answer'] = 'seleccion';
-                $data['questions'] = Questions::where('activity_id', $data['activity']->id)->get();
+                $data['questions'] = QuestionsResponse::where('activity_id', $data['activity']->id)->get();
                 $data['comment'] = Comment::where('activity_id', $data['activity']->id)->where('user_id', $data['user']->id)->orderBy('created_at', 'desc')->first();
                 $data['responses'] = [];
                 $data['correct_responses'] = [];
@@ -303,5 +309,196 @@ class EnlistController extends Controller
         $enlist_lesson = EnlistLesson::where('id', $id)->first();
         $enlist_lesson->delete();
         return redirect()->back()->with('success', 'Enlist Lesson deleted succesfully');
+    }
+
+    /**
+     * Verifica si solo falta aprobar la última lección
+     * Retorna información sobre la lección que se puede aprobar
+     */
+    public function checkIfCanApproveLastLesson($enlistId)
+    {
+        try {
+            // Obtener todas las lecciones del enlist
+            $allLessons = EnlistLesson::with(['lesson', 'enlist.course'])
+                ->where('enlist_id', $enlistId)
+                ->get();
+
+
+            Log::info("Verificando si se puede aprobar última lección", [
+                'enlist_id' => $enlistId,
+                'total_lessons_found' => $allLessons->count()
+            ]);
+
+            if ($allLessons->isEmpty()) {
+                Log::info("No hay lecciones para este enlist", ['enlist_id' => $enlistId]);
+                return null;
+            }
+
+            // Contar lecciones aprobadas y totales
+            $totalLessons = $allLessons->count();
+            $approvedLessons = $allLessons->where('status_lesson_id', 1)->count(); // 1 = APROBADO
+            $pendingLessons = $allLessons->where('status_lesson_id', '!=', 1);
+            $pendingCount = $totalLessons - $approvedLessons;
+
+            Log::info("Estado de lecciones", [
+                'enlist_id' => $enlistId,
+                'total_lessons' => $totalLessons,
+                'approved_lessons' => $approvedLessons,
+                'pending_count' => $pendingCount
+            ]);
+
+            Log::info("Verificación de condiciones para mostrar botón", [
+                'enlist_id' => $enlistId,
+                'pending_count' => $pendingCount,
+                'condition_met' => $pendingCount === 1
+            ]);
+
+            // Verificar si solo falta 1 lección por aprobar
+            if ($pendingCount === 1) {
+
+                // Obtener la última lección (por posición)
+                $lastLesson = $allLessons->sortBy('lesson.position')->last();
+                $pendingLesson = $pendingLessons->first();
+
+                Log::info("Verificando si la lección pendiente es la última", [
+                    'enlist_id' => $enlistId,
+                    'last_lesson_id' => $lastLesson ? $lastLesson->id : 'null',
+                    'last_lesson_position' => $lastLesson ? $lastLesson->lesson->position : 'null',
+                    'pending_lesson_id' => $pendingLesson ? $pendingLesson->id : 'null',
+                    'pending_lesson_position' => $pendingLesson ? $pendingLesson->lesson->position : 'null'
+                ]);
+
+                // Verificar que la lección pendiente sea efectivamente la última
+                if ($pendingLesson && $lastLesson && $pendingLesson->id === $lastLesson->id) {
+
+                    $result = [
+                        'can_approve' => true,
+                        'enlist_lesson_id' => $pendingLesson->id,
+                        'lesson_title' => $pendingLesson->lesson->title ?? 'Última lección',
+                        'user_name' => $pendingLesson->enlist->user->name ?? 'Usuario',
+                        'course_title' => $pendingLesson->enlist->course->title ?? 'Curso',
+                        'includes_certificate' => $pendingLesson->enlist->course->includes_certificate ?? false
+                    ];
+
+                    Log::info("Se puede aprobar la última lección", [
+                        'enlist_id' => $enlistId,
+                        'result' => $result
+                    ]);
+
+                    return $result;
+                } else {
+                    Log::info("La lección pendiente NO es la última", [
+                        'enlist_id' => $enlistId,
+                        'pending_is_last' => $pendingLesson && $lastLesson ? ($pendingLesson->id === $lastLesson->id) : 'false'
+                    ]);
+                }
+            } else {
+                Log::info("No se cumple la condición de solo 1 lección pendiente", [
+                    'enlist_id' => $enlistId,
+                    'pending_count' => $pendingCount
+                ]);
+            }
+
+            return null;
+        } catch (\Exception $e) {
+            Log::error("Error verificando si se puede aprobar última lección: " . $e->getMessage(), [
+                'enlist_id' => $enlistId,
+                'trace' => $e->getTraceAsString()
+            ]);
+            return null;
+        }
+    }
+
+    /**
+     * Aprueba la última lección manualmente y genera el certificado
+     */
+    public function approveLastLesson(Request $request, $enlistId)
+    {
+        try {
+            DB::beginTransaction();
+            
+            Log::info("Iniciando aprobación de última lección", ['enlist_id' => $enlistId]);
+            
+            // Verificar que solo hay una lección pendiente y es la última
+            $enlist = Enlist::findOrFail($enlistId);
+            $course = $enlist->course;
+            
+            // Obtener todas las lecciones del curso
+            $totalLessons = $course->lessons()->count();
+            
+            // Obtener lecciones del enlist
+            $enlistLessons = EnlistLesson::where('enlist_id', $enlistId)->get();
+            
+            // Verificar que hay exactamente una lección pendiente
+            $pendingLessons = $enlistLessons->where('status_lesson_id', 2); // PENDIENTE
+            
+            if ($pendingLessons->count() !== 1) {
+                Log::warning("No se puede aprobar: debe haber exactamente 1 lección pendiente", [
+                    'enlist_id' => $enlistId,
+                    'pending_count' => $pendingLessons->count()
+                ]);
+                return redirect()->route('enlist.show', $enlistId)
+                    ->with('error', 'No se puede aprobar esta lección en este momento.');
+            }
+            
+            $pendingLesson = $pendingLessons->first();
+            
+            // Verificar que la lección pendiente es la última del curso
+            $lastLesson = $course->lessons()->orderBy('position', 'desc')->first();
+            
+            if ($pendingLesson->lesson_id !== $lastLesson->id) {
+                Log::warning("La lección pendiente no es la última del curso", [
+                    'enlist_id' => $enlistId,
+                    'pending_lesson_id' => $pendingLesson->lesson_id,
+                    'last_lesson_id' => $lastLesson->id
+                ]);
+                return redirect()->route('enlist.show', $enlistId)
+                    ->with('error', 'Solo se puede aprobar la última lección del curso.');
+            }
+            
+            // Aprobar la lección
+            $pendingLesson->status_lesson_id = 1; // APROBADO
+            $pendingLesson->save();
+            
+            Log::info("Lección aprobada exitosamente", [
+                'enlist_id' => $enlistId,
+                'lesson_id' => $pendingLesson->lesson_id
+            ]);
+            
+            // Crear notificación de actividad
+            ActivityNotification::create([
+                'user_id' => $enlist->user_id,
+                'enlist_id' => $enlistId,
+                'enlist_lesson_id' => $pendingLesson->id,
+                'type' => 'lesson_approved',
+                'message' => 'Tu lección "' . $lastLesson->title . '" ha sido aprobada.',
+                'is_read' => false,
+            ]);
+            
+            // Generar certificado si el curso lo incluye
+            if ($course->includes_certificate) {
+                Log::info("Generando certificado", ['enlist_id' => $enlistId]);
+                $this->certificate($pendingLesson);
+            }
+            
+            DB::commit();
+            
+            Log::info("Aprobación completada exitosamente", ['enlist_id' => $enlistId]);
+            
+            return redirect()->route('enlist.show', $enlistId)
+                ->with('success', 'Lección aprobada exitosamente.' . ($course->includes_certificate ? ' Certificado generado.' : ''));
+                
+        } catch (\Exception $e) {
+            DB::rollback();
+            
+            Log::error("Error al aprobar lección", [
+                'enlist_id' => $enlistId,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+            
+            return redirect()->route('enlist.show', $enlistId)
+                ->with('error', 'Error al aprobar la lección: ' . $e->getMessage());
+        }
     }
 }

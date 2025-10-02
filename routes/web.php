@@ -185,6 +185,7 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::get('/enlists/{id}', [EnlistAdminController::class, 'index'])->name('enlist');
     Route::DELETE('/enlists/destroy/{id}', [EnlistAdminController::class, 'delete'])->name('enlist.delete');
     Route::get('/enlists/show/{id}', [EnlistAdminController::class, 'show'])->name('enlist.show');
+    Route::post('/enlists/approve-last-lesson/{id}', [EnlistAdminController::class, 'approveLastLesson'])->name('enlist.approveLastLesson');
     Route::DELETE('/enlists-lesson/destroy/{id}', [EnlistAdminController::class, 'deleteLesson'])->name('enlist_lesson.delete');
     Route::get('/enlists-lesson/evaluar/{id}', [EnlistAdminController::class, 'evaluarEnlistLesson'])->name('enlist_lesson.evaluar');
     Route::post('/save/evaluar/{id}', [EnlistAdminController::class, 'saveEvaluar'])->name('save.evaluar');

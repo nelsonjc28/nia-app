@@ -448,16 +448,8 @@ class NiaSyncController extends Controller
      */
     private function getRedirectUrlByRole($roleId)
     {
-        switch ($roleId) {
-            case 1: // Admin
-                return '/admin/dashboard';
-            case 2: // Instructor
-                return '/instructor/dashboard';
-            case 3: // Estudiante
-                return '/home';
-            default:
-                return '/home';
-        }
+        // Todos los usuarios van a la sección de fotos
+        return '/image/front';
     }
 
     /**

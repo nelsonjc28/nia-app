@@ -73,12 +73,13 @@ class HomeController extends Controller
             });
             // dd($coursesSearch);
         }
-        $categories = Category::select(['id', 'icon', 'name', 'password']);
-        if (Auth::check()) {
-            if (Auth::user()->category_id != null) {
-                $categories->where('id', Auth::user()->category_id);
-            }
-        }
+        $categories = Category::select(['id', 'icon', 'name', 'password'])->with('subcategories');
+        // Comentamos la lógica que filtraba las categorías para que siempre se muestren
+        // if (Auth::check()) {
+        //     if (Auth::user()->category_id != null) {
+        //         $categories->where('id', Auth::user()->category_id);
+        //     }
+        // }
         $categories = $categories->get();
 
         return view('home', compact('courses', 'categories', 'search', 'coursesSearch'));
