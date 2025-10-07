@@ -294,7 +294,7 @@ class EnlistController extends Controller
         if (get_class($masReciente) == "App\Models\AnotherFile") {
             $filepath = public_path('courses/student_file/' . $masReciente->url);
         }
-        return Response::download($filepath);
+        return response()->download($filepath);
     }
 
     public function delete($id)
