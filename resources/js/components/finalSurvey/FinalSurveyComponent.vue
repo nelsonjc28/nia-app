@@ -386,97 +386,66 @@
     </div>
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
-export default {
-    data() {
-        return {
-            finalSurvey: {
-                q1: null,
-                q2: null,
-                q3: null,
-                q3_explanation: null,
-                q4: null,
-                q4_explanation: null,
-                q5: null,
-                q5_explanation: null,
-                q6: null,
-                q6_explanation: null,
-                q7: null,
-                q7_explanation: null,
-                q8: null,
-                q8_explanation: null,
-                q9: null,
-                q9_explanation: null,
-                q10: null,
-            },
-        };
-    },
-    onMounted() {
-        this.validate();
-    },
-    mounted() {
+<script setup>
+import { ref, reactive, onMounted } from 'vue';
+import { useLessonStore } from '../../store/store';
+import { useToast } from 'vue-toastification';
 
-    },
-    methods: {
-        ...mapMutations(["setCurrentLessons"]),
-        validate() {
-            var forms = document.querySelectorAll('.requires-validation')
+const store = useLessonStore();
+const toast = useToast();
 
-            // Loop over them and prevent submission
-            Array.prototype.slice.call(forms)
-                .forEach(function (form) {
-                    form.addEventListener('submit', function (event) {
-                        if (!form.checkValidity()) {
-                            event.preventDefault()
-                            event.stopPropagation()
-                        }
-                        console.log('se ejecuto')
-                        form.classList.add('was-validated')
-                    }, false)
-                })
-        },
-        savefinalSurvey() {
+const finalSurvey = reactive({
+    q1: null,
+    q2: null,
+    q3: null,
+    q3_explanation: null,
+    q4: null,
+    q4_explanation: null,
+    q5: null,
+    q5_explanation: null,
+    q6: null,
+    q6_explanation: null,
+    q7: null,
+    q7_explanation: null,
+    q8: null,
+    q8_explanation: null,
+    q9: null,
+    q9_explanation: null,
+    q10: null,
+});
 
-            if (
-                this.finalSurvey.q1 != null &&
-                this.finalSurvey.q2 != null &&
-                this.finalSurvey.q3 != null &&
-                this.finalSurvey.q3_explanation != null &&
-                this.finalSurvey.q4 != null &&
-                this.finalSurvey.q4_explanation != null &&
-                this.finalSurvey.q5 != null &&
-                this.finalSurvey.q5_explanation != null &&
-                this.finalSurvey.q6 != null &&
-                this.finalSurvey.q6_explanation != null &&
-                this.finalSurvey.q7 != null &&
-                this.finalSurvey.q7_explanation != null &&
-                this.finalSurvey.q8 != null &&
-                this.finalSurvey.q8_explanation != null &&
-                this.finalSurvey.q9 != null &&
-                this.finalSurvey.q9_explanation != null &&
-                this.finalSurvey.q10 != null
-            ) {
-                console.log('se cumpliko el if');
-
-                this.$store.dispatch("saveFinalSurvey", {
-                    response: this.finalSurvey,
-                    toast: this.$notify,
-                });
-            } else {
-                this.$notify({
-                    group: 'foo',
-                    title: 'Error',
-                    text: 'Debe responder a la actividad',
-                    type: 'danger',
-                });
+const validate = () => {
+    const forms = document.querySelectorAll('.requires-validation');
+    Array.prototype.slice.call(forms).forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
             }
-        },
-    },
-    computed: {
-        ...mapState(["enlist_id", "currentLesson"]),
-    },
+            form.classList.add('was-validated');
+        }, false);
+    });
 };
+
+const savefinalSurvey = async () => {
+    const requiredFields = [
+        'q1', 'q2', 'q3', 'q3_explanation', 'q4', 'q4_explanation',
+        'q5', 'q5_explanation', 'q6', 'q6_explanation', 'q7', 'q7_explanation',
+        'q8', 'q8_explanation', 'q9', 'q9_explanation', 'q10'
+    ];
+    
+    const allFieldsFilled = requiredFields.every(field => finalSurvey[field] !== null);
+    
+    if (allFieldsFilled) {
+        await store.saveFinalSurvey(finalSurvey, toast);
+    } else {
+        toast.error('Debe responder todas las preguntas');
+    }
+};
+
+onMounted(() => {
+    validate();
+});
 </script>
 
 <style lang="scss" scoped>

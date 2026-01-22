@@ -71,61 +71,34 @@
           certificado</a>
         <button v-else class="btn btn-secondary mt-3" disabled>Cargando certificado...</button>
       </div>
-      </div>
     </div>
   </section>
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
-import finalSurveyComponent from "../finalSurvey/FinalSurveyComponent.vue";
-export default {
-  components: {
-    finalSurveyComponent,
-  },
-  data() {
-    return {
-      image: `${window.location.origin}/default/firma-coordinador.png`,
-    };
-  },
-  mounted() {
-    this.$store.dispatch("getCertificate");
-  },
-  methods: {
-    ...mapMutations(["setCurrentLessons"]),
+<script setup>
+import { ref, computed, onMounted } from 'vue';
+import { useLessonStore } from '../../store/store';
+import dayjs from 'dayjs';
 
-    loadCourse() {
-      let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
-      let enlist_id = this.$store.state.currentLesson.enlist.enlist_id;
+const store = useLessonStore();
+const image = ref(`${window.location.origin}/default/firma-coordinador.png`);
 
-      let lessonTitle = '';
+const isLoading = computed(() => {
+  return !store.certificate || !store.certificate.user || !store.certificate.course;
+});
 
-      console.log(lessonTitle);
-      console.log('El curso ha finalizado');
-      if (status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position) {
+const certificate = computed(() => store.certificate);
+const currentLesson = computed(() => store.currentLesson);
+const progress = computed(() => store.progress);
 
-        console.log('se ejecuto')
-        axios.get(`${window.location.origin}/api/lesson/get/course/${enlist_id}`)
-          .then((response) => {
-            this.include_certificate = response.data.includes_certificate;
-            console.log(this.include_certificate);
-          })
+const moment = (date) => dayjs(date);
 
-      }
-    }
-  },
-  computed: {
-    ...mapState(["enlist_id", "currentLesson", "certificate"]),
-    
-    isLoading() {
-      return !this.certificate || !this.certificate.user || !this.certificate.course;
-    },
-    
-    certificateData() {
-      return this.certificate || { user: null, course: null, certificate: null };
-    }
-  },
-};
+onMounted(async () => {
+  // Solo cargar el certificado si el curso está al 100%
+  if (progress.value === 100) {
+    await store.getCertificate();
+  }
+});
 </script>
 
 <style lang="scss" scoped>

@@ -2,131 +2,103 @@
     <div class="row">
         <div class="col-md-12 d-flex justify-content-center mt-4">
             <div class="col-md-9">
-                <!-- Title -->
                 <div class="mb-3">
                     <label for="formFile" class="form-label">Archivo adjunto</label>
-                    <input class="form-control" type="file" id="formFile" ref="uploadFile" @change="uploadFile">
+                    <input class="form-control" type="file" id="formFile" ref="uploadFileRef" @change="handleFileUpload">
                 </div>
             </div>
-            <div class="col-md-1" v-if="isUpploadFile">
-                <a :href="uploadedFileUrl" class="btn btn-success next-btn mb-0" style="margin: 30px;"><i
-                        class="fas fa-download"></i></a>
+            <div class="col-md-1" v-if="isUploadedFile">
+                <a :href="uploadedFileUrl" class="btn btn-success next-btn mb-0" style="margin: 30px;">
+                    <i class="fas fa-download"></i>
+                </a>
             </div>
-
         </div>
         <div class="d-flex justify-content-center row">
             <div class="col-md-2 me-4">
-                <button class="btn btn-primary mt-3" @click="submitFile()"
-                    :disabled="currentLesson.enlist.status_lesson_id == 3 || currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Guardar</button>
-
+                <button 
+                    class="btn btn-primary mt-3" 
+                    @click="submitFile"
+                    :disabled="![2, 3, 4].includes(store.currentLesson.enlist.status_lesson_id)"
+                >
+                    Guardar
+                </button>
             </div>
             <div class="col-md-2">
-                <button class="btn btn-success mt-3" @click="sendFile()"
-                    :disabled="currentLesson.enlist.status_lesson_id == 3 || currentLesson.enlist.status_lesson_id == 2 || currentLesson.enlist.status_lesson_id == 4 ? false : true">Enviar</button>
+                <button 
+                    class="btn btn-success mt-3" 
+                    @click="sendFile"
+                    :disabled="![2, 3, 4].includes(store.currentLesson.enlist.status_lesson_id)"
+                >
+                    Enviar
+                </button>
             </div>
-
         </div>
-        <!-- <div class="d-flex justify-content-center">
-            <button class="btn btn-primary mt-3" @click="submitFile()">Guardar</button>
-
-        </div> -->
     </div>
-
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
-import 'quill/dist/quill.core.css'
-import 'quill/dist/quill.snow.css'
-/*import 'quill/dist/quill.bubble.css' */
-import { quillEditor } from 'vue-quill-editor'
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useLessonStore } from '../../../store/store';
+import { useToast } from 'vue-toastification';
+import axios from 'axios';
 
-export default {
-    components: {
-        'editorComponent': quillEditor,
-    },
-    data() {
-        return {
-            file: [],
-            isUpploadFile: false,
-            uploadedFileUrl: '',
-            attempts: [],
-            hit: [],
-        };
-    },
-    mounted() {
-        this.loadResponse();
-        this.loadFile();
-    },
-    methods: {
-        ...mapMutations(["setCurrentLessons"]),
-        uploadFile() {
-            this.file = this.$refs.uploadFile.files[0];
-        },
-        submitFile() {
-            const formData = new FormData();
-            if (this.file.length == 0) {
-                this.$notify({
-                    group: "foo",
-                    title: "Error!",
-                    text: "Debes adjuntar un archivo dentro del campo",
-                    type: "error",
-                });
-            } else {
-                formData.append('file', this.file);
-                this.$store.dispatch('submitFile', {
-                    file: formData,
-                    toast: this.$notify
-                });
-            }
+const store = useLessonStore();
+const toast = useToast();
+const file = ref(null);
+const isUploadedFile = ref(false);
+const uploadedFileUrl = ref('');
+const uploadFileRef = ref(null);
 
-        },
-        sendFile() {
-
-            const formData = new FormData();
-            if (this.file.length == 0 && this.uploadedFileUrl == '') {
-                this.$notify({
-                    group: "foo",
-                    title: "Error!",
-                    text: "Debes adjuntar un archivo dentro del campo",
-                    type: "error",
-                });
-            } else {
-                formData.append('file', this.file);
-                this.$store.dispatch('sendFile', {
-                    file: formData,
-                    toast: this.$notify
-                });
-            }
-        },
-        loadResponse() {
-            let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
-            let enlist_id = this.$store.state.currentLesson.enlist.id;
-
-            if (status_lesson_id == 2) {
-                this.$store.commit('setIsDisabledButtonNext', true);
-            } else {
-                this.$store.commit('setIsDisabledButtonNext', false);
-            }
-        },
-        loadFile() {
-            let enlist_id = this.$store.state.currentLesson.enlist.id;
-
-            axios.get(`${window.location.origin}/api/lesson/get/response/file/${enlist_id}`)
-                .then((response) => {
-                    console.log(response.data.hasOwnProperty('id'));
-                    if (response.data.hasOwnProperty('id')) {
-                        this.uploadedFileUrl = window.location.origin + '/download/activity/file/' + enlist_id;
-                        this.isUpploadFile = true;
-                    }
-
-                })
-        }
-    },
-    computed: {
-        ...mapState(["position", "currentLesson"]),
-    },
+const handleFileUpload = () => {
+    file.value = uploadFileRef.value.files[0];
 };
+
+const submitFile = async () => {
+    if (!file.value) {
+        toast.error('Debes adjuntar un archivo dentro del campo');
+        return;
+    }
+    
+    const formData = new FormData();
+    formData.append('file', file.value);
+    await store.submitFile(formData, toast);
+};
+
+const sendFile = async () => {
+    if (!file.value && uploadedFileUrl.value === '') {
+        toast.error('Debes adjuntar un archivo dentro del campo');
+        return;
+    }
+    
+    const formData = new FormData();
+    formData.append('file', file.value);
+    await store.sendFile(formData, toast);
+};
+
+const loadResponse = () => {
+    const status_lesson_id = store.currentLesson.enlist.status_lesson_id;
+    
+    if (status_lesson_id == 2) {
+        store.setIsDisabledButtonNext(true);
+    } else {
+        store.setIsDisabledButtonNext(false);
+    }
+};
+
+const loadFile = async () => {
+    const enlist_id = store.currentLesson.enlist.id;
+    
+    const response = await axios.get(`${window.location.origin}/api/lesson/get/response/file/${enlist_id}`);
+    if (response.data.hasOwnProperty('id')) {
+        uploadedFileUrl.value = window.location.origin + '/download/activity/file/' + enlist_id;
+        isUploadedFile.value = true;
+    }
+};
+
+onMounted(() => {
+    loadResponse();
+    loadFile();
+});
 </script>
 
 <style lang="scss" scoped>

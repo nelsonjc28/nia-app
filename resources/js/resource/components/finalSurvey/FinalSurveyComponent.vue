@@ -313,67 +313,58 @@
   </div>
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
-export default {
-  data() {
-    return {
-      finalSurvey: {
-        q1: null,
-        q2: null,
-        q3: null,
-        q3_explanation: null,
-        q4: null,
-        q4_explanation: null,
-        q5: null,
-        q5_explanation: null,
-        q6: null,
-        q6_explanation: null,
-        q7: null,
-        q7_explanation: null,
-        q8: null,
-        q8_explanation: null,
-        q9: null,
-        q9_explanation: null,
-        q10: null
-      }
-    };
-  },
-  mounted() {
+<script setup>
+import { reactive } from 'vue';
+import { useToast } from 'vue-toastification';
+import { useLessonStore } from '../../store/store';
 
-  },
-  methods: {
-    ...mapMutations(["setCurrentLessons"]),
-    savefinalSurvey() {
-      if (this.finalSurvey.q1 != null &&
-        this.finalSurvey.q2 != null &&
-        this.finalSurvey.q3 != null &&
-        this.finalSurvey.q3_explanation != null &&
-        this.finalSurvey.q4 != null &&
-        this.finalSurvey.q4_explanation != null &&
-        this.finalSurvey.q5 != null &&
-        this.finalSurvey.q5_explanation != null &&
-        this.finalSurvey.q6 != null &&
-        this.finalSurvey.q6_explanation != null &&
-        this.finalSurvey.q7 != null &&
-        this.finalSurvey.q7_explanation != null &&
-        this.finalSurvey.q8 != null &&
-        this.finalSurvey.q8_explanation != null &&
-        this.finalSurvey.q9 != null &&
-        this.finalSurvey.q9_explanation != null &&
-        this.finalSurvey.q10 != null) {
-        this.$store.dispatch('saveFinalSurvey', {
-          response: this.finalSurvey,
-           toast: this.$toastr
-        });
-      } else {
-        this.$toastr.e("Debe responder a la actividad");
-      }
-    },
-  },
-  computed: {
-    ...mapState(["enlist_id", "currentLesson"]),
-  },
+const store = useLessonStore();
+const toast = useToast();
+
+const finalSurvey = reactive({
+    q1: null,
+    q2: null,
+    q3: null,
+    q3_explanation: null,
+    q4: null,
+    q4_explanation: null,
+    q5: null,
+    q5_explanation: null,
+    q6: null,
+    q6_explanation: null,
+    q7: null,
+    q7_explanation: null,
+    q8: null,
+    q8_explanation: null,
+    q9: null,
+    q9_explanation: null,
+    q10: null
+});
+
+const savefinalSurvey = async () => {
+    const isComplete = finalSurvey.q1 != null &&
+        finalSurvey.q2 != null &&
+        finalSurvey.q3 != null &&
+        finalSurvey.q3_explanation != null &&
+        finalSurvey.q4 != null &&
+        finalSurvey.q4_explanation != null &&
+        finalSurvey.q5 != null &&
+        finalSurvey.q5_explanation != null &&
+        finalSurvey.q6 != null &&
+        finalSurvey.q6_explanation != null &&
+        finalSurvey.q7 != null &&
+        finalSurvey.q7_explanation != null &&
+        finalSurvey.q8 != null &&
+        finalSurvey.q8_explanation != null &&
+        finalSurvey.q9 != null &&
+        finalSurvey.q9_explanation != null &&
+        finalSurvey.q10 != null;
+
+    if (isComplete) {
+        await store.saveFinalSurvey({ response: finalSurvey, toast });
+    } else {
+        toast.error('Debe responder a la actividad');
+    }
 };
 </script>
 

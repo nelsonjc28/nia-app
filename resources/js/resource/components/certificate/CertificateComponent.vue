@@ -67,49 +67,24 @@
   </section>
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
-import finalSurveyComponent from "../finalSurvey/FinalSurveyComponent.vue";
-export default {
-  components: {
-    finalSurveyComponent,
-  },
-  data() {
-    return {
-      image: `${window.location.origin}/default/firma-coordinador.png`,
-    };
-  },
-  mounted() {
-    this.$store.dispatch("getCertificate");
-  },
-  methods: {
-    ...mapMutations(["setCurrentLessons"]),
+<script setup>
+import { ref, onMounted, computed } from 'vue';
+import { useLessonStore } from '../../store/store';
+import moment from 'moment';
 
-    loadCourse() {
-      let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
-      let enlist_id = this.$store.state.currentLesson.enlist.enlist_id;
+const store = useLessonStore();
+const image = ref(`${window.location.origin}/default/firma-coordinador.png`);
 
-      let lessonTitle = '';
+const certificate = computed(() => store.certificate);
+const currentLesson = computed(() => store.currentLesson);
+const progress = computed(() => store.progress);
 
-      console.log(lessonTitle);
-      console.log('El curso ha finalizado');
-      if (status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position) {
-
-        console.log('se ejecuto')
-        axios.get(`${window.location.origin}/api/lesson/get/course/${enlist_id}`)
-          .then((response) => {
-            this.include_certificate = response.data.includes_certificate;
-            console.log(this.include_certificate);
-          })
-
-      }
+onMounted(async () => {
+    // Solo cargar el certificado si el curso está al 100%
+    if (progress.value === 100) {
+        await store.getCertificate();
     }
-  },
-  computed: {
-    ...mapState(["enlist_id", "currentLesson", "certificate"
-    ]),
-  },
-};
+});
 </script>
 
 <style lang="scss" scoped>

@@ -59,14 +59,14 @@
                     <!-- Check box -->
                     <div class="mb-4 d-flex justify-content-center mb-4">
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="exampleCheck1">
-                            <label class="form-check-label" for="exampleCheck1">Recuerdame</label>
+                            <input type="checkbox" class="form-check-input" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                            <label class="form-check-label" for="remember">Recuerdame</label>
                         </div>
                     </div>
                     <!-- Button -->
                     <div class="align-items-center mt-0">
                         <div class="d-grid">
-                            <button type="submit" class="btn btn-primary mb-0" type="button">Iniciar Sesión</button>
+                            <button type="submit" class="btn btn-primary mb-0">Iniciar Sesión</button>
                         </div>
                     </div>
                     <div class="mb-4 d-flex justify-content-center my-4">

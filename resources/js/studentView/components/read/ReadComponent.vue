@@ -1,36 +1,34 @@
 <template>
   <section class="container">
-    <div v-if="typeof currentLesson.lesson.lessonContent.title === 'object'">
+    <div v-if="typeof store.currentLesson.lesson.lessonContent.title === 'object'">
       <h3 class="text-primary">
-        {{ currentLesson.lesson.lessonContent.title.es }}</h3>
+        {{ store.currentLesson.lesson.lessonContent.title.es }}
+      </h3>
       <br />
       <p class="font-weigth-bold font-italic">Instrucciones:</p>
       <div>
-        <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
+        <p>{{ store.currentLesson.lesson.lessonContent.instructions }}</p>
         <div>
-          <div class="mr-2" v-if="currentLesson.lesson.lessonContent.title.es == 'El curso ha finalizado'">
+          <div class="mr-2" v-if="store.currentLesson.lesson.lessonContent.title.es == 'El curso ha finalizado'">
             <div role="alert" class="alert alert-success">
               <h4 class="alert-heading">¡Haz terminado tu curso!</h4>
-              <p>Espera las correcciones de tu Supervisor para obtener tu certificado de terminación.
-              </p>
+              <p>Espera las correcciones de tu Supervisor para obtener tu certificado de terminación.</p>
             </div>
-            <div v-if="currentLesson.enlist.status_lesson_id == 2">
-              <final-survey-component></final-survey-component>
+            <div v-if="store.currentLesson.enlist.status_lesson_id == 2">
+              <FinalSurveyComponent />
             </div>
-            <div v-else>
-              <div v-if="include_certificate == 1">
-                <certificate-component></certificate-component>
+            <div v-else-if="store.progress === 100 && include_certificate == 1">
+              <CertificateComponent />
+            </div>
+            <div v-else-if="include_certificate == 1" class="col-9">
+              <div class="col align-self-center">
+                <p>Has llegado a la última clase, pero aún tienes clases pendientes por evaluación. Atento a las notificaciones de tu instructor</p>
+                <img class="img-fluid" src="https://media.giphy.com/media/26ufmAlKt4ne2JDnq/giphy.gif">
               </div>
             </div>
           </div>
           <div class="mr-2" v-else>
             <div class="mr-2" v-html="sanitizedHtml">
-
-              <h6>Estado de actividad</h6>
-
-              <p>
-                <i class="fas fa-check-circle"></i> Aprobada
-              </p>
             </div>
           </div>
         </div>
@@ -38,23 +36,22 @@
     </div>
     <div v-else>
       <h3 class="text-primary">
-        {{ currentLesson.lesson.lessonContent.title }}</h3>
+        {{ store.currentLesson.lesson.lessonContent.title }}
+      </h3>
       <br />
       <p class="font-weigth-bold font-italic">Instrucciones:</p>
       <div>
-        <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
+        <p>{{ store.currentLesson.lesson.lessonContent.instructions }}</p>
 
         <h6>Estado de actividad</h6>
-
         <p>
           <i class="fas fa-check-circle"></i> Aprobada
         </p>
 
-        <div class="mr-2" v-if="currentLesson.lesson.lessonContent.title == 'El curso ha finalizado'">
+        <div class="mr-2" v-if="store.currentLesson.lesson.lessonContent.title == 'El curso ha finalizado'">
           <div role="alert" class="alert alert-success">
             <h4 class="alert-heading">El curso ha finalizado!</h4>
-            <p>Gracias por haber culminado nuentro curso.
-            </p>
+            <p>Gracias por haber culminado nuentro curso.</p>
           </div>
         </div>
         <div class="mr-2" v-else>
@@ -66,51 +63,22 @@
   </section>
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
-import finalSurveyComponent from "../finalSurvey/FinalSurveyComponent.vue";
-import CertificateComponent from "../certificate/CertificateComponent.vue";
-export default {
-  components: {
-    finalSurveyComponent,
-    CertificateComponent,
-  },
-  data() {
-    return {
-      include_certificate: 0,
-    };
-  },
-  mounted() {
-    this.loadCourse();
-  },
-  methods: {
-    ...mapMutations(["setCurrentLessons"]),
+<script setup>
+import { ref, computed } from 'vue';
+import { useLessonStore } from '../../store/store';
+import FinalSurveyComponent from '../finalSurvey/FinalSurveyComponent.vue';
+import CertificateComponent from '../certificate/CertificateComponent.vue';
 
-    loadCourse() {
+const store = useLessonStore();
+const include_certificate = ref(0);
 
-      /* if (status_lesson_id == 1 && this.$store.state.position == this.$store.state.last_position) {
-
-        axios.get(`${window.location.origin}/api/lesson/get/course/${enlist_id}`)
-          .then((response) => {
-            this.include_certificate = response.data.includes_certificate;
-            console.log(this.include_certificate);
-          })
-
-      } */
+const sanitizedHtml = computed(() => {
+    try {
+        return JSON.parse(store.currentLesson.lesson.lessonResource?.content);
+    } catch (e) {
+        return store.currentLesson.lesson.lessonResource?.content;
     }
-  },
-  computed: {
-    ...mapState(["enlist_id", "currentLesson", "position", "last_position"]),
-    sanitizedHtml() {
-      try {
-        return JSON.parse(this.$store.state.currentLesson.lesson.lessonResource.content);
-      } catch (e) {
-        return this.$store.state.currentLesson.lesson.lessonResource.content;
-      }
-
-    }
-  },
-};
+});
 </script>
 
 <style lang="scss" scoped>

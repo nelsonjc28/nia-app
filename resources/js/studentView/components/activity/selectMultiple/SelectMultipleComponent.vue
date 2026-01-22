@@ -1,159 +1,52 @@
 <template>
     <div class="row">
         <div class="col-md-12 d-flex justify-content-center mt-4"
-            v-for="(selectMultiple, index) in currentLesson.lesson.selectMultiple  " :key="index">
+            v-for="(selectMultiple, index) in store.currentLesson.lesson.selectMultiple" :key="index">
             <div class="col-md-9">
-                <!-- Title -->
                 <h5 class="mb-3">{{ selectMultiple.response.question }}</h5>
 
-                <div class="row ">
-                    <!-- Feed ques item -->
+                <div class="row">
                     <div class="col-12 col-sm-6">
-                        <input type="radio" class="btn-check" :name="'ques' + index" :id="'option1' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_a == selectMultiple.responseActivity.selected_option ? true
-                        : false) : false">
-                        <label class="btn btn-outline-primary w-100" :for="'option1' + index"
-                            @click="selectOption(index, selectMultiple.response.id, selectMultiple.response.option_a)">{{
-                                selectMultiple.response.option_a
-                            }}</label>
+                        <input type="radio" class="btn-check" :name="'ques' + index" :id="'option1' + index" 
+                            :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_a == selectMultiple.responseActivity.selected_option) : false">
+                        <label class="btn btn-outline-primary w-100" :for="'option1' + index">
+                            {{ selectMultiple.response.option_a }}
+                        </label>
                     </div>
-                    <!-- Feed ques item -->
                     <div class="col-12 col-sm-6">
-                        <input type="radio" class="btn-check" :name="'ques' + index" :id="'option2' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_b == selectMultiple.responseActivity.selected_option ? true : false
-                        ) : false">
-                        <label class="btn btn-outline-primary w-100" :for="'option2' + index"
-                            @click="selectOption(index, selectMultiple.response.id, selectMultiple.response.option_b)">{{
-                                selectMultiple.response.option_b
-                            }}</label>
+                        <input type="radio" class="btn-check" :name="'ques' + index" :id="'option2' + index" 
+                            :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_b == selectMultiple.responseActivity.selected_option) : false">
+                        <label class="btn btn-outline-primary w-100" :for="'option2' + index">
+                            {{ selectMultiple.response.option_b }}
+                        </label>
                     </div>
-                    <!-- Feed ques item -->
                     <div class="col-12 col-sm-6">
-                        <input type="radio" class="btn-check" :name="'ques' + index" :id="'option3' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_c == selectMultiple.responseActivity.selected_option ? true : false
-                        ) : false">
-                        <label class="btn btn-outline-primary w-100" :for="'option3' + index"
-                            @click="selectOption(index, selectMultiple.response.id, selectMultiple.response.option_c)">{{
-                                selectMultiple.response.option_c
-                            }}</label>
+                        <input type="radio" class="btn-check" :name="'ques' + index" :id="'option3' + index" 
+                            :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_c == selectMultiple.responseActivity.selected_option) : false">
+                        <label class="btn btn-outline-primary w-100" :for="'option3' + index">
+                            {{ selectMultiple.response.option_c }}
+                        </label>
                     </div>
-                    <!-- Feed ques item -->
                     <div class="col-12 col-sm-6">
-                        <input type="radio" class="btn-check" :name="'ques' + index" :id="'option4' + index" :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_d == selectMultiple.responseActivity.selected_option ? true : false
-                        ) : false">
-                        <label class="btn btn-outline-primary w-100" :for="'option4' + index"
-                            @click="selectOption(index, selectMultiple.response.id, selectMultiple.response.option_d)">{{
-                                selectMultiple.response.option_d
-                            }}</label>
+                        <input type="radio" class="btn-check" :name="'ques' + index" :id="'option4' + index" 
+                            :checked="selectMultiple.responseActivity ? (selectMultiple.response.option_d == selectMultiple.responseActivity.selected_option) : false">
+                        <label class="btn btn-outline-primary w-100" :for="'option4' + index">
+                            {{ selectMultiple.response.option_d }}
+                        </label>
                     </div>
                 </div>
-
-                <!-- Step 1 button -->
-                <!--  <div class="d-flex justify-content-center mt-3">
-                    <button type="button" class="btn btn-primary next-btn mb-0">Next question</button>
-                </div> -->
-
             </div>
         </div>
         <div class="d-flex justify-content-center">
-            <button class="btn btn-primary mt-3" @click="saveMultiple()" disabled>Guardar</button>
+            <button class="btn btn-primary mt-3" disabled>Guardar</button>
         </div>
     </div>
-
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
-import 'quill/dist/quill.core.css'
-import 'quill/dist/quill.snow.css'
-/*import 'quill/dist/quill.bubble.css' */
-import { quillEditor } from 'vue-quill-editor'
+<script setup>
+import { useLessonStore } from '../../../store/store';
 
-export default {
-    components: {
-        'editorComponent': quillEditor,
-    },
-    data() {
-        return {
-            response: [],
-            attempts: [],
-            hit: [],
-        };
-    },
-    mounted() {
-        this.loadResponse();
-    },
-    methods: {
-        ...mapMutations(["setCurrentLessons"]),
-        saveMultiple() {
-            let selectMultiple = this.$store.state.currentLesson.lesson.selectMultiple;
-            if (this.response.length > 0 && selectMultiple.length == this.response.length) {
-                this.$store.dispatch('saveMultiple', {
-                    response:
-                        { response: this.response, attempts: this.attempts, hits: this.hit }
-                    , toast: this.$toastr
-                });
-            } else {
-                this.$toastr.e("Debe responder a la actividad");
-            }
-        },
-        selectOption(index, response_id, val) {
-            let selectMultiple = this.$store.state.currentLesson.lesson.selectMultiple[index].response;
-            this.validateResponse(selectMultiple, index, val);
-
-            this.response[index] = { response_id, val };
-        },
-        validateResponse(selectMultiple, index, val) {
-            if (this.attempts[index] !== undefined) {
-                this.attempts[index] = this.attempts[index] + 1;
-            } else {
-                this.attempts[index] = 1;
-            }
-
-            if (selectMultiple.response_type_id == 1) {
-                if (val == selectMultiple.option_a) {
-                    this.$toastr.s("Exito", "Respuesta excitosa");
-                    this.hits(index, 1);
-                } else {
-                    this.$toastr.e("Error", "Respuesta incorrecta");
-                    this.hits(index, 0);
-                }
-
-            } else if (selectMultiple.response_type_id == 2) {
-                if (val == selectMultiple.option_b) {
-                    this.$toastr.s("Exito", "Respuesta excitosa");
-                    this.hits(index, 1);
-
-                } else {
-                    this.$toastr.e("Error", "Respuesta incorrecta");
-                    this.hits(index, 0);
-                }
-            } else if (selectMultiple.response_type_id == 3) {
-                if (val == selectMultiple.option_c) {
-                    this.$toastr.s("Exito", "Respuesta excitosa");
-                    this.hits(index, 1);
-                } else {
-                    this.$toastr.e("Error", "Respuesta incorrecta");
-                    this.hits(index, 0);
-                }
-            } else if (selectMultiple.response_type_id == 4) {
-                if (val == selectMultiple.option_d) {
-                    this.$toastr.s("Exito", "Respuesta excitosa");
-                    this.hits(index, 1);
-                } else {
-                    this.$toastr.e("Error", "Respuesta incorrecta");
-                    this.hits(index, 1);
-                }
-            }
-        },
-        hits(index, val) {
-            this.hit[index] = val;
-        },
-        loadResponse() {
-            
-        }
-    },
-    computed: {
-        ...mapState(["position", "currentLesson"]),
-    },
-};
+const store = useLessonStore();
 </script>
 
 <style lang="scss" scoped>

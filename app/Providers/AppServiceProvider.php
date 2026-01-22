@@ -2,27 +2,29 @@
 
 namespace App\Providers;
 
+use App\Models\Chapter;
+use App\Models\Lesson;
+use App\Observers\ChapterObserver;
+use App\Observers\LessonObserver;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         //
     }
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
-        //
+        // Register model observers
+        Chapter::observe(ChapterObserver::class);
+        Lesson::observe(LessonObserver::class);
     }
 }

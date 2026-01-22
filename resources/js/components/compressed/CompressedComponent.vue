@@ -2,25 +2,25 @@
   <section class="container">
     <h3
       class="text-primary"
-      v-if="typeof currentLesson.lesson.lessonContent.title === 'object'"
+      v-if="typeof store.currentLesson.lesson.lessonContent.title === 'object'"
     >
-      {{ currentLesson.lesson.lessonContent.title.es }}
+      {{ store.currentLesson.lesson.lessonContent.title.es }}
     </h3>
 
     <h3 class="text-primary" v-else>
-      {{ currentLesson.lesson.lessonContent.title }}
+      {{ store.currentLesson.lesson.lessonContent.title }}
     </h3>
     <br />
     <p>Instrucciones:</p>
     <div>
-      <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
+      <p>{{ store.currentLesson.lesson.lessonContent.instructions }}</p>
       <p class="text-center font-italic text-uppercase mb-3 mt-5">Puede proceder a descargar el archivo</p>
       <div class="d-flex justify-content-center">
         <a
           class="btn btn-primary"
-          v-if="currentLesson.lesson.lessonResource.type == 'Zip'"
-          :href="currentLesson.lesson.urlFile"
-          download="16745073283izi1e.rar"
+          v-if="store.currentLesson.lesson.lessonResource?.type == 'Zip'"
+          :href="store.currentLesson.lesson.urlFile"
+          download
           title="Descargar .Zip"
         >
           <i class="far fa-file-archive"></i>
@@ -30,31 +30,21 @@
         <a
           class="btn btn-primary"
           v-else
-          :href="currentLesson.lesson.urlFile"
+          :href="store.currentLesson.lesson.urlFile"
           target="_blank"
           title="Descargar .Zip"
-          ><i class="far fa-file-archive"></i>&nbsp;Descargar</a
         >
+          <i class="far fa-file-archive"></i>&nbsp;Descargar
+        </a>
       </div>
     </div>
   </section>
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
-export default {
-  components: {},
-  data() {
-    return {};
-  },
-  mounted() {},
-  methods: {
-    ...mapMutations(["setCurrentLessons"]),
-  },
-  computed: {
-    ...mapState(["position", "currentLesson"]),
-  },
-};
+<script setup>
+import { useLessonStore } from '../../store/store';
+
+const store = useLessonStore();
 </script>
 
 <style lang="scss" scoped>

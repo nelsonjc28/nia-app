@@ -9,7 +9,7 @@
 @endsection
 
 @section('script')
-    <script src="{{ mix('/js/studentView/app.js') }}"></script>
+    @vite('resources/js/studentView/app.js')
 
 
     <script>

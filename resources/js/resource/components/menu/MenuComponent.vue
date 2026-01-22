@@ -1,30 +1,30 @@
 <template>
-    <div class="accordion accordion-icon accordion-border h-menu" role="tablist">
-        <b-card class="rounded-0" no-body lg="12" v-for="item in menuLessons" :key="item[0].id">
-            <ul class="custom_ul ">
-                <a href="#" v-b-toggle="'collapse-' + item[0].id">
-                    <li>
-                        {{ item[0].name }}
-                    </li>
-                    <!-- <b-card-header header-tag="header" class="p-1" role="tab">
-                    <b-button
-                    block
-                    v-b-toggle="'collapse-' + item[0].id"
-                    variant="link"
+    <div class="accordion accordion-icon accordion-border h-menu" id="menuAccordion">
+        <div class="card rounded-0" v-for="item in store.menuLessons" :key="item[0].id">
+            <div class="card-header p-0">
+                <button 
+                    class="btn btn-link w-100 text-start text-decoration-none" 
+                    type="button" 
+                    data-bs-toggle="collapse" 
+                    :data-bs-target="'#collapse-' + item[0].id"
+                    :aria-expanded="false"
+                    :aria-controls="'collapse-' + item[0].id"
                 >
-                    <span>
-                        {{ item[0].name }}
-                      </span>
-                    </b-button>
-                </b-card-header> -->
-                </a>
-            </ul>
+                    <ul class="custom_ul mb-0">
+                        <li>{{ item[0].name }}</li>
+                    </ul>
+                </button>
+            </div>
 
-            <b-collapse :id="'collapse-' + item[0].id" accordion="my-accordion" role="tabpanel">
-                <b-card-body>
+            <div 
+                :id="'collapse-' + item[0].id" 
+                class="collapse" 
+                data-bs-parent="#menuAccordion"
+            >
+                <div class="card-body">
                     <div v-for="lesson in item[1]" :key="'lesson' + lesson.id">
-                        <div class="d-inline-flex align-items-center ms-3" @click="loadLesson(lesson)">
-                            <a  href="#" class="p-2 mb-0 text-success"
+                        <div class="d-inline-flex align-items-center ms-3 cursor-pointer" @click="loadLesson(lesson)">
+                            <a href="#" class="p-2 mb-0 text-success"
                                 data-bs-toggle="tooltip" data-bs-placement="top" title="Completed">
                                 <i class="bi bi-check-circle-fill"></i>
                             </a>
@@ -37,103 +37,6 @@
                                 <ul class="nav nav-divider small mb-0">
                                     <li class="nav-item">
                                         <a href="#" class="text-success">Aprobado</a>
-                                        
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </b-card-body>
-            </b-collapse>
-        </b-card>
-    </div>
-    <!-- <div
-        class="accordion accordion-icon accordion-border h-menu"
-        id="accordionExample2"
-    >
-        <h5 class="ms-3 mt-2">Contenido del curso</h5>
-        <!-- Item --
-        <div
-            class="col-12 accordion-item px-0"
-            v-for="item in menuLessons"
-            :key="item[0].id"
-        >
-            <div class="accordion-header font-base" id="heading-1">
-                <a
-                    class="accordion-button rounded-0 d-flex justify-content-between px-2 pointer"
-                    data-bs-toggle="collapse"
-                    :data-bs-target="'.collapse-' + item[0].id"
-                    aria-expanded="false"
-                    :aria-controls="'collapse-' + item[0].id"
-                >
-                    <!-- Mark button --
-                    <div
-                        class="d-flex justify-content-between"
-                        style="width: 90%"
-                    >
-                        <div class="d-flex">
-                            <span
-                                class="text-secondary pe-2"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Completado"
-                            >
-                                <i class="bi bi-check-circle-fill"></i>
-                            </span>
-                            <p
-                                class="text-break mb-0 nameLesson"
-                                v-if="typeof item[0].name === 'object'"
-                            >
-                                {{ item[0].name.es }}
-                            </p>
-                            <span v-else>{{ item[0].name }}</span>
-                        </div>
-
-                        <p class="mb-0">
-                            {{ item[0].first_lesson }}/{{ item[0].last_lesson }}
-                        </p>
-                    </div>
-                </a>
-            </div>
-
-            <div
-                :class="'collapse-' + item[0].id"
-                class="accordion-collapse collapse row"
-                aria-labelledby="heading-1"
-                data-bs-parent="#accordionExample2"
-            >
-                <div class="accordion-body mt-3 col-md-12">
-                    <!-- Course lecture --
-                    <div v-for="lesson in item[1]" :key="'lesson' + lesson.id">
-                        <div
-                            class="d-inline-flex align-items-center ms-3"
-                            @click="loadLesson(lesson)"
-                        >
-                            <a
-                                href="#"
-                                class="p-2 mb-0 text-success"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Completed"
-                            >
-                                <i class="bi bi-check-circle-fill"></i>
-                            </a>
-                            <div
-                                class="ms-1 d-flex flex-column justify-content-center my-2"
-                            >
-                                <a
-                                    href="#"
-                                    class="d-inline-block text-primary mb-0 h6 fw-normal w-100px w-sm-200px w-md-200px"
-                                >
-                                    <span>{{ lesson.lesson_title }} </span>
-                                </a>
-                                <ul class="nav nav-divider small mb-0">
-                                    <li class="nav-item">
-                                        <a
-                                            href="#"
-                                            class="text-success"
-                                            >Aprobado</a
-                                        >
                                     </li>
                                 </ul>
                             </div>
@@ -142,46 +45,21 @@
                 </div>
             </div>
         </div>
-    </div> -->
+    </div>
 </template>
-<script>
-import { mapMutations, mapState } from "vuex";
 
-export default {
-    name: "menuComponent",
-    data() {
-        return {};
-    },
-    beforeMount() {
-        this.screen();
-    },
-    mounted() {
-        this.$store.dispatch("getMenuLessons");
-    },
-    methods: {
-        ...mapMutations(["setMenuLessons"]),
-        loadLesson(lesson) {
-            /* if (lesson.status_lesson_id != 2) { */
-            this.$store.dispatch("loadLesson", lesson.enlist_lessons_id);
-            /* } */
-        },
+<script setup>
+import { onMounted } from 'vue';
+import { useLessonStore } from '../../store/store';
 
-        screen() {
-            var alto = window.innerHeight;
-        },
+const store = useLessonStore();
 
-        /* getMenuLessons: function () {
-            console.log(this.$store.state)
-            /* axios.get(`${window.location.origin}/api/menu/data/${state.enlist_id}`)
-                .then(function (response) {
-                    // handle success
-                    console.log(response);
-                })
-        } */
-    },
-    computed: {
-        ...mapState(["menuLessons", "enlist_id", "chapter_id"]),
-    },
+onMounted(() => {
+    store.getMenuLessons();
+});
+
+const loadLesson = (lesson) => {
+    store.loadLesson(lesson.enlist_lessons_id);
 };
 </script>
 

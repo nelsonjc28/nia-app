@@ -250,7 +250,9 @@ class EnlistController extends Controller
 
         if ($haveCertificate) {
             $userHasCertificate = Certificate::where('enlist_id', $enlistLesson->enlist->id)
-                ->where('course_id', $course->id)->count();
+                ->where('course_id', $course->id)
+                ->where('user_id', $enlistLesson->enlist->user->id)
+                ->count();
             if ($userHasCertificate == 0) {
                 Certificate::create([
                     'enlist_id' => $enlistLesson->enlist->id,

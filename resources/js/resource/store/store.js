@@ -1,18 +1,16 @@
-import Vue from 'vue'
-import Vuex from 'vuex';
+import { defineStore } from 'pinia';
+import axios from 'axios';
 
-Vue.use(Vuex)
-
-const store = new Vuex.Store({
-    state: {
+export const useLessonStore = defineStore('lesson', {
+    state: () => ({
         currentLesson: {
-            enlist: '',
+            enlist: "",
             lesson: {
-                lessonContent: '',
-                lessonResource: '',
+                lessonContent: "",
+                lessonResource: "",
                 selectMultiple: null,
                 lesson_type_id: 0,
-                urlFile: null
+                urlFile: null,
             },
         },
         certificate: {
@@ -21,216 +19,220 @@ const store = new Vuex.Store({
             user: null,
             urlDownload: null,
         },
-        isDisabledNextButton: false,
+        isDisabledButtonNext: false,
         isLoading: false,
         position: null,
         last_position: null,
         menuLessons: [],
         progress: 0,
-        chapter_id: '',
-        enlist_lesson_id: document.getElementById("enlist_lesson_id").value,
-        enlist_id: document.getElementById("enlist_id").value,
+        chapter_id: "",
+        enlist_lesson_id: document.getElementById("enlist_lesson_id")?.value || null,
+        enlist_id: document.getElementById("enlist_id")?.value || null,
+    }),
 
-    },
-    mutations: {
-        setMenuLessons(state, menu) {
-            state.menuLessons = [...menu];
-
+    actions: {
+        setMenuLessons(menu) {
+            this.menuLessons = [...menu];
         },
-        setCurrentLesson(state, currentLesson) {
-            state.position = currentLesson.lesson.lessonContent.position;
-            state.currentLesson.enlist = currentLesson.enlist;
-            state.currentLesson.lesson.lessonContent = currentLesson.lesson.lessonContent;
-            state.currentLesson.lesson.lessonResource = currentLesson.lesson.lessonResource;
-            if (currentLesson.lesson.selectMultiple) {
-                state.currentLesson.lesson.selectMultiple = currentLesson.lesson.selectMultiple;
 
+        setCurrentLesson(currentLesson) {
+            this.position = currentLesson.lesson.lessonContent.position;
+            this.currentLesson.enlist = currentLesson.enlist;
+            this.currentLesson.lesson.lessonContent = currentLesson.lesson.lessonContent;
+            this.currentLesson.lesson.lessonResource = currentLesson.lesson.lessonResource;
+            
+            if (currentLesson.lesson.selectMultiple) {
+                this.currentLesson.lesson.selectMultiple = currentLesson.lesson.selectMultiple;
             }
 
-            let lesson_type_id = currentLesson.lesson.lesson_type_id;
-            state.currentLesson.lesson.lesson_type_id = lesson_type_id;
-            state.chapter_id = currentLesson.lesson.lessonContent.chapter_id;
+            const lesson_type_id = currentLesson.lesson.lesson_type_id;
+            this.currentLesson.lesson.lesson_type_id = lesson_type_id;
+            this.chapter_id = currentLesson.lesson.lessonContent.chapter_id;
 
             if (lesson_type_id == 4) {
-                state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/pdf/${currentLesson.lesson.lessonResource.url}`;
+                this.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/pdf/${currentLesson.lesson.lessonResource.url}`;
             } else if (lesson_type_id == 3) {
-                state.currentLesson.lesson.urlFile = `${window.location.origin}/download/compressed/${currentLesson.lesson.lessonResource.url}`;
+                this.currentLesson.lesson.urlFile = `${window.location.origin}/download/compressed/${currentLesson.lesson.lessonResource.url}`;
             } else if (lesson_type_id == 2) {
-                state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/image/${currentLesson.lesson.lessonResource.image}`;
+                this.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/image/${currentLesson.lesson.lessonResource.image}`;
             } else if (lesson_type_id == 1) {
-                state.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/video/${currentLesson.lesson.lessonResource.url}`;
+                this.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/video/${currentLesson.lesson.lessonResource.url}`;
             } else {
-                state.currentLesson.lesson.urlFile = null;
+                this.currentLesson.lesson.urlFile = null;
             }
         },
-        setIsDisabledButtonNext(state, booleanVal) {
-            //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
-            state.isDisabledButtonNext = booleanVal;
-        },
-        setLastLesson(state, val) {
-            state.last_position = val;
-        },
-        setCertificate(state, certificate) {
-            state.certificate.certificate = certificate.certificate;
-            state.certificate.user = certificate.user;
-            state.certificate.course = certificate.course;
-            state.certificate.urlDownload = `${window.location.origin}/certificate/download/${this.state.enlist_id}`;
-        },
-        setClientProgress(state, progress) {
-            state.progress = progress;
-        },
-        setIsLoading(state, booleanVal) {
-            state.isLoading = booleanVal;
-        },
-        setEnlistLessonId(state) {
-            state.enlist_lesson_id = null;
-        }
 
-    },
-    actions: {
-        definedEnlistId(context, enlist_id) {
-            /*  context.commit('definedEnlistId', enlist_id) */
+        setIsDisabledButtonNext(booleanVal) {
+            this.isDisabledButtonNext = booleanVal;
         },
-        getMenuLessons(context) {
-            axios.get(`${window.location.origin}/api/menu/resource/data/${this.state.enlist_id}`)
-                .then(function (response) {
-                    context.commit('setMenuLessons', response.data)
-                })
+
+        setLastLesson(val) {
+            this.last_position = val;
         },
-        getClientProgress(context) {
-            axios.get(`${window.location.origin}/api/menu/client/progress/resource/${this.state.enlist_id}`)
-                .then(function (response) {
-                    context.commit('setClientProgress', response.data)
-                })
+
+        setCertificate(certificate) {
+            this.certificate.certificate = certificate.certificate || null;
+            this.certificate.user = certificate.user || null;
+            this.certificate.course = certificate.course || null;
+            this.certificate.urlDownload = certificate.certificate 
+                ? `${window.location.origin}/certificate/download/${this.enlist_id}` 
+                : null;
         },
-        getCurrentLessons({ context, commit }, position) {
+
+        setClientProgress(progress) {
+            this.progress = progress;
+        },
+
+        setIsLoading(booleanVal) {
+            this.isLoading = booleanVal;
+        },
+
+        clearEnlistLessonId() {
+            this.enlist_lesson_id = null;
+        },
+
+        async getMenuLessons() {
+            const response = await axios.get(
+                `${window.location.origin}/api/menu/resource/data/${this.enlist_id}`
+            );
+            this.setMenuLessons(response.data);
+        },
+
+        async getClientProgress() {
+            const response = await axios.get(
+                `${window.location.origin}/api/menu/client/progress/resource/${this.enlist_id}`
+            );
+            this.setClientProgress(response.data);
+        },
+
+        async getCurrentLessons(position = null) {
             let url = '';
             if (position) {
-                url = `${window.location.origin}/api/get/resource/lesson/${this.state.enlist_id}/${position}`
-                commit('setEnlistLessonId')
+                url = `${window.location.origin}/api/get/resource/lesson/${this.enlist_id}/${position}`;
+                this.clearEnlistLessonId();
             } else {
-                url = `${window.location.origin}/api/get/resource/lesson/${this.state.enlist_id}`
+                url = `${window.location.origin}/api/get/resource/lesson/${this.enlist_id}`;
             }
-            axios.get(url)
-                .then(function (response) {
-                    commit('setCurrentLesson', response.data)
-                    let lesson_type_id = response.data.lesson.lesson_type_id;
-
-                    let booleanVal = false;
-                    if (lesson_type_id == 1 || lesson_type_id == 2 || lesson_type_id == 4 || lesson_type_id == 6) {
-                        booleanVal = false;
-                    }
-
-                    commit('setIsDisabledButtonNext', booleanVal)
-                })
+            
+            const response = await axios.get(url);
+            this.setCurrentLesson(response.data);
+            const lesson_type_id = response.data.lesson.lesson_type_id;
+            const booleanVal = ![1, 2, 4, 6].includes(lesson_type_id);
+            this.setIsDisabledButtonNext(booleanVal);
         },
 
-        getPreviousLesson({ context, commit }, position) {
-            axios.get(`${window.location.origin}/api/get/resource/previous/lesson/${this.state.enlist_id}/${position}`)
-                .then(function (response) {
-                    commit('setCurrentLesson', response.data)
-                })
+        async getPreviousLesson(position) {
+            const response = await axios.get(
+                `${window.location.origin}/api/get/resource/previous/lesson/${this.enlist_id}/${position}`
+            );
+            this.setCurrentLesson(response.data);
         },
 
-        getLastLesson(context) {
-            axios.get(`${window.location.origin}/api/get/resource/last/lesson/${this.state.enlist_id}`)
-                .then(function (response) {
-                    context.commit('setLastLesson', response.data)
-                })
+        async getLastLesson() {
+            const response = await axios.get(
+                `${window.location.origin}/api/get/resource/last/lesson/${this.enlist_id}`
+            );
+            this.setLastLesson(response.data);
         },
 
-        getCertificate(context) {
-            axios.get(`${window.location.origin}/api/get/certificate/${this.state.enlist_id}`)
-                .then(function (response) {
-                    context.commit('setCertificate', response.data)
-                })
-                .catch(function (error) {
-                    console.error("Error al obtener el certificado:", error);
-                    context.commit("setCertificate", {
-                        certificate: null,
-                        course: null,
-                        user: null
-                    });
+        async getCertificate() {
+            try {
+                const response = await axios.get(
+                    `${window.location.origin}/api/get/certificate/${this.enlist_id}`
+                );
+                this.setCertificate(response.data);
+            } catch (error) {
+                console.error("Error al obtener el certificado:", error);
+                this.setCertificate({
+                    certificate: null,
+                    course: null,
+                    user: null
                 });
+            }
         },
 
-        approvedLesson({ context, dispatch, commit }, toast) {
-
-            this.commit('setIsLoading', true);
-            let position = this.state.position;
-            axios.post(`${window.location.origin}/api/resource/activity/answer/approved/lesson/${this.state.currentLesson.enlist.id}`)
-                .then(function (response) {
-                    dispatch('getCurrentLessons', position + 1);
-                    dispatch('getClientProgress');
-                    dispatch('getMenuLessons');
-                    commit('setIsLoading', false);
-
-                    toast.s("Exito!", "clase aprobada");
-                })
+        async approvedLesson(toast) {
+            this.setIsLoading(true);
+            const position = this.position;
+            
+            await axios.post(
+                `${window.location.origin}/api/resource/activity/answer/approved/lesson/${this.currentLesson.enlist.id}`
+            );
+            
+            await this.getCurrentLessons(position + 1);
+            await this.getClientProgress();
+            await this.getMenuLessons();
+            this.setIsLoading(false);
+            toast.success("Clase aprobada");
         },
 
-        saveTest({ context, dispatch, commit }, responseActivity) {
-            this.commit('setIsLoading', true);
-            axios.post(`${window.location.origin}/api/resource/activity/answer/save/test/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
-                .then(function (response) {
-                    responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
-                    dispatch('getCurrentLessons');
-                    dispatch('getMenuLessons');
-                    commit('setIsLoading', false);
-
-                })
+        async saveTest(responseActivity, toast) {
+            this.setIsLoading(true);
+            
+            await axios.post(
+                `${window.location.origin}/api/resource/activity/answer/save/test/${this.currentLesson.enlist.id}`,
+                { response: responseActivity }
+            );
+            
+            toast.info("La clase se encuentra en revisión");
+            await this.getCurrentLessons();
+            await this.getMenuLessons();
+            this.setIsLoading(false);
         },
 
-        saveMultiple({ context, dispatch, commit }, responseActivity) {
-            this.commit('setIsLoading', true);
-            axios.post(`${window.location.origin}/api/resource/activity/answer/save/multiple/${this.state.currentLesson.enlist.id}`, { response: responseActivity.response })
-                .then(function (response) {
-                    responseActivity.toast.i("Exito!", "La clase se encuentra en revision");
-                    dispatch('getCurrentLessons');
-                    dispatch('getMenuLessons');
-                    commit('setIsLoading', false);
-
-                })
+        async saveMultiple(responseActivity, toast) {
+            this.setIsLoading(true);
+            
+            await axios.post(
+                `${window.location.origin}/api/resource/activity/answer/save/multiple/${this.currentLesson.enlist.id}`,
+                { response: responseActivity }
+            );
+            
+            toast.info("La clase se encuentra en revisión");
+            await this.getCurrentLessons();
+            await this.getMenuLessons();
+            this.setIsLoading(false);
         },
-        saveFinalSurvey({ context, dispatch, commit }, finalSurvey) {
-            this.commit('setIsLoading', true);
-            axios.post(`${window.location.origin}/api/resource/activity/answer/final/survey/${this.state.currentLesson.enlist.id}`, { response: finalSurvey.response })
-                .then(function (response) {
-                    finalSurvey.toast.i("Exito!", "Encuesta completada");
-                    dispatch('getCurrentLessons');
-                    dispatch('getMenuLessons');
-                    commit('setIsLoading', false);
 
-                })
+        async saveFinalSurvey(finalSurveyResponse, toast) {
+            this.setIsLoading(true);
+            
+            await axios.post(
+                `${window.location.origin}/api/resource/activity/answer/final/survey/${this.currentLesson.enlist.id}`,
+                { response: finalSurveyResponse }
+            );
+            
+            toast.info("Encuesta completada");
+            await this.getCurrentLessons();
+            await this.getMenuLessons();
+            this.setIsLoading(false);
         },
-        submitFile({ context, dispatch, commit }, fileData) {
-            this.commit('setIsLoading', true);
-            axios.post(`${window.location.origin}/api/resource/activity/answer/save/file/${this.state.currentLesson.enlist.id}`, fileData.file,
+
+        async submitFile(fileData, toast) {
+            this.setIsLoading(true);
+            
+            await axios.post(
+                `${window.location.origin}/api/resource/activity/answer/save/file/${this.currentLesson.enlist.id}`,
+                fileData,
                 {
-                    headers:
-                    {
+                    headers: {
                         'Content-Type': 'multipart/form-data',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content'),
                     }
-                }).then((response) => {
-                    fileData.toast.i("Exito!", "La clase se encuentra en revision");
-                    dispatch('getCurrentLessons');
-                    dispatch('getMenuLessons');
-                    commit('setIsLoading', false);
-                });
+                }
+            );
+            
+            toast.info("La clase se encuentra en revisión");
+            await this.getCurrentLessons();
+            await this.getMenuLessons();
+            this.setIsLoading(false);
         },
-        loadLesson(context, enlist_lesson_id) {
-            axios.get(`${window.location.origin}/api/load/resource/lesson/${enlist_lesson_id}`)
-                .then(function (response) {
-                    context.commit('setCurrentLesson', response.data)
-                })
-        },
-        IsDisabledButtonNext(state, booleanVal) {
-            //las lecciones con el tipo 1,2,4,6 no necesitan bloquear el paso a la siguiente porque estas no requieren subir info
-            state.isDisabledButtonNext = booleanVal;
 
+        async loadLesson(enlist_lesson_id) {
+            const response = await axios.get(
+                `${window.location.origin}/api/load/resource/lesson/${enlist_lesson_id}`
+            );
+            this.setCurrentLesson(response.data);
         },
-    }
-})
-export default store;
+    },
+});

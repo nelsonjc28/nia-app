@@ -1,62 +1,54 @@
 <template>
     <div class="row">
         <div class="col-md-12">
-            <editor-component v-model="response" class="mt-3 col-md-12"></editor-component>
+            <QuillEditor v-model:content="response" contentType="html" theme="snow" class="mt-3 col-md-12" />
         </div>
         <div class="d-flex justify-content-center">
-            <button class="btn btn-primary mt-3" @click="saveTest()">Guardar</button>
-
+            <button class="btn btn-primary mt-3" @click="saveTest">Guardar</button>
         </div>
     </div>
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
-import 'quill/dist/quill.core.css'
-import 'quill/dist/quill.snow.css'
-/*import 'quill/dist/quill.bubble.css' */
-import { quillEditor } from 'vue-quill-editor'
+<script setup>
+import { ref, onMounted } from 'vue';
+import axios from 'axios';
+import { useToast } from 'vue-toastification';
+import { useLessonStore } from '../../../store/store';
+import { QuillEditor } from '@vueup/vue-quill';
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
 
-export default {
-    components: {
-        'editorComponent': quillEditor,
-    },
-    data() {
-        return {
-            response: ''
-        };
-    },
-    mounted() {
-        this.loadResponse()
-    },
-    methods: {
-        ...mapMutations(["setCurrentLessons"]),
-        saveTest() {
-            if (this.response.length > 0) {
-                this.$store.dispatch('saveTest', { response: this.response, toast: this.$toastr });
-            } else {
-                this.$toastr.e("Debe responder a la actividad");
-            }
-        },
-        loadResponse() {
-            let status_lesson_id = this.$store.state.currentLesson.enlist.status_lesson_id;
-            let enlist_id = this.$store.state.currentLesson.enlist.id;
-            if (status_lesson_id == 2) {
-                this.$store.commit('setIsDisabledButtonNext', true);
-            } else {
-                axios.get(`${window.location.origin}/api/resource/lesson/get/response/test/${enlist_id}`)
-                    .then((response) => {
-                        
-                        this.response = response.data.response_decode;
-                        this.$store.commit('setIsDisabledButtonNext', false);
-                    })
-            }
-        }
-    },
-    computed: {
-        ...mapState(["position", "currentLesson"]),
-    },
+const store = useLessonStore();
+const toast = useToast();
+const response = ref('');
+
+const saveTest = async () => {
+    if (response.value.length > 0) {
+        await store.saveTest({ response: response.value, toast });
+    } else {
+        toast.error('Debe responder a la actividad');
+    }
 };
+
+const loadResponse = async () => {
+    const status_lesson_id = store.currentLesson.enlist.status_lesson_id;
+    const enlist_id = store.currentLesson.enlist.id;
+    
+    if (status_lesson_id == 2) {
+        store.setIsDisabledButtonNext(true);
+    } else {
+        try {
+            const res = await axios.get(`${window.location.origin}/api/resource/lesson/get/response/test/${enlist_id}`);
+            response.value = res.data.response_decode;
+            store.setIsDisabledButtonNext(false);
+        } catch (error) {
+            console.error('Error loading response:', error);
+        }
+    }
+};
+
+onMounted(() => {
+    loadResponse();
+});
 </script>
 
 <style lang="scss" scoped>

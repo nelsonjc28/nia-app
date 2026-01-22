@@ -7,6 +7,8 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 class GenerateMultipleChoiceExcel
 {
@@ -16,7 +18,7 @@ class GenerateMultipleChoiceExcel
 
         'borders' => [
             'outline' => [
-                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                'borderStyle' => Border::BORDER_THIN,
                 'color' => ['argb' => '000'],
             ],
         ],
@@ -71,7 +73,7 @@ class GenerateMultipleChoiceExcel
         $this->spreadsheet->getActiveSheet()->mergeCells('AA1:AD1');
 
 
-        $sheet->getStyle('A1:AD1')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setARGB('4972BB');
+        $sheet->getStyle('A1:AD1')->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('4972BB');
         $sheet->getStyle('A1:AD1')->getFont()->getColor()->setRGB('ffffff');
 
         $sheet->getStyle('A1')->applyFromArray($this->styleArray)->getAlignment()->setHorizontal('center');

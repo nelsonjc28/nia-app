@@ -46,6 +46,16 @@ class ActivityAnswerController extends Controller
         $enlistLesson->status_lesson_id = self::APROBADO;
         $enlistLesson->save();
 
+        // Verificar si todas las lecciones están completadas para crear el certificado
+        $completed_lessons = EnlistLesson::where('enlist_id', $enlistLesson->enlist->id)
+            ->where('status_lesson_id', self::APROBADO)
+            ->count();
+        $total_lessons = EnlistLesson::where('enlist_id', $enlistLesson->enlist->id)->count();
+
+        if ($completed_lessons == $total_lessons && $total_lessons > 0) {
+            $this->certificate(new Request(), $enlistLesson);
+        }
+
         return response()->json($enlistLesson);
     }
 
@@ -335,16 +345,23 @@ class ActivityAnswerController extends Controller
 
     public function certificate(Request $request, EnlistLesson $enlistLesson)
     {
-
         $haveCertificate = $enlistLesson->enlist->course->includes_certificate;
         $course = $enlistLesson->enlist->course;
 
         if ($haveCertificate) {
-            Certificate::create([
-                'enlist_id' => $enlistLesson->enlist->id,
-                'course_id' => $course->id,
-                'user_id' => Auth::user()->id,
-            ]);
+            // Verificar si ya existe un certificado para evitar duplicados
+            $userHasCertificate = Certificate::where('enlist_id', $enlistLesson->enlist->id)
+                ->where('course_id', $course->id)
+                ->where('user_id', $enlistLesson->enlist->user_id)
+                ->count();
+                
+            if ($userHasCertificate == 0) {
+                Certificate::create([
+                    'enlist_id' => $enlistLesson->enlist->id,
+                    'course_id' => $course->id,
+                    'user_id' => $enlistLesson->enlist->user_id, // Usar el user_id del estudiante, no del instructor
+                ]);
+            }
         }
     }
 

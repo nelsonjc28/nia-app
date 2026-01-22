@@ -27,7 +27,6 @@ use App\Models\Video;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use PhpOffice\PhpSpreadsheet\Calculation\TextData\Search;
 
 class CourseController extends Controller
 {

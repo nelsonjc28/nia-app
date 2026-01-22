@@ -1,126 +1,42 @@
 <template>
   <section class="container">
-    <h3 class="text-primary" v-if="typeof currentLesson.lesson.lessonContent.title === 'object'">
-      {{ currentLesson.lesson.lessonContent.title.es }}
+    <h3 class="text-primary" v-if="typeof store.currentLesson.lesson.lessonContent.title === 'object'">
+      {{ store.currentLesson.lesson.lessonContent.title.es }}
     </h3>
 
     <h3 class="text-primary" v-else>
-      {{ currentLesson.lesson.lessonContent.title }}
+      {{ store.currentLesson.lesson.lessonContent.title }}
     </h3>
     <br />
     <h6>Estado de actividad</h6>
-    <p v-if="currentLesson.enlist.status_lesson_id == 2">
+    <p v-if="store.currentLesson.enlist.status_lesson_id == 2">
       <i class="fas fa-times-circle text-danger"></i> Sin Realizar
     </p>
-    <p v-if="currentLesson.enlist.status_lesson_id == 3">
+    <p v-if="store.currentLesson.enlist.status_lesson_id == 3">
       <i class="fas fa-info-circle text-warning"></i> En Revisión
     </p>
-    <p v-if="currentLesson.enlist.status_lesson_id == 1">
+    <p v-if="store.currentLesson.enlist.status_lesson_id == 1">
       <i class="fas fa-check-circle text-success"></i> Aprobada
     </p>
     <p>Instrucciones:</p>
     <div>
-      <p>{{ currentLesson.lesson.lessonContent.instructions }}</p>
+      <p>{{ store.currentLesson.lesson.lessonContent.instructions }}</p>
 
-      <div class="container-iframe p-0  iframe-center" v-if="currentLesson.lesson.lessonResource.type == 'url'">
-
-        <!-- <pdf-component :source="currentLesson.lesson.urlFile" class="col-md-12"
-  style="border: 3px solid red"></pdf-component> -->
-
-        <div class="container-iframe p-0 iframe-center" v-if="currentLesson.lesson.lessonResource.type == 'url'">
-          <pdf-component :source="currentLesson.lesson.urlFile" class="pdf-container">
-            <template v-slot="{ pages, currentPage }">
-              <div class="pdf-pages">
-                <div v-for="(page, index) in pages" :key="index" class="pdf-page" :style="getPageStyle(index)">
-                  <!-- Render the page content here, you might need to use 'page' object -->
-                  {{ page.content }}
-                </div>
-              </div>
-            </template>
-          </pdf-component>
-        </div>
-
+      <div class="container-iframe">
+        <iframe 
+          :src="store.currentLesson.lesson.urlFile + '#zoom=100'" 
+          class="col-md-12 responsive-iframe"
+          style="height: 500px"
+        ></iframe>
       </div>
-
-      <div class="container-iframe" v-else>
-        <iframe :src="currentLesson.lesson.urlFile + '#zoom=100'" class="col-md-12 responsive-iframe"
-          style="height: 500px"></iframe>
-      </div>
-
     </div>
-    <!--  <div class="container-sm" >
-            <div class="col align-self-center">
-                <embed src="{{ asset('/files/pdf/' . $clas->url . '#toolbar=0') }}" class="pdf">
-
-            </div>
-        </div>
-
-    @else
-        <div class="container-sm">
-            <div class="row">
-                <iframe src="{{ asset('/files/pdf/' . $clas->pdf) }}" class="pdf col-12"></iframe>
-            </div>
-
-        </div>
-    @endif -->
   </section>
 </template>
 
-<script>
-import { mapMutations, mapState } from "vuex";
+<script setup>
+import { useLessonStore } from '../../store/store';
 
-import VuePdfEmbed from "vue-pdf-embed/dist/vue2-pdf-embed";
-export default {
-  components: {
-    pdfComponent: VuePdfEmbed,
-  },
-  data() {
-    return {
-      response: "",
-    };
-  },
-  mounted() {
-    this.loadResponse();
-  },
-  methods: {
-    ...mapMutations(["setCurrentLessons"]),
-    saveTest() {
-      if (this.response.length > 0) {
-        this.$store.dispatch("saveTest", {
-          response: this.response,
-          toast: this.$toastr,
-        });
-      } else {
-        this.$toastr.e("Debe responder a la actividad");
-      }
-    },
-    loadResponse() {
-      let status_lesson_id =
-        this.$store.state.currentLesson.enlist.status_lesson_id;
-      let enlist_id = this.$store.state.currentLesson.enlist.id;
-      if (status_lesson_id == 2) {
-        this.$store.commit("setIsDisabledButtonNext", true);
-      } else {
-        axios
-          .get(
-            `${window.location.origin}/api/lesson/get/response/test/${enlist_id}`
-          )
-          .then((response) => {
-            this.response = JSON.parse(response.data.response);
-            this.$store.commit("setIsDisabledButtonNext", false);
-          });
-      }
-    },
-    getPageStyle(index) {
-      return {
-        border: '3px solid red',
-      };
-    },
-  },
-  computed: {
-    ...mapState(["position", "currentLesson"]),
-  },
-};
+const store = useLessonStore();
 </script>
 <style lang="scss" >
 .vue-pdf-embed canvas {
