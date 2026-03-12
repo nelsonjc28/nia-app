@@ -26,7 +26,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+            'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
         ],
 
@@ -63,10 +63,10 @@ return [
             'endpoint' => env('AWS_ENDPOINT'),
             'url' => env('AWS_URL'),
             'use_path_style_endpoint' => true,
+            'bucket_endpoint' => false,
             'visibility' => 'public',
-            'throw' => false,
+            'throw' => true,
         ],
-
     ],
 
     /*
