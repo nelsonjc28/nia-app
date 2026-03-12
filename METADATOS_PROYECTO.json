@@ -1,0 +1,121 @@
+{
+  "nombre_proyecto": "nia-app",
+  "descripcion": "Aplicación Laravel 11 + Vue 3: LMS (cursos, inscripciones, certificados, recursos), galería/venta de fotos con paquetes y Stripe, y sincronización con sistema externo NIA.",
+  "stack_tecnologico": {
+    "backend": ["PHP ^8.2", "Laravel 11"],
+    "frontend": ["Vue 3", "Vite 5", "Pinia", "Vue Router 4", "Bootstrap 5", "SASS"],
+    "base_datos": "MySQL",
+    "autenticacion": ["Laravel Auth (web)", "Laravel Sanctum"],
+    "paquetes_php_relevantes": [
+      "barryvdh/laravel-dompdf",
+      "intervention/image-laravel",
+      "laravolt/avatar",
+      "phpoffice/phpspreadsheet",
+      "simplesoftwareio/simple-qrcode",
+      "spatie/laravel-translatable",
+      "stripe/stripe-php"
+    ],
+    "paquetes_js_relevantes": [
+      "vue-router",
+      "pinia",
+      "vue-toastification",
+      "video.js",
+      "@vueup/vue-quill",
+      "@tinymce/tinymce-vue"
+    ]
+  },
+  "entidades_principales": [
+    "User",
+    "Role",
+    "State",
+    "Gender",
+    "Category",
+    "Subcategory",
+    "Language",
+    "Course",
+    "Chapter",
+    "Lesson",
+    "LessonType",
+    "Enlist",
+    "EnlistLesson",
+    "StatusLesson",
+    "Resource",
+    "EnlistResource",
+    "EnlistLessonResource",
+    "Activity",
+    "ActivityAnswer",
+    "ActivityNotification",
+    "Payment",
+    "Group",
+    "GroupImage",
+    "Package",
+    "PurchasePackage",
+    "PurchaseImage",
+    "Certificate",
+    "Wishlist"
+  ],
+  "servicios_externos": [
+    "Stripe (pagos)",
+    "NIA (sincronización desde archivo SQL y login por nia_external_id)"
+  ],
+  "rutas_principales": {
+    "web": {
+      "guest": ["/", "/login", "/register", "/password/reset", "/password/reset/{token}"],
+      "auth": ["/logout", "/email/verify", "/password/confirm", "/home", "/dashboard/student", "/edit-student-profile/{id}", "/course/enlist/{course?}", "/resource/content/...", "/course/content/...", "/payment/store", "/shoppingcart", "/wishlist", "/my/image", "/image/front/...", "/notification/get", "/certificate/download/{enlist}"],
+      "admin_middleware_AdminsOnly": ["/dashboard", "/instructor", "/photographer", "/student", "/category", "/subcategory", "/language", "/course", "/chapter", "/lesson", "/enlists", "/resource", "/finalSurvey", "/payment", "/group", "/package", "/certificates", "/notification", "/coursePosition", "CRUD de imágenes de grupo", "/nia/sync", "/nia/assign-id"]
+    },
+    "api": {
+      "auth_web": ["/api/menu/data/{enlist}", "/api/get/last/lesson/{enlist}", "/api/load/lesson/{enlistLesson}", "/api/activity/answer/*", "/api/get/certificate/{enlist}", "/api/menu/resource/data/{enlistResource}", "/api/get/resource/lesson/...", "/api/menu/student/view/data/{course}", "etc."],
+      "publicas": ["/api/get/lesson/{enlist}/{enlist_lesson_id?}/{position?}", "/api/nia/user/{niaExternalId}/gallery"]
+    }
+  },
+  "modelos_archivos_criticos": {
+    "modelos": ["app/Models/User.php", "app/Models/Course.php", "app/Models/Enlist.php", "app/Models/Lesson.php", "app/Models/Resource.php", "app/Models/Payment.php", "app/Models/Group.php", "app/Models/Package.php", "app/Models/EnlistLesson.php"],
+    "controladores": ["app/Http/Controllers/Admin/CourseController.php", "app/Http/Controllers/Admin/EnlistController.php", "app/Http/Controllers/Student/PaymentController.php", "app/Http/Controllers/Student/CourseContentController.php", "app/Http/Controllers/NiaSyncController.php", "app/Http/Controllers/Auth/LoginController.php"],
+    "middleware": ["app/Http/Middleware/AdminsOnly.php"],
+    "rutas": ["routes/web.php", "routes/api.php"],
+    "frontend_entry": ["resources/js/app.js", "resources/js/resource/app.js", "resources/js/studentView/app.js"],
+    "config_build": ["vite.config.js"]
+  },
+  "modulos": [
+    "Auth (login, registro, verificación, contraseñas)",
+    "Admin (CRUD: categorías, subcategorías, idiomas, cursos, capítulos, lecciones, inscripciones, recursos, encuestas finales, instructores, fotógrafos, estudiantes, grupos, imágenes, paquetes, pagos, notificaciones, certificados)",
+    "Student (dashboard, perfil, contenido curso/recurso, inscripción, carrito, pagos, imágenes front, mis imágenes)",
+    "API curso (menú, lección actual, respuestas actividad, certificado)",
+    "API recurso (menú, lecciones recurso)",
+    "API student view (menú y lecciones por curso sin enlist)",
+    "NIA (sync, login por ID externo, asignación ID, galería pública)"
+  ],
+  "flujos_criticos": [
+    "Autenticación web y API (sesión)",
+    "Creación curso: Category → Subcategory → Course → Chapters → Lessons",
+    "Inscripción: User + Course → Enlist → EnlistLessons",
+    "Progreso y aprobación de lecciones; ActivityAnswer (test, file, multiple, final survey)",
+    "Certificados por Enlist completado",
+    "Recursos: Resource ↔ Courses (N:N), Resource ↔ Users (N:N); EnlistResource y lecciones recurso",
+    "Pagos Stripe → Payment; carrito → compra → asignación de paquetes",
+    "Galería: Groups (jerárquicos), GroupImages, Packages; desbloqueo por categoría o compra",
+    "Sincronización NIA desde padres.sql; login por nia_external_id; galería pública por NIA"
+  ],
+  "dependencias_importantes": {
+    "Laravel": "11",
+    "PHP": "8.2",
+    "Vue": "3",
+    "Vite": "5",
+    "Stripe": "stripe/stripe-php ^16"
+  },
+  "riesgos_detectados": [
+    "NiaSyncController depende de archivo padres.sql y formato concreto de INSERT; frágil ante cambios.",
+    "AdminsOnly usa role_id fijos (1,2,4); cambios de roles requieren actualizar middleware y lógica.",
+    "Múltiples entry points Vue: cambios en componentes compartidos deben probarse en las tres apps.",
+    "Rutas API con sesión web: asegurar que CORS y dominio de cookies estén correctos en entornos no localhost."
+  ],
+  "comentarios_para_ia": [
+    "No modificar migraciones ya aplicadas; usar nuevas migraciones para cambios de esquema.",
+    "No quitar middleware AdminsOnly ni auth de rutas sin reemplazo.",
+    "Mantener estructura JSON de respuestas API usadas por Vue al cambiar controladores.",
+    "Revisar referencias a rutas nombradas (route('name')) al renombrar o eliminar rutas.",
+    "Respetar convención de nombres de modelos (singular) y de parámetros de ruta en controladores.",
+    "Documentación de arquitectura: ARQUITECTURA_PROYECTO.md, GUIA_IA_PROYECTO.md, DIAGRAMA_ENTIDAD_RELACION.md, RESUMEN_PROYECTO_IA.md."
+  ]
+}
