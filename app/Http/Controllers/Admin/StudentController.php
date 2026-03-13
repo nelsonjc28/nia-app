@@ -11,6 +11,8 @@ use App\Models\Category;
 use Img;
 use App\Models\Image;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class StudentController extends Controller
 {
@@ -132,19 +134,26 @@ class StudentController extends Controller
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $fileName = time() . '.' . $image->getClientOriginalExtension();
-            $destinationPath = public_path('profile/');
             $thumbnailImage = Img::make($image);
-            $thumbnailImage->save($destinationPath . $fileName);
             $thumbnailImage->resize(400, 400);
-            $thumbnailImage->save();
+            $tempPath = storage_path('app/temp/' . $fileName);
+            if (!File::isDirectory(dirname($tempPath))) {
+                File::makeDirectory(dirname($tempPath), 0755, true);
+            }
+            $thumbnailImage->save($tempPath);
+            Storage::putFileAs('profile', new \Illuminate\Http\File($tempPath), $fileName);
+            @unlink($tempPath);
+
             $className = get_class($user);
             $haveImg = Image::where('imageable_id', $user->id)->where('imageable_type', $className)->count();
 
             if ($haveImg != 0) {
                 $img = Image::where('imageable_id', $user->id)->where('imageable_type', $className)->first();
-
-                unlink(public_path('profile/' . $img->image));
-                $img->delete();
+                $existingPath = 'profile/' . $img->image;
+                if (Storage::exists($existingPath)) {
+                    Storage::delete($existingPath);
+                    $img->delete();
+                }
             }
 
             $imgUser = Image::create([

@@ -17,6 +17,7 @@ use App\Models\State;
 use App\Models\LessonType;
 use App\Models\Response;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Action;
@@ -265,9 +266,8 @@ class LessonController extends Controller
     public function saveStorege($file, $path)
     {
         $fileName = time() . '.' . $file->getClientOriginalExtension();
-        $destinationPath = public_path($path);
-        /* file_put_contents($destinationPath.'/'.$fileName, $file); */
-        $file->move($destinationPath, $fileName);
+        $path = rtrim($path, '/');
+        Storage::putFileAs($path, $file, $fileName);
 
         return $fileName;
     }
@@ -281,11 +281,15 @@ class LessonController extends Controller
             if ($request->hasFile('Image')) {
                 $image = $request->file('Image');
                 $fileName = time() . '.' . $image->getClientOriginalExtension();
-                $destinationPath = public_path('courses/lessons/image/');
                 $thumbnailImage = Img::make($image);
-                $thumbnailImage->save($destinationPath . $fileName);
                 $thumbnailImage->resize(400, 400);
-                $thumbnailImage->save();
+                $tempPath = storage_path('app/temp/' . $fileName);
+                if (!File::isDirectory(dirname($tempPath))) {
+                    File::makeDirectory(dirname($tempPath), 0755, true);
+                }
+                $thumbnailImage->save($tempPath);
+                Storage::putFileAs('courses/lessons/image', new \Illuminate\Http\File($tempPath), $fileName);
+                @unlink($tempPath);
             }
         }
 
@@ -757,11 +761,15 @@ class LessonController extends Controller
             if ($request->hasFile('Image')) {
                 $image = $request->file('Image');
                 $fileName = time() . '.' . $image->getClientOriginalExtension();
-                $destinationPath = public_path('courses/lessons/image/');
                 $thumbnailImage = Img::make($image);
-                $thumbnailImage->save($destinationPath . $fileName);
                 $thumbnailImage->resize(400, 400);
-                $thumbnailImage->save();
+                $tempPath = storage_path('app/temp/' . $fileName);
+                if (!File::isDirectory(dirname($tempPath))) {
+                    File::makeDirectory(dirname($tempPath), 0755, true);
+                }
+                $thumbnailImage->save($tempPath);
+                Storage::putFileAs('courses/lessons/image', new \Illuminate\Http\File($tempPath), $fileName);
+                @unlink($tempPath);
             }
         }
         $image = $lesson->image;
@@ -867,7 +875,7 @@ class LessonController extends Controller
             $video = $lesson->video;
             if ($request->updateVideo == 'url') {
                 if ($video->type == 'video') {
-                    File::delete(public_path('courses/lessons/video/' . $video->url));
+                    Storage::delete('courses/lessons/video/' . $video->url);
                 }
                 $video->update([
                     'type' => $request->updateVideo,
@@ -875,11 +883,11 @@ class LessonController extends Controller
                 ]);
             }
             if ($request->updateVideo == 'video') {
-                $destinationPath = 'courses/lessons/video/';
+                $destinationPath = 'courses/lessons/video';
                 if ($video->type == 'video') {
-                    File::delete(public_path($destinationPath . $video->url));
+                    Storage::delete($destinationPath . '/' . $video->url);
                 }
-                $fileName = $this->saveStorege($request->file('video'), $destinationPath);
+                $fileName = $this->saveStorege($request->file('video'), $destinationPath . '/');
                 $video->update([
                     'type' => $request->updateVideo,
                     'url' => $fileName
@@ -890,7 +898,7 @@ class LessonController extends Controller
             $image = $lesson->image;
             if ($request->updateImage == 'url') {
                 if ($image->type == 'image') {
-                    File::delete(public_path('courses/lessons/image/' . $image->image));
+                    Storage::delete('courses/lessons/image/' . $image->image);
                 }
                 $image->update([
                     'type' => $request->updateImage,
@@ -898,11 +906,11 @@ class LessonController extends Controller
                 ]);
             }
             if ($request->updateImage == 'image') {
-                $destinationPath = 'courses/lessons/image/';
+                $destinationPath = 'courses/lessons/image';
                 if ($image->type == 'image') {
-                    File::delete(public_path($destinationPath . $image->image));
+                    Storage::delete($destinationPath . '/' . $image->image);
                 }
-                $fileName = $this->saveStorege($request->file('image'), $destinationPath);
+                $fileName = $this->saveStorege($request->file('image'), $destinationPath . '/');
                 $image->update([
                     'type' => $request->updateImage,
                     'image' => $fileName
@@ -913,7 +921,7 @@ class LessonController extends Controller
             $zip = $lesson->compressed;
             if ($request->updateZip == 'url') {
                 if ($zip->type == 'Zip') {
-                    File::delete(public_path('courses/lessons/compressed/' . $zip->url));
+                    Storage::delete('courses/lessons/compressed/' . $zip->url);
                 }
                 $zip->update([
                     'type' => $request->updateZip,
@@ -921,11 +929,11 @@ class LessonController extends Controller
                 ]);
             }
             if ($request->updateZip == 'Zip') {
-                $destinationPath = 'courses/lessons/compressed/';
+                $destinationPath = 'courses/lessons/compressed';
                 if ($zip->type == 'Zip') {
-                    File::delete(public_path($destinationPath . $zip->url));
+                    Storage::delete($destinationPath . '/' . $zip->url);
                 }
-                $fileName = $this->saveStorege($request->file('zip'), $destinationPath);
+                $fileName = $this->saveStorege($request->file('zip'), $destinationPath . '/');
                 $zip->update([
                     'type' => $request->updateZip,
                     'url' => $fileName
@@ -936,10 +944,10 @@ class LessonController extends Controller
             $pdf = $lesson->pdf;
 
             if ($request->hasFile('pdf')) {
-                $destinationPath = 'courses/lessons/pdf/';
-                File::delete(public_path($destinationPath . $pdf->url));
+                $destinationPath = 'courses/lessons/pdf';
+                Storage::delete($destinationPath . '/' . $pdf->url);
                 $file = $request->file('pdf');
-                $fileName = $this->saveStorege($file, $destinationPath);
+                $fileName = $this->saveStorege($file, $destinationPath . '/');
             } else {
                 $fileName = $lesson->pdf->url;
             }

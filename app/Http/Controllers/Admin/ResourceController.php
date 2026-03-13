@@ -8,6 +8,8 @@ use App\Models\Course;
 use App\Models\Image;
 use App\Models\Resource;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Img;
 
 class ResourceController extends Controller
@@ -93,23 +95,29 @@ class ResourceController extends Controller
 
     public function saveImg(Request $request, Resource $resource)
     {
-
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $fileName = time() . '.' . $image->getClientOriginalExtension();
-            $destinationPath = public_path('courses/coverImg/');
             $thumbnailImage = Img::make($image);
-            $thumbnailImage->save($destinationPath . $fileName);
             $thumbnailImage->resize(400, 400);
-            $thumbnailImage->save();
+            $tempPath = storage_path('app/temp/' . $fileName);
+            if (!File::isDirectory(dirname($tempPath))) {
+                File::makeDirectory(dirname($tempPath), 0755, true);
+            }
+            $thumbnailImage->save($tempPath);
+            Storage::putFileAs('courses/coverImg', new \Illuminate\Http\File($tempPath), $fileName);
+            @unlink($tempPath);
+
             $className = get_class($resource);
             $haveImg = Image::where('imageable_id', $resource->id)->where('imageable_type', $className)->count();
 
             if ($haveImg != 0) {
                 $img = Image::where('imageable_id', $resource->id)->where('imageable_type', $className)->first();
-
-                unlink(public_path('courses/coverImg/' . $img->image));
-                $img->delete();
+                $existingPath = 'courses/coverImg/' . $img->image;
+                if (Storage::exists($existingPath)) {
+                    Storage::delete($existingPath);
+                    $img->delete();
+                }
             }
 
             $imgUser = Image::create([

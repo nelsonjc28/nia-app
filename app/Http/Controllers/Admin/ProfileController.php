@@ -41,23 +41,24 @@ class ProfileController extends Controller
         }
         $user->update($all);
         if ($request->hasFile('img_profile')) {
-            $destinationPath = 'profile/';
-            File::delete(public_path('profile/' . $user->img_profile));
+            $destinationPath = 'profile';
+            if ($user->img_profile && Storage::exists($destinationPath . '/' . $user->img_profile)) {
+                Storage::delete($destinationPath . '/' . $user->img_profile);
+            }
             $fileName = $this->saveStorege($request->file('img_profile'), $destinationPath);
-            
+
             User::find($id)->update([
-                'img_profile' => $fileName         
-            ]);      
+                'img_profile' => $fileName
+            ]);
         }
         return redirect()->back()->with('success', 'User updated successfully');
-        
-
     }
+
     public function saveStorege($file, $path)
     {
         $fileName = time() . '.' . $file->getClientOriginalExtension();
-        $destinationPath = public_path($path);
-        $file->move($destinationPath, $fileName);
+        $path = rtrim($path, '/');
+        Storage::putFileAs($path, $file, $fileName);
 
         return $fileName;
     }

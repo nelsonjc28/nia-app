@@ -28,6 +28,7 @@ use App\Notifications\InstructorEvaluatedActivity;
 use App\Notifications\UserAnsweredActivity;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 
@@ -282,21 +283,17 @@ class EnlistController extends Controller
         $coleccionFinal = collect([$fileImg, $fileComp, $filePdf, $fileAnother]);
         $masReciente = $coleccionFinal->filter()->sortByDesc('created_at')->first();
 
+        $storagePath = 'courses/student_file/';
         if (get_class($masReciente) == "App\Models\Image") {
-            $filepath = public_path('courses/student_file/' . $masReciente->image);
+            $storagePath .= $masReciente->image;
+        } elseif (get_class($masReciente) == "App\Models\Pdf") {
+            $storagePath .= $masReciente->url;
+        } elseif (get_class($masReciente) == "App\Models\Compressed") {
+            $storagePath .= $masReciente->url;
+        } elseif (get_class($masReciente) == "App\Models\AnotherFile") {
+            $storagePath .= $masReciente->url;
         }
-        if (get_class($masReciente) == "App\Models\Pdf") {
-
-            $filepath = public_path('courses/student_file/' . $masReciente->url);
-        }
-        if (get_class($masReciente) == "App\Models\Compressed") {
-
-            $filepath = public_path('courses/student_file/' . $masReciente->url);
-        }
-        if (get_class($masReciente) == "App\Models\AnotherFile") {
-            $filepath = public_path('courses/student_file/' . $masReciente->url);
-        }
-        return response()->download($filepath);
+        return Storage::download($storagePath);
     }
 
     public function delete($id)

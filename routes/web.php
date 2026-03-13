@@ -47,6 +47,7 @@ use App\Http\Controllers\Student\PaymentController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Student\ShoppingcartController;
 use App\Http\Controllers\WishlistController;
+use App\Http\Controllers\StorageFileController;
 use App\Models\Group;
 
 /*
@@ -61,6 +62,9 @@ use App\Models\Group;
 */
 
 Route::get('/', [HomeController::class, 'index']);
+
+// Sirve archivos desde Storage (B2/S3) sin hacer el bucket público
+Route::get('/storage/file/{path}', StorageFileController::class)->where('path', '.*')->name('storage.file');
 
 // Authentication Routes (replacing Auth::routes())
 // Guest routes (users NOT logged in)

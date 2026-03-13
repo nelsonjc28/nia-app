@@ -13,6 +13,7 @@ use App\Models\Pdf;
 use App\Models\ResourceActivityAnswer;
 use App\Models\ResourceFinalSurvey;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ActivityAnswerController extends Controller
 {
@@ -214,8 +215,8 @@ class ActivityAnswerController extends Controller
     public function saveStorege($file, $path)
     {
         $fileName = time() . '.' . $file->getClientOriginalExtension();
-        $destinationPath = public_path($path);
-        $file->move($destinationPath, $fileName);
+        $path = rtrim($path, '/');
+        Storage::putFileAs($path, $file, $fileName);
 
         return $fileName;
     }

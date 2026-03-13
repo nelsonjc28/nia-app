@@ -15,6 +15,7 @@ use App\Models\GroupImage;
 use App\Models\PurchasePackage;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class MyImageController extends Controller
 {
@@ -100,7 +101,7 @@ class MyImageController extends Controller
     public function downloadImage(Image $image)
     {
         $groupImage = GroupImage::find($image->imageable_id);
-        $file_path = public_path('groups/' . $groupImage->group->name . '/' . $image->image);
+        $storagePath = 'groups/' . $groupImage->group->name . '/' . $image->image;
 
         if (Auth::user()->role_id == 3 && Auth::user()->can_download == 0) {
 
@@ -128,7 +129,6 @@ class MyImageController extends Controller
             }
         }
 
-
-        return response()->download($file_path);
+        return Storage::download($storagePath);
     }
 }

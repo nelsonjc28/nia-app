@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class AnotherFile extends Model
 {
@@ -18,9 +19,10 @@ class AnotherFile extends Model
     protected $appends = [
         'Full_url',
     ];
+
     public function getFullUrlAttribute()
     {
-        return public_path('courses/lessons/pdf/') . $this->url;
+        return Storage::url('courses/lessons/pdf/' . $this->url);
     }
 
     public function anotherFileable()

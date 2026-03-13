@@ -9,6 +9,7 @@ use App\Models\GroupImage;
 use App\Models\Image;
 use Img;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 
 
@@ -35,9 +36,8 @@ class ImageController extends Controller
     public function saveStorege($file, $path)
     {
         $fileName = time() . '.' . $file->getClientOriginalExtension();
-        $destinationPath = public_path($path);
-        /* file_put_contents($destinationPath.'/'.$fileName, $file); */
-        $file->move($destinationPath, $fileName);
+        $path = rtrim($path, '/');
+        Storage::putFileAs($path, $file, $fileName);
 
         return $fileName;
     }
@@ -49,11 +49,15 @@ class ImageController extends Controller
         if ($request->hasFile('withWatermark')) {
             $image = $request->file('withWatermark');
             $fileName = time() . 'WithWatermark.' . $image->getClientOriginalExtension();
-            $destinationPath = public_path('groups/image/');
             $thumbnailImage = Img::make($image);
-            $thumbnailImage->save($destinationPath . $fileName);
             $thumbnailImage->resize(400, 400);
-            $thumbnailImage->save();
+            $tempPath = storage_path('app/temp/' . $fileName);
+            if (!File::isDirectory(dirname($tempPath))) {
+                File::makeDirectory(dirname($tempPath), 0755, true);
+            }
+            $thumbnailImage->save($tempPath);
+            Storage::putFileAs('groups/image', new \Illuminate\Http\File($tempPath), $fileName);
+            @unlink($tempPath);
         }
 
         Image::create([
@@ -72,11 +76,15 @@ class ImageController extends Controller
         /* if ($request->hasFile('file')) { */
         $image = $request;
         $fileName = time() . '-' . $key . '.' . $image->getClientOriginalExtension();
-        $destinationPath = public_path('groups/'.$groupImg->group->name.'/');
+        $storagePath = 'groups/' . $groupImg->group->name;
         $thumbnailImage = Img::make($image);
-        $thumbnailImage->save($destinationPath . $fileName);
-        /* $thumbnailImage->resize(400, 400); */
-        $thumbnailImage->save();
+        $tempPath = storage_path('app/temp/' . $fileName);
+        if (!File::isDirectory(dirname($tempPath))) {
+            File::makeDirectory(dirname($tempPath), 0755, true);
+        }
+        $thumbnailImage->save($tempPath);
+        Storage::putFileAs($storagePath, new \Illuminate\Http\File($tempPath), $fileName);
+        @unlink($tempPath);
         /* } */
 
         Image::create([
@@ -119,14 +127,13 @@ class ImageController extends Controller
 
     function deleteImg(GroupImage $groupImage)
     {
-        
+        $storagePath = 'groups/' . $groupImage->group->name;
+
         Image::where('imageable_type', get_class($groupImage))
-            ->where('imageable_id', $groupImage->id)->get()->each(function (Image $image) use($groupImage) {
-
-                $file_path = public_path('groups/'.$groupImage->group->name.'/' . $image->image);
-
-                if (file_exists($file_path)) {  
-                    unlink($file_path);
+            ->where('imageable_id', $groupImage->id)->get()->each(function (Image $image) use ($groupImage, $storagePath) {
+                $path = $storagePath . '/' . $image->image;
+                if (Storage::exists($path)) {
+                    Storage::delete($path);
                 }
                 $image->delete();
             });
@@ -142,14 +149,10 @@ class ImageController extends Controller
 
     public function files()
     {
-        $rutaCarpetaPublica = public_path() . '/groups';
+        $directories = Storage::directories('groups');
 
-        $archivos = File::directories($rutaCarpetaPublica);
-
-        foreach ($archivos as $archivo) {
-              
-              $directoryArr = explode('/', $archivo);
-              $directoryArr = explode('\\',end($directoryArr));
+        foreach ($directories as $archivo) {
+            $directoryArr = explode('/', $archivo);
             $directory = end($directoryArr);
                 /* echo  end($directory) . "<br>"*/;
             if ($this->consultGroups($directory) == 0) {
@@ -158,10 +161,10 @@ class ImageController extends Controller
                     'name' => $directory,
                 ]);
 
-                $files = File::files($rutaCarpetaPublica . '/' . $directory);
+                $files = Storage::files('groups/' . $directory);
 
-                foreach ($files as $file) {
-
+                foreach ($files as $filePath) {
+                    $filename = basename($filePath);
                     $groupImg = GroupImage::create([
                         'group_id' => $group->id,
                         'price' => 0
@@ -170,7 +173,7 @@ class ImageController extends Controller
 
                     Image::create([
                         'type' => 'original',
-                        'image' => $file->getFilename(),
+                        'image' => $filename,
                         'imageable_id' => $groupImg->id,
                         'imageable_type' => get_class($groupImg),
                     ]);
@@ -179,10 +182,11 @@ class ImageController extends Controller
 
                 $group = Group::where('name', $directory)->first();
                 $arrGroupImg = GroupImage::where('group_id', $group->id)->pluck('id');
-                $files = File::files($rutaCarpetaPublica . '/' . $directory);
+                $files = Storage::files('groups/' . $directory);
 
-                foreach ($files as $file) {
-                    $countImg = Image::where('image', $file->getFilename())->whereIn('imageable_id', $arrGroupImg)->where('imageable_type', GroupImage::class)->count();
+                foreach ($files as $filePath) {
+                    $filename = basename($filePath);
+                    $countImg = Image::where('image', $filename)->whereIn('imageable_id', $arrGroupImg)->where('imageable_type', GroupImage::class)->count();
 
                     if ($countImg == 0) {
                         $groupImg = GroupImage::create([
@@ -192,7 +196,7 @@ class ImageController extends Controller
                         ]);
                         Image::create([
                             'type' => 'original',
-                            'image' => $file->getFilename(),
+                            'image' => $filename,
                             'imageable_id' => $groupImg->id,
                             'imageable_type' => get_class($groupImg),
                         ]);
@@ -200,7 +204,7 @@ class ImageController extends Controller
                 }
             }
         }
-         return redirect()->route('group') ;
+        return redirect()->route('group');
     }
 
     public function consultGroups(string $groupName)

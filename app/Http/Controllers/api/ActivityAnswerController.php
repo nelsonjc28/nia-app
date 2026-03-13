@@ -21,6 +21,7 @@ use App\Models\User;
 use App\Notifications\UserAnsweredActivity;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ActivityAnswerController extends Controller
 {
@@ -368,8 +369,8 @@ class ActivityAnswerController extends Controller
     public function saveStorege($file, $path)
     {
         $fileName = time() . '.' . $file->getClientOriginalExtension();
-        $destinationPath = public_path($path);
-        $file->move($destinationPath, $fileName);
+        $path = rtrim($path, '/');
+        Storage::putFileAs($path, $file, $fileName);
 
         return $fileName;
     }

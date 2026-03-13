@@ -27,6 +27,8 @@ use App\Models\Video;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class CourseController extends Controller
 {
@@ -216,25 +218,28 @@ class CourseController extends Controller
 
     public function saveImg(Request $request, Course $course)
     {
-
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $fileName = time() . '.' . $image->getClientOriginalExtension();
-            $destinationPath = public_path('courses/coverImg/');
             $thumbnailImage = Img::make($image);
-            $thumbnailImage->save($destinationPath . $fileName);
-            $thumbnailImage->save();
+            $tempPath = storage_path('app/temp/' . $fileName);
+            if (!File::isDirectory(dirname($tempPath))) {
+                File::makeDirectory(dirname($tempPath), 0755, true);
+            }
+            $thumbnailImage->save($tempPath);
+            Storage::putFileAs('courses/coverImg', new \Illuminate\Http\File($tempPath), $fileName);
+            @unlink($tempPath);
+
             $className = get_class($course);
             $haveImg = Image::where('imageable_id', $course->id)->where('imageable_type', $className)->count();
 
             if ($haveImg != 0) {
                 $img = Image::where('imageable_id', $course->id)->where('imageable_type', $className)->first();
-
-                if (file_exists(public_path('courses/coverImg/' . $img->image))) {
-                    unlink(public_path('courses/coverImg/' . $img->image));
+                $existingPath = 'courses/coverImg/' . $img->image;
+                if (Storage::exists($existingPath)) {
+                    Storage::delete($existingPath);
                     $img->delete();
-                } 
-
+                }
             }
 
             $imgUser = Image::create([
