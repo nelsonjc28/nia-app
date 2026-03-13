@@ -64,7 +64,6 @@ return [
             'url' => env('AWS_URL'),
             'use_path_style_endpoint' => true,
             'bucket_endpoint' => false,
-            'visibility' => 'public',
             'throw' => true,
         ],
     ],
