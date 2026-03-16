@@ -26,13 +26,6 @@ class AppServiceProvider extends ServiceProvider
         // Register model observers
         Chapter::observe(ChapterObserver::class);
         Lesson::observe(LessonObserver::class);
-
-        // Helper para vistas: URL de archivo en Storage (sin hacer el bucket público)
-        if (!function_exists('storage_file_url')) {
-            function storage_file_url(string $path): string
-            {
-                return route('storage.file', ['path' => ltrim($path, '/')]);
-            }
-        }
+        
     }
 }

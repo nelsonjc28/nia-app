@@ -70,6 +70,14 @@ return [
             'bucket_endpoint' => false,
             'throw' => true,
         ],
+
+
+        'backblaze' => [
+            'driver' => 'local', // Lo mantenemos simple para recuperación de URL
+            'root' => public_path(),
+            'url' => env('BACKBLAZE_URL'),
+            'visibility' => 'public',
+        ],
     ],
 
     /*
