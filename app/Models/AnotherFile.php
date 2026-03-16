@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class AnotherFile extends Model
 {
@@ -22,7 +21,11 @@ class AnotherFile extends Model
 
     public function getFullUrlAttribute()
     {
-        return Storage::url('courses/lessons/pdf/' . $this->url);
+        if (empty($this->url)) {
+            return '';
+        }
+        $baseUrl = config('filesystems.disks.backblaze.url');
+        return rtrim($baseUrl, '/') . '/public/courses/lessons/pdf/' . $this->url;
     }
 
     public function anotherFileable()

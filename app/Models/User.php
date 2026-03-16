@@ -79,6 +79,16 @@ class User extends Authenticatable
         return $this->morphOne(Image::class, 'imageable');
     }
 
+    /** URL para img_profile (columna directa) usando la misma lógica Backblaze. */
+    public function getImgProfileUrlAttribute(): string
+    {
+        if (empty($this->img_profile)) {
+            return '';
+        }
+        $baseUrl = rtrim(config('filesystems.disks.backblaze.url'), '/');
+        return $baseUrl . '/public/profile/' . $this->img_profile;
+    }
+
     public function resources()
     {
         return $this->belongsToMany(Resource::class, 'resource_user', 'user_id', 'resource_id');

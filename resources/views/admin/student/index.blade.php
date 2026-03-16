@@ -116,7 +116,7 @@
                                             <div class="d-flex align-items-center position-relative">
                                                 <!-- Image -->
                                                 <div class="avatar avatar-md">
-                                                    <img src="{{ $student->image ? asset('profile/' . $student->image->image) : asset('images/user.jpg') }}"
+                                                    <img src="{{ $student->image ? $student->image->url : asset('images/user.jpg') }}"
                                                         class="rounded-circle imgStudent" alt="">
                                                 </div>
                                                 <div class="mb-0 ms-2">

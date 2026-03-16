@@ -68,7 +68,7 @@
                                                 <div class="d-flex justify-content-between">
                                                     <div class="d-flex flex-row align-items-center">
                                                         <div>
-                                                            <img src="{{ asset('/groups/image/' . $img->image) }}"
+                                                            <img src="{{ $img ? $img->url : '' }}"
                                                                 class="img-fluid rounded-3" alt="Shopping item"
                                                                 style="width: 65px;">
                                                         </div>

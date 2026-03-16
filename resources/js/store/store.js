@@ -49,14 +49,15 @@ export const useLessonStore = defineStore('lesson', {
             this.currentLesson.lesson.lesson_type_id = lesson_type_id;
             this.chapter_id = currentLesson.lesson.lessonContent.chapter_id;
 
+            const res = currentLesson.lesson.lessonResource;
             if (lesson_type_id == 4) {
-                this.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/pdf/${currentLesson.lesson.lessonResource.url}`;
+                this.currentLesson.lesson.urlFile = res?.Full_url || `${window.location.origin}/courses/lessons/pdf/${res?.url || ''}`;
             } else if (lesson_type_id == 3) {
-                this.currentLesson.lesson.urlFile = `${window.location.origin}/download/compressed/${currentLesson.lesson.lessonResource.url}`;
+                this.currentLesson.lesson.urlFile = res?.url_full || `${window.location.origin}/download/compressed/${res?.url || ''}`;
             } else if (lesson_type_id == 2) {
-                this.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/image/${currentLesson.lesson.lessonResource.image}`;
+                this.currentLesson.lesson.urlFile = res?.url || `${window.location.origin}/courses/lessons/image/${res?.image || ''}`;
             } else if (lesson_type_id == 1) {
-                this.currentLesson.lesson.urlFile = `${window.location.origin}/courses/lessons/video/${currentLesson.lesson.lessonResource.url}`;
+                this.currentLesson.lesson.urlFile = res?.url_full || `${window.location.origin}/courses/lessons/video/${res?.url || ''}`;
             } else {
                 this.currentLesson.lesson.urlFile = null;
             }

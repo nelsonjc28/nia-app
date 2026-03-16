@@ -23,7 +23,7 @@
                             <div class="col-auto">
                                 <div class="avatar avatar-xxl position-relative mt-n3">
                                     <img class="avatar-img rounded-circle border border-white border-2 shadow"
-                                        src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.png') }}"
+                                        src="{{ Auth::user()->image ? Auth::user()->image->url : asset('images/user.png') }}"
                                         alt="image profile">
                                     <span
                                         class="badge text-bg-success rounded-pill position-absolute top-50 start-100 translate-middle mt-4 mt-md-5 ms-n3 px-md-3">Pro</span>

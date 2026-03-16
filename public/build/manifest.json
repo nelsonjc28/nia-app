@@ -1,0 +1,66 @@
+{
+  "_index-!~{006}~.js": {
+    "file": "assets/index-CKJX06J0.css",
+    "src": "_index-!~{006}~.js"
+  },
+  "_index-fv-JEs2t.js": {
+    "file": "assets/index-fv-JEs2t.js",
+    "name": "index",
+    "css": [
+      "assets/index-CKJX06J0.css"
+    ]
+  },
+  "_moment-C5S46NFB.js": {
+    "file": "assets/moment-C5S46NFB.js",
+    "name": "moment"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-l0sNRNKZ.js",
+    "name": "app",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-hM6TN256.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_index-fv-JEs2t.js"
+    ],
+    "css": [
+      "assets/app-DJGgArwL.css"
+    ]
+  },
+  "resources/js/resource/app.js": {
+    "file": "assets/app-B9vgzqn4.js",
+    "name": "app",
+    "src": "resources/js/resource/app.js",
+    "isEntry": true,
+    "imports": [
+      "_index-fv-JEs2t.js",
+      "_moment-C5S46NFB.js"
+    ],
+    "css": [
+      "assets/app-DUtGGqka.css"
+    ]
+  },
+  "resources/js/studentView/app.js": {
+    "file": "assets/app-l-lLK7yj.js",
+    "name": "app",
+    "src": "resources/js/studentView/app.js",
+    "isEntry": true,
+    "imports": [
+      "_index-fv-JEs2t.js",
+      "_moment-C5S46NFB.js"
+    ],
+    "css": [
+      "assets/app-DqFPJYTl.css"
+    ]
+  },
+  "resources/sass/app.scss": {
+    "file": "assets/app-Kach82eA.css",
+    "src": "resources/sass/app.scss",
+    "isEntry": true
+  }
+}

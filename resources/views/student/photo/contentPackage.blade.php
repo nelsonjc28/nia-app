@@ -112,7 +112,7 @@
                                     ->first();
                             @endphp
                             <div class="card col-3">
-                                <img class="card-img-top" src="{{ asset('/groups/' . $package->name . '/' . $img->image) }}"
+                                <img class="card-img-top" src="{{ $img ? $img->url : '' }}"
                                     alt="Card image cap">
                                 <div class="card-body">
 

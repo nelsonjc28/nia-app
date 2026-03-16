@@ -106,7 +106,7 @@
                                     <!-- Avatar -->
                                     <div class="avatar avatar-md flex-shrink-0">
                                         <img class="avatar-img rounded-circle"
-                                            src="{{ $user->image ? asset('profile/' . $user->image->image) : asset('images/user.jpg') }}"
+                                            src="{{ $user->image ? $user->image->url : asset('images/user.jpg') }}"
                                             alt="avatar">
                                     </div>
                                     <!-- Info -->
@@ -216,7 +216,7 @@
                                     <!-- Avatar -->
                                     <div class="avatar avatar-md flex-shrink-0">
                                         <img class="avatar-img rounded-circle"
-                                            src="{{ $item['instructor']->image ? asset('profile/' . $item['instructor']->image->image) : asset('images/user.jpg') }}"
+                                            src="{{ $item['instructor']->image ? $item['instructor']->image->url : asset('images/user.jpg') }}"
                                             alt="avatar">
                                     </div>
                                     <!-- Info -->
@@ -268,7 +268,7 @@
                                             @if ($img)
                                             <div class="avatar avatar-md flex-shrink-0">
                                                 <img class="avatar-img rounded-circle"
-                                                    src="{{ asset('courses/coverImg/' . $img->image) }}" alt="avatar">
+                                                    src="{{ $img ? $img->url : '' }}" alt="avatar">
                                             </div>
                                             @endif
                                 

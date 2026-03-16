@@ -13,7 +13,7 @@
                             <!-- Avatar -->
                             <div class="avatar avatar-md flex-shrink-0">
                                 <img class="avatar-img rounded-circle imgInstructor"
-                                    src="{{ $instructor->image ? asset('profile/' . $instructor->image->image) : asset('images/user.jpg') }}"
+                                    src="{{ $instructor->image ? $instructor->image->url : asset('images/user.jpg') }}"
                                     alt="avatar">
                             </div>
                             <!-- Info -->
@@ -111,7 +111,7 @@
                             <div class="d-flex align-items-center position-relative">
                                 <!-- Image -->
                                 <div class="avatar avatar-md">
-                                    <img src="{{ $instructor->image ? asset('profile/' . $instructor->image->image) : asset('images/user.jpg') }}"
+                                    <img src="{{ $instructor->image ? $instructor->image->url : asset('images/user.jpg') }}"
                                         class="rounded-circle imgInstructor" alt="">
                                 </div>
                                 <div class="mb-0 ms-2">

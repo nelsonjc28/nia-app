@@ -22,7 +22,7 @@
                     <label class="position-relative me-4" for="uploadfile-1" title="Replace this pic">
                         <!-- Avatar place holder -->
                         <span class="avatar avatar-xl">
-                            <img id="uploadfile-1-preview" class="avatar-img rounded-circle border border-white border-3 shadow" src="{{ asset('profile/' . $user->img_profile) }}" alt="">
+                            <img id="uploadfile-1-preview" class="avatar-img rounded-circle border border-white border-3 shadow" src="{{ $user->img_profile ? $user->img_profile_url : asset('images/user.jpg') }}" alt="">
                         </span>
                     </label>
                     <!-- Upload button -->

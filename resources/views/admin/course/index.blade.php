@@ -106,7 +106,7 @@
 
                                             @endphp
                                             @if ($img)
-                                                <img src="{{ asset('courses/coverImg/' . $img->image) }}"
+                                                <img src="{{ $img ? $img->url : '' }}"
                                                     class="rounded" alt="">
                                             @endif
                                         </div>
@@ -124,7 +124,7 @@
                                         <!-- Avatar -->
                                         <div class="avatar avatar-xs flex-shrink-0">
                                             <img class="avatar-img rounded-circle"
-                                                src="{{ $course->user->image ? asset('profile/' . $course->user->image->image) : asset('images/user.jpg') }}"
+                                                src="{{ $course->user->image ? $course->user->image->url : asset('images/user.jpg') }}"
                                                 alt="avatar">
                                         </div>
                                         <!-- Info -->

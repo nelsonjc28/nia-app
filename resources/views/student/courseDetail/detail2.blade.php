@@ -997,7 +997,7 @@
                                             <div class="row g-0 align-items-center">
                                                 <div class="col-md-5">
                                                     <!-- Image -->
-                                                    <img src="{{ $course->user->image ? asset('profile/' . $course->user->image->image) : asset('images/user.jpg') }}"
+                                                    <img src="{{ $course->user->image ? $course->user->image->url : asset('images/user.jpg') }}"
                                                         class="img-fluid rounded-3" alt="instructor-image">
                                                 </div>
                                                 <div class="col-md-7">
@@ -1801,7 +1801,7 @@
                                         $img =  App\Models\Image::where('imageable_id', $course->id)->where('imageable_type', get_class($course))->orderBy('id','DESC')->first();
 
                                        @endphp
-                                       <img src="{{ $img ? asset('courses/coverImg/' . $img->image) : asset('images/courses/4by3/01.jpg') }}"
+                                       <img src="{{ $img ? $img->url : asset('images/courses/4by3/01.jpg') }}"
                                             class="card-img" alt="course image">
                                         
                                         <!-- Overlay -->

@@ -225,19 +225,14 @@
                                         $img = App\Models\Image::where('imageable_type', get_class($image))
                                             ->where('imageable_id', $image->id)
                                             ->where('type', 'original')
+                                            ->with('imageable.group')
                                             ->first();
-                                        if ($img != null) {
-                                            $filePath = public_path('/groups/' . $thisGroup->name . '/' . $img->image);
-                                        } else {
-                                            $filePath = '';
-                                        }
                                     @endphp
-                                    @if ($filePath != '')
-                                        @if (file_exists($filePath))
+                                    @if ($img && $img->url)
                                             <div class="card col-3 watermarked mb-3"
-                                                data-src="{{ asset('/groups/' . $thisGroup->name . '/' . $img->image) }}">
+                                                data-src="{{ $img->url }}">
                                                 <img class="card-img-top"
-                                                    src="{{ asset('/groups/' . $thisGroup->name . '/' . $img->image) }}">
+                                                    src="{{ $img->url }}">
                                                 <img class="marca-de-agua" src="{{ asset('images/logo/logo-nia.png') }}">
 
                                                 <div class="card-body">
@@ -281,7 +276,6 @@
 
                                                 </div>
                                             </div>
-                                        @endif
                                     @endif
                                 @endforeach
 

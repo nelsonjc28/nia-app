@@ -23,7 +23,7 @@
                             <div class="col-auto">
                                 <div class="avatar avatar-xxl position-relative mt-n3">
                                     <img class="avatar-img rounded-circle border border-white border-3 shadow"
-                                        src="{{ $user->img_profile ? asset('profile/' . $user->img_profile) : asset('images/user.jpg') }}"
+                                        src="{{ $user->img_profile ? $user->img_profile_url : asset('images/user.jpg') }}"
                                         alt="">
                                     <span
                                         class="badge text-bg-success rounded-pill position-absolute top-50 start-100 translate-middle mt-4 mt-md-5 ms-n3 px-md-3">Pro</span>
@@ -153,7 +153,7 @@
                                             <span class="avatar avatar-xl">
                                                 <img id="uploadfile-1-preview"
                                                     class="avatar-img rounded-circle border border-white border-3 shadow"
-                                                    src="{{ asset('profile/' . $user->img_profile) }}" alt="">
+                                                    src="{{ $user->img_profile ? $user->img_profile_url : asset('images/user.jpg') }}" alt="">
                                             </span>
                                         </label>
                                         <!-- Upload button -->

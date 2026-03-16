@@ -86,11 +86,11 @@ const loadResponse = () => {
 };
 
 const loadFile = async () => {
-    const enlist_id = store.currentLesson.enlist.id;
-    
-    const response = await axios.get(`${window.location.origin}/api/lesson/get/response/file/${enlist_id}`);
-    if (response.data.hasOwnProperty('id')) {
-        uploadedFileUrl.value = window.location.origin + '/download/activity/file/' + enlist_id;
+    const enlist_lesson_id = store.enlist_lesson_id || store.currentLesson?.lesson?.lessonContent?.enlist_lesson_id;
+    if (!enlist_lesson_id) return;
+    const response = await axios.get(`${window.location.origin}/api/lesson/get/response/file/${enlist_lesson_id}`);
+    if (response.data && response.data.hasOwnProperty('id')) {
+        uploadedFileUrl.value = window.location.origin + '/download/activity/file/' + enlist_lesson_id;
         isUploadedFile.value = true;
     }
 };

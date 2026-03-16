@@ -120,7 +120,7 @@
                                              $img =  App\Models\Image::where('imageable_id', $course->id)->where('imageable_type', get_class($course))->orderBy('id','DESC')->first();
 
                                             @endphp
-                                            <img src="{{ $img? asset('courses/coverImg/' . $img->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
+                                            <img src="{{ $img ? $img->url : Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
                                                     class="img-card-courses" alt="Card image">
                                                 
                                                 <!-- Ribbon -->
@@ -183,7 +183,7 @@
                                                         <div class="d-flex align-items-center">
                                                             <div class="avatar">
                                                                 <img class="avatar-img rounded-circle"
-                                                                    src="{{ $course->user->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                                                                    src="{{ $course->user->image ? $course->user->image->url : asset('images/user.jpg') }}"
                                                                     alt="avatar">
                                                             </div>
                                                             <p class="mb-0 ms-2"><a href="#"

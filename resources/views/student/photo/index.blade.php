@@ -76,7 +76,7 @@
                                                     <div class="d-flex flex-row align-items-center">
                                                         <div>
                                                             @if ($img != null)
-                                                                <img src="{{ asset('/groups/' . $GroupImage->group->name . '/' . $img->image) }}"
+                                                                <img src="{{ $img ? $img->url : '' }}"
                                                                     class="img-fluid rounded-3" alt="Shopping item"
                                                                     style="width: 65px;">
                                                             @else

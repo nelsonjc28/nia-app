@@ -283,6 +283,10 @@ class EnlistController extends Controller
         $coleccionFinal = collect([$fileImg, $fileComp, $filePdf, $fileAnother]);
         $masReciente = $coleccionFinal->filter()->sortByDesc('created_at')->first();
 
+        if (!$masReciente) {
+            abort(404, 'No hay archivo para esta actividad.');
+        }
+
         $storagePath = 'courses/student_file/';
         if (get_class($masReciente) == "App\Models\Image") {
             $storagePath .= $masReciente->image;
@@ -292,6 +296,12 @@ class EnlistController extends Controller
             $storagePath .= $masReciente->url;
         } elseif (get_class($masReciente) == "App\Models\AnotherFile") {
             $storagePath .= $masReciente->url;
+        } else {
+            abort(404);
+        }
+
+        if (!Storage::exists($storagePath)) {
+            abort(404, 'El archivo no existe en el almacenamiento.');
         }
         return Storage::download($storagePath);
     }

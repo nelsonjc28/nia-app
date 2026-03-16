@@ -348,6 +348,7 @@ Route::get('/my/resources/courses/{resource}', [ResourceFrontController::class, 
 
 //download
 Route::get('/download/compressed/{file}', [DownloadFileController::class, 'compressed'])->name('download.compressed');
+Route::get('/download/activity/file/{enlistLesson}', [App\Http\Controllers\DownloadActivityFileController::class, '__invoke'])->name('download.activity.file')->middleware('auth');
 
 
 //downloadCertificate

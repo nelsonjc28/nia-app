@@ -73,7 +73,7 @@
                                                 @endphp
                                                 <div class="card col-3">
                                                     <img class="card-img-top"
-                                                        src="{{ asset('/groups/image/' . $img->image) }}"
+                                                        src="{{ $img ? $img->url : '' }}"
                                                         alt="Card image cap">
                                                     <div class="card-body">
                                                         <div class="row">

@@ -186,7 +186,7 @@
                             data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             <img class="avatar-img rounded-circle"
-                                src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.png') }}"
+                                src="{{ Auth::user()->image ? Auth::user()->image->url : asset('images/user.png') }}"
                                 alt="avatar">
                         </a>
 
@@ -201,7 +201,7 @@
                                     <!-- Avatar -->
                                     <div class="avatar me-3">
                                         <img class="avatar-img rounded-circle shadow"
-                                            src="{{ Auth::user()->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.png') }}"
+                                            src="{{ Auth::user()->image ? Auth::user()->image->url : asset('images/user.png') }}"
                                             alt="avatar">
                                     </div>
                                     <div>

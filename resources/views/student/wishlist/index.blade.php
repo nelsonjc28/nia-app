@@ -96,7 +96,7 @@
 
                                        @endphp
                                        <div class="avatar avatar-md flex-shrink-0">
-                                        <img src="{{ $img? asset('courses/coverImg/' . $img->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
+                                        <img src="{{ $img ? $img->url : Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
                                             class="img-card-courses" alt="course image" >
                                         
                                         
@@ -139,7 +139,7 @@
                                 <div class="card shadow overflow-hidden p-2">
                                     <div class="row g-0">
                                         <div class="col-md-5 overflow-hidden">
-                                            <img src="{{ $course->image? asset('courses/coverImg/' . $course->image->image): Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
+                                            <img src="{{ $course->image ? $course->image->url : Avatar::create($course->title)->setDimension(320, 250)->toBase64() }}"
                                                 class="rounded-2" alt="Card image" style="height: 240px; width: 280px">
                                             <!-- Ribbon -->
                                             <div class="card-img-overlay">
@@ -181,7 +181,7 @@
                                                     <div class="d-flex align-items-center">
                                                         <div class="avatar">
                                                             <img class="avatar-img rounded-circle"
-                                                                src="{{ $course->user->image ? asset('profile/' . Auth::user()->image->image) : asset('images/user.jpg') }}"
+                                                                src="{{ $course->user->image ? $course->user->image->url : asset('images/user.jpg') }}"
                                                                 alt="avatar">
                                                         </div>
                                                         <p class="mb-0 ms-2"><a href="#"

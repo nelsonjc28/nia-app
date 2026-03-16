@@ -23,11 +23,40 @@ class Image extends Model
 
     public function getUrlAttribute()
     {
-        // Obtenemos la URL base del config: https://f005.backblazeb2.com/file/Niacursos
-        $baseUrl = config('filesystems.disks.backblaze.url');
+        if (empty($this->image)) {
+            return '';
+        }
+        $baseUrl = rtrim(config('filesystems.disks.backblaze.url'), '/');
+        $path = $this->getStoragePathPrefix();
+        return $baseUrl . '/public/' . $path . $this->image;
+    }
 
-        // Retornamos la ruta completa al archivo
-        return config('filesystems.disks.backblaze.url') . "/public/courses/coverImg/" . $this->image;
+    /**
+     * Prefijo de ruta en Storage según el tipo de modelo relacionado (imageable).
+     */
+    protected function getStoragePathPrefix(): string
+    {
+        $type = $this->imageable_type ?? '';
+
+        if ($type === \App\Models\Course::class) {
+            return 'courses/coverImg/';
+        }
+        if ($type === \App\Models\User::class) {
+            return 'profile/';
+        }
+        if ($type === \App\Models\Lesson::class) {
+            return 'courses/lessons/image/';
+        }
+        if ($type === \App\Models\GroupImage::class && $this->relationLoaded('imageable')) {
+            $group = $this->imageable->group ?? null;
+            return $group ? 'groups/' . $group->name . '/' : 'groups/image/';
+        }
+        if ($type === \App\Models\GroupImage::class) {
+            $this->loadMissing('imageable.group');
+            return 'groups/' . $this->imageable->group->name . '/';
+        }
+
+        return 'courses/coverImg/';
     }
    
 }
