@@ -32,6 +32,8 @@ return [
             'endpoint' => env('AWS_ENDPOINT'),
             'url' => env('AWS_URL'),
             'use_path_style_endpoint' => true,
+            // B2: la ACL del objeto debe coincidir con la del bucket (p. ej. bucket público → public-read).
+            'visibility' => env('AWS_VISIBILITY', 'public'),
         ],
 
         /*
@@ -49,6 +51,7 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'visibility' => env('AWS_VISIBILITY', 'public'),
         ],
 
         /*
@@ -69,6 +72,7 @@ return [
             'use_path_style_endpoint' => true,
             'bucket_endpoint' => false,
             'throw' => true,
+            'visibility' => env('AWS_VISIBILITY', 'public'),
         ],
 
 
