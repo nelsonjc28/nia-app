@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\BackblazeLessonMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -21,11 +22,7 @@ class AnotherFile extends Model
 
     public function getFullUrlAttribute()
     {
-        if (empty($this->url)) {
-            return '';
-        }
-        $baseUrl = config('filesystems.disks.backblaze.url');
-        return rtrim($baseUrl, '/') . '/public/courses/lessons/pdf/' . $this->url;
+        return BackblazeLessonMediaUrl::forLessonFile('pdf', $this->url);
     }
 
     public function anotherFileable()

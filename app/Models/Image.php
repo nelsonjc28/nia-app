@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\BackblazeLessonMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -25,6 +26,9 @@ class Image extends Model
     {
         if (empty($this->image)) {
             return '';
+        }
+        if (($this->imageable_type ?? '') === \App\Models\Lesson::class) {
+            return BackblazeLessonMediaUrl::forLessonFile('image', $this->image);
         }
         $baseUrl = rtrim(config('filesystems.disks.backblaze.url'), '/');
         $path = $this->getStoragePathPrefix();

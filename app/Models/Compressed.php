@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\BackblazeLessonMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -22,11 +23,7 @@ class Compressed extends Model
 
     public function getUrlFullAttribute()
     {
-        if (empty($this->url)) {
-            return '';
-        }
-        $baseUrl = config('filesystems.disks.backblaze.url');
-        return rtrim($baseUrl, '/') . '/public/courses/lessons/compressed/' . $this->url;
+        return BackblazeLessonMediaUrl::forLessonFile('compressed', $this->url);
     }
 
     public function compressedable()

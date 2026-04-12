@@ -21,10 +21,17 @@ class StorageFileController extends Controller
 
         foreach (self::ALLOWED_PREFIXES as $prefix) {
             if (str_starts_with($path, $prefix)) {
-                if (!Storage::exists($path)) {
+                $resolved = $path;
+                if (! Storage::exists($resolved) && str_starts_with($path, 'courses/')) {
+                    $legacy = 'public/' . $path;
+                    if (Storage::exists($legacy)) {
+                        $resolved = $legacy;
+                    }
+                }
+                if (! Storage::exists($resolved)) {
                     abort(404);
                 }
-                return $this->streamResponse($path);
+                return $this->streamResponse($resolved);
             }
         }
 
