@@ -191,8 +191,9 @@
                             <h5>Descargar Archivos</h5>
                         </label>
                         <br>
-                        <a href="{{ route('download.activityfile', [$enlist_lessons->id]) }}"
-                            class="btn btn-success-soft next-btn mb-0"><i class="fas fa-download"></i></a>
+                        <a href="{{ route('download.activityfile.direct', [$enlist_lessons->id]) }}"
+                            class="btn btn-success-soft next-btn mb-0"
+                            title="Descarga directa (enlace firmado a B2)"><i class="fas fa-download"></i></a>
                     </div>
                 @endif
                 @if ($answer == 'seleccion')

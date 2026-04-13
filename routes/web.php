@@ -224,6 +224,7 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::get('/enlists-lesson/evaluar/{id}', [EnlistAdminController::class, 'evaluarEnlistLesson'])->name('enlist_lesson.evaluar');
     Route::post('/save/evaluar/{id}', [EnlistAdminController::class, 'saveEvaluar'])->name('save.evaluar');
     Route::get('/enlist/download/activity/file/{id}', [EnlistAdminController::class, 'downloadActivityFile'])->name('download.activityfile');
+    Route::get('/enlist/download/activity/file/{id}/direct', [EnlistAdminController::class, 'downloadActivityFileDirect'])->name('download.activityfile.direct');
 
     //resourse
     Route::get('/resource', [ResourceController::class, 'index'])->name('resource');
@@ -349,6 +350,7 @@ Route::get('/my/resources/courses/{resource}', [ResourceFrontController::class, 
 //download
 Route::get('/download/compressed/{file}', [DownloadFileController::class, 'compressed'])->name('download.compressed');
 Route::get('/download/activity/file/{enlistLesson}', [App\Http\Controllers\DownloadActivityFileController::class, '__invoke'])->name('download.activity.file')->middleware('auth');
+Route::get('/download/activity/file/{enlistLesson}/direct', [App\Http\Controllers\DownloadActivityFileController::class, 'direct'])->name('download.activity.file.direct')->middleware('auth');
 
 
 //downloadCertificate

@@ -18,15 +18,10 @@ use App\Models\ActivityResponse;
 use App\Models\Certificate;
 use App\Models\Lesson;
 use App\Models\ActivityNotification;
-use App\Models\AnotherFile;
 use App\Models\Category;
-use App\Models\Image;
-use App\Models\Compressed;
-use App\Models\Pdf;
 use App\Models\Response as QuestionsResponse;
 use App\Notifications\InstructorEvaluatedActivity;
 use App\Notifications\UserAnsweredActivity;
-use App\Support\BackblazeLessonMediaUrl;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -267,46 +262,44 @@ class EnlistController extends Controller
 
     public function downloadActivityFile($id)
     {
-
-        $fileImg = Image::where('imageable_type', 'App\Models\EnlistLesson')->where('imageable_id', $id)
-            ->orderBy('id', 'DESC')->first();
-
-        $fileComp = Compressed::where('compressedable_type', 'App\Models\EnlistLesson')->where('compressedable_id', $id)
-            ->orderBy('id', 'DESC')->first();
-
-
-        $filePdf = Pdf::where('pdfable_type', 'App\Models\EnlistLesson')->where('pdfable_id', $id)
-            ->orderBy('id', 'DESC')->first();
-
-        $fileAnother = AnotherFile::where('another_fileable_type', 'App\Models\EnlistLesson')->where('another_fileable_id', $id)
-            ->orderBy('id', 'DESC')->first();
-
-        $coleccionFinal = collect([$fileImg, $fileComp, $filePdf, $fileAnother]);
-        $masReciente = $coleccionFinal->filter()->sortByDesc('created_at')->first();
-
-        if (!$masReciente) {
-            abort(404, 'No hay archivo para esta actividad.');
-        }
-
-        $fileName = null;
-        if (get_class($masReciente) == "App\Models\Image") {
-            $fileName = $masReciente->image;
-        } elseif (get_class($masReciente) == "App\Models\Pdf") {
-            $fileName = $masReciente->url;
-        } elseif (get_class($masReciente) == "App\Models\Compressed") {
-            $fileName = $masReciente->url;
-        } elseif (get_class($masReciente) == "App\Models\AnotherFile") {
-            $fileName = $masReciente->url;
-        } else {
+        $enlistLesson = EnlistLesson::find($id);
+        if (!$enlistLesson) {
             abort(404);
         }
 
-        $storagePath = BackblazeLessonMediaUrl::resolveStudentActivityFileKey($fileName);
-        if ($storagePath === null) {
-            abort(404, 'El archivo no existe en el almacenamiento.');
+        $resolved = $enlistLesson->latestStudentActivityFile();
+        if ($resolved === null) {
+            abort(404, 'No hay archivo para esta actividad.');
         }
 
-        return Storage::download($storagePath, basename($fileName));
+        return Storage::download($resolved['key'], $resolved['download_name']);
+    }
+
+    /**
+     * Redirige a URL firmada en B2/S3 para descargar directo sin pasar el stream por PHP.
+     */
+    public function downloadActivityFileDirect($id)
+    {
+        $enlistLesson = EnlistLesson::find($id);
+        if (!$enlistLesson) {
+            abort(404);
+        }
+
+        $resolved = $enlistLesson->latestStudentActivityFile();
+        if ($resolved === null) {
+            abort(404, 'No hay archivo para esta actividad.');
+        }
+
+        try {
+            $safeName = str_replace(["\r", "\n", '"'], '', $resolved['download_name']);
+            $url = Storage::temporaryUrl($resolved['key'], now()->addMinutes(30), [
+                'ResponseContentDisposition' => 'attachment; filename="'.$safeName.'"',
+            ]);
+
+            return redirect()->away($url);
+        } catch (\Throwable) {
+            return Storage::download($resolved['key'], $resolved['download_name']);
+        }
     }
 
     public function delete($id)

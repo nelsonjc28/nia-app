@@ -45,8 +45,8 @@ class StorageFileController extends Controller
         $filename = basename($path);
 
         return response()->stream(function () use ($stream) {
-            fpassthru($stream);
-            fclose($stream);
+            \fpassthru($stream);
+            \fclose($stream);
         }, 200, [
             'Content-Type' => $mimeType,
             'Content-Disposition' => 'inline; filename="' . $filename . '"',

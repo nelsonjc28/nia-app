@@ -90,7 +90,7 @@ const loadFile = async () => {
     if (!enlist_lesson_id) return;
     const response = await axios.get(`${window.location.origin}/api/lesson/get/response/file/${enlist_lesson_id}`);
     if (response.data && response.data.hasOwnProperty('id')) {
-        uploadedFileUrl.value = window.location.origin + '/download/activity/file/' + enlist_lesson_id;
+        uploadedFileUrl.value = window.location.origin + '/download/activity/file/' + enlist_lesson_id + '/direct';
         isUploadedFile.value = true;
     }
 };
