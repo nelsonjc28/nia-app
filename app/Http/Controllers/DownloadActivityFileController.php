@@ -7,6 +7,7 @@ use App\Models\AnotherFile;
 use App\Models\Image;
 use App\Models\Compressed;
 use App\Models\Pdf;
+use App\Support\BackblazeLessonMediaUrl;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -55,23 +56,24 @@ class DownloadActivityFileController extends Controller
             abort(404, 'No hay archivo para esta actividad.');
         }
 
-        $storagePath = 'courses/student_file/';
+        $fileName = null;
         if ($masReciente instanceof Image) {
-            $storagePath .= $masReciente->image;
+            $fileName = $masReciente->image;
         } elseif ($masReciente instanceof Pdf) {
-            $storagePath .= $masReciente->url;
+            $fileName = $masReciente->url;
         } elseif ($masReciente instanceof Compressed) {
-            $storagePath .= $masReciente->url;
+            $fileName = $masReciente->url;
         } elseif ($masReciente instanceof AnotherFile) {
-            $storagePath .= $masReciente->url;
+            $fileName = $masReciente->url;
         } else {
             abort(404);
         }
 
-        if (!Storage::exists($storagePath)) {
+        $storagePath = BackblazeLessonMediaUrl::resolveStudentActivityFileKey($fileName);
+        if ($storagePath === null) {
             abort(404, 'El archivo no existe en el almacenamiento.');
         }
 
-        return Storage::download($storagePath);
+        return Storage::download($storagePath, basename($fileName));
     }
 }

@@ -70,6 +70,31 @@ final class BackblazeLessonMediaUrl
         return null;
     }
 
+    /**
+     * Respuestas de actividad subidas por estudiantes (EnlistLesson).
+     * Legacy: public/courses/student_file/archivo
+     * Actual (Storage): courses/student_file/archivo
+     */
+    public static function resolveStudentActivityFileKey(string $filename): ?string
+    {
+        if ($filename === '' || preg_match('#^https?://#i', $filename)) {
+            return null;
+        }
+        $filename = basename($filename);
+        $disk = config('filesystems.default');
+        $legacyKey = 'public/courses/student_file/' . $filename;
+        $newKey = 'courses/student_file/' . $filename;
+
+        if (self::diskExists($disk, $legacyKey)) {
+            return $legacyKey;
+        }
+        if (self::diskExists($disk, $newKey)) {
+            return $newKey;
+        }
+
+        return null;
+    }
+
     private static function diskExists(string $disk, string $key): bool
     {
         $cacheKey = $disk . '|' . $key;

@@ -26,6 +26,7 @@ use App\Models\Pdf;
 use App\Models\Response as QuestionsResponse;
 use App\Notifications\InstructorEvaluatedActivity;
 use App\Notifications\UserAnsweredActivity;
+use App\Support\BackblazeLessonMediaUrl;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -287,23 +288,25 @@ class EnlistController extends Controller
             abort(404, 'No hay archivo para esta actividad.');
         }
 
-        $storagePath = 'courses/student_file/';
+        $fileName = null;
         if (get_class($masReciente) == "App\Models\Image") {
-            $storagePath .= $masReciente->image;
+            $fileName = $masReciente->image;
         } elseif (get_class($masReciente) == "App\Models\Pdf") {
-            $storagePath .= $masReciente->url;
+            $fileName = $masReciente->url;
         } elseif (get_class($masReciente) == "App\Models\Compressed") {
-            $storagePath .= $masReciente->url;
+            $fileName = $masReciente->url;
         } elseif (get_class($masReciente) == "App\Models\AnotherFile") {
-            $storagePath .= $masReciente->url;
+            $fileName = $masReciente->url;
         } else {
             abort(404);
         }
 
-        if (!Storage::exists($storagePath)) {
+        $storagePath = BackblazeLessonMediaUrl::resolveStudentActivityFileKey($fileName);
+        if ($storagePath === null) {
             abort(404, 'El archivo no existe en el almacenamiento.');
         }
-        return Storage::download($storagePath);
+
+        return Storage::download($storagePath, basename($fileName));
     }
 
     public function delete($id)
