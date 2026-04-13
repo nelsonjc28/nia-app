@@ -37,7 +37,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useLessonStore } from '../../../store/store';
 import { useToast } from 'vue-toastification';
 import axios from 'axios';
@@ -48,6 +48,11 @@ const file = ref(null);
 const isUploadedFile = ref(false);
 const uploadedFileUrl = ref('');
 const uploadFileRef = ref(null);
+
+const enlistLessonId = () =>
+    store.enlist_lesson_id ||
+    store.currentLesson?.lesson?.lessonContent?.enlist_lesson_id ||
+    store.currentLesson?.enlist?.id;
 
 const handleFileUpload = () => {
     file.value = uploadFileRef.value.files[0];
@@ -62,6 +67,7 @@ const submitFile = async () => {
     const formData = new FormData();
     formData.append('file', file.value);
     await store.submitFile(formData, toast);
+    await loadFile();
 };
 
 const sendFile = async () => {
@@ -73,6 +79,7 @@ const sendFile = async () => {
     const formData = new FormData();
     formData.append('file', file.value);
     await store.sendFile(formData, toast);
+    await loadFile();
 };
 
 const loadResponse = () => {
@@ -86,12 +93,25 @@ const loadResponse = () => {
 };
 
 const loadFile = async () => {
-    const enlist_lesson_id = store.enlist_lesson_id || store.currentLesson?.lesson?.lessonContent?.enlist_lesson_id;
-    if (!enlist_lesson_id) return;
-    const response = await axios.get(`${window.location.origin}/api/lesson/get/response/file/${enlist_lesson_id}`);
-    if (response.data && response.data.hasOwnProperty('id')) {
-        uploadedFileUrl.value = window.location.origin + '/download/activity/file/' + enlist_lesson_id + '/direct';
-        isUploadedFile.value = true;
+    const id = enlistLessonId();
+    if (!id) {
+        return;
+    }
+    try {
+        const response = await axios.get(
+            `${window.location.origin}/api/lesson/get/response/file/${id}`
+        );
+        if (response.data && Object.prototype.hasOwnProperty.call(response.data, 'id')) {
+            uploadedFileUrl.value =
+                window.location.origin + '/download/activity/file/' + id + '/direct';
+            isUploadedFile.value = true;
+        } else {
+            isUploadedFile.value = false;
+            uploadedFileUrl.value = '';
+        }
+    } catch {
+        isUploadedFile.value = false;
+        uploadedFileUrl.value = '';
     }
 };
 
@@ -99,6 +119,24 @@ onMounted(() => {
     loadResponse();
     loadFile();
 });
+
+watch(
+    () => store.currentLesson?.enlist?.id,
+    (id) => {
+        if (id) {
+            loadFile();
+        }
+    }
+);
+
+watch(
+    () => store.currentLesson?.enlist?.status_lesson_id,
+    () => {
+        if (enlistLessonId()) {
+            loadFile();
+        }
+    }
+);
 </script>
 
 <style lang="scss" scoped>
