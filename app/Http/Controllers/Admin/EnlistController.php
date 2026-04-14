@@ -241,23 +241,20 @@ class EnlistController extends Controller
 
     public function certificate(EnlistLesson $enlistLesson)
     {
-
-        $haveCertificate = $enlistLesson->enlist->course->includes_certificate;
-        $course = $enlistLesson->enlist->course;
-
-        if ($haveCertificate) {
-            $userHasCertificate = Certificate::where('enlist_id', $enlistLesson->enlist->id)
-                ->where('course_id', $course->id)
-                ->where('user_id', $enlistLesson->enlist->user->id)
-                ->count();
-            if ($userHasCertificate == 0) {
-                Certificate::create([
-                    'enlist_id' => $enlistLesson->enlist->id,
-                    'course_id' => $course->id,
-                    'user_id' => $enlistLesson->enlist->user->id,
-                ]);
-            }
+        $enlistLesson->loadMissing('enlist.course');
+        $enlist = $enlistLesson->enlist;
+        $course = $enlist->course;
+        if (! $course || ! filter_var($course->includes_certificate, FILTER_VALIDATE_BOOLEAN)) {
+            return;
         }
+
+        Certificate::firstOrCreate(
+            [
+                'enlist_id' => $enlist->id,
+                'course_id' => $course->id,
+                'user_id' => $enlist->user_id,
+            ],
+        );
     }
 
     public function downloadActivityFile($id)
