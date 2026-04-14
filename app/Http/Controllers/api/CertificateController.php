@@ -5,15 +5,13 @@ namespace App\Http\Controllers\api;
 use App\Http\Controllers\Controller;
 use App\Models\Certificate;
 use App\Models\Enlist;
-use App\Models\EnlistLesson;
+use App\Support\ClientCourseProgress;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class CertificateController extends Controller
 {
-    private const APROBADO = 1;
-
     public function getCertificate(Enlist $enlist)
     {
         try {
@@ -54,12 +52,8 @@ class CertificateController extends Controller
             }
 
             if (!$certificate) {
+                $enlist->loadMissing('course');
                 $course = $enlist->course;
-                $includesCertificate = $course && filter_var($course->includes_certificate, FILTER_VALIDATE_BOOLEAN);
-                $completed_lessons = EnlistLesson::where('enlist_id', $enlist->id)
-                    ->where('status_lesson_id', self::APROBADO)
-                    ->count();
-                $total_lessons = EnlistLesson::where('enlist_id', $enlist->id)->count();
 
                 return response()->json([
                     'certificate' => null,
@@ -70,11 +64,9 @@ class CertificateController extends Controller
                     'debug' => [
                         'user_id' => $user->id,
                         'enlist_id' => $enlist->id,
-                        'course_includes_certificate' => $includesCertificate,
+                        'menu_progress_percent' => ClientCourseProgress::percent($enlist),
+                        'course_includes_certificate' => ClientCourseProgress::courseIncludesCertificate($course),
                         'any_certificate_exists' => $anyCertificate,
-                        'completed_lessons' => $completed_lessons,
-                        'total_lessons' => $total_lessons,
-                        'all_lessons_completed' => $this->enlistLessonsFullyApproved($enlist),
                     ],
                 ], 404);
             }
@@ -145,32 +137,16 @@ class CertificateController extends Controller
     }
 
     /**
-     * 100% del curso = todas las filas enlist_lessons del enlist en estado APROBADO (igual que MenuController / admin).
-     */
-    private function enlistLessonsFullyApproved(Enlist $enlist): bool
-    {
-        $total = EnlistLesson::where('enlist_id', $enlist->id)->count();
-        if ($total === 0) {
-            return false;
-        }
-        $approved = EnlistLesson::where('enlist_id', $enlist->id)
-            ->where('status_lesson_id', self::APROBADO)
-            ->count();
-
-        return $approved === $total;
-    }
-
-    /**
-     * Crea el registro en certificates si el curso lo permite y el progreso está al 100%.
+     * Misma lógica que la barra Vue (store.progress === 100) e includes_certificate == 1.
      */
     private function ensureCertificateIfEligible(Enlist $enlist): ?Certificate
     {
-        $enlist->loadMissing('course');
+        $enlist->loadMissing('course', 'enlistLessons');
         $course = $enlist->course;
-        if (!$course || ! filter_var($course->includes_certificate, FILTER_VALIDATE_BOOLEAN)) {
+        if (! ClientCourseProgress::courseIncludesCertificate($course)) {
             return null;
         }
-        if (! $this->enlistLessonsFullyApproved($enlist)) {
+        if (! ClientCourseProgress::isComplete($enlist)) {
             return null;
         }
 

@@ -18,6 +18,8 @@ use App\Models\Image;
 use App\Models\Pdf;
 use App\Models\FinalSurvey;
 use App\Models\User;
+use App\Models\Enlist;
+use App\Support\ClientCourseProgress;
 use App\Notifications\UserAnsweredActivity;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Auth;
@@ -337,34 +339,25 @@ class ActivityAnswerController extends Controller
     }
 
     /**
-     * Tras aprobar una lección (p. ej. última encuesta): si el enlist está al 100%, generar certificado.
+     * Tras aprobar una lección: si store.progress sería 100% (ClientCourseProgress) y el curso incluye certificado, crear registro.
      */
     protected function issueCertificateIfEnlistFullyApproved(EnlistLesson $enlistLesson): void
     {
-        $enlistLesson->loadMissing('enlist');
-        $enlistId = $enlistLesson->enlist_id;
-        $completed = EnlistLesson::where('enlist_id', $enlistId)
-            ->where('status_lesson_id', self::APROBADO)
-            ->count();
-        $total = EnlistLesson::where('enlist_id', $enlistId)->count();
-        if ($completed === $total && $total > 0) {
-            $this->createCertificateForEnlistIfNeeded($enlistLesson);
+        $enlist = Enlist::with('enlistLessons', 'course')->find($enlistLesson->enlist_id);
+        if ($enlist === null) {
+            return;
         }
-    }
-
-    protected function createCertificateForEnlistIfNeeded(EnlistLesson $enlistLesson): void
-    {
-        $enlistLesson->loadMissing('enlist.course');
-        $enlist = $enlistLesson->enlist;
-        $course = $enlist->course;
-        if (! $course || ! filter_var($course->includes_certificate, FILTER_VALIDATE_BOOLEAN)) {
+        if (! ClientCourseProgress::courseIncludesCertificate($enlist->course)) {
+            return;
+        }
+        if (! ClientCourseProgress::isComplete($enlist)) {
             return;
         }
 
         Certificate::firstOrCreate(
             [
                 'enlist_id' => $enlist->id,
-                'course_id' => $course->id,
+                'course_id' => $enlist->course->id,
                 'user_id' => $enlist->user_id,
             ],
         );

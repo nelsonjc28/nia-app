@@ -20,6 +20,7 @@ use App\Models\Lesson;
 use App\Models\ActivityNotification;
 use App\Models\Category;
 use App\Models\Response as QuestionsResponse;
+use App\Support\ClientCourseProgress;
 use App\Notifications\InstructorEvaluatedActivity;
 use App\Notifications\UserAnsweredActivity;
 use Illuminate\Support\Facades\Notification;
@@ -231,10 +232,8 @@ class EnlistController extends Controller
         } catch (\Exception $e) {
         }
 
-        $completed_lessons = EnlistLesson::where('enlist_id', $enlistLesson->enlist->id)->where('status_lesson_id', 1)->count();
-        $enlistLessonCount = EnlistLesson::where('enlist_id', $enlistLesson->enlist->id)->count();
-
-        if ($completed_lessons == $enlistLessonCount) {
+        $enlistForProgress = Enlist::with('enlistLessons', 'course')->find($enlistLesson->enlist->id);
+        if ($enlistForProgress && ClientCourseProgress::isComplete($enlistForProgress)) {
             $this->certificate($enlistLesson);
         }
 
@@ -242,25 +241,19 @@ class EnlistController extends Controller
     }
 
     /**
-     * Si el enlist está al 100% (todas las lecciones aprobadas) y el curso incluye certificado, crea el registro si no existe.
+     * Si el progreso coincide con la barra Vue (100%) y el curso incluye certificado, crea el registro si no existe.
      * Se ejecuta al abrir /enlists/show/{id} para no depender solo de otros flujos.
      */
     private function ensureCertificateWhenViewingEnlistIfEligible($enlistId): void
     {
-        $enlist = Enlist::find($enlistId);
+        $enlist = Enlist::with('enlistLessons', 'course')->find($enlistId);
         if ($enlist === null) {
             return;
         }
-
-        $total = EnlistLesson::where('enlist_id', $enlistId)->count();
-        if ($total === 0) {
+        if (! ClientCourseProgress::courseIncludesCertificate($enlist->course)) {
             return;
         }
-
-        $approved = EnlistLesson::where('enlist_id', $enlistId)
-            ->where('status_lesson_id', 1)
-            ->count();
-        if ($approved !== $total) {
+        if (! ClientCourseProgress::isComplete($enlist)) {
             return;
         }
 
@@ -275,7 +268,7 @@ class EnlistController extends Controller
         $enlistLesson->loadMissing('enlist.course');
         $enlist = $enlistLesson->enlist;
         $course = $enlist->course;
-        if (! $course || ! filter_var($course->includes_certificate, FILTER_VALIDATE_BOOLEAN)) {
+        if (! ClientCourseProgress::courseIncludesCertificate($course)) {
             return;
         }
 
@@ -410,7 +403,7 @@ class EnlistController extends Controller
                         'lesson_title' => $pendingLesson->lesson->title ?? 'Última lección',
                         'user_name' => $pendingLesson->enlist->user->name ?? 'Usuario',
                         'course_title' => $pendingLesson->enlist->course->title ?? 'Curso',
-                        'includes_certificate' => $pendingLesson->enlist->course->includes_certificate ?? false
+                        'includes_certificate' => ClientCourseProgress::courseIncludesCertificate($pendingLesson->enlist->course ?? null)
                     ];
 
                     Log::info("Se puede aprobar la última lección", [
@@ -508,8 +501,10 @@ class EnlistController extends Controller
                 'is_read' => false,
             ]);
             
-            // Generar certificado si el curso lo incluye
-            if ($course->includes_certificate) {
+            $enlistFresh = Enlist::with('enlistLessons', 'course')->find($enlistId);
+            $certificateIssued = $enlistFresh && ClientCourseProgress::courseIncludesCertificate($enlistFresh->course)
+                && ClientCourseProgress::isComplete($enlistFresh);
+            if ($certificateIssued) {
                 Log::info("Generando certificado", ['enlist_id' => $enlistId]);
                 $this->certificate($pendingLesson);
             }
@@ -519,7 +514,7 @@ class EnlistController extends Controller
             Log::info("Aprobación completada exitosamente", ['enlist_id' => $enlistId]);
             
             return redirect()->route('enlist.show', $enlistId)
-                ->with('success', 'Lección aprobada exitosamente.' . ($course->includes_certificate ? ' Certificado generado.' : ''));
+                ->with('success', 'Lección aprobada exitosamente.' . ($certificateIssued ? ' Certificado generado.' : ''));
                 
         } catch (\Exception $e) {
             DB::rollback();

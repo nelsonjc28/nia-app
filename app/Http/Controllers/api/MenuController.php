@@ -7,26 +7,18 @@ use App\Http\Controllers\Controller;
 use App\Models\Chapter;
 use App\Models\Enlist;
 use App\Models\Lesson;
+use App\Support\ClientCourseProgress;
 use Illuminate\Support\Facades\DB;
 
 class MenuController extends Controller
 {
-    protected const APROBADO = 1;
-
     public function __construct()
     {
         $this->middleware('auth');
     }
     public function getCLientProgress(Enlist $enlist)
     {
-        $totalLessons = $enlist->enlistLessons->count();
-        $totalLessonsApproved =  $enlist->enlistLessons->where('status_lesson_id', self::APROBADO)->count();
-        /* $classUserCount =  DB::table('enroll_class')->where('course_id', $this->id)
-            ->where('user_id', $order->user_id)->count();
-        $progressUserApproved  = DB::table('enroll_class')->where('course_id', $this->id)
-            ->where('user_id', $order->user_id)
-            ->where('approved', self::APPROVED)->count();*/
-        return $totalLessonsApproved != 0 ? round(($totalLessonsApproved * 100) / $totalLessons) : 0;
+        return ClientCourseProgress::percent($enlist);
     }
     public function data(Enlist $enlist)
     {
