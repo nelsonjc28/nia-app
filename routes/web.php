@@ -383,6 +383,7 @@ Route::get('/img/group/show/{groupImage}', [ImageController::class, 'show'])->na
 Route::post('/img/group/update/{groupImage}', [ImageController::class, 'update'])->name('img_group.update');
 Route::DELETE('/img/group/destroy/{groupImage}', [ImageController::class, 'delete'])->name('img_group.delete');
 Route::get('/img/group/files', [ImageController::class, 'files'])->name('img_group.files');
+Route::get('/img/group/file/{image}', [ImageController::class, 'serveFile'])->name('img_group.serve')->middleware('auth');
 
 
 //wishlist

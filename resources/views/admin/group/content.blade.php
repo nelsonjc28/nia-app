@@ -337,8 +337,7 @@
                                 <i class="bi bi-trash"></i>
                             </button>
                         </div>
-  <img class="card-img-top" src="${window.location.origin +
-                            '/groups/' + item.group.name+'/' + item.image.image}" alt="Card image cap">
+  <img class="card-img-top" src="${(item.image && item.image.url) ? item.image.url : ''}" alt="">
   <div class="card-body">
    
     

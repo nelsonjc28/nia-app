@@ -10,6 +10,8 @@ use App\Models\Image;
 use Img;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use App\Support\BucketFileResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 
 
@@ -145,6 +147,48 @@ class ImageController extends Controller
 
         $groupImage->delete();
         return response()->json($groupImage);
+    }
+
+    /**
+     * Sirve una imagen de grupo desde Storage (o public/groups legacy) para <img src> con usuario autenticado.
+     */
+    public function serveFile(Image $image): StreamedResponse|\Symfony\Component\HttpFoundation\BinaryFileResponse
+    {
+        abort_unless($image->imageable_type === GroupImage::class, 404);
+        $image->loadMissing('imageable.group');
+        $group = $image->imageable->group ?? null;
+        if ($group === null) {
+            abort(404);
+        }
+
+        $storagePath = 'groups/' . $group->name . '/' . $image->image;
+        $resolved = BucketFileResponse::resolvePath($storagePath);
+
+        if ($resolved !== null) {
+            $mime = BucketFileResponse::mimeType($resolved);
+            $safeName = str_replace(["\r", "\n", '"'], '', basename($image->image));
+
+            return response()->stream(function () use ($resolved) {
+                $stream = Storage::readStream($resolved);
+                try {
+                    fpassthru($stream);
+                } finally {
+                    if (is_resource($stream)) {
+                        fclose($stream);
+                    }
+                }
+            }, 200, [
+                'Content-Type' => $mime,
+                'Content-Disposition' => 'inline; filename="'.$safeName.'"',
+            ]);
+        }
+
+        $legacy = public_path($storagePath);
+        if (is_file($legacy)) {
+            return response()->file($legacy);
+        }
+
+        abort(404);
     }
 
     public function files()
