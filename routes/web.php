@@ -416,6 +416,7 @@ Route::get('/assign-lessons-to-students', [App\Http\Controllers\Admin\LessonCont
 //myImage
 Route::get('/my/image', [MyImageController::class, 'index'])->name('my_image')->middleware('auth');
 Route::get('/my/image/package/content/{package}', [MyImageController::class, 'packageContent'])->name('my_image.packageContent')->middleware('auth');
+Route::get('/my/image/download/{image}/direct', [MyImageController::class, 'downloadImageDirect'])->name('my_image.downloadImage.direct')->middleware('auth');
 Route::get('/my/image/download/{image}', [MyImageController::class, 'downloadImage'])->name('my_image.downloadImage')->middleware('auth');
 
 Route::get('/subcategory/get/{category_id}', [SubcategoryController::class, 'get'])->name('subcategory.get');

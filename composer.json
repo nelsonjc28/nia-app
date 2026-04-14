@@ -9,6 +9,7 @@
         "barryvdh/laravel-dompdf": "^3.0",
         "doctrine/dbal": "^4.0",
         "guzzlehttp/guzzle": "^7.8",
+        "hardevine/shoppingcart": "^3.4",
         "intervention/image-laravel": "^1.3",
         "laravel/framework": "^11.0",
         "laravel/sanctum": "^4.0",

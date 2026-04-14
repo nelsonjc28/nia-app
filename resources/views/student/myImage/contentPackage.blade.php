@@ -130,7 +130,7 @@
                                     <div class="row">
 
                                         <div class="d-grid gap-2">
-                                            <a href="{{ route('my_image.downloadImage', $item->id) }}"
+                                            <a href="{{ route('my_image.downloadImage.direct', $item->id) }}"
                                                 class="btn btn-primary">Descargar</a>
                                         </div>
 

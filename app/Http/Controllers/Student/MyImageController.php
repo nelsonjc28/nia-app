@@ -13,9 +13,12 @@ use App\Models\Payment;
 use App\Models\PurchaseImage;
 use App\Models\GroupImage;
 use App\Models\PurchasePackage;
+use App\Support\BucketFileResponse;
 use Carbon\Carbon;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class MyImageController extends Controller
 {
@@ -98,10 +101,41 @@ class MyImageController extends Controller
         ]);
     }
 
-    public function downloadImage(Image $image)
+    public function downloadImage(Image $image): StreamedResponse
     {
-        $groupImage = GroupImage::find($image->imageable_id);
-        $storagePath = 'groups/' . $groupImage->group->name . '/' . $image->image;
+        [$storagePath] = $this->prepareGroupImageDownload($image);
+
+        return BucketFileResponse::streamDownload($storagePath, $image->image);
+    }
+
+    /**
+     * URL firmada hacia B2/S3 (descarga directa en el navegador), igual que actividades de estudiantes.
+     */
+    public function downloadImageDirect(Image $image): RedirectResponse|StreamedResponse
+    {
+        [$storagePath, $resolvedKey] = $this->prepareGroupImageDownload($image);
+
+        $safeName = str_replace(["\r", "\n", '"'], '', $image->image);
+        try {
+            $url = Storage::temporaryUrl($resolvedKey, now()->addMinutes(30), [
+                'ResponseContentDisposition' => 'attachment; filename="'.$safeName.'"',
+            ]);
+
+            return redirect()->away($url);
+        } catch (\Throwable) {
+            return BucketFileResponse::streamDownload($storagePath, $image->image);
+        }
+    }
+
+    /**
+     * @return array{0: string, 1: string} storagePath lógica, clave resuelta en el disco (puede ser public/…)
+     */
+    private function prepareGroupImageDownload(Image $image): array
+    {
+        $groupImage = GroupImage::with('group')->find($image->imageable_id);
+        if ($groupImage === null || $groupImage->group === null) {
+            abort(404);
+        }
 
         if (Auth::user()->role_id == 3 && Auth::user()->can_download == 0) {
 
@@ -112,7 +146,6 @@ class MyImageController extends Controller
                 $stripe_id = null;
 
                 $payment = $this->createPayment($stripe_id, 0);
-
 
                 $avPhCounter = AvailablePhotoCounter::where('user_id', Auth::user()->id)->where('is_active', 1)
                     ->where('date_to', '>', Carbon::now())->first();
@@ -129,6 +162,12 @@ class MyImageController extends Controller
             }
         }
 
-        return Storage::download($storagePath);
+        $storagePath = 'groups/' . $groupImage->group->name . '/' . $image->image;
+        $resolvedKey = BucketFileResponse::resolvePath($storagePath);
+        if ($resolvedKey === null) {
+            abort(404);
+        }
+
+        return [$storagePath, $resolvedKey];
     }
 }

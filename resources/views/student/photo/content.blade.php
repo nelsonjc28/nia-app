@@ -264,7 +264,7 @@
                                                                 @endif
                                                                 @if (Auth::user()->can_download == 1 || $avPhCounter > 0)
                                                                     <div class="col-6 d-grid gap-2">
-                                                                        <a href="{{ route('my_image.downloadImage', $img->id) }}"
+                                                                        <a href="{{ route('my_image.downloadImage.direct', $img->id) }}"
                                                                             class="btn btn-primary btn-block download"><i
                                                                                 class="fa fa-download"
                                                                                 aria-hidden="true"></i></a>

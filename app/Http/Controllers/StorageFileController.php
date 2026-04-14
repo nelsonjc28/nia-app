@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\BucketFileResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -21,14 +22,8 @@ class StorageFileController extends Controller
 
         foreach (self::ALLOWED_PREFIXES as $prefix) {
             if (str_starts_with($path, $prefix)) {
-                $resolved = $path;
-                if (! Storage::exists($resolved) && str_starts_with($path, 'courses/')) {
-                    $legacy = 'public/' . $path;
-                    if (Storage::exists($legacy)) {
-                        $resolved = $legacy;
-                    }
-                }
-                if (! Storage::exists($resolved)) {
+                $resolved = BucketFileResponse::resolvePath($path);
+                if ($resolved === null) {
                     abort(404);
                 }
                 return $this->streamResponse($resolved);
@@ -41,7 +36,7 @@ class StorageFileController extends Controller
     private function streamResponse(string $path): StreamedResponse
     {
         $stream = Storage::readStream($path);
-        $mimeType = Storage::mimeType($path) ?: 'application/octet-stream';
+        $mimeType = BucketFileResponse::mimeType($path);
         $filename = basename($path);
 
         return response()->stream(function () use ($stream) {

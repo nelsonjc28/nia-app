@@ -512,7 +512,7 @@ class NiaSyncController extends Controller
                                     'purchase_date' => $payment->payment_date,
                                     'image_url' => asset('groups/' . $groupImage->group->name . '/' . $image->image),
                                     'thumbnail_url' => asset('groups/' . $groupImage->group->name . '/' . $image->image),
-                                    'download_url' => url('my/image/download/' . $image->id)
+                                    'download_url' => route('my_image.downloadImage.direct', ['image' => $image->id], true)
                                 ];
                                 $gallery['summary']['total_images']++;
                             }
@@ -545,7 +545,7 @@ class NiaSyncController extends Controller
                                                 'group_id' => $groupImage->group->id,
                                                 'image_url' => asset('groups/' . $groupImage->group->name . '/' . $image->image),
                                                 'thumbnail_url' => asset('groups/' . $groupImage->group->name . '/' . $image->image),
-                                                'download_url' => url('my/image/download/' . $image->id)
+                                                'download_url' => route('my_image.downloadImage.direct', ['image' => $image->id], true)
                                             ];
                                         }
                                     }
