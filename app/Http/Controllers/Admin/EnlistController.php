@@ -123,6 +123,8 @@ class EnlistController extends Controller
 
     public function show($id)
     {
+        $this->ensureCertificateWhenViewingEnlistIfEligible($id);
+
         // Verificar si solo falta aprobar la última lección
         $data['can_approve_last_lesson'] = $this->checkIfCanApproveLastLesson($id);
 
@@ -237,6 +239,35 @@ class EnlistController extends Controller
         }
 
         return redirect('/enlists/show/' . $enlistLesson->enlist->id)->with('success', 'Actividad evaluada correctamente');
+    }
+
+    /**
+     * Si el enlist está al 100% (todas las lecciones aprobadas) y el curso incluye certificado, crea el registro si no existe.
+     * Se ejecuta al abrir /enlists/show/{id} para no depender solo de otros flujos.
+     */
+    private function ensureCertificateWhenViewingEnlistIfEligible($enlistId): void
+    {
+        $enlist = Enlist::find($enlistId);
+        if ($enlist === null) {
+            return;
+        }
+
+        $total = EnlistLesson::where('enlist_id', $enlistId)->count();
+        if ($total === 0) {
+            return;
+        }
+
+        $approved = EnlistLesson::where('enlist_id', $enlistId)
+            ->where('status_lesson_id', 1)
+            ->count();
+        if ($approved !== $total) {
+            return;
+        }
+
+        $enlistLesson = EnlistLesson::where('enlist_id', $enlistId)->first();
+        if ($enlistLesson !== null) {
+            $this->certificate($enlistLesson);
+        }
     }
 
     public function certificate(EnlistLesson $enlistLesson)
