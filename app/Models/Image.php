@@ -69,10 +69,10 @@ class Image extends Model
             return '';
         }
 
-        $storagePath = 'groups/' . $group->name . '/' . $this->image;
+        $storagePath = rtrim((string) config('filesystems.groups_path'), '/').'/'.$group->name.'/'.$this->image;
 
-        if (is_file(public_path($storagePath))) {
-            return asset($storagePath);
+        if (is_file(public_path('groups/'.$group->name.'/'.$this->image))) {
+            return asset('groups/'.$group->name.'/'.$this->image);
         }
 
         $resolved = BucketFileResponse::resolvePath($storagePath);
@@ -89,7 +89,7 @@ class Image extends Model
 
         $baseUrl = rtrim((string) config('filesystems.disks.backblaze.url'), '/');
         if ($baseUrl !== '') {
-            return $baseUrl . '/public/' . $storagePath;
+            return $baseUrl.'/'.ltrim($storagePath, '/');
         }
 
         return $this->id !== null ? route('img_group.serve', ['image' => $this->id], true) : '';
@@ -111,13 +111,15 @@ class Image extends Model
         if ($type === \App\Models\Lesson::class) {
             return 'courses/lessons/image/';
         }
+        $groupsBase = rtrim((string) config('filesystems.groups_path'), '/').'/';
         if ($type === \App\Models\GroupImage::class && $this->relationLoaded('imageable')) {
             $group = $this->imageable->group ?? null;
-            return $group ? 'groups/' . $group->name . '/' : 'groups/image/';
+            return $group ? $groupsBase.$group->name.'/' : $groupsBase.'image/';
         }
         if ($type === \App\Models\GroupImage::class) {
             $this->loadMissing('imageable.group');
-            return 'groups/' . $this->imageable->group->name . '/';
+
+            return $groupsBase.$this->imageable->group->name.'/';
         }
 
         return 'courses/coverImg/';

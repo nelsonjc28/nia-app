@@ -162,7 +162,7 @@ class MyImageController extends Controller
             }
         }
 
-        $storagePath = 'groups/' . $groupImage->group->name . '/' . $image->image;
+        $storagePath = rtrim((string) config('filesystems.groups_path'), '/').'/'.$groupImage->group->name.'/'.$image->image;
         $resolvedKey = BucketFileResponse::resolvePath($storagePath);
         if ($resolvedKey === null) {
             abort(404);

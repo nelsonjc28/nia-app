@@ -6,9 +6,27 @@ return [
     |--------------------------------------------------------------------------
     | Default Filesystem Disk
     |--------------------------------------------------------------------------
+    |
+    | Este proyecto usa sobre todo FILESYSTEM_DRIVER (p. ej. b2). Si también
+    | defines FILESYSTEM_DISK (convención Laravel), sin esta prioridad podría
+    | quedar en "local" y nada se subiría a Backblaze.
+    |
     */
 
-    'default' => env('FILESYSTEM_DRIVER', 'local'),
+    'default' => env('FILESYSTEM_DRIVER', env('FILESYSTEM_DISK', 'local')),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Grupos (fotos) en B2/S3
+    |--------------------------------------------------------------------------
+    |
+    | Debe coincidir con la carpeta que ves en el bucket (p. ej. Cyberduck:
+    | Niacursos → public → groups). Si dejas solo "groups/", no aparecerá
+    | junto al resto de carpetas bajo public/groups.
+    |
+    */
+
+    'groups_path' => env('FILESYSTEM_GROUPS_PATH', 'public/groups'),
 
     /*
     |--------------------------------------------------------------------------

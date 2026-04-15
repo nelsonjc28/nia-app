@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class StorageFileController extends Controller
 {
     /** Prefijos de ruta permitidos (misma estructura que antes en public/) */
-    private const ALLOWED_PREFIXES = ['courses/', 'profile/', 'groups/'];
+    private const ALLOWED_PREFIXES = ['courses/', 'profile/', 'groups/', 'public/groups/'];
 
     public function __invoke(Request $request, string $path)
     {

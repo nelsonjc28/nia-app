@@ -9,6 +9,7 @@ use App\Models\GroupImage;
 use App\Models\Image;
 use Img;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use App\Support\BucketFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -58,7 +59,7 @@ class ImageController extends Controller
                 File::makeDirectory(dirname($tempPath), 0755, true);
             }
             $thumbnailImage->save($tempPath);
-            Storage::putFileAs('groups/image', new \Illuminate\Http\File($tempPath), $fileName);
+            Storage::putFileAs(rtrim((string) config('filesystems.groups_path'), '/').'/image', new \Illuminate\Http\File($tempPath), $fileName);
             @unlink($tempPath);
         }
 
@@ -78,7 +79,7 @@ class ImageController extends Controller
         /* if ($request->hasFile('file')) { */
         $image = $request;
         $fileName = time() . '-' . $key . '.' . $image->getClientOriginalExtension();
-        $storagePath = 'groups/' . $groupImg->group->name;
+        $storagePath = rtrim((string) config('filesystems.groups_path'), '/').'/'.$groupImg->group->name;
         $thumbnailImage = Img::make($image);
         $tempPath = storage_path('app/temp/' . $fileName);
         if (!File::isDirectory(dirname($tempPath))) {
@@ -129,13 +130,20 @@ class ImageController extends Controller
 
     function deleteImg(GroupImage $groupImage)
     {
-        $storagePath = 'groups/' . $groupImage->group->name;
+        $storagePath = rtrim((string) config('filesystems.groups_path'), '/').'/'.$groupImage->group->name;
 
         Image::where('imageable_type', get_class($groupImage))
             ->where('imageable_id', $groupImage->id)->get()->each(function (Image $image) use ($groupImage, $storagePath) {
-                $path = $storagePath . '/' . $image->image;
-                if (Storage::exists($path)) {
-                    Storage::delete($path);
+                $relative = $groupImage->group->name.'/'.$image->image;
+                $candidates = array_unique([
+                    $storagePath.'/'.$image->image,
+                    'groups/'.$relative,
+                ]);
+                foreach ($candidates as $path) {
+                    if (Storage::exists($path)) {
+                        Storage::delete($path);
+                        break;
+                    }
                 }
                 $image->delete();
             });
@@ -143,10 +151,53 @@ class ImageController extends Controller
 
     public function delete(GroupImage $groupImage)
     {
-        $this->deleteImg($groupImage);
+        $groupId = $groupImage->group_id;
+        $groupName = $groupImage->group->name;
 
+        $this->deleteImg($groupImage);
         $groupImage->delete();
+
+        $this->removeGroupFolderFromDiskIfEmpty($groupId, $groupName);
+
         return response()->json($groupImage);
+    }
+
+    /**
+     * Si ya no queda ningún group_image para ese grupo, borra el prefijo en el bucket
+     * (public/groups/… y legacy groups/…) igual que al borrar el grupo entero.
+     */
+    private function removeGroupFolderFromDiskIfEmpty(int $groupId, string $groupName): void
+    {
+        if (GroupImage::where('group_id', $groupId)->exists()) {
+            return;
+        }
+
+        $safe = $this->sanitizeGroupFolderNameForStorage($groupName);
+        if ($safe === '') {
+            return;
+        }
+
+        $disk = Storage::disk(config('filesystems.default'));
+        $canonical = rtrim((string) config('filesystems.groups_path'), '/').'/'.$safe;
+        $legacyRoot = 'groups/'.$safe;
+
+        foreach (array_unique([$canonical, $legacyRoot]) as $prefix) {
+            try {
+                $disk->deleteDirectory($prefix);
+            } catch (\Throwable $e) {
+                Log::warning('No se pudo borrar carpeta de grupo vacía en Storage', [
+                    'prefix' => $prefix,
+                    'message' => $e->getMessage(),
+                ]);
+            }
+        }
+    }
+
+    private function sanitizeGroupFolderNameForStorage(string $name): string
+    {
+        $trimmed = trim(str_replace(['..', "\0"], '', $name));
+
+        return trim(str_replace('\\', '/', $trimmed), '/');
     }
 
     /**
@@ -161,7 +212,7 @@ class ImageController extends Controller
             abort(404);
         }
 
-        $storagePath = 'groups/' . $group->name . '/' . $image->image;
+        $storagePath = rtrim((string) config('filesystems.groups_path'), '/').'/'.$group->name.'/'.$image->image;
         $resolved = BucketFileResponse::resolvePath($storagePath);
 
         if ($resolved !== null) {
@@ -183,7 +234,7 @@ class ImageController extends Controller
             ]);
         }
 
-        $legacy = public_path($storagePath);
+        $legacy = public_path('groups/'.$group->name.'/'.$image->image);
         if (is_file($legacy)) {
             return response()->file($legacy);
         }
@@ -193,7 +244,8 @@ class ImageController extends Controller
 
     public function files()
     {
-        $directories = Storage::directories('groups');
+        $groupsBase = rtrim((string) config('filesystems.groups_path'), '/');
+        $directories = Storage::directories($groupsBase);
 
         foreach ($directories as $archivo) {
             $directoryArr = explode('/', $archivo);
@@ -205,10 +257,13 @@ class ImageController extends Controller
                     'name' => $directory,
                 ]);
 
-                $files = Storage::files('groups/' . $directory);
+                $files = Storage::files($groupsBase.'/'.$directory);
 
                 foreach ($files as $filePath) {
                     $filename = basename($filePath);
+                    if (str_starts_with($filename, '.')) {
+                        continue;
+                    }
                     $groupImg = GroupImage::create([
                         'group_id' => $group->id,
                         'price' => 0
@@ -226,10 +281,13 @@ class ImageController extends Controller
 
                 $group = Group::where('name', $directory)->first();
                 $arrGroupImg = GroupImage::where('group_id', $group->id)->pluck('id');
-                $files = Storage::files('groups/' . $directory);
+                $files = Storage::files($groupsBase.'/'.$directory);
 
                 foreach ($files as $filePath) {
                     $filename = basename($filePath);
+                    if (str_starts_with($filename, '.')) {
+                        continue;
+                    }
                     $countImg = Image::where('image', $filename)->whereIn('imageable_id', $arrGroupImg)->where('imageable_type', GroupImage::class)->count();
 
                     if ($countImg == 0) {
