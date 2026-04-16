@@ -207,7 +207,7 @@ class ImageController extends Controller
     {
         abort_unless($image->imageable_type === GroupImage::class, 404);
         $image->loadMissing('imageable.group');
-        $group = $image->imageable->group ?? null;
+        $group = $image->imageable?->group ?? null;
         if ($group === null) {
             abort(404);
         }
@@ -216,22 +216,40 @@ class ImageController extends Controller
         $resolved = BucketFileResponse::resolvePath($storagePath);
 
         if ($resolved !== null) {
-            $mime = BucketFileResponse::mimeType($resolved);
-            $safeName = str_replace(["\r", "\n", '"'], '', basename($image->image));
-
-            return response()->stream(function () use ($resolved) {
+            $stream = null;
+            try {
                 $stream = Storage::readStream($resolved);
-                try {
-                    fpassthru($stream);
-                } finally {
-                    if (is_resource($stream)) {
-                        fclose($stream);
-                    }
+                if (! is_resource($stream)) {
+                    throw new \RuntimeException('Storage::readStream did not return a resource');
                 }
-            }, 200, [
-                'Content-Type' => $mime,
-                'Content-Disposition' => 'inline; filename="'.$safeName.'"',
-            ]);
+            } catch (\Throwable $e) {
+                if (is_resource($stream)) {
+                    fclose($stream);
+                    $stream = null;
+                }
+                Log::warning('serveFile: cannot open stream from storage', [
+                    'resolved' => $resolved,
+                    'message' => $e->getMessage(),
+                ]);
+            }
+
+            if (is_resource($stream)) {
+                $mime = BucketFileResponse::mimeType($resolved);
+                $safeName = str_replace(["\r", "\n", '"'], '', basename($image->image));
+
+                return response()->stream(function () use ($stream) {
+                    try {
+                        fpassthru($stream);
+                    } finally {
+                        if (is_resource($stream)) {
+                            fclose($stream);
+                        }
+                    }
+                }, 200, [
+                    'Content-Type' => $mime,
+                    'Content-Disposition' => 'inline; filename="'.$safeName.'"',
+                ]);
+            }
         }
 
         $legacy = public_path('groups/'.$group->name.'/'.$image->image);
