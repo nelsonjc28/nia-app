@@ -59,10 +59,17 @@ final class BucketFileResponse
 
         return response()->streamDownload(function () use ($resolved) {
             $stream = Storage::readStream($resolved);
+            $out = \fopen('php://output', 'wb');
             try {
-                \fpassthru($stream);
+                if ($out === false) {
+                    throw new \RuntimeException('Cannot open php://output');
+                }
+                \stream_copy_to_stream($stream, $out);
             } finally {
-                if (is_resource($stream)) {
+                if (\is_resource($out)) {
+                    \fclose($out);
+                }
+                if (\is_resource($stream)) {
                     \fclose($stream);
                 }
             }
