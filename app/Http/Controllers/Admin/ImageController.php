@@ -224,7 +224,7 @@ class ImageController extends Controller
                 }
             } catch (\Throwable $e) {
                 if (is_resource($stream)) {
-                    fclose($stream);
+                    \fclose($stream);
                     $stream = null;
                 }
                 Log::warning('serveFile: cannot open stream from storage', [
@@ -239,10 +239,10 @@ class ImageController extends Controller
 
                 return response()->stream(function () use ($stream) {
                     try {
-                        fpassthru($stream);
+                        \fpassthru($stream);
                     } finally {
                         if (is_resource($stream)) {
-                            fclose($stream);
+                            \fclose($stream);
                         }
                     }
                 }, 200, [
