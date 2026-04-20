@@ -40,15 +40,30 @@
             width: 180px;
         }
 
-        /* /image/front: carpetas en columna en móvil, icono acotado */
+        /* /image/front: carpetas — z-index por encima del offcanvas oculto en algunos móviles */
         .photo-front-folder-cell {
             min-width: 0;
+            position: relative;
+            z-index: 2;
         }
 
         .photo-front-folder-link {
-            display: block;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
             text-align: center;
             word-break: break-word;
+            text-decoration: none;
+            color: inherit;
+            padding: 0.5rem 0.25rem;
+            min-height: 3rem;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .photo-front-folder-link:hover {
+            color: var(--bs-primary, #0d6efd);
         }
 
         .photo-front-folder-link i {
@@ -153,6 +168,7 @@
                 <div class="col-md-12">
                     <div class="row g-3 align-items-center justify-content-md-end me-auto">
 
+                        <div class="col-12">
                         <div class="alert alert-success photo-front-packages-alert mb-0 py-2 px-3" role="alert">
                             <p class="alert-heading fw-semibold mb-1">Paquetes</p>
                             @foreach ($packages as $package)
@@ -163,6 +179,7 @@
 
                             <p class="packages-footnote fw-medium">Las fotos son acumulativas.</p>
 
+                        </div>
                         </div>
 
                         <!-- List and Grid icon -->
@@ -191,12 +208,7 @@
                         </form> --}}
 
                         <!-- Advanced filter responsive toggler START -->
-                        <div class="col-4 text-md-end">
-                            {{-- <button class="btn btn-primary mb-0 d-xl-none" type="button" data-bs-toggle="offcanvas"
-                                data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
-                                <i class="fas fa-sliders-h me-1"></i> Show filter
-                            </button> --}}
-                        </div>
+                        {{-- Columna vacía eliminada: en móvil desalineaba el grid y podía interferir con toques --}}
                         <!-- Advanced filter responsive toggler END -->
 
                     </div>
@@ -237,7 +249,8 @@
                         <button type="submit" class="btn btn-primary">Enviar</button>
                     </form>
                 @else
-                    <div class="col-xl-12 col-xxl-12">
+                    {{-- col-12: ancho completo en móvil; col-xl-9: con sidebar solo en xl+ (evita solaparse con offcanvas) --}}
+                    <div class="col-12 col-xl-9">
 
                         <!-- Course list START: carpetas (fila propia, sin solaparse en móvil) -->
                         <div class="row g-4 mb-2">
@@ -258,14 +271,11 @@
                                             </button>
                                         </div>
 
-                                        <div class="col-12 d-flex justify-content-center">
-                                            <a class="photo-front-folder-link"
-                                                href="{{ route('image_front', $group->id) }}"><i class="fa fa-folder"
-                                                    aria-hidden="true"></i></a>
-                                        </div>
-                                        <div class="col-12 d-flex justify-content-center text-center px-1">
-                                            <a href="{{ route('image_front', $group->id) }}">
-                                                <h5 class="mb-0">{{ $group->name }}</h5>
+                                        <div class="col-12">
+                                            <a class="photo-front-folder-link w-100"
+                                                href="{{ route('image_front', $group->id) }}">
+                                                <i class="fa fa-folder" aria-hidden="true"></i>
+                                                <span class="h6 mb-0 mt-1 text-center px-1">{{ $group->name }}</span>
                                             </a>
                                         </div>
                                     </div>
@@ -379,8 +389,8 @@
                 @endif
                 <!-- Main content END -->
 
-                <!-- Right sidebar START -->
-                <div class="col-lg-3 col-xxl-4">
+                {{-- Sidebar solo xl+: el offcanvas vacío en móvil quedaba fixed y podía interceptar toques --}}
+                <div class="col-12 col-xl-3 d-none d-xl-block">
                     <!-- Responsive offcanvas body START -->
                     <div class="offcanvas-xl offcanvas-end" tabindex="-1" id="offcanvasSidebar"
                         aria-labelledby="offcanvasSidebarLabel">
