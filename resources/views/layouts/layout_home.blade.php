@@ -323,15 +323,20 @@
             <div class="container-fluid px-2 px-xl-5 text-start">
             <ol class="breadcrumb mb-0 flex-wrap justify-content-start">
                 @foreach ($categories as $category)
-                    <li class="breadcrumb-item" aria-current="page">
-                        <a class="dropdown-toggle" href="{{-- {{ route('categoryCourses', $category->id) }} --}}#" data-bs-toggle="dropdown"
-                            aria-expanded="false" onclick="event.preventDefault()"
-                            id="category-{{ $category->id }}">
+                    <li class="breadcrumb-item dropdown" aria-current="page">
+                        <a class="dropdown-toggle text-decoration-none text-body" href="#"
+                            id="category-{{ $category->id }}"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            data-bs-auto-close="outside"
+                            data-bs-display="static"
+                            aria-expanded="false"
+                            aria-haspopup="true">
 
                             <i class="fas {{ $category->icon }} fs-6 pr-2"></i>
                             {{ $category->name }}
                         </a>
-                        <div class="dropdown-menu" aria-labelledby="category-{{ $category->id }}">
+                        <div class="dropdown-menu shadow" aria-labelledby="category-{{ $category->id }}">
 
                             @if ($category->id == 4)
                                 @foreach ($category->subcategories as $subcategory)

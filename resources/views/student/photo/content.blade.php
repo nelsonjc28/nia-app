@@ -242,7 +242,7 @@
                         <!-- Course list START: carpetas (fila propia, sin solaparse en móvil) -->
                         <div class="row g-4 mb-2">
                             @foreach ($groups as $group)
-                                <div class="col-6 photo-front-folder-cell"
+                                <div class="col-6 col-sm-4 col-md-3 col-xl-2 photo-front-folder-cell"
                                     id="{{ $group->id }}">
 
                                     <div class="row">

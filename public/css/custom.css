@@ -229,7 +229,14 @@ header.navbar-light .navbar .dropdown-menu {
     }
 
     header.navbar-light .home-navbar-inner .home-navbar-search {
-        max-width: 32rem;
+        flex-grow: 0 !important;
+        flex-shrink: 1;
+        max-width: 22rem;
+        width: 100%;
+    }
+
+    header.navbar-light .home-navbar-inner .home-navbar-search form {
+        max-width: 100%;
     }
 
     header.navbar-light .home-navbar-inner #navbarCollapse.navbar-collapse {
