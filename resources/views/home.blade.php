@@ -85,14 +85,14 @@
 
             <div class="tab-pane fade show active" id="course-pills-tabs-1" role="tabpanel"
                 aria-labelledby="course-pills-tab-1">
-                <div class="row g-4">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
 
                     <!-- Card item START -->
                     @if ($search != null)
                     @foreach ($coursesSearch as $course)
                     @if (Auth::check())
                     @if (Auth::user()->category_id != null && Auth::user()->category_id == $course['category_id'])
-                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="col">
                         <a class="box-ancla" href="{{ route('coursedetailSearch', $course['id']) }}">
                             <div class="card shadow h-100">
                                 <img class="img-card-courses card-img-top"
@@ -149,7 +149,7 @@
         </div>
         @endif
         @else
-        <div class="col-sm-6 col-lg-4 col-xl-3">
+        <div class="col">
             <a class="box-ancla" href="{{ route('coursedetailSearch', $course['id']) }}">
                 <div class="card shadow h-100">
                     <!-- Image -->
@@ -207,7 +207,7 @@
     @foreach ($courses as $course)
     @if (Auth::check())
     {{-- @if (Auth::user()->category_id != null && Auth::user()->category_id == $course['category_id']) --}}
-    <div class="col-sm-6 col-lg-4 col-xl-3">
+    <div class="col">
         <a class="box-ancla" href="{{ route('coursedetail', $course['id']) }}">
             <div class="card shadow h-100">
                 <!-- Image -->
@@ -262,7 +262,7 @@
     </div>
     {{-- @endif --}}
     @else
-    <div class="col-sm-6 col-lg-4 col-xl-3">
+    <div class="col">
         <a class="box-ancla" href="{{ route('coursedetail', $course['id']) }}">
             <div class="card shadow h-100">
                 <!-- Image -->

@@ -221,6 +221,21 @@ header.navbar-light .navbar .dropdown-menu {
     z-index: 1060;
 }
 
+/* Home / cursos: el enlace envoltorio era inline y las tarjetas no ocupaban todo el ancho de cada columna */
+#course-pills-tabs-1 .box-ancla {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+#course-pills-tabs-1 .box-ancla .card {
+    width: 100%;
+    flex: 1 1 auto;
+}
+
 /* Home navbar: en escritorio (xl+) una sola fila — logo | buscador | menú | avatar */
 @media (min-width: 1200px) {
     header.navbar-light .home-navbar-inner .home-navbar-brand-row {
