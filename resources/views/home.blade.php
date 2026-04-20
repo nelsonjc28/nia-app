@@ -15,7 +15,7 @@
                 </h1>
                 <p class="text-white">Learning with purpose</p>
 
-                <div class="d-sm-flex align-items-center justify-content-center justify-content-lg-start">
+                <div class="d-sm-flex align-items-center justify-content-center justify-content-lg-start mt-4 mt-md-5">
                     <form class="rounded position-relative" method="get" action="{{ route('home') }}">
                         <input class="form-control bg-body" name="search" type="search" placeholder="Search"
                             aria-label="Search" value="">

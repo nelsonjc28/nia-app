@@ -13,6 +13,21 @@
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="{{ asset('images/logo/favicon.png') }}">
+    <link rel="manifest" href="{{ url('/site.webmanifest') }}">
+    <script>
+        (function() {
+            window.__niaDeferredBIP = null;
+            window.addEventListener('beforeinstallprompt', function(e) {
+                e.preventDefault();
+                window.__niaDeferredBIP = e;
+                if (typeof window.__niaConsumeBip === 'function') window.__niaConsumeBip(e);
+            });
+        })();
+    </script>
+    <meta name="theme-color" content="#6bbd86">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo/pwa-192.png') }}">
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +46,7 @@
 
     <!-- Theme CSS -->
     <link id="style-switch" rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/custom.css') }}">
 
 </head>
 
@@ -102,26 +118,34 @@
     <div class="back-top"><i class="bi bi-arrow-up-short position-absolute top-50 start-50 translate-middle"></i>
     </div>
 
-    <!-- Unregister any existing Service Workers -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                for (let registration of registrations) {
-                    registration.unregister().then(function() {
-                        console.log('Service Worker unregistered');
-                    });
-                }
-            });
-            // Clear caches
-            if ('caches' in window) {
-                caches.keys().then(function(names) {
-                    for (let name of names) {
-                        caches.delete(name);
-                    }
-                });
-            }
-        }
-    </script>
+    <div id="nia-pwa-install-bar" role="region" aria-label="Instalar aplicación" hidden aria-hidden="true">
+        <div class="nia-pwa-install-inner">
+            <div class="nia-pwa-install-chrome" hidden>
+                <p>¿Quieres instalar <strong>Nia</strong> en tu dispositivo para abrirla como una app?</p>
+                <div class="nia-pwa-actions">
+                    <button type="button" class="btn btn-light btn-sm" data-pwa-install>Instalar</button>
+                    <button type="button" class="btn btn-sm btn-pwa-secondary" data-pwa-dismiss>Ahora no</button>
+                </div>
+            </div>
+            <div class="nia-pwa-install-ios" hidden>
+                <p>Para añadir Nia a tu pantalla de inicio: en Safari, toca <strong>Compartir</strong> y luego
+                    <strong>Añadir a la pantalla de inicio</strong>.</p>
+                <div class="nia-pwa-actions">
+                    <button type="button" class="btn btn-light btn-sm" data-pwa-ios-ok>Entendido</button>
+                </div>
+            </div>
+            <div class="nia-pwa-install-fallback" hidden>
+                <p>Para instalar <strong>Nia</strong> en Chrome: menú <strong>⋮</strong> (arriba a la derecha) →
+                    <strong>«Instalar Nia…»</strong>, <strong>«Guardar e instalar página como aplicación»</strong> o
+                    <strong>Aplicación → Instalar esta página como aplicación</strong> (el texto depende de la versión).</p>
+                <div class="nia-pwa-actions">
+                    <button type="button" class="btn btn-light btn-sm" data-pwa-fallback-ok>Entendido</button>
+                    <button type="button" class="btn btn-sm btn-pwa-secondary" data-pwa-dismiss>Ahora no</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ asset('js/pwa-install.js') }}"></script>
 
     <!-- Bootstrap JS -->
     <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="

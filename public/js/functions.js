@@ -1014,9 +1014,11 @@ var e = {
             changeThemeToLight();
         }
 
-        const dms = e.select('#darkModeSwitch');
-        if (e.isVariableDefined(dms)) {
-            dms.addEventListener('click', () => {
+        const bindDarkMode = (el) => {
+            if (!e.isVariableDefined(el)) {
+                return;
+            }
+            el.addEventListener('click', () => {
                 let theme = localStorage.getItem('data-theme'); // Retrieve saved them from local storage
                 if (theme === 'dark') {
                     changeThemeToLight()
@@ -1024,7 +1026,9 @@ var e = {
                     changeThemeToDark()
                 }
             });
-        }
+        };
+        bindDarkMode(e.select('#darkModeSwitch'));
+        bindDarkMode(e.select('.modeswitch-wrap-mobile'));
     },
     // END: Dark mode
 

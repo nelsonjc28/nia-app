@@ -1,14 +1,12 @@
-// Self-unregistering service worker
-self.addEventListener('install', () => {
-  self.skipWaiting();
+/* PWA: criterios Chromium suelen exigir listener "fetch" además de install/activate. */
+self.addEventListener('install', function (event) {
+  event.waitUntil(self.skipWaiting());
 });
 
-self.addEventListener('activate', () => {
-  self.registration.unregister()
-    .then(() => {
-      return self.clients.matchAll();
-    })
-    .then((clients) => {
-      clients.forEach((client) => client.navigate(client.url));
-    });
+self.addEventListener('activate', function (event) {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('fetch', function (event) {
+  event.respondWith(fetch(event.request));
 });

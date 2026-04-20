@@ -15,6 +15,21 @@
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="{{ asset('images/logo/favicon.png') }}">
+    <link rel="manifest" href="{{ url('/site.webmanifest') }}">
+    <script>
+        (function() {
+            window.__niaDeferredBIP = null;
+            window.addEventListener('beforeinstallprompt', function(e) {
+                e.preventDefault();
+                window.__niaDeferredBIP = e;
+                if (typeof window.__niaConsumeBip === 'function') window.__niaConsumeBip(e);
+            });
+        })();
+    </script>
+    <meta name="theme-color" content="#6bbd86">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo/pwa-192.png') }}">
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,46 +62,109 @@
         <!-- Logo Nav START -->
         <nav class="navbar navbar-expand-xl">
             <div class="container-fluid px-2 px-xl-5">
-                <!-- Logo START -->
-                <a class="navbar-brand" href="/home">
-                    <img class="light-mode-item logo_navbar" src="{{ asset('images/logo/logo-nia.png') }}"
-                        alt="logo">
-                    <img class="dark-mode-item logo_navbar" src="{{ asset('images/logo/logo-nia-white.png') }}"
-                        alt="logo">
-                </a>
-                <!-- Logo END -->
+                <div class="home-navbar-inner w-100 d-flex flex-column flex-xl-row flex-xl-nowrap align-items-stretch align-items-xl-center gap-2 gap-xl-3">
+                @auth
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                        @csrf
+                    </form>
+                @endauth
+                <!-- Móvil: logo + toggler | PC: solo logo (misma fila que buscador + menú + perfil) -->
+                <div class="home-navbar-brand-row d-flex align-items-center justify-content-between w-100 flex-shrink-0">
+                    <a class="navbar-brand mb-0" href="/home">
+                        <img class="light-mode-item logo_navbar" src="{{ asset('images/logo/logo-nia.png') }}"
+                            alt="logo">
+                        <img class="dark-mode-item logo_navbar" src="{{ asset('images/logo/logo-nia-white.png') }}"
+                            alt="logo">
+                    </a>
+                    <div class="d-flex d-xl-none align-items-center gap-2 flex-shrink-0">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
+                            aria-label="Toggle navigation">
+                            <span class="navbar-toggler-animation">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                        @auth
+                            <div class="dropdown position-relative">
+                                <a class="avatar avatar-sm p-0" href="#" id="profileDropdownMobile" role="button"
+                                    data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <img class="avatar-img rounded-circle"
+                                        src="{{ Auth::user()->image ? Auth::user()->image->url : asset('images/user.png') }}"
+                                        alt="avatar">
+                                </a>
 
-                <!-- Responsive navbar toggler -->
-                <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-animation">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </button>
-
-                <!-- Main navbar START -->
-                <div class="navbar-collapse w-100 collapse" id="navbarCollapse">
-                    <!-- Nav Search START -->
-                    <div class="nav my-3 my-xl-0 px-4 flex-nowrap align-items-center">
-                        <div class="nav-item w-100">
-                            <form class="position-relative" method="get" action="{{ route('home') }}">
-                                <input class="form-control pe-5 bg-transparent" name="search" type="search"
-                                    placeholder="Cursos Nia School" aria-label="Search">
-                                <button
-                                    class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
-                                    type="submit">
-                                    <i class="fas fa-search fs-6 text-primary"></i>
-                                </button>
-                            </form>
-                        </div>
+                                <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
+                                    aria-labelledby="profileDropdownMobile">
+                                    <li class="px-3 mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar me-3">
+                                                <img class="avatar-img rounded-circle shadow"
+                                                    src="{{ Auth::user()->image ? Auth::user()->image->url : asset('images/user.png') }}"
+                                                    alt="avatar">
+                                            </div>
+                                            <div>
+                                                <a class="h6" href="#">{{ Auth::user()->full_name }}</a>
+                                                <p class="small m-0">{{ Auth::user()->email }}</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li> <a class="dropdown-item"
+                                            href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 4 ? route('dashboard') : route('dashboard.student') }}"><i
+                                                class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('my_image') }}">
+                                            <i class="fas fa-camera"></i>
+                                            Mis fotos
+                                        </a>
+                                    </li>
+                                    <li><a class="dropdown-item"
+                                            href="{{ Auth::user()->role_id == '3' ? route('student.profile', [Auth::user()->id]) : route('edit.profile', [Auth::user()->id]) }}"><i
+                                                class="bi bi-person fa-fw me-2"></i>Editar
+                                            Perfil</a></li>
+                                    <li><a class="dropdown-item bg-danger-soft-hover" href="{{ route('logout') }}"
+                                            onclick="event.preventDefault();
+                                                  document.getElementById('logout-form').submit();"><i
+                                                class="bi bi-power fa-fw me-2"></i>Cerrar sesión</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li>
+                                        <div class="modeswitch-wrap modeswitch-wrap-mobile">
+                                            <div class="modeswitch-item">
+                                                <div class="modeswitch-icon"></div>
+                                            </div>
+                                            <span>Modo Oscuro</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        @endauth
                     </div>
-                    <!-- Nav Search END -->
+                </div>
 
+                <!-- Buscador: fila propia en móvil; en PC crece entre logo y menú -->
+                <div class="home-navbar-search w-100 py-2 py-xl-0 border-top border-xl-0 text-start flex-xl-grow-1 min-w-0">
+                    <form class="position-relative mx-0 mx-xl-2" method="get" action="{{ route('home') }}">
+                        <input class="form-control pe-5 bg-transparent" name="search" type="search"
+                            placeholder="Cursos Nia School" aria-label="Search">
+                        <button
+                            class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
+                            type="submit">
+                            <i class="fas fa-search fs-6 text-primary"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Enlaces + campana + carrito (en PC: bloque crecible y alineado al final, pegado al avatar) -->
+                <div class="navbar-collapse w-100 collapse flex-xl-grow-1 justify-content-xl-end" id="navbarCollapse">
                     <!-- Nav Main menu START -->
-                    <ul class="navbar-nav navbar-nav-scroll ms-auto">
+                    <ul class="navbar-nav navbar-nav-scroll ms-0 ms-xl-auto align-items-xl-center text-xl-end">
                         @guest
                             @if (Route::has('register'))
                                 <li class="nav-item">
@@ -111,77 +189,75 @@
                                 <a class="nav-link" href="{{ route('wishlist') }}">Favoritos</a>
                             </li>
 
-                            <div class="nav-item me-2 dropdown" id="notification">
-                                <!-- Notification button -->
-                                <a class="btn btn-light btn-round mb-0" href="#" role="button"
-                                    data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                    <i class="bi bi-bell fa-fw"></i>
-                                </a>
-                                <!-- Notification dote -->
-                                {{-- <span class="notif-badge animation-blink"></span> --}}
+                            <li class="nav-item ms-0 ms-xl-2 d-flex align-items-center position-relative">
+                                <div class="dropdown position-relative flex-shrink-0 w-100 w-xl-auto" id="notification">
+                                    <!-- Notification button -->
+                                    <a class="btn btn-light btn-round mb-0 d-inline-flex align-items-center justify-content-center p-2 lh-1"
+                                        href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                                        data-bs-display="static" data-bs-auto-close="outside" aria-label="Notificaciones"
+                                        style="width: 2.5rem; height: 2.5rem;">
+                                        <i class="bi bi-bell fa-fw"></i>
+                                    </a>
+                                    <!-- Notification dote -->
+                                    {{-- <span class="notif-badge animation-blink"></span> --}}
 
-                                <!-- Notification dropdown menu START -->
-                                <div class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0"
-                                    id="notificationList">
-                                    <div class="card bg-transparent">
-                                        <div
-                                            class="card-header bg-transparent border-bottom py-4 d-flex justify-content-between align-items-center">
-                                            <h6 class="m-0">Notificaciones <span
-                                                    class="badge bg-danger bg-opacity-10 text-danger ms-2"
-                                                    id="TotalNotification"></span></h6>
-                                            <a class="small" onclick="deleteNotifications()">Borrar todo</a>
-                                        </div>
-                                        <div class="card-body p-0">
-                                            <ul class="list-group list-unstyled list-group-flush"
-                                                id="notificationContent">
-                                                <!-- Notif item -->
+                                    <!-- Notification dropdown menu START -->
+                                    <div class="dropdown-menu dropdown-animation dropdown-menu-end p-0 shadow-lg border-0 home-nav-notifications-panel"
+                                        id="notificationList">
+                                        <div class="card bg-transparent">
+                                            <div
+                                                class="card-header bg-transparent border-bottom py-4 d-flex justify-content-between align-items-center">
+                                                <h6 class="m-0">Notificaciones <span
+                                                        class="badge bg-danger bg-opacity-10 text-danger ms-2"
+                                                        id="TotalNotification"></span></h6>
+                                                <a class="small" onclick="deleteNotifications()">Borrar todo</a>
+                                            </div>
+                                            <div class="card-body p-0">
+                                                <ul class="list-group list-unstyled list-group-flush"
+                                                    id="notificationContent">
+                                                    <!-- Notif item -->
 
-                                            </ul>
-                                        </div>
-                                        <!-- Button -->
-                                        {{-- <div class="card-footer bg-transparent border-0 py-3 text-center position-relative">
+                                                </ul>
+                                            </div>
+                                            {{-- <div class="card-footer bg-transparent border-0 py-3 text-center position-relative">
                                         <a href="#" class="stretched-link">See all incoming activity</a>
                                     </div> --}}
+                                        </div>
                                     </div>
+                                    <!-- Notification dropdown menu END -->
                                 </div>
-                                <!-- Notification dropdown menu END -->
-                            </div>
-                            <div class="dropdown ms-1 ms-lg-0 mb-2" id="notificationCart">
-                                <a class="btn btn-light btn-round mb-0 me-2" href="#" id="shoppingcartDropdown"
-                                    role="button" data-bs-display="static" data-bs-toggle="dropdown"
-                                    aria-expanded="false">
-                                    <i class="bi bi-cart fa-fw"></i>
-                                </a>
-                                <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
-                                    aria-labelledby="shoppingcartDropdown">
-                                    
-                                    <!-- Links -->
-                                    <li> <a class="dropdown-item"
-                                            href="{{ route('shoppingcart.packages') }}">Paquetes</a>
-                                    </li>
-                                    <li>
-                                        <hr class="dropdown-divider">
-                                    </li>
-                                    <!-- Links -->
-                                    <li> <a class="dropdown-item" href="{{ route('shoppingcart.index') }}">Carrito de
-                                            fotos</a>
-                                    </li>
-
-                                    <!-- Dark mode switch END -->
-                                </ul>
-
-                            </div>
+                            </li>
+                            <li class="nav-item ms-0 ms-xl-2 d-flex align-items-center position-relative">
+                                <div class="dropdown position-relative flex-shrink-0 w-100 w-xl-auto"
+                                    id="notificationCart">
+                                    <a class="btn btn-light btn-round mb-0 d-inline-flex align-items-center justify-content-center p-2 lh-1"
+                                        href="#" id="shoppingcartDropdown" role="button"
+                                        data-bs-display="static" data-bs-toggle="dropdown" aria-expanded="false"
+                                        aria-label="Carrito" style="width: 2.5rem; height: 2.5rem;">
+                                        <i class="bi bi-cart fa-fw"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3 home-nav-cart-menu"
+                                        aria-labelledby="shoppingcartDropdown">
+                                        <li> <a class="dropdown-item"
+                                                href="{{ route('shoppingcart.packages') }}">Paquetes</a>
+                                        </li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li> <a class="dropdown-item" href="{{ route('shoppingcart.index') }}">Carrito de
+                                                fotos</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
                         @endif
                     </ul>
                     <!-- Nav Main menu END -->
                 </div>
                 <!-- Main navbar END -->
 
-
-
-                <!-- Profile START -->
                 @if (Auth::check())
-                    <div class="dropdown ms-1 ms-lg-0 mb-2">
+                    <div class="dropdown flex-shrink-0 ms-xl-2 align-self-center d-none d-xl-block">
                         <a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button"
                             data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown"
                             aria-expanded="false">
@@ -192,13 +268,8 @@
 
                         <ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"
                             aria-labelledby="profileDropdown">
-                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                @csrf
-                            </form>
-                            <!-- Profile info -->
                             <li class="px-3 mb-3">
                                 <div class="d-flex align-items-center">
-                                    <!-- Avatar -->
                                     <div class="avatar me-3">
                                         <img class="avatar-img rounded-circle shadow"
                                             src="{{ Auth::user()->image ? Auth::user()->image->url : asset('images/user.png') }}"
@@ -213,27 +284,19 @@
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
-                            <!-- Links -->
                             <li> <a class="dropdown-item"
                                     href="{{ Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 4 ? route('dashboard') : route('dashboard.student') }}"><i
                                         class="fas fa-user-cog fa-fw me-1"></i>Dashboard</a> </li>
                             <li>
                                 <a class="dropdown-item" href="{{ route('my_image') }}">
-
                                     <i class="fas fa-camera"></i>
-                                    {{-- <i class="fas  {{ $category->icon }}  fs-6 pr-2"></i> --}}
                                     Mis fotos
                                 </a>
-
                             </li>
                             <li><a class="dropdown-item"
                                     href="{{ Auth::user()->role_id == '3' ? route('student.profile', [Auth::user()->id]) : route('edit.profile', [Auth::user()->id]) }}"><i
                                         class="bi bi-person fa-fw me-2"></i>Editar
                                     Perfil</a></li>
-                            {{-- <li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account
-                                    Settings</a></li> --}}
-                            {{-- <li><a class="dropdown-item" href="#"><i
-                                        class="bi bi-info-circle fa-fw me-2"></i>Help</a></li> --}}
                             <li><a class="dropdown-item bg-danger-soft-hover" href="{{ route('logout') }}"
                                     onclick="event.preventDefault();
                                           document.getElementById('logout-form').submit();"><i
@@ -241,7 +304,6 @@
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
-                            <!-- Dark mode switch START -->
                             <li>
                                 <div class="modeswitch-wrap" id="darkModeSwitch">
                                     <div class="modeswitch-item">
@@ -250,17 +312,16 @@
                                     <span>Modo Oscuro</span>
                                 </div>
                             </li>
-                            <!-- Dark mode switch END -->
                         </ul>
                     </div>
                 @endif
 
-
-                <!-- Profile START -->
+                </div>
             </div>
         </nav>
-        <nav aria-label="breadcrumb" class="border-top">
-            <ol class="breadcrumb mb-0 container">
+        <nav aria-label="breadcrumb" class="border-top pt-2">
+            <div class="container-fluid px-2 px-xl-5 text-start">
+            <ol class="breadcrumb mb-0 flex-wrap justify-content-start">
                 @foreach ($categories as $category)
                     <li class="breadcrumb-item" aria-current="page">
                         <a class="dropdown-toggle" href="{{-- {{ route('categoryCourses', $category->id) }} --}}#" data-bs-toggle="dropdown"
@@ -328,6 +389,7 @@
 
                 </li> --}}
             </ol>
+            </div>
         </nav>
         <!-- Logo Nav END -->
     </header>
@@ -553,25 +615,34 @@ Footer END -->
     <div class="back-top"><i class="bi bi-arrow-up-short position-absolute top-50 start-50 translate-middle"></i>
     </div>
 
-    <!-- Unregister any existing Service Workers -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                for (let registration of registrations) {
-                    registration.unregister().then(function() {
-                        console.log('Service Worker unregistered');
-                    });
-                }
-            });
-            if ('caches' in window) {
-                caches.keys().then(function(names) {
-                    for (let name of names) {
-                        caches.delete(name);
-                    }
-                });
-            }
-        }
-    </script>
+    <div id="nia-pwa-install-bar" role="region" aria-label="Instalar aplicación" hidden aria-hidden="true">
+        <div class="nia-pwa-install-inner">
+            <div class="nia-pwa-install-chrome" hidden>
+                <p>¿Quieres instalar <strong>Nia</strong> en tu dispositivo para abrirla como una app?</p>
+                <div class="nia-pwa-actions">
+                    <button type="button" class="btn btn-light btn-sm" data-pwa-install>Instalar</button>
+                    <button type="button" class="btn btn-sm btn-pwa-secondary" data-pwa-dismiss>Ahora no</button>
+                </div>
+            </div>
+            <div class="nia-pwa-install-ios" hidden>
+                <p>Para añadir Nia a tu pantalla de inicio: en Safari, toca <strong>Compartir</strong> y luego
+                    <strong>Añadir a la pantalla de inicio</strong>.</p>
+                <div class="nia-pwa-actions">
+                    <button type="button" class="btn btn-light btn-sm" data-pwa-ios-ok>Entendido</button>
+                </div>
+            </div>
+            <div class="nia-pwa-install-fallback" hidden>
+                <p>Para instalar <strong>Nia</strong> en Chrome: menú <strong>⋮</strong> (arriba a la derecha) →
+                    <strong>«Instalar Nia…»</strong>, <strong>«Guardar e instalar página como aplicación»</strong> o
+                    <strong>Aplicación → Instalar esta página como aplicación</strong> (el texto depende de la versión).</p>
+                <div class="nia-pwa-actions">
+                    <button type="button" class="btn btn-light btn-sm" data-pwa-fallback-ok>Entendido</button>
+                    <button type="button" class="btn btn-sm btn-pwa-secondary" data-pwa-dismiss>Ahora no</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ asset('js/pwa-install.js') }}"></script>
 
     <!-- Bootstrap JS -->
     <script src="{{ asset('vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>

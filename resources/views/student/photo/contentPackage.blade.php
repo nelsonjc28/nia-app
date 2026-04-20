@@ -111,11 +111,13 @@
                                     ->where('type', 'withWatermark')
                                     ->first();
                             @endphp
-                            <div class="card col-3">
+                            <div class="col-6 col-md-4 col-lg-3">
+                                <div class="card h-100 mb-0">
                                 <img class="card-img-top" src="{{ $img ? $img->url : '' }}"
                                     alt="Card image cap">
                                 <div class="card-body">
 
+                                </div>
                                 </div>
                             </div>
                         @endforeach

@@ -39,6 +39,67 @@
             /* Opacidad para que la marca de agua no sea muy intrusiva */
             width: 180px;
         }
+
+        /* /image/front: carpetas en columna en móvil, icono acotado */
+        .photo-front-folder-cell {
+            min-width: 0;
+        }
+
+        .photo-front-folder-link {
+            display: block;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .photo-front-folder-link i {
+            font-size: 2.75rem;
+            line-height: 1.1;
+        }
+
+        @media (min-width: 576px) {
+            .photo-front-folder-link i {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .photo-front-folder-link i {
+                font-size: 5.5rem;
+            }
+        }
+
+        #gallery.photo-front-gallery .card-img-top {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .photo-front-packages-alert {
+            font-size: 0.8125rem;
+            line-height: 1.35;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .photo-front-packages-alert .alert-heading {
+            font-size: 0.9375rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .photo-front-packages-alert p {
+            margin-bottom: 0.35rem;
+        }
+
+        .photo-front-packages-alert .packages-footnote {
+            font-size: 0.8125rem;
+            margin-bottom: 0;
+            margin-top: 0.25rem;
+        }
+
+        .photo-front-banner-title {
+            font-size: clamp(1.35rem, 4.2vw, 2.25rem);
+            line-height: 1.2;
+        }
     </style>
 @endsection
 @section('content')
@@ -46,14 +107,14 @@
         style="background:url(assets/images/pattern/04.png) no-repeat center center; background-size:cover;">
         <!-- Main banner background image -->
         <div class="container">
-            <div class="row">
-                <div class="col-10">
+            <div class="row align-items-start align-items-md-center gy-2 gx-2">
+                <div class="col-12 col-md min-w-0">
                     <!-- Title -->
-                    <h1 class="text-white">Fotos</h1>
+                    <h1 class="text-white photo-front-banner-title mb-2 mb-md-1">Fotos</h1>
                     <!-- Breadcrumb -->
-                    <div class="d-flex">
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb breadcrumb-dark breadcrumb-dots mb-0">
+                    <div class="d-flex overflow-auto">
+                        <nav aria-label="breadcrumb" class="flex-shrink-0">
+                            <ol class="breadcrumb breadcrumb-dark breadcrumb-dots mb-0 small">
                                 <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
                                 <li class="breadcrumb-item active" aria-current="page"><a
                                         href="{{ route('image_front') }}">Fotos</a></li>
@@ -67,10 +128,10 @@
                     </div>
 
                 </div>
-                <div class="col-2">
-                    <a class="btn btn-primary mt-4" href="{{ route('my_image') }}">
-                        <i class="fas fa-camera"></i>
-                        {{-- <i class="fas  {{ $category->icon }}  fs-6 pr-2"></i> --}}
+                <div class="col-12 col-md-auto">
+                    <a class="btn btn-primary btn-sm d-block d-md-inline-block text-center text-md-start mt-1 mt-md-0 px-3"
+                        href="{{ route('my_image') }}">
+                        <i class="fas fa-camera me-md-1"></i>
                         Mis fotos
                     </a>
                 </div>
@@ -92,15 +153,15 @@
                 <div class="col-md-12">
                     <div class="row g-3 align-items-center justify-content-md-end me-auto">
 
-                        <div class="alert alert-success" role="alert">
-                            <h4 class="alert-heading">Paquetes!</h4>
+                        <div class="alert alert-success photo-front-packages-alert mb-0 py-2 px-3" role="alert">
+                            <p class="alert-heading fw-semibold mb-1">Paquetes</p>
                             @foreach ($packages as $package)
-                                <p>Desde <strong>{{ $package->from }}</strong> fotos hasta
+                                <p class="mb-1">Desde <strong>{{ $package->from }}</strong> fotos hasta
                                     <strong>{{ $package->to }}</strong> ${{ $package->price }}
                                 </p>
                             @endforeach
 
-                            <h5>Las fotos son acumulativas</h5>
+                            <p class="packages-footnote fw-medium">Las fotos son acumulativas.</p>
 
                         </div>
 
@@ -178,13 +239,13 @@
                 @else
                     <div class="col-xl-12 col-xxl-12">
 
-                        <!-- Course list START -->
-                        <div class="row g-4">
-                            <!-- Card list START -->
+                        <!-- Course list START: carpetas (fila propia, sin solaparse en móvil) -->
+                        <div class="row g-4 mb-2">
                             @foreach ($groups as $group)
-                                <div class="col-2" id="{{ $group->id }}">
+                                <div class="col-6 photo-front-folder-cell"
+                                    id="{{ $group->id }}">
 
-                                    <div class="row ">
+                                    <div class="row">
                                         <div class="group-btn-${item.id}" style="display:none">
                                             <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
                                                 data-bs-toggle="tooltip" data-bs-placement="top" title="Editar"
@@ -198,18 +259,21 @@
                                         </div>
 
                                         <div class="col-12 d-flex justify-content-center">
-                                            <a href="{{ route('image_front', $group->id) }}"><i class="fa fa-folder fa-5x"
+                                            <a class="photo-front-folder-link"
+                                                href="{{ route('image_front', $group->id) }}"><i class="fa fa-folder"
                                                     aria-hidden="true"></i></a>
                                         </div>
-                                        <div class="col-12 d-flex justify-content-center">
+                                        <div class="col-12 d-flex justify-content-center text-center px-1">
                                             <a href="{{ route('image_front', $group->id) }}">
-                                                <h5>{{ $group->name }}</h5>
+                                                <h5 class="mb-0">{{ $group->name }}</h5>
                                             </a>
                                         </div>
                                     </div>
                                 </div>
                             @endforeach
-                            <div class="col-md-12 row" id="gallery">
+                        </div>
+
+                        <div class="row g-3 photo-front-gallery" id="gallery">
 
                                 @php
                                     $avPhCounter = \App\Models\AvailablePhotoCounter::where('user_id', Auth::user()->id)
@@ -229,7 +293,8 @@
                                             ->first();
                                     @endphp
                                     @if ($img && $img->url)
-                                            <div class="card col-3 watermarked mb-3"
+                                            <div class="col-6 col-md-4 col-lg-3">
+                                            <div class="card h-100 watermarked mb-0"
                                                 data-src="{{ $img->url }}">
                                                 <img class="card-img-top"
                                                     src="{{ $img->url }}">
@@ -276,13 +341,11 @@
 
                                                 </div>
                                             </div>
+                                            </div>
                                     @endif
                                 @endforeach
 
-
-
                                 <!-- Card list END -->
-                            </div>
                         </div>
                         {{-- <div class="row g-4">
                             <!-- Card list START -->
@@ -370,6 +433,7 @@
         /* $('#gallery').lightGallery(); */
 
         lightGallery(document.getElementById('gallery'), {
+            selector: '.card.watermarked',
             thumbnail: true,
             download: false
         });
