@@ -83,10 +83,47 @@
             }
         }
 
-        #gallery.photo-front-gallery .card-img-top {
+        /* Galería: ancho completo del contenedor + celdas iguales + miniaturas alineadas (object-fit) */
+        #gallery.photo-front-gallery {
             width: 100%;
-            height: auto;
+            --bs-gutter-x: 1rem;
+            --bs-gutter-y: 1rem;
+        }
+
+        #gallery.photo-front-gallery > .col {
+            min-width: 0;
+        }
+
+        #gallery.photo-front-gallery .card.watermarked {
+            overflow: hidden;
+        }
+
+        #gallery.photo-front-gallery .photo-front-card-img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #e9ecef;
+        }
+
+        #gallery.photo-front-gallery .photo-front-card-img-wrap .card-img-top {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
+        }
+
+        #gallery.photo-front-gallery .photo-front-card-img-wrap .photo-front-card-watermark {
+            position: absolute;
+            bottom: 0.4rem;
+            right: 0.4rem;
+            width: min(38%, 6.5rem);
+            height: auto;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        #gallery.photo-front-gallery .card-body {
+            flex: 0 0 auto;
         }
 
         .photo-front-packages-alert {
@@ -249,8 +286,8 @@
                         <button type="submit" class="btn btn-primary">Enviar</button>
                     </form>
                 @else
-                    {{-- col-12: ancho completo en móvil; col-xl-9: con sidebar solo en xl+ (evita solaparse con offcanvas) --}}
-                    <div class="col-12 col-xl-9">
+                    {{-- Ancho completo: el sidebar estaba vacío pero en xl+ robaba 3/12 y la galería quedaba pegada a la izquierda --}}
+                    <div class="col-12">
 
                         <!-- Course list START: carpetas (fila propia, sin solaparse en móvil) -->
                         <div class="row g-4 mb-2">
@@ -283,7 +320,7 @@
                             @endforeach
                         </div>
 
-                        <div class="row g-3 photo-front-gallery" id="gallery">
+                        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 photo-front-gallery" id="gallery">
 
                                 @php
                                     $avPhCounter = \App\Models\AvailablePhotoCounter::where('user_id', Auth::user()->id)
@@ -303,52 +340,45 @@
                                             ->first();
                                     @endphp
                                     @if ($img && $img->url)
-                                            <div class="col-6 col-md-4 col-lg-3">
-                                            <div class="card h-100 watermarked mb-0"
+                                            <div class="col">
+                                            <div class="card h-100 watermarked mb-0 d-flex flex-column"
                                                 data-src="{{ $img->url }}">
-                                                <img class="card-img-top"
-                                                    src="{{ $img->url }}">
-                                                <img class="marca-de-agua" src="{{ asset('images/logo/logo-nia.png') }}">
+                                                <div class="photo-front-card-img-wrap flex-shrink-0">
+                                                    <img class="card-img-top" alt=""
+                                                        src="{{ $img->url }}">
+                                                    <img class="photo-front-card-watermark"
+                                                        src="{{ asset('images/logo/logo-nia.png') }}" alt="">
+                                                </div>
 
-                                                <div class="card-body">
-                                                    <div class="row">
+                                                <div class="card-body py-2 px-2 mt-auto border-top border-light">
+                                                    @php
+                                                        $idPaiments = App\Models\Payment::where(
+                                                            'user_id',
+                                                            Auth::user()->id,
+                                                        )->pluck('id');
 
-                                                        <div class="col-12 d-grid">
-                                                            @php
-                                                                $idPaiments = App\Models\Payment::where(
-                                                                    'user_id',
-                                                                    Auth::user()->id,
-                                                                )->pluck('id');
-
-                                                                $isSold = App\Models\PurchaseImage::whereIn(
-                                                                    'payment_id',
-                                                                    $idPaiments,
-                                                                )
-                                                                    ->where('group_image_id', $image->id)
-                                                                    ->count();
-                                                            @endphp
-                                                            <div class="row">
-                                                                @if ($isSold == 0)
-                                                                    <div class="col-6 d-grid gap-2">
-                                                                        <button class="btn btn-primary"
-                                                                            onclick="addItem({{ $image->id }})"><i
-                                                                                class="fa fa-shopping-cart"
-                                                                                aria-hidden="true"></i>
-                                                                        </button>
-                                                                    </div>
-                                                                @endif
-                                                                @if (Auth::user()->can_download == 1 || $avPhCounter > 0)
-                                                                    <div class="col-6 d-grid gap-2">
-                                                                        <a href="{{ route('my_image.downloadImage.direct', $img->id) }}"
-                                                                            class="btn btn-primary btn-block download"><i
-                                                                                class="fa fa-download"
-                                                                                aria-hidden="true"></i></a>
-                                                                    </div>
-                                                                @endif
-                                                            </div>
-                                                        </div>
+                                                        $isSold = App\Models\PurchaseImage::whereIn(
+                                                            'payment_id',
+                                                            $idPaiments,
+                                                        )
+                                                            ->where('group_image_id', $image->id)
+                                                            ->count();
+                                                    @endphp
+                                                    <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                                        @if ($isSold == 0)
+                                                            <button type="button" class="btn btn-primary btn-sm px-3"
+                                                                onclick="addItem({{ $image->id }})"><i
+                                                                    class="fa fa-shopping-cart"
+                                                                    aria-hidden="true"></i>
+                                                            </button>
+                                                        @endif
+                                                        @if (Auth::user()->can_download == 1 || $avPhCounter > 0)
+                                                            <a href="{{ route('my_image.downloadImage.direct', $img->id) }}"
+                                                                class="btn btn-primary btn-sm px-3 download"><i
+                                                                    class="fa fa-download"
+                                                                    aria-hidden="true"></i></a>
+                                                        @endif
                                                     </div>
-
                                                 </div>
                                             </div>
                                             </div>
@@ -389,8 +419,8 @@
                 @endif
                 <!-- Main content END -->
 
-                {{-- Sidebar solo xl+: el offcanvas vacío en móvil quedaba fixed y podía interceptar toques --}}
-                <div class="col-12 col-xl-3 d-none d-xl-block">
+                {{-- Sidebar desactivado (sin cuerpo): si se muestra en xl+ vacía 1/4 del ancho y la galería se ve corrida --}}
+                <div class="d-none">
                     <!-- Responsive offcanvas body START -->
                     <div class="offcanvas-xl offcanvas-end" tabindex="-1" id="offcanvasSidebar"
                         aria-labelledby="offcanvasSidebarLabel">
