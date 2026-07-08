@@ -8,6 +8,39 @@
         .dz-progress {
             display: none !important;
         }
+
+        .group-content-wrapper {
+            position: relative;
+            min-height: 220px;
+        }
+
+        .group-content-loading {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .group-content-loading.is-visible {
+            display: flex;
+        }
+
+        .group-content-loading .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            color: #0cbc87;
+            border-width: 0.25em;
+        }
+
+        .group-content-loading-text {
+            color: #0cbc87;
+            font-weight: 500;
+        }
     </style>
     <!-- Title -->
     <div class="row">
@@ -63,13 +96,17 @@
         <!-- Card body START -->
         <div class="card-body px-0">
             <!-- Tabs content START -->
-            {{-- <div class="dropzone" id="my-dropzone"></div> --}}
-            {{-- <form action="{{-- {{ route('upload.images') }} --" class="dropzone" id="my-dropzone">
-                @csrf
-            </form> --}}
-            <div class="row" id="content">
+            <div class="group-content-wrapper" id="groupContentWrapper">
+                <div class="group-content-loading" id="groupContentLoading" aria-live="polite" aria-busy="true">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                    <span class="group-content-loading-text">Cargando...</span>
+                </div>
+                <div class="row" id="content">
 
 
+                </div>
             </div>
             {{-- <div class="tab-content" id="content">
 
@@ -281,12 +318,21 @@
 
             }
         }
+        function showContentLoading() {
+            $('#groupContentLoading').addClass('is-visible');
+        }
+
+        function hideContentLoading() {
+            $('#groupContentLoading').removeClass('is-visible');
+        }
+
         $(document).ready(function() {
 
 
 
             function getContent() {
                 let query = $('#parent_group_id').val();
+                showContentLoading();
 
                 $.get({
                     url: window.location.origin + "/group/data/" + query,
@@ -368,6 +414,9 @@
                                 item[0],
                                 'Error!')
                         });
+                    },
+                    complete: function() {
+                        hideContentLoading();
                     }
                 })
             }
