@@ -394,7 +394,7 @@
 
 @section('script')
     <script src="{{ asset('js/lightgallery.min.js') }}"></script>
-    <script src="{{ asset('js/image-front.js') }}?v=7"></script>
+    <script src="{{ asset('js/image-front.js') }}?v=8"></script>
 
     <script>
         window.photoFrontWatermarkUrl = @json(asset('images/logo/logo-nia.png'));

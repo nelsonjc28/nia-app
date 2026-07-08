@@ -239,6 +239,21 @@
             return col;
         },
 
+        folderHtml: function (folder) {
+            return (
+                '<div class="col-6 col-sm-4 col-md-3 col-xl-2 photo-front-folder-cell" id="folder-' + folder.id + '">' +
+                    '<div class="row">' +
+                        '<div class="col-12">' +
+                            '<a class="photo-front-folder-link w-100" href="#" data-folder-id="' + folder.id + '" data-folder-name="' + this.escapeAttr(folder.name) + '">' +
+                                '<i class="fa fa-folder" aria-hidden="true"></i>' +
+                                '<span class="h6 mb-0 mt-1 text-center px-1">' + this.escapeHtml(folder.name) + '</span>' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>'
+            );
+        },
+
         renderPagination: function (pagination) {
             var $pagination = $('#photoFrontPagination');
             $pagination.empty();
