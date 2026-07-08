@@ -19,6 +19,18 @@ return new class extends Migration
         }
 
         Schema::table('images', function (Blueprint $table) {
+            if (! Schema::hasColumn('images', 'object_key')) {
+                $table->string('object_key')->nullable()->after('image');
+            }
+
+            if (! Schema::hasColumn('images', 'upload_batch_uuid')) {
+                if (Schema::hasColumn('images', 'object_key')) {
+                    $table->uuid('upload_batch_uuid')->nullable()->after('object_key');
+                } else {
+                    $table->uuid('upload_batch_uuid')->nullable();
+                }
+            }
+
             if (! Schema::hasColumn('images', 'thumbnail')) {
                 if (Schema::hasColumn('images', 'object_key')) {
                     $table->string('thumbnail')->nullable()->after('object_key');
@@ -76,6 +88,8 @@ return new class extends Migration
         $drop = array_values(array_filter([
             Schema::hasColumn('images', 'thumbnail') ? 'thumbnail' : null,
             Schema::hasColumn('images', 'thumbnail_object_key') ? 'thumbnail_object_key' : null,
+            Schema::hasColumn('images', 'upload_batch_uuid') ? 'upload_batch_uuid' : null,
+            Schema::hasColumn('images', 'object_key') ? 'object_key' : null,
         ]));
 
         if ($drop !== []) {
