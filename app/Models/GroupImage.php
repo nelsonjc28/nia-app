@@ -16,7 +16,7 @@ class GroupImage extends Model
 
     public function image()
     {
-        return $this->morphOne(Image::class, 'imageable');
+        return $this->morphOne(Image::class, 'imageable')->where('type', 'original');
     }
     public function group()
     {

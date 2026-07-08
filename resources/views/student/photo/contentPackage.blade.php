@@ -106,20 +106,19 @@
                         <!-- Card list START -->
                         @foreach ($groupImages as $image)
                             @php
-                                $img = App\Models\Image::where('imageable_type', get_class($image))
-                                    ->where('imageable_id', $image->id)
-                                    ->where('type', 'withWatermark')
-                                    ->first();
+                                $img = $image->image;
                             @endphp
+                            @if ($img)
                             <div class="col-6 col-md-4 col-lg-3">
                                 <div class="card h-100 mb-0">
-                                <img class="card-img-top" src="{{ $img ? $img->url : '' }}"
-                                    alt="Card image cap">
+                                <img class="card-img-top" src="{{ $img->thumbnail_url ?: $img->url }}"
+                                    alt="Card image cap" loading="lazy" decoding="async">
                                 <div class="card-body">
 
                                 </div>
                                 </div>
                             </div>
+                            @endif
                         @endforeach
 
 

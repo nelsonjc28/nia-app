@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use App\Support\BackblazeLessonMediaUrl;
-use App\Support\BucketFileResponse;
+use App\Support\GroupImageUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -15,12 +15,17 @@ class Image extends Model
     protected $fillable = [
         'image',
         'type',
+        'object_key',
+        'thumbnail',
+        'thumbnail_object_key',
+        'upload_batch_uuid',
         'imageable_id',
         'imageable_type',
     ];
 
     protected $appends = [
         'url',
+        'thumbnail_url',
     ];
 
     public function imageable()
@@ -40,7 +45,7 @@ class Image extends Model
             return BackblazeLessonMediaUrl::forLessonFile('image', $this->image);
         }
         if (($this->imageable_type ?? '') === \App\Models\GroupImage::class) {
-            return $this->groupImagePublicUrl();
+            return GroupImageUrl::forImage($this, null, false);
         }
 
         $baseUrl = rtrim((string) config('filesystems.disks.backblaze.url'), '/');
@@ -58,41 +63,13 @@ class Image extends Model
         return '';
     }
 
-    /**
-     * URL para miniaturas de fotos de grupo: legacy en public/groups, URL pública S3/B2, o proxy autenticado.
-     */
-    protected function groupImagePublicUrl(): string
+    public function getThumbnailUrlAttribute(): string
     {
-        $this->loadMissing('imageable.group');
-        $group = $this->imageable?->group;
-        if ($group === null) {
-            return '';
+        if (($this->imageable_type ?? '') !== \App\Models\GroupImage::class) {
+            return $this->url;
         }
 
-        $storagePath = rtrim((string) config('filesystems.groups_path'), '/').'/'.$group->name.'/'.$this->image;
-
-        if (is_file(public_path('groups/'.$group->name.'/'.$this->image))) {
-            return asset('groups/'.$group->name.'/'.$this->image);
-        }
-
-        $resolved = BucketFileResponse::resolvePath($storagePath);
-        $diskName = config('filesystems.default');
-        $isS3 = (config("filesystems.disks.{$diskName}.driver") ?? '') === 's3';
-
-        if ($resolved !== null && $this->id !== null) {
-            return route('img_group.serve', ['image' => $this->id], true);
-        }
-
-        if ($resolved !== null && $isS3) {
-            return Storage::disk($diskName)->url($resolved);
-        }
-
-        $baseUrl = rtrim((string) config('filesystems.disks.backblaze.url'), '/');
-        if ($baseUrl !== '') {
-            return $baseUrl.'/'.ltrim($storagePath, '/');
-        }
-
-        return $this->id !== null ? route('img_group.serve', ['image' => $this->id], true) : '';
+        return GroupImageUrl::thumbnailUrl($this);
     }
 
     /**
@@ -124,5 +101,4 @@ class Image extends Model
 
         return 'courses/coverImg/';
     }
-   
 }

@@ -5,31 +5,108 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Group;
 use App\Models\GroupImage;
+use App\Support\GroupContentCache;
+use App\Support\GroupImageUrl;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 class GroupController extends Controller
 {
-    public function data($parent_group_id)
+    private const IMAGES_PER_PAGE = 20;
+
+    public function data(Request $request, $parent_group_id = null)
     {
-        $groupImages = null;
-        $groups = Group::query()/* where('role_id', self::INSTRUCTOR) */;
-        if ($parent_group_id != 'null') {
-            $groups = $groups->where('parent_group_id', $parent_group_id);
-            $groupImages = GroupImage::where('group_id', $parent_group_id)->with(['image', 'group'])->get();
+        $page = max(1, (int) $request->query('page', 1));
+        $parentId = ($parent_group_id === 'null' || $parent_group_id === null || $parent_group_id === '')
+            ? null
+            : (int) $parent_group_id;
+
+        $payload = GroupContentCache::remember($parentId, $page, 60, function () use ($parentId, $page) {
+            return $this->buildDataPayload($parentId, $page);
+        });
+
+        return response()->json($payload);
+    }
+
+    private function buildDataPayload(?int $parentId, int $page): array
+    {
+        $foldersQuery = Group::query()->select(['id', 'name', 'parent_group_id']);
+
+        if ($parentId !== null) {
+            $foldersQuery->where('parent_group_id', $parentId);
         } else {
-            $groups = $groups->whereNull('parent_group_id');
+            $foldersQuery->whereNull('parent_group_id');
         }
 
-        $groups = $groups->get();
-        // return response()->json($categories);
+        $folders = $foldersQuery->orderBy('name')->get()->map(fn (Group $group) => [
+            'id' => $group->id,
+            'name' => $group->name,
+            'type' => 'folder',
+        ])->values();
+
+        $images = [];
+        $pagination = null;
+
+        if ($parentId !== null) {
+            $imagesPaginator = GroupImage::query()
+                ->select(['id', 'group_id', 'price'])
+                ->where('group_id', $parentId)
+                ->with(['image:id,image,thumbnail,object_key,thumbnail_object_key,imageable_id,imageable_type', 'group:id,name'])
+                ->orderByDesc('id')
+                ->paginate(self::IMAGES_PER_PAGE, ['*'], 'page', $page);
+
+            $groupName = Group::query()->whereKey($parentId)->value('name') ?? '';
+
+            $images = collect($imagesPaginator->items())->map(function (GroupImage $groupImage) use ($groupName) {
+                $image = $groupImage->image;
+                $name = $groupImage->group->name ?? $groupName;
+
+                return [
+                    'id' => $groupImage->id,
+                    'type' => 'image',
+                    'thumbnail_url' => $image ? GroupImageUrl::forImage($image, $name, true) : '',
+                    'url' => $image ? GroupImageUrl::forImage($image, $name, false) : '',
+                ];
+            })->values();
+
+            $pagination = [
+                'current_page' => $imagesPaginator->currentPage(),
+                'last_page' => $imagesPaginator->lastPage(),
+                'per_page' => $imagesPaginator->perPage(),
+                'total' => $imagesPaginator->total(),
+            ];
+        }
+
+        return [
+            'folders' => $folders,
+            'images' => $images,
+            'pagination' => $pagination,
+        ];
+    }
+
+    public function breadcrumb(Group $group)
+    {
+        $trail = collect([]);
+        $current = $group;
+
+        while ($current !== null) {
+            $trail->prepend([
+                'id' => $current->id,
+                'name' => $current->name,
+            ]);
+            $current = $current->parent;
+        }
 
         return response()->json([
-            $groups,
-            $groupImages
+            'current' => [
+                'id' => $group->id,
+                'name' => $group->name,
+            ],
+            'trail' => $trail->values(),
         ]);
     }
+
     public function index()
     {
         return response()->view('admin.group.index');
@@ -69,6 +146,8 @@ class GroupController extends Controller
                 'errors' => [['No se pudo crear la carpeta en el almacenamiento: '.$e->getMessage().' (disco: '.config('filesystems.default').')']],
             ], 422);
         }
+
+        GroupContentCache::bump();
 
         return response()->json($group);
     }
@@ -181,6 +260,7 @@ class GroupController extends Controller
     {
         return response()->json($group);
     }
+
     public function update(Request $request, Group $group)
     {
 
@@ -188,18 +268,13 @@ class GroupController extends Controller
             'name' => 'required|string:250',
         ]);
 
-        /* if ($request->name != $group->name) {
-            if (!file_exists(public_path() . '/groups/' . $group->name)) {
-                rename(public_path() . '/groups/' . $group->name, public_path() . '/groups/' . $request->name);
-                dd('/Users/macbook/Desktop/carpeta sin título');
-            }
-        } */
-
         $group->update([
             'name' => $request->name,
             'parent_group_id' => $request->parent_group_id,
             'password' => $request->password ? $request->password : $group->password,
         ]);
+
+        GroupContentCache::bump();
 
         return response()->json($group);
     }
@@ -210,11 +285,12 @@ class GroupController extends Controller
 
         $parent = $group->parent;
 
-        while (!is_null($parent)) {
+        while (! is_null($parent)) {
             $parents->push($parent);
             $parent = $parent->parent;
         }
         $parents = $parents->sortBy('id');
+
         return response()->view('admin.group.content', compact('group', 'parents'));
     }
 
@@ -222,11 +298,10 @@ class GroupController extends Controller
     {
         $publicPath = public_path();
 
-
-        $rutaCarpeta = $publicPath . '/groups/' . $group->name;
+        $rutaCarpeta = $publicPath.'/groups/'.$group->name;
 
         if (is_dir($rutaCarpeta)) {
-            $archivos = glob($rutaCarpeta . '/*');
+            $archivos = glob($rutaCarpeta.'/*');
 
             foreach ($archivos as $archivo) {
                 if (is_dir($archivo)) {
@@ -236,7 +311,7 @@ class GroupController extends Controller
                 }
             }
         }
-        if(file_exists($rutaCarpeta)){
+        if (file_exists($rutaCarpeta)) {
             rmdir($rutaCarpeta);
         }
 
@@ -246,21 +321,23 @@ class GroupController extends Controller
 
         $group->delete();
 
+        GroupContentCache::bump();
+
         return response()->json($group);
     }
 
     public function deleteSubgroups(Group $group)
     {
-        Group::where('parent_group_id',$group->id)->get()->each(function(Group $gp){
+        Group::where('parent_group_id', $group->id)->get()->each(function (Group $gp) {
             $this->deleteGroupStorageFolder($gp->name);
 
             $publicPath = public_path();
 
-            $rutaCarpeta = $publicPath . '/groups/' . $gp->name;
-    
+            $rutaCarpeta = $publicPath.'/groups/'.$gp->name;
+
             if (is_dir($rutaCarpeta)) {
-                $archivos = glob($rutaCarpeta . '/*');
-    
+                $archivos = glob($rutaCarpeta.'/*');
+
                 foreach ($archivos as $archivo) {
                     if (is_dir($archivo)) {
                         $this->eliminarDirectorio($archivo);
@@ -269,27 +346,23 @@ class GroupController extends Controller
                     }
                 }
             }
-            if(file_exists($rutaCarpeta)){
+            if (file_exists($rutaCarpeta)) {
                 rmdir($rutaCarpeta);
             }
 
-            if(Group::where('parent_group_id',$gp->id)->count() != 0){
+            if (Group::where('parent_group_id', $gp->id)->count() != 0) {
                 $this->deleteSubgroups($gp);
             }
-    
+
             $gp->delete();
         });
 
         return response()->json($group);
     }
 
-
-    
-    
-
     public function eliminarDirectorio($ruta)
     {
-        $archivos = glob($ruta . '/*');
+        $archivos = glob($ruta.'/*');
         foreach ($archivos as $archivo) {
             if (is_dir($archivo)) {
                 $this->eliminarDirectorio($archivo);
@@ -297,7 +370,7 @@ class GroupController extends Controller
                 unlink($archivo);
             }
         }
-        if(file_exists($ruta)){
+        if (file_exists($ruta)) {
             rmdir($ruta);
         }
     }

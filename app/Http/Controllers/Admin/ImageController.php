@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use App\Support\BucketFileResponse;
+use App\Support\GroupContentCache;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 
@@ -33,6 +34,9 @@ class ImageController extends Controller
             ]);
             $this->createImage($groupImg, $file, $key);
         }
+
+        GroupContentCache::bump();
+
         return response()->json($request);
     }
 
@@ -73,26 +77,41 @@ class ImageController extends Controller
 
     public function createImage($groupImg, $request, $key)
     {
-        $fileName = '';
-
-        /*  dd($request); */
-        /* if ($request->hasFile('file')) { */
+        $groupImg->loadMissing('group');
         $image = $request;
-        $fileName = time() . '-' . $key . '.' . $image->getClientOriginalExtension();
+        $extension = $image->getClientOriginalExtension();
+        $fileName = time().'-'.$key.'.'.$extension;
+        $thumbFileName = 'thumb_'.$fileName;
         $storagePath = rtrim((string) config('filesystems.groups_path'), '/').'/'.$groupImg->group->name;
-        $thumbnailImage = Img::make($image);
-        $tempPath = storage_path('app/temp/' . $fileName);
-        if (!File::isDirectory(dirname($tempPath))) {
-            File::makeDirectory(dirname($tempPath), 0755, true);
+
+        if (! File::isDirectory(storage_path('app/temp'))) {
+            File::makeDirectory(storage_path('app/temp'), 0755, true);
         }
-        $thumbnailImage->save($tempPath);
+
+        $tempPath = storage_path('app/temp/'.$fileName);
+        $thumbTempPath = storage_path('app/temp/'.$thumbFileName);
+
+        $originalImage = Img::make($image);
+        $originalImage->save($tempPath);
         Storage::putFileAs($storagePath, new \Illuminate\Http\File($tempPath), $fileName);
+
+        $thumbImage = Img::make($image);
+        $thumbImage->resize(400, 400, function ($constraint) {
+            $constraint->aspectRatio();
+            $constraint->upsize();
+        });
+        $thumbImage->save($thumbTempPath, 80);
+        Storage::putFileAs($storagePath, new \Illuminate\Http\File($thumbTempPath), $thumbFileName);
+
         @unlink($tempPath);
-        /* } */
+        @unlink($thumbTempPath);
 
         Image::create([
             'type' => 'original',
             'image' => $fileName,
+            'thumbnail' => $thumbFileName,
+            'object_key' => $storagePath.'/'.$fileName,
+            'thumbnail_object_key' => $storagePath.'/'.$thumbFileName,
             'imageable_id' => $groupImg->id,
             'imageable_type' => get_class($groupImg),
         ]);
@@ -125,24 +144,30 @@ class ImageController extends Controller
         $this->createImageWithWatermark($groupImage, $request);
         $this->createImage($groupImage, $request);
 
+        GroupContentCache::bump();
+
         return response()->json($groupImage);
     }
 
     function deleteImg(GroupImage $groupImage)
     {
+        $groupImage->loadMissing('group');
         $storagePath = rtrim((string) config('filesystems.groups_path'), '/').'/'.$groupImage->group->name;
 
         Image::where('imageable_type', get_class($groupImage))
             ->where('imageable_id', $groupImage->id)->get()->each(function (Image $image) use ($groupImage, $storagePath) {
-                $relative = $groupImage->group->name.'/'.$image->image;
-                $candidates = array_unique([
-                    $storagePath.'/'.$image->image,
-                    'groups/'.$relative,
-                ]);
-                foreach ($candidates as $path) {
-                    if (Storage::exists($path)) {
-                        Storage::delete($path);
-                        break;
+                $filenames = array_filter([$image->image, $image->thumbnail]);
+                foreach ($filenames as $filename) {
+                    $relative = $groupImage->group->name.'/'.$filename;
+                    $candidates = array_unique([
+                        $storagePath.'/'.$filename,
+                        'groups/'.$relative,
+                    ]);
+                    foreach ($candidates as $path) {
+                        if (Storage::exists($path)) {
+                            Storage::delete($path);
+                            break;
+                        }
                     }
                 }
                 $image->delete();
@@ -158,6 +183,8 @@ class ImageController extends Controller
         $groupImage->delete();
 
         $this->removeGroupFolderFromDiskIfEmpty($groupId, $groupName);
+
+        GroupContentCache::bump();
 
         return response()->json($groupImage);
     }
@@ -255,6 +282,7 @@ class ImageController extends Controller
                 }, 200, [
                     'Content-Type' => $mime,
                     'Content-Disposition' => 'inline; filename="'.$safeName.'"',
+                    'Cache-Control' => 'private, max-age=3600',
                 ]);
             }
         }
@@ -331,6 +359,9 @@ class ImageController extends Controller
                 }
             }
         }
+
+        GroupContentCache::bump();
+
         return redirect()->route('group');
     }
 

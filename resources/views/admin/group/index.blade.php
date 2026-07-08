@@ -19,10 +19,12 @@
             flex-direction: column;
             gap: 0.75rem;
             background: rgba(255, 255, 255, 0.9);
+            pointer-events: none;
         }
 
         .group-content-loading.is-visible {
             display: flex;
+            pointer-events: auto;
         }
 
         .group-content-loading .spinner-border {
@@ -100,9 +102,7 @@
         <!-- Card body END -->
 
         <!-- Card footer START -->
-        <div class="card-footer bg-transparent p-0" id="pagination">
-
-        </div>
+        <div class="card-footer bg-transparent p-0" id="pagination"></div>
         <!-- Card footer END -->
     </div>
 
@@ -177,6 +177,7 @@
 @endsection
 
 @section('script')
+    <script src="{{ asset('js/admin-group.js') }}?v=6"></script>
     <script>
         function showOptions(id) {
             if ($('.group-btn-' + id).is(":visible")) {
@@ -189,90 +190,21 @@
 
             }
         }
-        function showContentLoading() {
-            $('#groupContentLoading').addClass('is-visible');
-        }
 
-        function hideContentLoading() {
-            $('#groupContentLoading').removeClass('is-visible');
+        function reloadGroupContent() {
+            AdminGroup.getContent(1);
         }
 
         $(document).ready(function() {
 
-
-
-            function getContent() {
-                let query = null;
-                showContentLoading();
-
-                $.get({
-                    url: window.location.origin + "/group/data/" + query,
-                    success: function(data) {
-                        console.log(data)
-                        $('#content').empty();
-                        $('#pagination').empty();
-                        $.each(data[0], function(i, item) {
-                            $('#content').append(
-                                `
-                            <div class="col-3" id="${item.id}">
-                    <div class="row d-flex justify-content-end">
-                        <div class="col-2"><i class="fa fa-plus" aria-hidden="true" onclick="showOptions(${item.id})"></i></div>
-                    </div>
-                    <div class="row ">
-                        <div class="group-btn-${item.id}" style="display:none">
-                            <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Editar" onclick="editGroup(${item.id})">
-                                <i class="bi bi-pencil-square"></i>
-                            </button>
-                            <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Delete" onclick="deleteGroup(${item.id})">
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </div>
-
-                        <div class="col-12 d-flex justify-content-center">
-                            <a href="${window.location.origin}/group/content/${item.id}"><i class="fa fa-folder fa-5x" aria-hidden="true"></i></a>
-                        </div>
-                        <div class="col-12 d-flex justify-content-center">
-                            <a href="${window.location.origin}/group/content/${item.id}"><h5>${item.name}</h5></a>
-                        </div>
-                    </div>
-                </div>
-                            `
-                            )
-                        });
-
-                        /*  $('#pagination').append(data[1]) */
-
-                        $('#content #categoryTable').DataTable({
-                            ordering: true,
-                            responsive: true,
-                            language: {
-                                emptyTable: "No hay datos disponibles en la tabla"
-                            }
-
-                        });
-
-                    },
-                    error: function(errors) {
-
-                        $.each(errors.responseJSON.errors, function(i, item) {
-                            toastr.error(
-                                item[0],
-                                'Error!')
-                        });
-                    },
-                    complete: function() {
-                        hideContentLoading();
-                    }
-                })
-            }
-
-            getContent();
+            AdminGroup.init({
+                folderId: null,
+                spaEnabled: false
+            });
 
             $('#searchForm').on('submit', function(e) {
-                e.preventDefault()
-                getContent();
+                e.preventDefault();
+                reloadGroupContent();
             });
 
             $('#createGroup').on('shown.bs.modal', function() {
@@ -295,7 +227,7 @@
                     data: data,
                     success: function(data) {
 
-                        getContent();
+                        reloadGroupContent();
 
 
                         toastr.success(
@@ -353,7 +285,7 @@
                     type: 'POST',
                     data: data,
                     success: function(data) {
-                        getContent();
+                        reloadGroupContent();
                     },
                     error: function(errors) {
 
@@ -392,8 +324,7 @@
                             },
                             success: function(data) {
 
-                                $('#content #' + data.id)
-                                    .remove();
+                                $('#content #folder-' + data.id).remove();
 
                                 Swal.fire(
                                     'Borrado!',

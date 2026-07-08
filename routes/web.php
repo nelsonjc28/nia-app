@@ -286,6 +286,7 @@ Route::get('/subcategory/courses/{subcategory}', [SubcategoryCoursesController::
 //groups
 Route::get('/group', [GroupController::class, 'index'])->name('group');
 Route::get('/group/data/{parent_group_id?}', [GroupController::class, 'data'])->name('group.data');
+Route::get('/group/breadcrumb/{group}', [GroupController::class, 'breadcrumb'])->name('group.breadcrumb');
 Route::post('/group/store', [GroupController::class, 'store'])->name('group.store');
 Route::get('/group/show/{group}', [groupController::class, 'show'])->name('group.show');
 Route::get('/group/content/{group}', [groupController::class, 'content'])->name('group.content');
@@ -391,10 +392,12 @@ Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist')-
 Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store')->middleware('auth');
 
 //imageFront
-Route::get('/image/front/{parent_group_id?}', [ImageFrontController::class, 'index'])->name('image_front')->middleware('auth');
+Route::get('/image/front/data/{parent_group_id?}', [ImageFrontController::class, 'data'])->name('image_front.data')->middleware('auth');
+Route::get('/image/front/breadcrumb/{group}', [ImageFrontController::class, 'breadcrumb'])->name('image_front.breadcrumb')->middleware('auth');
 Route::get('/image/front/package/{package}', [ImageFrontController::class, 'indexPackage'])->name('image_front.package')->middleware('auth');
 Route::post('/image/front/unlock/{group}', [ImageFrontController::class, 'unlock'])->name('image_front.unlock');
 Route::get('/image/front/unlocked/{group}', [ImageFrontController::class, 'unlocked'])->name('image_front.unlocked');
+Route::get('/image/front/{parent_group_id?}', [ImageFrontController::class, 'index'])->name('image_front')->middleware('auth');
 
 //shoppingcart
 Route::get('/shoppingcart', [ShoppingcartController::class, 'index'])->name('shoppingcart.index')->middleware('auth');

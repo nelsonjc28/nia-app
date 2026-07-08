@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Group extends Model
 {
@@ -15,19 +17,13 @@ class Group extends Model
         'password',
     ];
 
-    protected $appends = [
-        'parent',
-    ];
-
-    public function getParentAttribute()
+    public function parent(): BelongsTo
     {
-        return Group::where('id', $this->parent_group_id)->first();
+        return $this->belongsTo(self::class, 'parent_group_id');
     }
 
-    public function groupImages(){
+    public function groupImages(): HasMany
+    {
         return $this->hasMany(GroupImage::class);
-        
     }
-
-    
 }

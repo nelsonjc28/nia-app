@@ -24,10 +24,12 @@
             flex-direction: column;
             gap: 0.75rem;
             background: rgba(255, 255, 255, 0.9);
+            pointer-events: none;
         }
 
         .group-content-loading.is-visible {
             display: flex;
+            pointer-events: auto;
         }
 
         .group-content-loading .spinner-border {
@@ -45,7 +47,7 @@
     <!-- Title -->
     <div class="row">
         <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
+            <ol class="breadcrumb" id="groupBreadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('group') }}">Grupos</a></li>
                 @foreach ($parents as $parent)
                     <li class="breadcrumb-item"><a href="{{ route('group.content', $parent->id) }}">{{ $parent->name }}</a>
@@ -117,9 +119,7 @@
         <!-- Card body END -->
 
         <!-- Card footer START -->
-        <div class="card-footer bg-transparent p-0" id="pagination">
-
-        </div>
+        <div class="card-footer bg-transparent p-0" id="pagination"></div>
         <!-- Card footer END -->
     </div>
 
@@ -272,7 +272,7 @@
 
 @section('script')
     <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
-
+    <script src="{{ asset('js/admin-group.js') }}?v=6"></script>
 
     <script>
         Dropzone.autoDiscover = false;
@@ -319,113 +319,27 @@
             }
         }
         function showContentLoading() {
-            $('#groupContentLoading').addClass('is-visible');
+            AdminGroup.showLoading();
         }
 
         function hideContentLoading() {
-            $('#groupContentLoading').removeClass('is-visible');
+            AdminGroup.hideLoading();
+        }
+
+        function reloadGroupContent() {
+            AdminGroup.getContent(1);
         }
 
         $(document).ready(function() {
 
-
-
-            function getContent() {
-                let query = $('#parent_group_id').val();
-                showContentLoading();
-
-                $.get({
-                    url: window.location.origin + "/group/data/" + query,
-                    success: function(data) {
-                        $('#content').empty();
-                        $('#pagination').empty();
-                        $.each(data[0], function(i, item) {
-                            $('#content').append(
-                                `
-                            <div class="col-3" id="${item.id}">
-                    <div class="row d-flex justify-content-end">
-                        <div class="col-2"><i class="fa fa-plus" aria-hidden="true" onclick="showOptions(${item.id})"></i></div>
-                    </div>
-                    <div class="row ">
-                        <div class="group-btn-${item.id}" style="display:none">
-                            <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Editar" onclick="editGroup(${item.id})">
-                                <i class="bi bi-pencil-square"></i>
-                            </button>
-                            <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Delete" onclick="deleteGroup(${item.id})">
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </div>
-
-                        <div class="col-12 d-flex justify-content-center">
-                            <a href="${window.location.origin}/group/content/${item.id}"><i class="fa fa-folder fa-5x" aria-hidden="true"></i></a>
-                        </div>
-                        <div class="col-12 d-flex justify-content-center">
-                            <a href="${window.location.origin}/group/content/${item.id}"><h5>${item.name}</h5></a>
-                        </div>
-                    </div>
-                </div>
-                            `
-                            )
-                        });
-
-                        $.each(data[1], function(i, item) {
-                            $('#content').append(
-                                `<div class="card col-3" >
-                                    <div class="row d-flex justify-content-end">
-                        <div class="col-2"><i class="fa fa-plus" aria-hidden="true" onclick="showOptions(${item.id})"></i></div>
-                    </div>
-                    <div class="group-btn-${item.id}" style="display:none">
-                            
-                            <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
-                                data-bs-placement="top" title="Delete" onclick="deleteGroupImage(${item.id})">
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </div>
-  <img class="card-img-top" src="${(item.image && item.image.url) ? item.image.url : ''}" alt="">
-  <div class="card-body">
-   
-    
-  </div>
-</div>
-                            `
-                            )
-                        });
-
-                        /* window.location.origin +
-                            '/profile/' + item[2][1].image */
-                        /*  $('#pagination').append(data[1]) */
-
-                        $('#content #categoryTable').DataTable({
-                            ordering: true,
-                            responsive: true,
-                            language: {
-                                emptyTable: "No hay datos disponibles en la tabla"
-                            }
-
-                        });
-
-                    },
-                    error: function(errors) {
-
-                        $.each(errors.responseJSON.errors, function(i, item) {
-                            toastr.error(
-                                item[0],
-                                'Error!')
-                        });
-                    },
-                    complete: function() {
-                        hideContentLoading();
-                    }
-                })
-            }
-
-            getContent();
+            AdminGroup.init({
+                folderId: {{ $group->id }},
+                spaEnabled: true
+            });
 
             $('#searchForm').on('submit', function(e) {
-                e.preventDefault()
-                getContent();
+                e.preventDefault();
+                reloadGroupContent();
             });
 
             $('#createGroup').on('shown.bs.modal', function() {
@@ -451,7 +365,7 @@
                     data: data,
                     success: function(data) {
 
-                        getContent();
+                        reloadGroupContent();
 
 
                         toastr.success(
@@ -508,7 +422,7 @@
                     type: 'POST',
                     data: data,
                     success: function(data) {
-                        getContent();
+                        reloadGroupContent();
                     },
                     error: function(errors) {
 
@@ -547,8 +461,7 @@
                             },
                             success: function(data) {
 
-                                $('#content #' + data.id)
-                                    .remove();
+                                $('#content #folder-' + data.id).remove();
 
                                 Swal.fire(
                                     'Borrado!',
@@ -604,7 +517,7 @@
 
                         /* $('#createImage').waitMe("hide"); */
                         myDropzone.removeAllFiles();
-                        getContent();
+                        reloadGroupContent();
                         toastr.success(
                             'El registro se a completado exitosamente.',
                             'Exito!');
@@ -676,7 +589,7 @@
                     processData: false,
                     contentType: false,
                     success: function(data) {
-                        getContent();
+                        reloadGroupContent();
                     },
                     error: function(errors) {
 
@@ -715,7 +628,7 @@
                                 'id': id
                             },
                             success: function(data) {
-                                getContent();
+                                reloadGroupContent();
                                 /* 1705448041.png
                                 1705448041.png */
                                 Swal.fire(

@@ -84,21 +84,24 @@
         }
 
         /* Galería: ancho completo del contenedor + celdas iguales + miniaturas alineadas (object-fit) */
-        #gallery.photo-front-gallery {
+        #gallery.photo-front-gallery,
+        #photoFrontGalleryGrid.photo-front-gallery {
             width: 100%;
             --bs-gutter-x: 1rem;
             --bs-gutter-y: 1rem;
+            min-height: 1px;
+            margin-top: 0.5rem;
         }
 
-        #gallery.photo-front-gallery > .col {
+        #photoFrontGalleryGrid.photo-front-gallery > .col {
             min-width: 0;
         }
 
-        #gallery.photo-front-gallery .card.watermarked {
+        #photoFrontGalleryGrid.photo-front-gallery .card.watermarked {
             overflow: hidden;
         }
 
-        #gallery.photo-front-gallery .photo-front-card-img-wrap {
+        #photoFrontGalleryGrid.photo-front-gallery .photo-front-card-img-wrap {
             position: relative;
             width: 100%;
             aspect-ratio: 4 / 3;
@@ -106,13 +109,17 @@
             background: #e9ecef;
         }
 
-        #gallery.photo-front-gallery .photo-front-card-img-wrap .card-img-top {
+        #photoFrontGalleryGrid.photo-front-gallery .photo-front-card-img-wrap .card-img-top {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        #gallery.photo-front-gallery .photo-front-card-img-wrap .photo-front-card-watermark {
+        #photoFrontGalleryGrid.photo-front-gallery .photo-front-card-img-clickable {
+            cursor: zoom-in;
+        }
+
+        #photoFrontGalleryGrid.photo-front-gallery .photo-front-card-img-wrap .photo-front-card-watermark {
             position: absolute;
             bottom: 0.4rem;
             right: 0.4rem;
@@ -122,7 +129,7 @@
             pointer-events: none;
         }
 
-        #gallery.photo-front-gallery .card-body {
+        #photoFrontGalleryGrid.photo-front-gallery .card-body {
             flex: 0 0 auto;
         }
 
@@ -152,6 +159,42 @@
             font-size: clamp(1.35rem, 4.2vw, 2.25rem);
             line-height: 1.2;
         }
+
+        .photo-front-content-wrapper {
+            position: relative;
+            min-height: 180px;
+            margin-top: 1.25rem;
+        }
+
+        .photo-front-loading {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.92);
+            pointer-events: none;
+        }
+
+        .photo-front-loading.is-visible {
+            display: flex;
+            pointer-events: auto;
+        }
+
+        .photo-front-loading .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            color: #0cbc87;
+            border-width: 0.25em;
+        }
+
+        .photo-front-loading-text {
+            color: #0cbc87;
+            font-weight: 500;
+        }
     </style>
 @endsection
 @section('content')
@@ -166,15 +209,18 @@
                     <!-- Breadcrumb -->
                     <div class="d-flex overflow-auto">
                         <nav aria-label="breadcrumb" class="flex-shrink-0">
-                            <ol class="breadcrumb breadcrumb-dark breadcrumb-dots mb-0 small">
+                            <ol class="breadcrumb breadcrumb-dark breadcrumb-dots mb-0 small" id="photoFrontBreadcrumb">
                                 <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
                                 <li class="breadcrumb-item active" aria-current="page"><a
                                         href="{{ route('image_front') }}">Fotos</a></li>
                                 @foreach ($parents as $parent)
-                                    <li class="breadcrumb-item"><a
-                                            href="{{ route('image_front', $parent->id) }}">{{ $parent->name }}</a>
+                                    <li class="breadcrumb-item"><a href="#"
+                                            class="photo-front-breadcrumb-link" data-folder-id="{{ $parent->id }}">{{ $parent->name }}</a>
                                     </li>
                                 @endforeach
+                                @if ($thisGroup)
+                                    <li class="breadcrumb-item active" aria-current="page">{{ $thisGroup->name }}</li>
+                                @endif
                             </ol>
                         </nav>
                     </div>
@@ -206,7 +252,7 @@
                     <div class="row g-3 align-items-center justify-content-md-end me-auto">
 
                         <div class="col-12">
-                        <div class="alert alert-success photo-front-packages-alert mb-0 py-2 px-3" role="alert">
+                        <div class="alert alert-success photo-front-packages-alert mb-3 py-2 px-3" role="alert">
                             <p class="alert-heading fw-semibold mb-1">Paquetes</p>
                             @foreach ($packages as $package)
                                 <p class="mb-1">Desde <strong>{{ $package->from }}</strong> fotos hasta
@@ -273,7 +319,7 @@
                     @endforeach
                 @endif
                 <!-- Main content START -->
-                @if ($thisGroup != null && $thisGroup->password && $password == null)
+                @if ($thisGroup != null && $thisGroup->password && !($galleryUnlocked ?? false))
                     <form action="{{ route('image_front.unlock', $thisGroup->id) }}" method="post">
                         @csrf
                         <h3 class="fs-3">Este grupo es privado, por favor ingresar clave para poder visualizar su
@@ -287,134 +333,20 @@
                     </form>
                 @else
                     {{-- Ancho completo: el sidebar estaba vacío pero en xl+ robaba 3/12 y la galería quedaba pegada a la izquierda --}}
-                    <div class="col-12">
+                    <div class="col-12 photo-front-content-wrapper" id="photoFrontContentWrapper">
+                        <div class="photo-front-loading" id="photoFrontLoading" aria-live="polite" aria-busy="true">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                            <span class="photo-front-loading-text">Cargando...</span>
+                        </div>
 
                         <!-- Course list START: carpetas (fila propia, sin solaparse en móvil) -->
-                        <div class="row g-4 mb-2">
-                            @foreach ($groups as $group)
-                                <div class="col-6 col-sm-4 col-md-3 col-xl-2 photo-front-folder-cell"
-                                    id="{{ $group->id }}">
+                        <div class="row g-4 mb-2" id="photoFrontFolders"></div>
 
-                                    <div class="row">
-                                        <div class="group-btn-${item.id}" style="display:none">
-                                            <button class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
-                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Editar"
-                                                onclick="editGroup(${item.id})">
-                                                <i class="bi bi-pencil-square"></i>
-                                            </button>
-                                            <button class="btn btn-danger-soft btn-round mb-0" data-bs-toggle="tooltip"
-                                                data-bs-placement="top" title="Delete" onclick="deleteGroup(${item.id})">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </div>
+                        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 photo-front-gallery" id="photoFrontGalleryGrid"></div>
 
-                                        <div class="col-12">
-                                            <a class="photo-front-folder-link w-100"
-                                                href="{{ route('image_front', $group->id) }}">
-                                                <i class="fa fa-folder" aria-hidden="true"></i>
-                                                <span class="h6 mb-0 mt-1 text-center px-1">{{ $group->name }}</span>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-
-                        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 photo-front-gallery" id="gallery">
-
-                                @php
-                                    $avPhCounter = \App\Models\AvailablePhotoCounter::where('user_id', Auth::user()->id)
-                                        ->where('is_active', 1)
-                                        ->where('package_id', 1)
-                                        ->where('date_to', '>', \Carbon\Carbon::now())
-                                        ->count();
-
-                                @endphp
-
-                                @foreach ($groupImages as $image)
-                                    @php
-                                        $img = App\Models\Image::where('imageable_type', get_class($image))
-                                            ->where('imageable_id', $image->id)
-                                            ->where('type', 'original')
-                                            ->with('imageable.group')
-                                            ->first();
-                                    @endphp
-                                    @if ($img && $img->url)
-                                            <div class="col">
-                                            <div class="card h-100 watermarked mb-0 d-flex flex-column"
-                                                data-src="{{ $img->url }}">
-                                                <div class="photo-front-card-img-wrap flex-shrink-0">
-                                                    <img class="card-img-top" alt=""
-                                                        src="{{ $img->url }}">
-                                                    <img class="photo-front-card-watermark"
-                                                        src="{{ asset('images/logo/logo-nia.png') }}" alt="">
-                                                </div>
-
-                                                <div class="card-body py-2 px-2 mt-auto border-top border-light">
-                                                    @php
-                                                        $idPaiments = App\Models\Payment::where(
-                                                            'user_id',
-                                                            Auth::user()->id,
-                                                        )->pluck('id');
-
-                                                        $isSold = App\Models\PurchaseImage::whereIn(
-                                                            'payment_id',
-                                                            $idPaiments,
-                                                        )
-                                                            ->where('group_image_id', $image->id)
-                                                            ->count();
-                                                    @endphp
-                                                    <div class="d-flex flex-wrap gap-2 justify-content-center">
-                                                        @if ($isSold == 0)
-                                                            <button type="button" class="btn btn-primary btn-sm px-3"
-                                                                onclick="addItem({{ $image->id }})"><i
-                                                                    class="fa fa-shopping-cart"
-                                                                    aria-hidden="true"></i>
-                                                            </button>
-                                                        @endif
-                                                        @if (Auth::user()->can_download == 1 || $avPhCounter > 0)
-                                                            <a href="{{ route('my_image.downloadImage.direct', $img->id) }}"
-                                                                class="btn btn-primary btn-sm px-3 download"><i
-                                                                    class="fa fa-download"
-                                                                    aria-hidden="true"></i></a>
-                                                        @endif
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            </div>
-                                    @endif
-                                @endforeach
-
-                                <!-- Card list END -->
-                        </div>
-                        {{-- <div class="row g-4">
-                            <!-- Card list START -->
-                                @foreach ($packages as $package)
-                                    <div class="col-2" id="{{ $package->id }}" >
-
-                                        <div class="row ">
-
-                                            <div class="col-12 d-flex justify-content-center">
-                                                <a href="{{ route('image_front.package', $package->id) }}"><i
-                                                        class="fa fa-folder fa-5x" aria-hidden="true"></i></a>
-                                            </div>
-                                            <div class="col-12 d-flex justify-content-center">
-                                                <a href="{{ route('image_front.package', $package->id) }}">
-                                                    <h5>{{ $package->name }}</h5>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                                <!-- Card list END -->
-                        </div> --}}
-                        <!-- Course list END -->
-
-                        <!-- Pagination START -->
-                        {{-- <div class="col-12">
-                        {!! $courses->links('pagination::bootstrap-4-home') !!}
-                    </div> --}}
-                        <!-- Pagination END -->
+                        <div id="photoFrontPagination"></div>
                     </div>
                 @endif
                 <!-- Main content END -->
@@ -462,21 +394,10 @@
 
 @section('script')
     <script src="{{ asset('js/lightgallery.min.js') }}"></script>
-
+    <script src="{{ asset('js/image-front.js') }}?v=7"></script>
 
     <script>
-        /* var noPrint = true;
-                                                                                                                                                                                var noCopy = true;
-                                                                                                                                                                                var noScreenshot = true;
-                                                                                                                                                                                var autoBlur = true; */
-
-        /* $('#gallery').lightGallery(); */
-
-        lightGallery(document.getElementById('gallery'), {
-            selector: '.card.watermarked',
-            thumbnail: true,
-            download: false
-        });
+        window.photoFrontWatermarkUrl = @json(asset('images/logo/logo-nia.png'));
 
         function getTotalItems() {
             $.get({
@@ -498,9 +419,8 @@
             })
         }
 
-        $('.download').click(function() {
+        $('.download, .photo-front-download').click(function() {
             event.stopPropagation();
-
         })
 
 
@@ -536,9 +456,13 @@
         }
 
         $(document).ready(function() {
-
-
-
+            @if ($galleryUnlocked ?? true)
+                ImageFront.init({
+                    folderId: @json($currentGroupId),
+                    downloadRouteTemplate: @json(route('my_image.downloadImage.direct', ['image' => '__IMAGE_ID__']))
+                });
+            @endif
+            getTotalItems();
         })
     </script>
 
