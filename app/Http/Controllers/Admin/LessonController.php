@@ -16,6 +16,7 @@ use App\Models\Compressed;
 use App\Models\State;
 use App\Models\LessonType;
 use App\Models\Response;
+use App\Support\ReindexCourseLessons;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Exception;
@@ -25,6 +26,8 @@ use Session;
 
 class LessonController extends Controller
 {
+    use ReindexCourseLessons;
+
     protected const VIDEO = 1;
     protected const IMAGE = 2;
     protected const COMPRESSED = 3;
@@ -1069,6 +1072,21 @@ class LessonController extends Controller
     }
 
 
+
+    /**
+     * Reindexa todas las posiciones de lecciones de un curso
+     * asignando 1, 2, 3... en orden secuencial global.
+     */
+    public function reindexLessons(Course $course)
+    {
+        $this->reindexCourseLessons($course->id);
+        $this->reindexCourseChapters($course->id);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Lecciones reordenadas exitosamente',
+        ]);
+    }
 
     public function delete(Lesson $lesson)
     {

@@ -196,6 +196,7 @@ Route::group(['middleware' => ['AdminsOnly']], function () {
     Route::post('/lesson/response/update/{response}', [LessonController::class, 'updateResponse'])->name('lesson.updateResponse');
     Route::DELETE('/lesson/destroy/{lesson}', [LessonController::class, 'delete'])->name('lesson.delete');
     Route::DELETE('/lesson/response/destroy/{response}', [LessonController::class, 'deleteResponse'])->name('lesson.deleteResponse');
+    Route::get('/lesson/reindex/{course}', [LessonController::class, 'reindexLessons'])->name('lesson.reindex');
     Route::get('/multiple-lessons', [LessonController::class, 'multipleLessons'])->name('multiple.lessons');
     Route::get('/multiple-lesson/{id}', [LessonController::class, 'editMultipleLesson'])->name('editmultiple.lesson');
     Route::post('/update/multiple-lesson/{id}', [LessonController::class, 'updateMultiple'])->name('updatemultiple.lesson');

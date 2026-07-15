@@ -299,10 +299,14 @@
                             </div>
 
                             <!-- Select option -->
-                            <div class="col-md-2 d-flex justify-content-end">
+                            <div class="col-md-3 d-flex justify-content-end">
                                 <div class="btn-group" role="group">
                                     <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                                         data-bs-target="#createLesson">Crear</button>
+                                    <button type="button" class="btn btn-warning" title="Reordenar lecciones"
+                                        onclick="reindexLessons()">
+                                        <i class="bi bi-arrow-repeat"></i> Reordenar
+                                    </button>
                                     <a type="button" class="btn btn-success" title="Vista de estudiante"
                                         href="{{ route('studentViewContent', $course->id) }}" target="_blank"><i
                                             class="bi bi-eye-fill"></i></a>
@@ -3106,6 +3110,51 @@
                                 toastr.success(
                                     'El registro a sido eliminado exitosamente.',
                                     'Exito!')
+                            }
+                        })
+                    }
+                })
+            }
+
+            reindexLessons = function() {
+                let course_id = $('#editChapter #course_id').val();
+
+                Swal.fire({
+                    title: '¿Reordenar lecciones?',
+                    text: "Se reasignarán las posiciones 1, 2, 3... a todas las lecciones y capítulos del curso.",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Sí, reordenar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        let url = window.location.origin + "/lesson/reindex/" + course_id;
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url,
+                            type: 'GET',
+                            success: function(data) {
+                                getLessonContent();
+                                getChapterContent();
+
+                                Swal.fire(
+                                    'Reordenado!',
+                                    data.message,
+                                    'success'
+                                )
+
+                                toastr.success(
+                                    data.message,
+                                    'Exito!')
+                            },
+                            error: function(errors) {
+                                toastr.error(
+                                    'Error al reordenar las lecciones.',
+                                    'Error!')
                             }
                         })
                     }
