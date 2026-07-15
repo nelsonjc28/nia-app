@@ -35,7 +35,7 @@
 <section>
     <div class="container">
         <!-- Title -->
-        <div class="row mb-4">
+        <div class="row" style="margin-bottom: 50px;">
             <div class="col-lg-8 mx-auto text-center">
                 <h2 class="fs-1">Cursos</h2>
                 <p class="mb-0">Elija entre cientos de cursos</p>
