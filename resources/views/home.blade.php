@@ -1,49 +1,49 @@
 @extends('layouts.layout_home')
 @section('title')
-<title>Cursos Nia - home</title>
+    <title>Cursos Nia - home</title>
 @endsection
 @section('content')
-<section class="position-relative overflow-hidden pt-5 bg-img-banner">
-    <!-- Content START -->
-    <div class="container">
-        <!-- Title -->
-        <div class="row align-items-center g-5">
-            <!-- Left content START -->
-            <div class="col-lg-12 position-relative z-index-1 text-center text-lg-start mb-5 mb-sm-0">
-                <!-- Title -->
-                <h1 class="mb-0 display-6 text-white">Nia School
-                </h1>
-                <p class="text-white">Learning with purpose</p>
+    <section class="position-relative overflow-hidden pt-5 bg-img-banner">
+        <!-- Content START -->
+        <div class="container">
+            <!-- Title -->
+            <div class="row align-items-center g-5">
+                <!-- Left content START -->
+                <div class="col-lg-12 position-relative z-index-1 text-center text-lg-start mb-5 mb-sm-0">
+                    <!-- Title -->
+                    <h1 class="mb-0 display-6 text-white">Nia School
+                    </h1>
+                    <p class="text-white">Learning with purpose</p>
 
-                <div class="d-sm-flex align-items-center justify-content-center justify-content-lg-start mt-4 mt-md-5">
-                    <form class="rounded position-relative" method="get" action="{{ route('home') }}">
-                        <input class="form-control bg-body" name="search" type="search" placeholder="Search"
-                            aria-label="Search" value="">
-                        <button
-                            class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
-                            type="submit">
-                            <i class="fas fa-search fs-6 "></i>
-                        </button>
-                    </form>
+                    <div class="d-sm-flex align-items-center justify-content-center justify-content-lg-start mt-4 mt-md-5">
+                        <form class="rounded position-relative" method="get" action="{{ route('home') }}">
+                            <input class="form-control bg-body" name="search" type="search" placeholder="Search"
+                                aria-label="Search" value="">
+                            <button
+                                class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
+                                type="submit">
+                                <i class="fas fa-search fs-6 "></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Left content END -->
+            </div>
+        </div>
+        <!-- Content END -->
+    </section>
+    <section class="pt-0">
+        <div class="container">
+            <!-- Title -->
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="fs-1">Cursos</h2>
+                    <p class="mb-0">Elija entre cientos de cursos</p>
                 </div>
             </div>
-            <!-- Left content END -->
-        </div>
-    </div>
-    <!-- Content END -->
-</section>
-<section>
-    <div class="container">
-        <!-- Title -->
-        <div class="row" style="margin-bottom: 50px;">
-            <div class="col-lg-8 mx-auto text-center">
-                <h2 class="fs-1">Cursos</h2>
-                <p class="mb-0">Elija entre cientos de cursos</p>
-            </div>
-        </div>
 
-        <!-- Tabs START -->
-        {{-- <ul class="nav nav-pills nav-pills-bg-soft justify-content-sm-center mb-4 px-3" id="course-pills-tab"
+            <!-- Tabs START -->
+            {{-- <ul class="nav nav-pills nav-pills-bg-soft justify-content-sm-center mb-4 px-3" id="course-pills-tab"
                 role="tablist">
                 <!-- Tab item -->
                 <li class="nav-item me-2 me-sm-5">
@@ -77,250 +77,256 @@
                         aria-controls="course-pills-tabs-5" aria-selected="false">Finance</button>
                 </li> --
             </ul> --}}
-        <!-- Tabs END -->
+            <!-- Tabs END -->
 
-        <!-- Tabs content START -->
-        <div class="tab-content" id="course-pills-tabContent">
-            <!-- Content START -->
+            <!-- Tabs content START -->
+            <div class="tab-content" id="course-pills-tabContent">
+                <!-- Content START -->
 
-            <div class="tab-pane fade show active" id="course-pills-tabs-1" role="tabpanel"
-                aria-labelledby="course-pills-tab-1">
-                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+                <div class="tab-pane fade show active" id="course-pills-tabs-1" role="tabpanel"
+                    aria-labelledby="course-pills-tab-1">
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-2">
 
-                    <!-- Card item START -->
-                    @if ($search != null)
-                    @foreach ($coursesSearch as $course)
-                    @if (Auth::check())
-                    @if (Auth::user()->category_id != null && Auth::user()->category_id == $course['category_id'])
-                    <div class="col">
-                        <a class="box-ancla" href="{{ route('coursedetailSearch', $course['id']) }}">
-                            <div class="card shadow h-100">
-                                <img class="img-card-courses card-img-top"
-                                    src="{{ $course['image'] }}"
-                                    alt="{{ $course['title'] }}">
-                                <!-- Image -->
-                                {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
+                        <!-- Card item START -->
+                        @if ($search != null)
+                            @foreach ($coursesSearch as $course)
+                                @if (Auth::check())
+                                    {{-- @if (Auth::user()->category_id != null && Auth::user()->category_id == $course['category_id']) --}}
+                                    <div class="col">
+                                        <a class="box-ancla" href="{{ route('coursedetailSearch', $course['id']) }}">
+                                            <div class="card shadow h-100">
+                                                <img class="img-card-courses card-img-top" src="{{ $course['image'] }}"
+                                                    alt="{{ $course['title'] }}">
+                                                <!-- Image -->
+                                                {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
                                 alt="course image" style="height: 160px"> --}}
 
-                                <!-- Card body -->
-                                <div class="card-body pb-0">
-                                    <!-- Badge and favorite -->
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <a href="#"
-                                            class="badge bg-success bg-opacity-10 text-success">
-                                            {{ $course['category'] }}</a>
-                                        <a href="#" class="h6 mb-0"><i
-                                                class="far fa-heart"></i></a>
-                                    </div>
-                                    <!-- Title -->
-                                    <h5 class="card-title fw-normal"><a
-                                            href="#">{{ $course['title'] }}</a>
-                                    </h5>
-                                    <p class="mb-2 text-truncate-2">{{ $course['sub_short_detail'] }}
-                                    </p>
-                                    <!-- Rating star -->
-                                </div>
-                                <!-- Card footer -->
-                                <div class="card-footer pt-0 pb-3">
-                                    <hr>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        {{-- @if ($course['listedUser'] == 0)
+                                                <!-- Card body -->
+                                                <div class="card-body pb-0">
+                                                    <!-- Badge and favorite -->
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <a href="#"
+                                                            class="badge bg-success bg-opacity-10 text-success">
+                                                            {{ $course['category'] }}</a>
+                                                        <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
+                                                    </div>
+                                                    <!-- Title -->
+                                                    <h5 class="card-title fw-normal"><a
+                                                            href="#">{{ $course['title'] }}</a>
+                                                    </h5>
+                                                    <p class="mb-2 text-truncate-2">{{ $course['sub_short_detail'] }}
+                                                    </p>
+                                                    <!-- Rating star -->
+                                                </div>
+                                                <!-- Card footer -->
+                                                <div class="card-footer pt-0 pb-3">
+                                                    <hr>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        {{-- @if ($course['listedUser'] == 0)
                                  <form action="{{ route('enlist.store', $course['id']) }}" method="POST">
                                         @csrf --}}
-                                        <div class="mt-3 d-grid gap-2">
-                                            <a href="{{ route('coursedetailSearch', $course['id']) }}"
-                                                class="btn btn-primary">Enlístarse</a>
-                                            {{-- <button type="submit" class="btn btn-primary"></button> --}}
-                                        </div>
-                                        {{-- </form> 
+                                                        <div class="mt-3 d-grid gap-2">
+                                                            <a href="{{ route('coursedetailSearch', $course['id']) }}"
+                                                                class="btn btn-primary">Enlístarse</a>
+                                                            {{-- <button type="submit" class="btn btn-primary"></button> --}}
+                                                        </div>
+                                                        {{-- </form> 
                               @else
                                 <a href="{{ route('courseContent', $course['listedUser']) }}" class="btn btn-primary">Ir al
                                         curso
                         </a>
                         @endif --}}
-                        <span class="h6 fw-light mb-0">
-                            <i class="fas fa-table text-orange me-2"></i>
-                            {{ $course['totalLessons'] }} clases
-                        </span>
-                    </div>
-                </div>
-            </div>
-            </a>
-        </div>
-        @endif
-        @else
-        <div class="col">
-            <a class="box-ancla" href="{{ route('coursedetailSearch', $course['id']) }}">
-                <div class="card shadow h-100">
-                    <!-- Image -->
-                    {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
+                                                        <span class="h6 fw-light mb-0">
+                                                            <i class="fas fa-table text-orange me-2"></i>
+                                                            {{ $course['totalLessons'] }} clases
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    {{-- @endif --}}
+                                    
+                                @else
+                                    
+                                    <div class="col">
+                                        <a class="box-anc" href="{{ route('coursedetailSearch', $course['id']) }}">
+                                            <div class="card shadow h-100">
+                                                <!-- Image -->
+                                                {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
                     alt="course image" style="height: 160px"> --}}
-                    <img class="img-card-courses card-img-top"
-                        src="{{ $course['image'] }}"
-                        alt="{{ $course['title'] }}">
-                    <!-- Card body -->
-                    <div class="card-body pb-0">
-                        <!-- Badge and favorite -->
-                        <div class="d-flex justify-content-between mb-2">
-                            <a href="#"
-                                class="badge bg-success bg-opacity-10 text-success">
-                                {{ $course['category'] }}</a>
-                            <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
-                        </div>
-                        <!-- Title -->
-                        <h5 class="card-title fw-normal"><a
-                                href="#">{{ $course['title'] }}</a>
-                        </h5>
-                        <p class="mb-2 text-truncate-2">{{ $course['sub_short_detail'] }}</p>
-                        <!-- Rating star -->
-                    </div>
-                    <!-- Card footer -->
-                    <div class="card-footer pt-0 pb-3">
-                        <hr>
-                        <div class="d-flex justify-content-between align-items-center">
-                            {{-- @if ($course['listedUser'] == 0)
+                                                <img class="img-card-courses card-img-top" src="{{ $course['image'] }}"
+                                                    alt="{{ $course['title'] }}">
+                                                <!-- Card body -->
+                                                <div class="card-body pb-0">
+                                                    <!-- Badge and favorite -->
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <a href="#"
+                                                            class="badge bg-success bg-opacity-10 text-success">
+                                                            {{ $course['category'] }}</a>
+                                                        <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
+                                                    </div>
+                                                    <!-- Title -->
+                                                    <h5 class="card-title fw-normal"><a
+                                                            href="#">{{ $course['title'] }}</a>
+                                                    </h5>
+                                                    <p class="mb-2 text-truncate-2">{{ $course['sub_short_detail'] }}</p>
+                                                    <!-- Rating star -->
+                                                </div>
+                                                <!-- Card footer -->
+                                                <div class="card-footer pt-0 pb-3">
+                                                    <hr>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        {{-- @if ($course['listedUser'] == 0)
                                  <form action="{{ route('enlist.store', $course['id']) }}" method="POST">
                             @csrf --}}
-                            <div class="mt-3 d-grid gap-2">
-                                <a href="{{ route('coursedetailSearch', $course['id']) }}"
-                                    class="btn btn-primary">Enlístarse</a>
-                                {{-- <button type="submit" class="btn btn-primary"></button> --}}
-                            </div>
-                            {{-- </form> 
+                                                        <div class="mt-3 d-grid gap-2">
+                                                            <a href="{{ route('coursedetailSearch', $course['id']) }}"
+                                                                class="btn btn-primary">Enlístarse</a>
+                                                            {{-- <button type="submit" class="btn btn-primary"></button> --}}
+                                                        </div>
+                                                        {{-- </form> 
                               @else
                                 <a href="{{ route('courseContent', $course['listedUser']) }}" class="btn btn-primary">Ir al
                             curso
             </a>
             @endif --}}
-            <span class="h6 fw-light mb-0">
-                <i class="fas fa-table text-orange me-2"></i>
-                {{ $course['totalLessons'] }} clases
-            </span>
-        </div>
-    </div>
-    </div>
-    </a>
-    </div>
-    @endif
-    @endforeach
-    @else
-    @foreach ($courses as $course)
-    @if (Auth::check())
-    {{-- @if (Auth::user()->category_id != null && Auth::user()->category_id == $course['category_id']) --}}
-    <div class="col">
-        <a class="box-ancla" href="{{ route('coursedetail', $course['id']) }}">
-            <div class="card shadow h-100">
-                <!-- Image -->
-                {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
-                alt="course image" style="height: 160px"> --}}
-                <img class="img-card-courses card-img-top"
-                    src="{{ $course['image'] }}"
-                    alt="{{ $course['title'] }}">
-                <!-- Card body -->
-                <div class="card-body pb-0">
-                    <!-- Badge and favorite -->
-                    <div class="d-flex justify-content-between mb-2">
-                        <a href="#"
-                            class="badge bg-success bg-opacity-10 text-success">
-                            {{ $course['category'] }}</a>
-                        <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
-                    </div>
-                    <!-- Title -->
-                    <h5 class="card-title fw-normal"><a
-                            href="#">{{ $course['title'] }}</a>
-                    </h5>
-                    <p class="mb-2 text-truncate-2">{{ $course['sub_short_detail'] }}
-                    </p>
-                    <!-- Rating star -->
-                </div>
-                <!-- Card footer -->
-                <div class="card-footer pt-0 pb-3">
-                    <hr>
-                    <div class="d-flex justify-content-between align-items-center">
-                        @if ($course['listedUser'] == 0)
-                        <form action="{{ route('enlist.store', $course['id']) }}"
-                            method="POST">
-                            @csrf
-                            <div class="mt-3 d-grid gap-2">
-                                <button type="submit"
-                                    class="btn btn-primary">Enlístarse</button>
-                            </div>
-                        </form>
+                                                        <span class="h6 fw-light mb-0">
+                                                            <i class="fas fa-table text-orange me-2"></i>
+                                                            {{ $course['totalLessons'] }} clases
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                @endif
+                            @endforeach
                         @else
-                        <a href="{{ route('courseContent', $course['listedUser']) }}"
-                            class="btn btn-primary">Ir al
-                            curso</a>
-                        @endif
-                        <span class="h6 fw-light mb-0">
-                            <i class="fas fa-table text-orange me-2"></i>
-                            {{ $course['totalLessons'] }} clases
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </a>
-    </div>
-    {{-- @endif --}}
-    @else
-    <div class="col">
-        <a class="box-ancla" href="{{ route('coursedetail', $course['id']) }}">
-            <div class="card shadow h-100">
-                <!-- Image -->
-                {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
+                        
+                            @foreach ($courses as $course)
+
+                            {{-- @php
+                                dd($courses);
+                            @endphp --}}
+                            
+                                @if (Auth::check())
+                                
+                                    {{-- @if (Auth::user()->category_id != null && Auth::user()->category_id == $course['category_id']) --}}
+                                    <div class="col">
+                                        <a class="box-anc" href="{{ route('coursedetail', $course['id']) }}">
+                                            <div class="card shadow h-100">
+                                                <!-- Image -->
+                                                {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
                 alt="course image" style="height: 160px"> --}}
-                <img class="img-card-courses card-img-top"
-                    src="{{ $course['image'] }}"
-                    alt="{{ $course['title'] }}">
-                <!-- Card body -->
-                <div class="card-body pb-0">
-                    <!-- Badge and favorite -->
-                    <div class="d-flex justify-content-between mb-2">
-                        <a href="#"
-                            class="badge bg-success bg-opacity-10 text-success">
-                            {{ $course['category'] }}</a>
-                        <a href="#" class="h6 mb-0"><i
-                                class="far fa-heart"></i></a>
-                    </div>
-                    <!-- Title -->
-                    <h5 class="card-title fw-normal"><a
-                            href="#">{{ $course['title'] }}</a>
-                    </h5>
-                    <p class="mb-2 text-truncate-2">{{ $course['sub_short_detail'] }}</p>
-                    <!-- Rating star -->
-                </div>
-                <!-- Card footer -->
-                <div class="card-footer pt-0 pb-3">
-                    <hr>
-                    <div class="d-flex justify-content-between align-items-center">
-                        @if ($course['listedUser'] == 0)
-                        <form action="{{ route('enlist.store', $course['id']) }}"
-                            method="POST">
-                            @csrf
-                            <div class="mt-3 d-grid gap-2">
-                                <button type="submit"
-                                    class="btn btn-primary">Enlístarse</button>
-                            </div>
-                        </form>
-                        @else
-                        <a href="{{ route('courseContent', $course['listedUser']) }}"
-                            class="btn btn-primary">Ir al
-                            curso</a>
+                                                <img class="img-card-courses card-img-top" src="{{ $course['image'] }}"
+                                                    alt="{{ $course['title'] }}">
+                                                <!-- Card body -->
+                                                <div class="card-body pb-0">
+                                                    <!-- Badge and favorite -->
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <a href="#"
+                                                            class="badge bg-success bg-opacity-10 text-success">
+                                                            {{ $course['category'] }}</a>
+                                                        <a href="#" class="h6 mb-0"><i class="far fa-heart"></i></a>
+                                                    </div>
+                                                    <!-- Title -->
+                                                    <h5 class="card-title fw-normal"><a
+                                                            href="#">{{ $course['title'] }}</a>
+                                                    </h5>
+                                                    <p class="mb-2 text-truncate-2">{{ $course['sub_short_detail'] }}
+                                                    </p>
+                                                    <!-- Rating star -->
+                                                </div>
+                                                <!-- Card footer -->
+                                                <div class="card-footer pt-0 pb-3">
+                                                    <hr>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        @if ($course['listedUser'] == 0)
+                                                            <form action="{{ route('enlist.store', $course['id']) }}"
+                                                                method="POST">
+                                                                @csrf
+                                                                <div class="mt-3 d-grid gap-2">
+                                                                    <button type="submit"
+                                                                        class="btn btn-primary">Enlístarse</button>
+                                                                </div>
+                                                            </form>
+                                                        @else
+                                                            <a href="{{ route('courseContent', $course['listedUser']) }}"
+                                                                class="btn btn-primary">Ir al
+                                                                curso</a>
+                                                        @endif
+                                                        <span class="h6 fw-light mb-0">
+                                                            <i class="fas fa-table text-orange me-2"></i>
+                                                            {{ $course['totalLessons'] }} clases
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    {{-- @endif --}}
+                                    
+                                @else
+                                
+                                    <div class="col">
+                                        <a class="box-anc" href="{{ route('coursedetail', $course['id']) }}">
+                                            <div class="card shadow h-100">
+                                                <!-- Image -->
+                                                {{-- <img src="{{ asset('images/cards/card-1.jpg') }}" class="img-card-courses card-img-top"
+                alt="course image" style="height: 160px"> --}}
+                                                <img class="img-card-courses card-img-top" src="{{ $course['image'] }}"
+                                                    alt="{{ $course['title'] }}">
+                                                <!-- Card body -->
+                                                <div class="card-body pb-0">
+                                                    <!-- Badge and favorite -->
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <a href="#"
+                                                            class="badge bg-success bg-opacity-10 text-success">
+                                                            {{ $course['category'] }}</a>
+                                                        <a href="#" class="h6 mb-0"><i
+                                                                class="far fa-heart"></i></a>
+                                                    </div>
+                                                    <!-- Title -->
+                                                    <h5 class="card-title fw-normal"><a
+                                                            href="#">{{ $course['title'] }}</a>
+                                                    </h5>
+                                                    <p class="mb-2 text-truncate-2">{{ $course['sub_short_detail'] }}</p>
+                                                    <!-- Rating star -->
+                                                </div>
+                                                <!-- Card footer -->
+                                                <div class="card-footer pt-0 pb-3">
+                                                    <hr>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        @if ($course['listedUser'] == 0)
+                                                            <form action="{{ route('enlist.store', $course['id']) }}"
+                                                                method="POST">
+                                                                @csrf
+                                                                <div class="mt-3 d-grid gap-2">
+                                                                    <button type="submit"
+                                                                        class="btn btn-primary">Enlístarse</button>
+                                                                </div>
+                                                            </form>
+                                                        @else
+                                                            <a href="{{ route('courseContent', $course['listedUser']) }}"
+                                                                class="btn btn-primary">Ir al
+                                                                curso</a>
+                                                        @endif
+                                                        <span class="h6 fw-light mb-0">
+                                                            <i class="fas fa-table text-orange me-2"></i>
+                                                            {{ $course['totalLessons'] }} clases
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                @endif
+                            @endforeach
                         @endif
-                        <span class="h6 fw-light mb-0">
-                            <i class="fas fa-table text-orange me-2"></i>
-                            {{ $course['totalLessons'] }} clases
-                        </span>
-                    </div>
+                    </div> <!-- Row END -->
                 </div>
+                <!-- Content END -->
             </div>
-        </a>
-    </div>
-    @endif
-    @endforeach
-    @endif
-    </div> <!-- Row END -->
-    </div>
-    <!-- Content END -->
-    </div>
-</section>
+    </section>
 @endsection

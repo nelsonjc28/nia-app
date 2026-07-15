@@ -53,8 +53,8 @@ class HomeController extends Controller
                 Log::info("Imagen conectada con éxito");
             }
             return [
-                //'id' => $courseFront->course_id,
-                //'title' => $courseFront->course->title,
+                'id' => $courseFront->course_id,
+                'title' => $courseFront->course->title,
                 'sub_short_detail' => $courseFront->course->sub_short_detail,
                 'category' => $courseFront->course->category->name,
                 'category_id' => $courseFront->course->category->id,
