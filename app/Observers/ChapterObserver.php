@@ -29,6 +29,7 @@ class ChapterObserver
     /**
      * Handle the Chapter "deleted" event.
      *
+     * Se ejecuta tanto en soft delete como en delete real.
      * Al eliminar un capítulo, se reindexan las posiciones
      * de los capítulos y lecciones restantes del curso.
      */
@@ -39,10 +40,10 @@ class ChapterObserver
 
         $courseId = $chapter->course_id;
 
-        // Reindexar capítulos restantes
+        // Reindexar capítulos restantes (excluye soft deleted)
         $this->reindexCourseChapters($courseId);
 
-        // Reindexar lecciones restantes
+        // Reindexar lecciones restantes (excluye soft deleted)
         $this->reindexCourseLessons($courseId);
     }
 
