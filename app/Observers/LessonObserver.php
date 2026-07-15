@@ -4,32 +4,35 @@ namespace App\Observers;
 
 use App\Models\Chapter;
 use App\Models\Lesson;
+use App\Support\ReindexCourseLessons;
 use Illuminate\Support\Facades\Log;
 
 class LessonObserver
 {
+    use ReindexCourseLessons;
+
+    /**
+     * Bandera estática para evitar doble reordenamiento
+     * cuando se elimina un capítulo completo (cascade).
+     */
+    public static bool $deletingFromChapter = false;
+
     /**
      * Handle the Lesson "created" event.
-     *
-     * @param  \App\Models\Lesson  $lesson
-     * @return void
      */
-    public function created(Lesson $lesson)
+    public function created(Lesson $lesson): void
     {
         $lesson->position = $this->createPosition($lesson->chapter_id, $lesson->chapter->course_id);
-        $lesson->save();
-        
+        $lesson->saveQuietly();
+
         // Asignar automáticamente la nueva lección a todos los estudiantes del curso
         $this->assignNewLessonToStudents($lesson);
     }
 
     /**
      * Handle the Lesson "updated" event.
-     *
-     * @param  \App\Models\Lesson  $lesson
-     * @return void
      */
-    public function updated(Lesson $lesson)
+    public function updated(Lesson $lesson): void
     {
         //
     }
@@ -37,32 +40,31 @@ class LessonObserver
     /**
      * Handle the Lesson "deleted" event.
      *
-     * @param  \App\Models\Lesson  $lesson
-     * @return void
+     * Si la eliminación viene de un borrado de capítulo (cascade),
+     * se omite el reordenamiento porque ChapterObserver ya lo hace.
      */
-    public function deleted(Lesson $lesson)
+    public function deleted(Lesson $lesson): void
     {
-        $this->reorderLesson($lesson);
+        // Si viene de un borrado de capítulo, el ChapterObserver ya reindexa todo
+        if (static::$deletingFromChapter) {
+            return;
+        }
+
+        $this->reindexCourseLessons($lesson->chapter->course_id);
     }
 
     /**
      * Handle the Lesson "restored" event.
-     *
-     * @param  \App\Models\Lesson  $lesson
-     * @return void
      */
-    public function restored(Lesson $lesson)
+    public function restored(Lesson $lesson): void
     {
         //
     }
 
     /**
      * Handle the Lesson "force deleted" event.
-     *
-     * @param  \App\Models\Lesson  $lesson
-     * @return void
      */
-    public function forceDeleted(Lesson $lesson)
+    public function forceDeleted(Lesson $lesson): void
     {
         //
     }
@@ -88,8 +90,6 @@ class LessonObserver
                 return $newPosition;
             }
         } else {
-
-
             //esta condicion se cumple cuando es el ultimo capitulo y la cantidad de lecciones es mayor que 0
             return $totalLessons;
         }
@@ -140,17 +140,6 @@ class LessonObserver
         Lesson::select(['id', 'position', 'chapter_id'])->whereIn('chapter_id', $chaptersId)
             ->where('position', '>', $position)->get()->each(function (Lesson $lesson) {
                 $lesson->position = $lesson->position + 1;
-                $lesson->save();
-            });
-    }
-
-    public function reorderLesson(Lesson $lesson)
-    {
-        $chapterIds = $this->chapterIds($lesson->chapter->course_id);
-
-        Lesson::whereIn('chapter_id', $chapterIds)->where('position', '>', $lesson->position)->get()
-            ->each(function (Lesson $lesson) {
-                $lesson->position = $lesson->position - 1;
                 $lesson->save();
             });
     }

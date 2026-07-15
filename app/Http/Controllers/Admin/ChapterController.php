@@ -213,39 +213,9 @@ class ChapterController extends Controller
     }
     public function delete(Chapter $chapter)
     {
-        $this->reorderLesson($chapter);
-        $this->reorderChapter($chapter);
         $chapter->delete();
 
         return response()->json($chapter);
-    }
-
-    public function reorderLesson(Chapter $chapter)
-    {
-        $chapterIds = $this->chapterIds($chapter);
-
-        $totalLessons = $chapter->lesson->count();
-
-        Lesson::whereIn('chapter_id', $chapterIds)->get()->each(function (Lesson $lesson) use ($totalLessons) {
-            $lesson->position = $lesson->position - $totalLessons;
-            $lesson->save();
-        });
-    }
-
-    public function reorderChapter(Chapter $chapter)
-    {
-        $chapters = Chapter::where('course_id', $chapter->course_id)
-            ->where('position', '>', $chapter->position)
-            ->get()->each(function (Chapter $chapter) {
-                $chapter->position = $chapter->position - 1;
-                $chapter->save();
-            });
-    }
-
-    public function chapterIds(Chapter $chapter)
-    {
-        return Chapter::where('course_id', $chapter->course_id)
-            ->where('position', '>', $chapter->position)->pluck('id');
     }
 
     public function getChapterIds($course_id)

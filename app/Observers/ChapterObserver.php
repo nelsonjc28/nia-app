@@ -4,102 +4,60 @@ namespace App\Observers;
 
 use App\Models\Chapter;
 use App\Models\Lesson;
+use App\Support\ReindexCourseLessons;
 
 class ChapterObserver
 {
+    use ReindexCourseLessons;
+
     /**
      * Handle the Chapter "created" event.
-     *
-     * @param  \App\Models\Chapter  $chapter
-     * @return void
      */
-    public function created(Chapter $chapter)
+    public function created(Chapter $chapter): void
     {
         //
     }
 
     /**
      * Handle the Chapter "updated" event.
-     *
-     * @param  \App\Models\Chapter  $chapter
-     * @return void
      */
-    public function updated(Chapter $chapter)
+    public function updated(Chapter $chapter): void
     {
-        /* $startingPointPosition = 0;
-        //validamos que la nueva posicion sea mayor que 1
-        if ($chapter->position > 1) {
-            $previousChapter = $this->getPreviousChapter($chapter->course_id, $chapter->position);
-            $lastCLass = $this->getLasttCLassOfChapter($previousChapter->id);
-            //la ultima clase del capitulo actual  para saber hasta donde actualizar
-            $lastCLassOfCHapter = $this->getLasttCLassOfChapter($chapter->id);
-            // punto de partida para las nuevas posiciones
-            $startingPointPosition = $lastCLass->position + 1;
-            
-
-        }
-
-        $lessons = $this->getLessons($chapter->id); */
+        //
     }
-
 
     /**
      * Handle the Chapter "deleted" event.
      *
-     * @param  \App\Models\Chapter  $chapter
-     * @return void
+     * Al eliminar un capítulo, se reindexan las posiciones
+     * de los capítulos y lecciones restantes del curso.
      */
-    public function deleted(Chapter $chapter)
+    public function deleted(Chapter $chapter): void
     {
+        // Marcar para que LessonObserver sepa que viene de un borrado de capítulo
+        LessonObserver::$deletingFromChapter = true;
+
+        $courseId = $chapter->course_id;
+
+        // Reindexar capítulos restantes
+        $this->reindexCourseChapters($courseId);
+
+        // Reindexar lecciones restantes
+        $this->reindexCourseLessons($courseId);
     }
-
-    public function getLasttCLassOfChapter($chapter_id)
-    {
-        return Lesson::where('course_id', $chapter_id)->orderBy('position', 'DESC')->first();
-    }
-
-    public function getPreviousCHapter($course_id, $position)
-    {
-        return Lesson::where('course_id', $course_id)->where('position', '<', $position)
-            ->orderBy('position', 'DESC')->first();
-    }
-
-
-    public function getLessons($chapter_id)
-    {
-        return Lesson::where('chapter_id', $chapter_id)->orderBy('position', 'ASC')->get();
-    }
-
-    public function reorderLessons($lessons, $newPosition)
-    {
-        $lessons->each(function (Chapter $chapter) use (&$newPosition) {
-            $chapter->position = $newPosition;
-            $chapter->save();
-
-            $newPosition = $newPosition + 1;
-        });
-        return $newPosition;
-    }
-
 
     /**
      * Handle the Chapter "restored" event.
-     *
-     * @param  \App\Models\Chapter  $chapter
-     * @return void
      */
-    public function restored(Chapter $chapter)
+    public function restored(Chapter $chapter): void
     {
         //
     }
 
     /**
      * Handle the Chapter "force deleted" event.
-     *
-     * @param  \App\Models\Chapter  $chapter
-     * @return void
      */
-    public function forceDeleted(Chapter $chapter)
+    public function forceDeleted(Chapter $chapter): void
     {
         //
     }
