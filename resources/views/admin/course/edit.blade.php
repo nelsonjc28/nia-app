@@ -305,7 +305,7 @@
                                         data-bs-target="#createLesson">Crear</button>
                                     <button type="button" class="btn btn-warning" title="Reordenar lecciones"
                                         onclick="reindexLessons()">
-                                        <i class="bi bi-arrow-repeat"></i> Reordenar
+                                        <i class="bi bi-arrow-repeat"></i> 
                                     </button>
                                     <a type="button" class="btn btn-success" title="Vista de estudiante"
                                         href="{{ route('studentViewContent', $course->id) }}" target="_blank"><i
