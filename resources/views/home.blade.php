@@ -38,7 +38,7 @@
             <div class="row">
                 <div class="col-lg-8 mx-auto text-center">
                     <h2 class="fs-1">Cursos</h2>
-                    <p class="mb-0">Elija entre cientos de cursos</p>
+                    <p class="mb-4">Elija entre cientos de cursos</p>
                 </div>
             </div>
 
@@ -85,7 +85,7 @@
 
                 <div class="tab-pane fade show active" id="course-pills-tabs-1" role="tabpanel"
                     aria-labelledby="course-pills-tab-1">
-                    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-2">
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
 
                         <!-- Card item START -->
                         @if ($search != null)

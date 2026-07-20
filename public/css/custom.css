@@ -22,8 +22,7 @@
 
 .img-card-courses {
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
+    height: 260px;
     object-fit: cover;
 }
 
