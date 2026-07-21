@@ -160,10 +160,10 @@
                                         <!-- Table data -->
 
                                         <td>
-                                            {{ $enlist->user->full_name }}
+                                            {{ $enlist->user->full_name ?? '—' }}
                                         </td>
                                         <td>
-                                            {{ $enlist->course->title }}
+                                            {{ $enlist->course->title ?? '—' }}
                                         </td>
 
 

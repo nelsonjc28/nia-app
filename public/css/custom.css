@@ -185,9 +185,9 @@ header.navbar-light > nav[aria-label="breadcrumb"] {
         top: 100%;
         left: 0 !important;
         right: auto !important;
-        width: min(calc(100vw - 2rem), 22rem) !important;
+        width: min(calc(100vw - 2rem), 18.75rem) !important;
         max-width: calc(100vw - 1rem) !important;
-        min-width: 16rem !important;
+        min-width: 18rem !important;
         margin-top: 0.35rem !important;
         margin-left: 0 !important;
         margin-right: 0 !important;
@@ -195,9 +195,9 @@ header.navbar-light > nav[aria-label="breadcrumb"] {
 
     /* Panel de notificaciones más amplio y lista con scroll */
     header.navbar-light .home-nav-notifications-panel {
-        width: min(calc(100vw - 1.5rem), 26rem) !important;
+        width: min(calc(100vw - 1.5rem), 18.75rem) !important;
         max-width: calc(100vw - 0.75rem) !important;
-        min-width: min(18rem, calc(100vw - 1.5rem)) !important;
+        min-width: min(20rem, calc(100vw - 1.5rem)) !important;
     }
 
     header.navbar-light .home-nav-notifications-panel .card-header {
@@ -214,6 +214,29 @@ header.navbar-light > nav[aria-label="breadcrumb"] {
     header.navbar-light .home-nav-cart-menu {
         min-width: min(18rem, calc(100vw - 2rem)) !important;
     }
+}
+
+/* Notificaciones: limitar alto del dropdown y dar scroll interno al cuerpo de la lista
+   para que la página NO haga scroll al desplegar muchas notificaciones.
+   Aplica a todos los layouts (home, admin, student) que comparten id="notificationList". */
+#notificationList.dropdown-menu {
+    width: min(calc(100vw - 2rem), 18.75rem) !important;
+    max-width: calc(100vw - 1rem) !important;
+    min-width: 18rem !important;
+    max-height: min(80vh, 30rem);
+}
+
+#notificationList .card-body {
+    max-height: min(60vh, 22rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Ítems de notificación un poco más compactos para que quepan más antes del scroll */
+#notificationList .list-group-item-action {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
 }
 
 /* Dropdowns del usuario / notificaciones / carrito por encima del bloque colapsado */

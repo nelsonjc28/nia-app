@@ -53,8 +53,13 @@
             @endphp
             @if (array_key_exists('user', $data))
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3>{{ $data['user']->fullname . ' - ' . $data['course']->title }}</h3>
-                    
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="{{ route('enlist', $data['user']->id) }}" class="btn btn-secondary btn-sm mb-0">
+                            <i class="fas fa-arrow-left me-1"></i>Volver
+                        </a>
+                        <h3 class="mb-0">{{ $data['user']->fullname . ' - ' . $data['course']->title }}</h3>
+                    </div>
+
                     @if ($data['can_approve_last_lesson'])
                         <div class="alert alert-info d-flex align-items-center" style="margin-bottom: 0;">
                             <div class="me-3">
