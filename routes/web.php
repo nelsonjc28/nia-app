@@ -285,23 +285,27 @@ Route::get('/subcategory/courses/{subcategory}', [SubcategoryCoursesController::
 
 
 //groups
-Route::get('/group', [GroupController::class, 'index'])->name('group');
-Route::get('/group/data/{parent_group_id?}', [GroupController::class, 'data'])->name('group.data');
-Route::get('/group/breadcrumb/{group}', [GroupController::class, 'breadcrumb'])->name('group.breadcrumb');
-Route::post('/group/store', [GroupController::class, 'store'])->name('group.store');
-Route::get('/group/show/{group}', [groupController::class, 'show'])->name('group.show');
-Route::get('/group/content/{group}', [groupController::class, 'content'])->name('group.content');
-Route::post('/group/update/{group}', [GroupController::class, 'update'])->name('group.update');
-Route::DELETE('/group/destroy/{group}', [GroupController::class, 'delete'])->name('group.delete');
+Route::middleware('AdminsOnly')->group(function () {
+    Route::get('/group', [GroupController::class, 'index'])->name('group');
+    Route::get('/group/data/{parent_group_id?}', [GroupController::class, 'data'])->name('group.data');
+    Route::get('/group/breadcrumb/{group}', [GroupController::class, 'breadcrumb'])->name('group.breadcrumb');
+    Route::post('/group/store', [GroupController::class, 'store'])->name('group.store');
+    Route::get('/group/show/{group}', [GroupController::class, 'show'])->name('group.show');
+    Route::get('/group/content/{group}', [GroupController::class, 'content'])->name('group.content');
+    Route::post('/group/update/{group}', [GroupController::class, 'update'])->name('group.update');
+    Route::DELETE('/group/destroy/{group}', [GroupController::class, 'delete'])->name('group.delete');
+});
 
 //package
-Route::get('/package', [PackageController::class, 'index'])->name('package');
-Route::get('/package/data/{query?}', [PackageController::class, 'data'])->name('package.data');
-Route::get('/package/create', [PackageController::class, 'create'])->name('package.create');
-Route::post('/package/store', [PackageController::class, 'store'])->name('package.store');
-Route::get('/package/show/{package}', [PackageController::class, 'show'])->name('package.show');
-Route::post('/package/update/{package}', [PackageController::class, 'update'])->name('package.update');
-Route::DELETE('/package/destroy/{package}', [PackageController::class, 'delete'])->name('package.delete');
+Route::middleware('AdminsOnly')->group(function () {
+    Route::get('/package', [PackageController::class, 'index'])->name('package');
+    Route::get('/package/data/{query?}', [PackageController::class, 'data'])->name('package.data');
+    Route::get('/package/create', [PackageController::class, 'create'])->name('package.create');
+    Route::post('/package/store', [PackageController::class, 'store'])->name('package.store');
+    Route::get('/package/show/{package}', [PackageController::class, 'show'])->name('package.show');
+    Route::post('/package/update/{package}', [PackageController::class, 'update'])->name('package.update');
+    Route::DELETE('/package/destroy/{package}', [PackageController::class, 'delete'])->name('package.delete');
+});
 
 
 

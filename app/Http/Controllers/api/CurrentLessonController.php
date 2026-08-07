@@ -17,6 +17,8 @@ use App\Models\Comment;
 use App\Models\Compressed;
 use App\Models\Image;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use App\Support\LessonAccess;
 
 class CurrentLessonController extends Controller
 {
@@ -35,102 +37,183 @@ class CurrentLessonController extends Controller
     protected const SELECCION_MULTIPLE = 2;
     protected const SUBIR_ARCHIVO = 3;
 
-    /* public function __construct()
-    {
-        $this->middleware('auth');
-    } */
-
     public function data(Enlist $enlist, $enlist_lesson_id = null, $position = null)
     {
-        if ($enlist_lesson_id != null && $enlist_lesson_id != 0) {
-            $enlistLesson = EnlistLesson::where('id', $enlist_lesson_id)->first();
-        } else {
-            if ($position != null) {
-                $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
-                    ->select([
-                        'enlist_lessons.id as id',
-                        'enlist_lessons.enlist_id',
-                        'enlist_lessons.lesson_id',
-                        'enlist_lessons.status_lesson_id',
-                        'lessons.position as position',
-                    ])->where('enlist_lessons.enlist_id', $enlist->id)
-                    ->where('lessons.position', $position)->first();
+        try {
+            LessonAccess::abortUnlessEnlistAccessible($enlist);
+        } catch (\Throwable $e) {
+            Log::error('Acceso denegado al cargar lección', [
+                'enlist_id' => $enlist->id ?? null,
+                'enlist_lesson_id' => $enlist_lesson_id ?? null,
+                'position' => $position ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+            ]);
+            throw $e;
+        }
 
-                // Si no existe enlistLesson, buscar la clase en el curso y crearla
-                if ($enlistLesson == null) {
-                    // Obtener los IDs de los capítulos del curso
-                    $chapterIds = $this->getChapters($enlist->course_id);
-
-                    // Buscar la lección con la posición especificada
-                    $lesson = Lesson::whereIn('chapter_id', $chapterIds)
-                        ->where('position', $position)
-                        ->first();
-
-                    if ($lesson) {
-                        // Si la lección existe, crear el enlistLesson
-                        $enlistLesson = EnlistLesson::create([
-                            'enlist_id' => $enlist->id,
-                            'lesson_id' => $lesson->id,
-                            'status_lesson_id' => self::SIN_REALIZAR,
-                        ]);
-                    }
-                }
+        try {
+            if ($enlist_lesson_id != null && $enlist_lesson_id != 0) {
+                $enlistLesson = EnlistLesson::where('id', $enlist_lesson_id)->first();
             } else {
-                $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
-                    ->select([
-                        'enlist_lessons.id as id',
-                        'enlist_lessons.enlist_id',
-                        'enlist_lessons.lesson_id',
-                        'enlist_lessons.status_lesson_id',
-                        'lessons.position as position',
-                    ])->where('enlist_lessons.enlist_id', $enlist->id)
-                    ->where('enlist_lessons.status_lesson_id', self::SIN_REALIZAR)
-                    ->orderBy('lessons.position', 'ASC')->first();
+                if ($position != null) {
+                    $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
+                        ->select([
+                            'enlist_lessons.id as id',
+                            'enlist_lessons.enlist_id',
+                            'enlist_lessons.lesson_id',
+                            'enlist_lessons.status_lesson_id',
+                            'lessons.position as position',
+                        ])->where('enlist_lessons.enlist_id', $enlist->id)
+                        ->where('lessons.position', $position)->first();
+
+                    // Si no existe enlistLesson, buscar la clase en el curso y crearla
+                    if ($enlistLesson == null) {
+                        // Obtener los IDs de los capítulos del curso
+                        $chapterIds = $this->getChapters($enlist->course_id);
+
+                        // Buscar la lección con la posición especificada
+                        $lesson = Lesson::whereIn('chapter_id', $chapterIds)
+                            ->where('position', $position)
+                            ->first();
+
+                        if ($lesson) {
+                            // Si la lección existe, crear el enlistLesson
+                            $enlistLesson = EnlistLesson::create([
+                                'enlist_id' => $enlist->id,
+                                'lesson_id' => $lesson->id,
+                                'status_lesson_id' => self::SIN_REALIZAR,
+                            ]);
+                        }
+                    }
+                } else {
+                    $enlistLesson = EnlistLesson::join('lessons', 'enlist_lessons.lesson_id', '=', 'lessons.id')
+                        ->select([
+                            'enlist_lessons.id as id',
+                            'enlist_lessons.enlist_id',
+                            'enlist_lessons.lesson_id',
+                            'enlist_lessons.status_lesson_id',
+                            'lessons.position as position',
+                        ])->where('enlist_lessons.enlist_id', $enlist->id)
+                        ->where('enlist_lessons.status_lesson_id', self::SIN_REALIZAR)
+                        ->orderBy('lessons.position', 'ASC')->first();
+                }
+
+                if ($enlistLesson == null) {
+                    $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
+                        ->where('status_lesson_id', self::APROBADO)
+                        ->orderBy('created_at', 'DESC')->first();
+                }
             }
 
             if ($enlistLesson == null) {
-                $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
-                    ->where('status_lesson_id', self::APROBADO)
-                    ->orderBy('created_at', 'DESC')->first();
+                Log::warning('No se encontró lección para cargar', [
+                    'enlist_id' => $enlist->id ?? null,
+                    'enlist_lesson_id' => $enlist_lesson_id ?? null,
+                    'position' => $position ?? null,
+                    'user_id' => Auth::id(),
+                ]);
+
+                return response()->json(['error' => 'No se encontró la lección solicitada.'], 404);
             }
+
+            $lesson = $this->getDataLesson($enlistLesson->lesson, $enlistLesson);
+
+            return response()->json([
+                'enlist' => $enlistLesson,
+                'lesson' => $lesson,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Error al cargar lección', [
+                'enlist_id' => $enlist->id ?? null,
+                'enlist_lesson_id' => $enlist_lesson_id ?? null,
+                'position' => $position ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudo cargar la lección.'], 500);
         }
-
-
-        $lesson = $this->getDataLesson($enlistLesson->lesson, $enlistLesson);
-
-        return response()->json([
-            'enlist' => $enlistLesson,
-            'lesson' => $lesson
-        ]);
     }
-
 
     public function previousLesson(Enlist $enlist, $position)
     {
-        $ids = $this->getChapters($enlist->course_id);
+        try {
+            LessonAccess::abortUnlessEnlistAccessible($enlist);
 
-        $lessonPrevious = Lesson::whereIn('chapter_id', $ids)
-            ->where('position', $position)->first();
+            $ids = $this->getChapters($enlist->course_id);
 
-        $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
-            ->where('lesson_id', $lessonPrevious->id)->first();
+            $lessonPrevious = Lesson::whereIn('chapter_id', $ids)
+                ->where('position', $position)->first();
 
-        $lesson = $this->getDataLesson($enlistLesson->lesson, $enlistLesson);
+            if ($lessonPrevious == null) {
+                Log::warning('No se encontró la lección anterior', [
+                    'enlist_id' => $enlist->id ?? null,
+                    'position' => $position ?? null,
+                    'user_id' => Auth::id(),
+                ]);
 
-        return response()->json([
-            'enlist' => $enlistLesson,
-            'lesson' => $lesson
-        ]);
+                return response()->json(['error' => 'No se encontró la lección anterior.'], 404);
+            }
+
+            $enlistLesson = EnlistLesson::where('enlist_id', $enlist->id)
+                ->where('lesson_id', $lessonPrevious->id)->first();
+
+            if ($enlistLesson == null) {
+                $enlistLesson = EnlistLesson::create([
+                    'enlist_id' => $enlist->id,
+                    'lesson_id' => $lessonPrevious->id,
+                    'status_lesson_id' => self::SIN_REALIZAR,
+                ]);
+            }
+
+            $lesson = $this->getDataLesson($enlistLesson->lesson, $enlistLesson);
+
+            return response()->json([
+                'enlist' => $enlistLesson,
+                'lesson' => $lesson,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Error al cargar lección anterior', [
+                'enlist_id' => $enlist->id ?? null,
+                'position' => $position ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudo cargar la lección anterior.'], 500);
+        }
     }
-
 
     public function getLesson(EnlistLesson $enlistLesson)
     {
-        $lesson = $this->getDataLesson($enlistLesson->lesson, $enlistLesson);
-        return response()->json([
-            'enlist' => $enlistLesson,
-            'lesson' => $lesson
-        ]);
+        try {
+            LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
+
+            $lesson = $this->getDataLesson($enlistLesson->lesson, $enlistLesson);
+
+            return response()->json([
+                'enlist' => $enlistLesson,
+                'lesson' => $lesson,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Error al cargar lección', [
+                'enlist_lesson_id' => $enlistLesson->id ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudo cargar la lección.'], 500);
+        }
     }
 
     public function getChapters($course_id)
@@ -141,39 +224,99 @@ class CurrentLessonController extends Controller
     public function getLastLesson($arrChapter_id)
     {
         $lastLesson = Lesson::whereIn('chapter_id', $arrChapter_id)->orderBy('position', 'DESC')->first();
+
         return $lastLesson->position;
     }
 
-
     public function lastLesson(Enlist $enlist)
     {
-        $course_id = $enlist->course_id;
-        $ids = $this->getChapters($course_id);
-        $lastLesson = $this->getLastLesson($ids);
-        return response()->json($lastLesson);
+        try {
+            LessonAccess::abortUnlessEnlistAccessible($enlist);
+
+            $course_id = $enlist->course_id;
+            $ids = $this->getChapters($course_id);
+            $lastLesson = $this->getLastLesson($ids);
+
+            return response()->json($lastLesson);
+        } catch (\Throwable $e) {
+            Log::error('Error al obtener la última lección', [
+                'enlist_id' => $enlist->id ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudo obtener la última lección.'], 500);
+        }
     }
 
     public function getCourse(Enlist $enlist)
     {
-        return response()->json($enlist->course);
+        try {
+            LessonAccess::abortUnlessEnlistAccessible($enlist);
+
+            return response()->json($enlist->course);
+        } catch (\Throwable $e) {
+            Log::error('Error al obtener el curso de la inscripción', [
+                'enlist_id' => $enlist->id ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudo obtener el curso.'], 500);
+        }
     }
 
     public function getResponseTest(EnlistLesson $enlistLesson)
     {
-        $activityAnswer = ActivityAnswer::where('enlist_lesson_id', $enlistLesson->id)
-            ->orderBy('created_at', 'DESC')->first();
+        try {
+            LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
 
-        return response()->json($activityAnswer);
+            $activityAnswer = ActivityAnswer::where('enlist_lesson_id', $enlistLesson->id)
+                ->orderBy('created_at', 'DESC')->first();
+
+            return response()->json($activityAnswer);
+        } catch (\Throwable $e) {
+            Log::error('Error al obtener la respuesta del ensayo', [
+                'enlist_lesson_id' => $enlistLesson->id ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudo obtener la respuesta.'], 500);
+        }
     }
 
     public function getResponseFile(EnlistLesson $enlistLesson)
     {
-        return response()->json($this->getFile($enlistLesson));
+        try {
+            LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
+
+            return response()->json($this->getFile($enlistLesson));
+        } catch (\Throwable $e) {
+            Log::error('Error al obtener el archivo de la actividad', [
+                'enlist_lesson_id' => $enlistLesson->id ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudo obtener el archivo.'], 500);
+        }
     }
 
     public function getFile($enlistLesson)
     {
-
         $file = Compressed::where('compressedable_id', $enlistLesson->id)
             ->where('compressedable_type', get_class($enlistLesson))->orderBy('id', 'DESC')->first();
 
@@ -201,24 +344,54 @@ class CurrentLessonController extends Controller
 
     public function getObservation(EnlistLesson $enlistLesson)
     {
-        $comment = Comment::where('activity_id', $enlistLesson->lesson->activity->id)
-            ->where('user_id', Auth::user()->id)->orderBy('created_at', 'DESC')->first();
-        return response()->json($comment);
+        try {
+            LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
+
+            $comment = Comment::where('activity_id', $enlistLesson->lesson->activity->id)
+                ->where('user_id', Auth::user()->id)->orderBy('created_at', 'DESC')->first();
+            return response()->json($comment);
+        } catch (\Throwable $e) {
+            Log::error('Error al obtener la observación', [
+                'enlist_lesson_id' => $enlistLesson->id ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudo obtener la observación.'], 500);
+        }
     }
 
     public function getResponseMultiple(EnlistLesson $enlistLesson)
     {
-        $lessonResource = $enlistLesson->lesson->activity;
-        $multiple = $lessonResource->response->map(function (Response $response) use ($enlistLesson) {
-            $activityResponse = ActivityResponse::where('enlist_lesson_id', $enlistLesson->id)
-                ->where('response_id', $response->id)->first();
-            return [
-                $activityResponse,
-                $activityResponse->attempt,
-                $activityResponse->examHit,
-            ];
-        });
-        return response()->json($multiple);
+        try {
+            LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
+
+            $lessonResource = $enlistLesson->lesson->activity;
+            $multiple = $lessonResource->response->map(function (Response $response) use ($enlistLesson) {
+                $activityResponse = ActivityResponse::where('enlist_lesson_id', $enlistLesson->id)
+                    ->where('response_id', $response->id)->first();
+                return [
+                    $activityResponse,
+                    $activityResponse->attempt,
+                    $activityResponse->examHit,
+                ];
+            });
+            return response()->json($multiple);
+        } catch (\Throwable $e) {
+            Log::error('Error al obtener respuestas de selección múltiple', [
+                'enlist_lesson_id' => $enlistLesson->id ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudieron obtener las respuestas.'], 500);
+        }
     }
 
     public function getDataLesson(Lesson $lesson, EnlistLesson $enlistLesson)
@@ -234,14 +407,12 @@ class CurrentLessonController extends Controller
             $lessonResource = $lesson->pdf;
         } else if ($lesson->lesson_type_id == self::ACTIVITY) {
             $lessonResource = $lesson->activity;
-            if ($lessonResource->activity_type_id == self::SELECCION_MULTIPLE) {
+            if ($lessonResource !== null && $lessonResource->activity_type_id == self::SELECCION_MULTIPLE) {
                 $multiple = $lessonResource->response->map(function (Response $response) use ($enlistLesson) {
-
                     return [
                         'response' => $response,
                         'responseActivity' => ActivityResponse::where('response_id', $response->id)
-                            ->where('enlist_Lesson_id', $enlistLesson->id)->first()
-
+                            ->where('enlist_Lesson_id', $enlistLesson->id)->first(),
                     ];
                 });
             }
@@ -252,7 +423,7 @@ class CurrentLessonController extends Controller
             'lessonContent' => $lesson,
             'lesson_type_id' => $lesson->lesson_type_id,
             'lessonResource' => $lessonResource,
-            'selectMultiple' => $multiple
+            'selectMultiple' => $multiple,
         ];
     }
 }

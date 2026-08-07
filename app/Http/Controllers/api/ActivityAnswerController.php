@@ -20,10 +20,12 @@ use App\Models\FinalSurvey;
 use App\Models\User;
 use App\Models\Enlist;
 use App\Support\ClientCourseProgress;
+use App\Support\LessonAccess;
 use App\Notifications\UserAnsweredActivity;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 
 class ActivityAnswerController extends Controller
 {
@@ -46,6 +48,8 @@ class ActivityAnswerController extends Controller
 
     public function approvedLesson(EnlistLesson $enlistLesson)
     {
+        LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
+
         $enlistLesson->status_lesson_id = self::APROBADO;
         $enlistLesson->save();
 
@@ -56,27 +60,53 @@ class ActivityAnswerController extends Controller
 
     public function saveTest(Request $request, EnlistLesson $enlistLesson)
     {
-        $request->validate([
-            'response' => 'required',
-        ]);
+        try {
+            LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
 
-        if ($enlistLesson->status_lesson_id != self::RECHAZADO && $enlistLesson->status_lesson_id != self::SIN_REALIZAR) {
-            $activityAnswer = ActivityAnswer::where('enlist_lesson_id', $enlistLesson->id)
-                ->orderBy('created_at', 'DESC')->first();
-
-            $activityAnswer->response = json_encode($request->response);
-            $activityAnswer->save();
-        } else {
-            $activity = ActivityAnswer::create([
-                'enlist_lesson_id' => $enlistLesson->id,
-                'response' => json_encode($request->response),
+            $request->validate([
+                'response' => 'required',
             ]);
+
+            if ($enlistLesson->status_lesson_id != self::RECHAZADO && $enlistLesson->status_lesson_id != self::SIN_REALIZAR) {
+                $activityAnswer = ActivityAnswer::where('enlist_lesson_id', $enlistLesson->id)
+                    ->orderBy('created_at', 'DESC')->first();
+
+                if ($activityAnswer === null) {
+                    // No existe respuesta previa: crear una nueva en lugar de fallar sobre null.
+                    $activityAnswer = ActivityAnswer::create([
+                        'enlist_lesson_id' => $enlistLesson->id,
+                        'response' => json_encode($request->response),
+                    ]);
+                } else {
+                    $activityAnswer->response = json_encode($request->response);
+                    $activityAnswer->save();
+                }
+            } else {
+                ActivityAnswer::create([
+                    'enlist_lesson_id' => $enlistLesson->id,
+                    'response' => json_encode($request->response),
+                ]);
+            }
+
+            return response()->json($enlistLesson);
+        } catch (\Throwable $e) {
+            Log::error('Error al guardar ensayo', [
+                'enlist_lesson_id' => $enlistLesson->id ?? null,
+                'user_id' => Auth::id(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json(['error' => 'No se pudo guardar la respuesta.'], 500);
         }
-        return response()->json($enlistLesson);
     }
 
     public function send(Request $request, EnlistLesson $enlistLesson)
-    {   
+    {
+        LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
+
         $this->saveTest($request, $enlistLesson);
 
         $user_id = $enlistLesson->enlist->course->user_id;
@@ -110,6 +140,8 @@ class ActivityAnswerController extends Controller
 
     public function saveFile(Request $request, EnlistLesson $enlistLesson)
     {
+        LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
+
         $request->validate([
             'file' => 'required',
         ]);
@@ -161,6 +193,7 @@ class ActivityAnswerController extends Controller
 
     public function sendFile(Request $request, EnlistLesson $enlistLesson)
     {
+        LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
 
         $user_id = $enlistLesson->enlist->course->user_id;
 
@@ -221,6 +254,8 @@ class ActivityAnswerController extends Controller
 
     public function saveMultiple(Request $request, EnlistLesson $enlistLesson)
     {
+        LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
+
         $request->validate([
             'response' => 'required',
         ]);
@@ -303,6 +338,8 @@ class ActivityAnswerController extends Controller
 
     public function saveFinalSurvey(Request $request, EnlistLesson $enlistLesson)
     {
+        LessonAccess::abortUnlessEnlistLessonAccessible($enlistLesson);
+
         $request->validate([
             'response' => 'required',
         ]);

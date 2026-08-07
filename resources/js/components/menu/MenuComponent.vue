@@ -65,17 +65,19 @@
 
 <script setup>
 import { onMounted } from 'vue';
+import { useToast } from 'vue-toastification';
 import { useLessonStore } from '../../store/store';
 
 const store = useLessonStore();
+const toast = useToast();
 
 onMounted(() => {
-    store.getMenuLessons();
+    store.getMenuLessons(toast);
 });
 
 const loadLesson = (lesson) => {
     if (lesson.status_lesson_id != 2) {
-        store.loadLesson(lesson.enlist_lessons_id);
+        store.loadLesson(lesson.enlist_lessons_id, toast);
     }
 };
 </script>

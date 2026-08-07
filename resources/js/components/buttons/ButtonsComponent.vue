@@ -32,20 +32,34 @@ const store = useLessonStore();
 const toast = useToast();
 
 const previousLesson = (currentPosition) => {
-  store.getPreviousLesson(currentPosition - 1);
+  store.getPreviousLesson(currentPosition - 1, toast);
 };
 
 const nextLesson = async (lesson_type_id, nextPosition) => {
   nextPosition = nextPosition + 1;
-  if ([1, 2, 3, 4, 6].includes(lesson_type_id)) {
+
+  // Ensayo (tipo 5 + activity_type_id 1) rechazado (estado 4): reenviar la
+  // corrección al instructor antes de avanzar a la siguiente lección.
+  const isEssay = lesson_type_id == 5 && store.currentLesson.lesson.lessonResource?.activity_type_id == 1;
+  const isRejected = store.currentLesson.enlist.status_lesson_id == 4;
+
+  if (isEssay && isRejected) {
+    const essayContent = store.essayResponse;
+    if (typeof essayContent === 'string' && essayContent.length > 0) {
+      // send() guarda el texto, notifica al instructor (estado "En revisión") y navega.
+      await store.send(essayContent, toast);
+    } else {
+      toast.error('Debe responder a la actividad');
+    }
+  } else if ([1, 2, 3, 4, 6].includes(lesson_type_id)) {
     await store.approvedLesson(toast);
     const currentPosition = store.position + 1;
     // Dispara el cambio a la ultima leccion
     if (currentPosition == store.last_position) {
-      await store.getCurrentLessons(nextPosition);
+      await store.getCurrentLessons(nextPosition, toast);
     }
   } else {
-    await store.getCurrentLessons(nextPosition);
+    await store.getCurrentLessons(nextPosition, toast);
   }
 };
 </script>

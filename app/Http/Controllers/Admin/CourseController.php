@@ -484,7 +484,9 @@ class CourseController extends Controller
     public function myCourses()
     {
         $categories = Category::select(['id', 'icon', 'name'])->get();
-        $enlists = Enlist::where('user_id', Auth::user()->id)->get();
+        $enlists = Enlist::where('user_id', Auth::user()->id)
+            ->whereHas('course')
+            ->get();
 
         return response()->view('student.myCourses.index', compact('enlists', 'categories'));
     }

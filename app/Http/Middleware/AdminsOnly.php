@@ -18,9 +18,16 @@ class AdminsOnly
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::user()->role_id == self::ADMIN || Auth::user()->role_id == self::INSTRUCTOR || Auth::user()->role_id == self::PHOTOGRAPHER) {
+        if (! Auth::check()) {
+            return redirect()->route('login');
+        }
+
+        $roleId = Auth::user()->role_id;
+
+        if ($roleId == self::ADMIN || $roleId == self::INSTRUCTOR || $roleId == self::PHOTOGRAPHER) {
             return $next($request);
         }
-        return redirect()->back()->with('message', 'Unauthorized');
+
+        return redirect()->route('home')->with('message', 'Unauthorized');
     }
 }

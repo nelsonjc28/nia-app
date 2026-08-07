@@ -32,6 +32,7 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/menu/client/progress/{enlist}', [MenuController::class, 'getClientProgress']);
     
     // Lecciones
+    Route::get('/get/lesson/{enlist}/{enlist_lesson_id?}/{position?}', [CurrentLessonController::class, 'data']);
     Route::get('/get/previous/lesson/{enlist}/{position}', [CurrentLessonController::class, 'previousLesson']);
     Route::get('/get/last/lesson/{enlist}', [CurrentLessonController::class, 'lastLesson']);
     Route::get('/load/lesson/{enlistLesson}', [CurrentLessonController::class, 'getLesson']);
@@ -86,7 +87,5 @@ Route::middleware(['web', 'auth'])->group(function () {
 });
 
 // Rutas públicas (sin autenticación requerida)
-Route::get('/get/lesson/{enlist}/{enlist_lesson_id?}/{position?}', [CurrentLessonController::class, 'data']);
-
 // Galería de usuario por NIA (pública)
 Route::get('/nia/user/{niaExternalId}/gallery', [App\Http\Controllers\NiaSyncController::class, 'getUserGallery']);

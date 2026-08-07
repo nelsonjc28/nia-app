@@ -3,8 +3,8 @@
     "file": "assets/index-CKJX06J0.css",
     "src": "_index-!~{006}~.js"
   },
-  "_index-CzFy8bNm.js": {
-    "file": "assets/index-CzFy8bNm.js",
+  "_index-BNIVktqy.js": {
+    "file": "assets/index-BNIVktqy.js",
     "name": "index",
     "css": [
       "assets/index-CKJX06J0.css"
@@ -21,24 +21,24 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CGTJPOdm.js",
+    "file": "assets/app-CSE8fjCI.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "imports": [
-      "_index-CzFy8bNm.js"
+      "_index-BNIVktqy.js"
     ],
     "css": [
-      "assets/app-Cl-c8YtB.css"
+      "assets/app-Czrxpxlz.css"
     ]
   },
   "resources/js/resource/app.js": {
-    "file": "assets/app-BNbeWZMP.js",
+    "file": "assets/app-JFnc4evZ.js",
     "name": "app",
     "src": "resources/js/resource/app.js",
     "isEntry": true,
     "imports": [
-      "_index-CzFy8bNm.js",
+      "_index-BNIVktqy.js",
       "_moment-C5S46NFB.js"
     ],
     "css": [
@@ -46,12 +46,12 @@
     ]
   },
   "resources/js/studentView/app.js": {
-    "file": "assets/app-DG8FlpFP.js",
+    "file": "assets/app-BwyjrdLj.js",
     "name": "app",
     "src": "resources/js/studentView/app.js",
     "isEntry": true,
     "imports": [
-      "_index-CzFy8bNm.js",
+      "_index-BNIVktqy.js",
       "_moment-C5S46NFB.js"
     ],
     "css": [

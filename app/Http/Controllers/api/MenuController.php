@@ -8,6 +8,7 @@ use App\Models\Chapter;
 use App\Models\Enlist;
 use App\Models\Lesson;
 use App\Support\ClientCourseProgress;
+use App\Support\LessonAccess;
 use Illuminate\Support\Facades\DB;
 
 class MenuController extends Controller
@@ -18,10 +19,13 @@ class MenuController extends Controller
     }
     public function getCLientProgress(Enlist $enlist)
     {
+        LessonAccess::abortUnlessEnlistAccessible($enlist);
+
         return ClientCourseProgress::percent($enlist);
     }
     public function data(Enlist $enlist)
     {
+        LessonAccess::abortUnlessEnlistAccessible($enlist);
 
         $menu = Chapter::where('course_id', $enlist->course_id)->orderBy('position', 'ASC')
             ->get()->map(function (Chapter $chapter) use ($enlist) {

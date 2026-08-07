@@ -62,6 +62,7 @@
 
 <script setup>
 import { onMounted } from 'vue';
+import { useToast } from 'vue-toastification';
 import { useLessonStore } from '../../store/store';
 import MenuComponent from '../menu/MenuComponent.vue';
 import ReadComponent from '../read/ReadComponent.vue';
@@ -74,11 +75,38 @@ import ImageComponent from '../image/imageComponent.vue';
 import SpinnerComponent from '../spinner/SpinnerComponent.vue';
 
 const store = useLessonStore();
+const toast = useToast();
+
+const extractErrorMessage = (error) => {
+    if (error?.response?.data?.error) {
+        return error.response.data.error;
+    }
+    if (error?.response?.data?.message) {
+        return error.response.data.message;
+    }
+    if (error?.response?.status === 401) {
+        return 'Tu sesión ha expirado. Inicia sesión nuevamente.';
+    }
+    if (error?.response?.status === 403) {
+        return 'No tienes permiso para acceder a esta lección.';
+    }
+    if (error?.response?.status === 404) {
+        return 'No se encontró la lección solicitada.';
+    }
+    return 'Ocurrió un error inesperado. Intenta de nuevo.';
+};
 
 onMounted(async () => {
-    await store.getLastLesson();
-    await store.getCurrentLessons();
-    await store.getClientProgress();
+    store.setIsLoading(true);
+    try {
+        await store.getLastLesson(toast);
+        await store.getCurrentLessons(null, toast);
+        await store.getClientProgress(toast);
+    } catch (error) {
+        console.error('Error al cargar el curso:', error);
+    } finally {
+        store.setIsLoading(false);
+    }
 });
 </script>
 <style scoped>
