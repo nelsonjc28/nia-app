@@ -18,7 +18,10 @@ class CertificateController extends Controller
      */
     public function index()
     {
-        $certificates = Certificate::with('user', 'course')->get();
+        $certificates = Certificate::with('user', 'course')
+            ->whereHas('user')
+            ->whereHas('course')
+            ->get();
         return view('admin.certificate.index', compact('certificates'));
     }
 
@@ -53,9 +56,13 @@ class CertificateController extends Controller
     {
         set_time_limit(0);
         ini_set('memory_limit', '-1');
-        $certificate = Certificate::where('user_id', $user_id)->where('enlist_id', $enlist_id)->first();
+        $certificate = Certificate::with(['user', 'course'])
+            ->where('user_id', $user_id)
+            ->where('enlist_id', $enlist_id)
+            ->firstOrFail();
 
         $course = $certificate->course;
+        abort_unless($course && $certificate->user, 404, 'El certificado no tiene un curso o usuario asociado.');
         // dd($certificate->user->full_name);
         $title = $course->title;
         $nameUser = $certificate->user->full_name;

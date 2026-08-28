@@ -120,6 +120,11 @@ class CertificateController extends Controller
             }
 
             $course = $certificate->course;
+            if (!$course || !$certificate->user) {
+                return response()->json([
+                    'message' => 'Certificate has no associated course or user',
+                ], 422);
+            }
             $title = $course->title;
             $nameUser = $certificate->user->full_name;
             $date_certificate = date('d-m-Y', strtotime($certificate->created_at));
